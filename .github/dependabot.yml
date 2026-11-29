@@ -14,9 +14,6 @@ updates:
         update-types:
           - "minor"
           - "patch"
-    labels:
-      - "dependencies"
-      - "python"
     assignees:
       - "drosemann"
     reviewers:
@@ -41,9 +38,6 @@ updates:
           - "*"
         update-types:
           - "major"
-    labels:
-      - "dependencies"
-      - "python"
     assignees:
       - "drosemann"
     reviewers:
@@ -68,9 +62,6 @@ updates:
         patterns:
           - "*"
         dependency-type: "development"
-    labels:
-      - "dependencies"
-      - "javascript"
     assignees:
       - "drosemann"
     reviewers:
@@ -90,9 +81,6 @@ updates:
         update-types:
           - "minor"
           - "patch"
-    labels:
-      - "dependencies"
-      - "javascript"
     assignees:
       - "drosemann"
     reviewers:
@@ -112,9 +100,6 @@ updates:
         update-types:
           - "minor"
           - "patch"
-    labels:
-      - "dependencies"
-      - "javascript"
     assignees:
       - "drosemann"
     reviewers:
@@ -131,9 +116,6 @@ updates:
       all-actions:
         patterns:
           - "*"
-    labels:
-      - "dependencies"
-      - "github-actions"
     assignees:
       - "drosemann"
     reviewers:
