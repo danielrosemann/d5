@@ -15,7 +15,7 @@ in `archive/app-static/`.
   Tokyo Metro Pricing, Kilometerzähler, Wetter Daten Analyse.
 - `app/src/tools/Games.jsx` — Snake, Tic-Tac-Toe, Ping Pong, Hangman,
   Guess the Number, 2048, TankBlaster, Tamagotchi, Audio Visualizer,
-  Theme Park Tycoon, Orb Runner, OS Picker, Action Shooter, CCNA Quiz.
+  Theme Park Tycoon, Orb Runner, OS Picker, Action Shooter, CCNA Quiz, Dice.
 - `app/src/tools/McGames.jsx` — BedWars, BuildFFA, ClanWars (native web rewrites).
 - `app/src/tools/Apps.jsx` — Guestbook (BBCode), Login Demo, Link Shortener
   + `#/go` resolver.
@@ -32,7 +32,7 @@ in `archive/app-static/`.
 - `app/src/tools/Stream.jsx` — Stream Studio (channel, live chat, predictions,
   polls, clips, VODs).
 - `app/src/logic.js` — pure tool logic (calc/bmi/fractions/tokyo/verbrauch/
-  wetter/pseudo).
+  wetter/pseudo/dice).
 - `app/src/store.js` — shared localStorage helpers (`d5:` prefix).
 - `app/src/catalog.js` — gone; the registry is `app/public/catalog.json`, fetched once
   at startup. Same file the speedtest probes and `app/tools/check.py` validate.
