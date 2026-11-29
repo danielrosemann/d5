@@ -320,7 +320,7 @@ d5 is one repository and one launcher/catalog app. Not every merged project can 
 - Category: Learning
 - Stack: Web/JS
 - Folder: `app/segments/learning/fun-ccna-learning`
-- Status: Web project: candidate to integrate into the d5 web app.
+- Status: Native port: #/tool/ccna (CCNA Quiz). Original kept as source below.
 
 ## it-security-learning-platform
 
@@ -645,7 +645,7 @@ d5 is one repository and one launcher/catalog app. Not every merged project can 
 - Category: Browser Games
 - Stack: Python, Web/JS
 - Folder: `app/segments/games/shooter-html-css-javascript-and-python`
-- Status: Standalone for now: Python app. Planned port into the d5 app.
+- Status: Native port: #/tool/shoot (Action Shooter). Original kept as source below.
 
 ## snake
 

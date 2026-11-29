@@ -1,6 +1,7 @@
 /* Native game ports from archive/app-static/games.js — Solid signals + onCleanup. */
 import { createSignal, createEffect, onCleanup, For, Show } from "solid-js";
 import { storeGet, storeSet } from "../store.js";
+import { CCNADATA } from "../ccna-data.js";
 
 function useKeys(handler) {
   const down = (e) => handler(e, true);
@@ -1084,6 +1085,163 @@ export function ViewOsquiz() {
           <button onClick={next}>Next</button>
         </div>
         <p class="meta">{msg()}</p>
+      </Show>
+    </div>
+  );
+}
+/* ---------- Action Shooter ---------- */
+export function ViewShoot() {
+  let cv;
+  const W = 800, H = 600, SIZE = 50;
+  const [info, setInfo] = createSignal("Pfeiltasten zum Steuern, Leertaste zum Schießen.");
+  const [score, setScore] = createSignal(0);
+  let px = W / 2 - SIZE / 2, py = H - 100;
+  let held = {}, bullet = null, enemies = [], over = false, raf = 0, last = 0;
+  function boxHit(ax, ay, bx, by) {
+    const ox = (bx >= ax && bx < ax + SIZE) || (ax >= bx && ax < bx + SIZE);
+    const oy = (by >= ay && by < ay + SIZE) || (ay >= by && ay < by + SIZE);
+    return ox && oy;
+  }
+  function reset() {
+    px = W / 2 - SIZE / 2; py = H - 100;
+    held = {}; bullet = null; enemies = []; over = false; last = 0;
+    setScore(0);
+    setInfo("Pfeiltasten zum Steuern, Leertaste zum Schießen.");
+  }
+  function frame(t) {
+    if (!cv) return;
+    if (!last) last = t;
+    const dt = Math.min((t - last) / 1000, 0.05);
+    last = t;
+    if (!over) {
+      if (held.ArrowLeft) px -= 600 * dt;
+      if (held.ArrowRight) px += 600 * dt;
+      if (held.ArrowUp) py -= 600 * dt;
+      if (held.ArrowDown) py += 600 * dt;
+      if (bullet) {
+        bullet.y -= 1200 * dt;
+        if (bullet.y < 0) bullet = null;
+      }
+      if (Math.random() < 1.2 * dt) enemies.push({ x: Math.random() * (W - SIZE), y: 0 });
+      enemies = enemies.filter((e) => {
+        e.y += 300 * dt;
+        if (e.y > H) {
+          setScore((s) => s + 1);
+          return false;
+        }
+        return true;
+      });
+      if (bullet) {
+        const hit = enemies.findIndex((e) => boxHit(e.x, e.y, bullet.x, bullet.y));
+        if (hit >= 0) {
+          enemies.splice(hit, 1);
+          bullet = null;
+          setScore((s) => s + 1);
+        }
+      }
+      if (enemies.some((e) => boxHit(e.x, e.y, px, py))) {
+        over = true;
+        setInfo("Spiel vorbei! Punkte: " + score() + " — Neustart unten.");
+      }
+    }
+    const c = cv.getContext("2d");
+    c.fillStyle = "#000"; c.fillRect(0, 0, W, H);
+    c.fillStyle = "red"; c.fillRect(px, py, SIZE, SIZE);
+    if (bullet) { c.fillStyle = "red"; c.fillRect(bullet.x, bullet.y, 10, 10); }
+    c.fillStyle = "blue";
+    enemies.forEach((e) => c.fillRect(e.x, e.y, SIZE, SIZE));
+    raf = requestAnimationFrame(frame);
+  }
+  useKeys((e, isDown) => {
+    const k = e.key;
+    if (k !== "ArrowLeft" && k !== "ArrowRight" && k !== "ArrowUp" && k !== "ArrowDown" && k !== " ") return;
+    e.preventDefault();
+    if (k === " ") {
+      if (isDown && !over && !bullet) bullet = { x: px + SIZE / 2 - 5, y: py };
+      return;
+    }
+    held[k] = isDown;
+  });
+  createEffect(() => {
+    raf = requestAnimationFrame(frame);
+    onCleanup(() => cancelAnimationFrame(raf));
+  });
+  return (
+    <div>
+      <canvas ref={cv} width={W} height={H} style={{ border: "1px solid #2b3644", width: "100%", "max-width": "640px" }} />
+      <p class="meta">Punkte: {score()} · {info()}</p>
+      <button onClick={reset}>Neustart</button>
+    </div>
+  );
+}
+/* ---------- CCNA Quiz ---------- */
+export function ViewCcna() {
+  const [qi, setQi] = createSignal(null);
+  const [qn, setQn] = createSignal(0);
+  const [answers, setAnswers] = createSignal([]);
+  const [done, setDone] = createSignal(false);
+  const quiz = () => CCNADATA.quizzes[qi() ?? 0];
+  function start(i) {
+    setQi(i); setQn(0);
+    setAnswers(new Array(CCNADATA.quizzes[i].questions.length).fill(null));
+    setDone(false);
+  }
+  function pick(i) {
+    const a = answers().slice();
+    a[qn()] = i;
+    setAnswers(a);
+  }
+  function result() {
+    const qs = quiz().questions;
+    let score = 0;
+    qs.forEach((q, i) => { if (answers()[i] === q.correctAnswer) score++; });
+    const pct = Math.round((score / qs.length) * 100);
+    let msg = "Sie haben " + score + " von " + qs.length + " Fragen richtig beantwortet. Das entspricht " + pct + "%. ";
+    if (pct >= 80) msg += "Hervorragende Leistung! Sie haben das Quiz mit Bravour bestanden! 🎉";
+    else if (pct >= 60) msg += "Gute Arbeit! Sie haben das Quiz bestanden. 👍";
+    else if (pct >= 40) msg += "Fast geschafft! Üben Sie noch ein wenig weiter. 💪";
+    else msg += "Leider nicht bestanden. Bitte wiederholen Sie den Stoff und versuchen Sie es erneut. 📚";
+    return { score, pct, msg };
+  }
+  function back() {
+    setQi(null); setQn(0); setAnswers([]); setDone(false);
+  }
+  return (
+    <div>
+      <Show when={qi() === null} fallback={
+        <Show when={!done()} fallback={
+          <div>
+            <p class="meta">{result().msg}</p>
+            <For each={quiz().questions}>{(q, i) =>
+              <div>
+                <p>{answers()[i()] === q.correctAnswer ? "✓" : "✗"} {q.question}</p>
+                <p class="meta">Deine Antwort: {q.options[answers()[i()]]} · Richtig: {q.options[q.correctAnswer]}</p>
+                <p class="meta">{q.explanation}</p>
+              </div>
+            }</For>
+            <button onClick={back}>Neues Quiz starten</button>
+          </div>
+        }>
+          <p class="meta">{quiz().title}</p>
+          <p class="meta">Frage {qn() + 1} von {quiz().questions.length}</p>
+          <p>{quiz().questions[qn()].question}</p>
+          <For each={quiz().questions[qn()].options}>{(opt, i) =>
+            <button onClick={() => pick(i())} style={answers()[qn()] === i() ? { border: "2px solid #1d9bf0" } : {}}>{opt}</button>
+          }</For>
+          <div>
+            <button onClick={() => qn() > 0 && setQn(qn() - 1)} disabled={qn() === 0}>Zurück</button>
+            {qn() < quiz().questions.length - 1
+              ? <button onClick={() => setQn(qn() + 1)} disabled={answers()[qn()] === null}>Weiter</button>
+              : <button onClick={() => setDone(true)} disabled={answers()[qn()] === null}>Ergebnis anzeigen</button>}
+          </div>
+        </Show>
+      }>
+        <p class="meta">Wählen Sie ein Quiz</p>
+        <For each={CCNADATA.quizzes}>{(q, i) =>
+          <button onClick={() => start(i())} style={{ display: "block", width: "100%", "text-align": "left", margin: "4px 0" }}>
+            {q.title} · {q.questions.length} Fragen{q.description ? " — " + q.description : ""}
+          </button>
+        }</For>
       </Show>
     </div>
   );

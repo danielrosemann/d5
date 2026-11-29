@@ -404,7 +404,7 @@
     "name": "fun_ccna_learning",
     "category": "Learning",
     "stack": "Web/JS",
-    "status": "Web project: candidate to integrate into the d5 web app.",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/ccna).",
     "path": "segments/learning/fun-ccna-learning",
     "hasReadme": false,
     "hasLicense": false
@@ -864,7 +864,7 @@
     "name": "shooter html,css,javascript and python",
     "category": "Browser Games",
     "stack": "Python, Web/JS",
-    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/shoot).",
     "path": "segments/games/shooter-html-css-javascript-and-python",
     "hasReadme": true,
     "hasLicense": true

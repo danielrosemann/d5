@@ -352,6 +352,17 @@ original's dead speed term (min(0, positive), always zero) — behavior-identica
 Rates retuned ~12x slower (orbit ~4 s, rocks 130–230 px/s): the original's
 per-millisecond numbers play back as a 0.3 s orbit blur, unplayable as written.
 
+D57 — Shooter + CCNA quiz ported native. shooter-html-css-javascript-and-python
+(browser, pygame, BetterShooter versions) merged into one canvas port: browser
+controls (arrows + space), BetterShooter rules (bullet hits, player collision, game
+over). Kept quirks: the 50 px effective bullet box (swapped args in
+detect_collision), score-on-dodge. The README claims the game ends when an enemy
+reaches the bottom, but all three code versions score on pass — the port follows
+the code. fun-ccna-learning ported with its 14-quiz/79-question bank verbatim into
+app/src/ccna-data.js; fixed two original bugs (score never counted — always
+failed; undefined isLastQuestion threw on every question) and finally shows the
+shipped explanations in a results review.
+
 ## Verification
 
 `python tools/check.py` → ALL OK (152 catalog entries valid and complete,
