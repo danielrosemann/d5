@@ -341,6 +341,17 @@ stays as history. The film 30-embedded/48-tools numbers were already stale befor
 this task (9 embeds, 57 tools) and are untouched. check.py needed no changes —
 it validates catalog-vs-disk generically.
 
+D56 — Two web candidates ported native: Orb Runner + OS Picker. gpt-5-mini-game
+(a Phaser orbit-dodger) rewritten as dependency-free canvas with the same rules,
+speeds, spawn mix, difficulty ramp, high score, and WebAudio synth; Phaser removed
+rather than vendored. 10billionvaluation (an OS-picker quiz hiding behind a joke
+name) ported with questions, scoring, and explanations verbatim. Deliberate
+deviations: audio starts on first tap (autoplay policy), the quiz alert() became
+inline text, both gained the shell-standard restart button. Also dropped: the
+original's dead speed term (min(0, positive), always zero) — behavior-identical.
+Rates retuned ~12x slower (orbit ~4 s, rocks 130–230 px/s): the original's
+per-millisecond numbers play back as a 0.3 s orbit blur, unplayable as written.
+
 ## Verification
 
 `python tools/check.py` → ALL OK (152 catalog entries valid and complete,

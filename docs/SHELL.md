@@ -15,7 +15,7 @@ in `archive/app-static/`.
   Tokyo Metro Pricing, Kilometerzähler, Wetter Daten Analyse.
 - `app/src/tools/Games.jsx` — Snake, Tic-Tac-Toe, Ping Pong, Hangman,
   Guess the Number, 2048, TankBlaster, Tamagotchi, Audio Visualizer,
-  Theme Park Tycoon.
+  Theme Park Tycoon, Orb Runner, OS Picker.
 - `app/src/tools/McGames.jsx` — BedWars, BuildFFA, ClanWars (native web rewrites).
 - `app/src/tools/Apps.jsx` — Guestbook (BBCode), Login Demo, Link Shortener
   + `#/go` resolver.

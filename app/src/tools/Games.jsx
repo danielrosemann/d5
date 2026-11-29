@@ -776,3 +776,315 @@ export function ViewPark() {
     </div>
   );
 }
+
+/* ---------- Orb Runner ---------- */
+export function ViewOrb() {
+  let cv;
+  const W = 900, H = 600, RADIUS = 160;
+  const [status, setStatus] = createSignal("Click or tap to start — click again to flip direction. Dodge thorns, collect seeds.");
+  const [best, setBest] = createSignal(storeGet("d5:orb-high", 0));
+  let angle = 0, dir = 1, speed = 0.0016, score = 0, elapsed = 0;
+  let spawnTimer = 0, spawnInterval = 1500, hardTimer = 0;
+  let started = false, over = false, raf = 0, last = 0;
+  let rocks = [], seeds = [], sparks = [];
+  let ac = null, master = null;
+  function audio() {
+    if (!ac) {
+      try {
+        ac = new (window.AudioContext || window.webkitAudioContext)();
+      } catch { ac = null; }
+      if (!ac) return null;
+      master = ac.createGain();
+      master.gain.value = 0.06;
+      master.connect(ac.destination);
+      const o1 = ac.createOscillator(), o2 = ac.createOscillator(), f = ac.createBiquadFilter();
+      o1.type = "sine"; o1.frequency.value = 110;
+      o2.type = "sine"; o2.frequency.value = 55; o2.detune.value = 10;
+      f.type = "lowpass"; f.frequency.value = 800;
+      const g = ac.createGain(); g.gain.value = 0.5;
+      o1.connect(g); o2.connect(g); g.connect(f); f.connect(master);
+      o1.start(); o2.start();
+    }
+    if (ac.state === "suspended") ac.resume();
+    return ac;
+  }
+  function blip(type, from, to, vol, dur) {
+    if (!ac) return;
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.value = from; g.gain.value = vol;
+    o.connect(g); g.connect(ac.destination);
+    o.start();
+    o.frequency.exponentialRampToValueAtTime(to, ac.currentTime + dur);
+    g.gain.exponentialRampToValueAtTime(0.00001, ac.currentTime + dur + 0.1);
+    o.stop(ac.currentTime + dur + 0.15);
+  }
+  function burst(x, y, colors, n, spd) {
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, v = spd * (0.4 + Math.random());
+      sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, color: colors[i % colors.length] });
+    }
+  }
+  function reset() {
+    angle = 0; dir = 1; speed = 0.0016; score = 0; elapsed = 0;
+    spawnTimer = 0; spawnInterval = 1500; hardTimer = 0;
+    rocks = []; seeds = []; sparks = [];
+    started = false; over = false; last = 0;
+    setStatus("Click or tap to start — click again to flip direction. Dodge thorns, collect seeds.");
+  }
+  function spawnRock() {
+    const edge = Math.floor(Math.random() * 4);
+    let x, y;
+    if (edge === 0) { x = Math.random() * W; y = -20; }
+    else if (edge === 1) { x = W + 20; y = Math.random() * H; }
+    else if (edge === 2) { x = Math.random() * W; y = H + 20; }
+    else { x = -20; y = Math.random() * H; }
+    const dx = W / 2 - x, dy = H / 2 - y, len = Math.hypot(dx, dy) || 1;
+    const v = 130 + Math.random() * 100;
+    rocks.push({ x, y, vx: (dx / len) * v, vy: (dy / len) * v, rot: Math.random() * 6.28, spin: (Math.random() < 0.5 ? -1 : 1) * (0.5 + Math.random() * 1.5) });
+  }
+  function spawnSeed() {
+    const a = Math.random() * Math.PI * 2, d = Math.max(W, H) / 2 + 20;
+    const x = W / 2 + Math.cos(a) * d, y = H / 2 + Math.sin(a) * d;
+    const dx = W / 2 - x, dy = H / 2 - y, len = Math.hypot(dx, dy) || 1;
+    const v = 60 + Math.random() * 40;
+    seeds.push({ x, y, vx: (dx / len) * v, vy: (dy / len) * v, rot: 0 });
+  }
+  function finish() {
+    over = true;
+    blip("sawtooth", 120, 40, 0.005, 0.4);
+    if (score > best()) { setBest(score); storeSet("d5:orb-high", score); }
+    setStatus("Game over — score " + score + ", best " + Math.max(score, best()) + ". Click to play again.");
+  }
+  function step(dt) {
+    const dtms = Math.min(dt, 50);
+    angle += dir * speed * dtms;
+    elapsed += dtms / 1000;
+    spawnTimer += dtms;
+    hardTimer += dtms;
+    if (hardTimer > 5000) {
+      hardTimer = 0;
+      spawnInterval = Math.max(600, spawnInterval - 80);
+      speed += 0.00008;
+    }
+    if (spawnTimer > spawnInterval) {
+      spawnTimer = 0;
+      if (Math.random() < 0.72) spawnRock(); else spawnSeed();
+    }
+    const ox = W / 2 + Math.cos(angle) * RADIUS, oy = H / 2 + Math.sin(angle) * RADIUS;
+    rocks = rocks.filter((o) => {
+      o.x += o.vx * dtms / 1000; o.y += o.vy * dtms / 1000; o.rot += o.spin * dtms / 1000;
+      if (Math.hypot(o.x - W / 2, o.y - H / 2) < 18) return false;
+      if (Math.hypot(o.x - ox, o.y - oy) < 18) {
+        burst(ox, oy, ["#ff7b7b", "#ffd2d2"], 24, 200);
+        finish();
+        return false;
+      }
+      return !over;
+    });
+    sparks = sparks.filter((p) => {
+      p.x += p.vx * dtms / 1000; p.y += p.vy * dtms / 1000; p.life -= dtms / 600;
+      return p.life > 0;
+    });
+    if (over) return { ox, oy };
+    seeds = seeds.filter((s) => {
+      s.x += s.vx * dtms / 1000; s.y += s.vy * dtms / 1000; s.rot += 0.0006 * dtms;
+      if (Math.hypot(s.x - ox, s.y - oy) < 20) {
+        score += 10;
+        burst(s.x, s.y, ["#9ef1de", "#c9fff6"], 12, 90);
+        blip("sine", 440, 880, 0.002, 0.15);
+        return false;
+      }
+      return Math.hypot(s.x - W / 2, s.y - H / 2) >= 18;
+    });
+    if (Math.random() < 0.6) sparks.push({ x: ox + (Math.random() - 0.5) * 12, y: oy + (Math.random() - 0.5) * 12, vx: 0, vy: 0, life: 1, color: "#a7fff6" });
+    return { ox, oy };
+  }
+  function draw(ox, oy) {
+    const c = cv.getContext("2d");
+    c.fillStyle = "#07141a"; c.fillRect(0, 0, W, H);
+    for (let i = 0; i < 8; i++) {
+      c.fillStyle = "rgba(22,92,108," + (0.05 + i * 0.004) + ")";
+      c.beginPath();
+      c.arc(W / 2 + (i - 3.5) * 40, H / 2 + (i - 3.5) * 12, 200 + i * 30, 0, 6.29);
+      c.fill();
+    }
+    c.fillStyle = "#0b2740";
+    c.beginPath(); c.arc(W / 2, H / 2, 48, 0, 6.29); c.fill();
+    c.fillStyle = "rgba(26,207,194,0.06)";
+    c.beginPath(); c.arc(W / 2, H / 2, 120, 0, 6.29); c.fill();
+    for (let i = 0; i < 3; i++) {
+      c.strokeStyle = "rgba(127,255,233," + (0.08 * (3 - i)) + ")";
+      c.lineWidth = 2;
+      c.beginPath(); c.arc(W / 2, H / 2, 70 + i * 24, 0, 6.29); c.stroke();
+    }
+    for (const s of seeds) {
+      c.fillStyle = "rgba(162,255,240,0.16)";
+      c.beginPath(); c.arc(s.x, s.y, 8, 0, 6.29); c.fill();
+      c.fillStyle = "#c9fff6";
+      c.beginPath(); c.arc(s.x, s.y, 4, 0, 6.29); c.fill();
+    }
+    for (const o of rocks) {
+      c.save();
+      c.translate(o.x, o.y); c.rotate(o.rot);
+      c.fillStyle = "#ff6b6b";
+      c.strokeStyle = "rgba(255,159,159,0.25)"; c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(0, -22); c.lineTo(13, 13); c.lineTo(-13, 13);
+      c.closePath(); c.fill(); c.stroke();
+      c.restore();
+    }
+    for (const p of sparks) {
+      c.globalAlpha = Math.max(p.life, 0);
+      c.fillStyle = p.color;
+      c.fillRect(p.x - 1, p.y - 1, 3, 3);
+    }
+    c.globalAlpha = 1;
+    c.fillStyle = "rgba(158,241,222,0.08)";
+    c.beginPath(); c.arc(ox, oy, 24, 0, 6.29); c.fill();
+    c.fillStyle = "#a2fff0";
+    c.beginPath(); c.arc(ox, oy, 10, 0, 6.29); c.fill();
+    c.fillStyle = "#d9fff6"; c.font = "18px system-ui";
+    c.fillText("Score: " + score, 16, 34);
+    c.fillStyle = "#b8fff0"; c.font = "14px system-ui";
+    c.fillText("Time: " + elapsed.toFixed(1) + "s", 16, 56);
+    c.fillStyle = "#9ef1de"; c.font = "16px system-ui"; c.textAlign = "right";
+    c.fillText("Best: " + Math.max(score, best()), W - 16, 32);
+    c.textAlign = "left";
+    if (!started || over) {
+      c.fillStyle = "#9ef1de"; c.font = "22px system-ui"; c.textAlign = "center";
+      c.fillText(over ? "GAME OVER — CLICK TO RESTART" : "CLICK OR TAP TO START", W / 2, H / 2);
+      c.textAlign = "left";
+    }
+  }
+  function loop(t) {
+    if (!cv) return;
+    if (!last) last = t;
+    const dt = t - last;
+    last = t;
+    let pos = { ox: W / 2 + RADIUS, oy: H / 2 };
+    if (started && !over) pos = step(dt);
+    draw(pos.ox, pos.oy);
+    raf = requestAnimationFrame(loop);
+  }
+  function tap() {
+    audio();
+    if (!started) {
+      started = true;
+      setStatus("Flying — click to flip direction.");
+      blip("square", 880, 880, 0.0018, 0.15);
+    } else if (over) {
+      reset();
+      started = true;
+      setStatus("Flying — click to flip direction.");
+      blip("square", 880, 880, 0.0018, 0.15);
+    } else {
+      dir *= -1;
+      blip("square", 880, 880, 0.0018, 0.15);
+    }
+  }
+  function duck() { try { if (master) master.gain.setValueAtTime(0.0, ac.currentTime); } catch { /* ignore */ } }
+  function unduck() { try { if (master) master.gain.setValueAtTime(0.06, ac.currentTime); } catch { /* ignore */ } }
+  window.addEventListener("blur", duck);
+  window.addEventListener("focus", unduck);
+  createEffect(() => {
+    raf = requestAnimationFrame(loop);
+    onCleanup(() => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("blur", duck);
+      window.removeEventListener("focus", unduck);
+      try { if (ac) ac.close(); } catch { /* ignore */ }
+      ac = null;
+    });
+  });
+  return (
+    <div>
+      <p class="meta">{status()}</p>
+      <canvas ref={cv} width={W} height={H} onClick={tap} style={{ border: "1px solid #2b3644", width: "100%", "max-width": "640px", cursor: "pointer" }} />
+      <p class="meta">Best: {best()} · one input: click flips your orbit.</p>
+      <button onClick={reset}>Neustart</button>
+    </div>
+  );
+}
+/* ---------- OS Picker ---------- */
+const OSQUESTIONS = [
+  { q: "What's your primary development focus?",
+    options: ["Web Development", "Mobile Development", "System Administration", "Security/Penetration Testing", "Game Development"] },
+  { q: "How important is customization to you?",
+    options: ["Very important - I want to control everything", "Somewhat important", "I prefer things to work out of the box", "Not important at all"] },
+  { q: "What's your stance on open-source software?",
+    options: ["Strongly prefer open-source", "Mix of open-source and proprietary", "Prefer proprietary software", "No preference"] },
+  { q: "How much experience do you have with command-line interfaces?",
+    options: ["Expert - I live in the terminal", "Comfortable - I use it regularly", "Basic - I can follow instructions", "Beginner - I prefer GUI"] },
+];
+const OSEXPLAIN = {
+  "Linux (Ubuntu/Fedora)": "Linux is perfect for developers who value customization, security, and open-source software. Ubuntu and Fedora offer excellent package management, development tools, and community support.",
+  "Windows": "Windows provides the best compatibility with commercial software and gaming development tools, along with the familiar Windows ecosystem.",
+  "macOS": "macOS offers a polished Unix-based environment that's great for development, especially if you're doing iOS/macOS development or prefer a refined user experience.",
+};
+function osRecommend(a) {
+  let linux = 0, windows = 0, mac = 0;
+  if (a[0] === 0) { linux += 2; mac += 1; }
+  else if (a[0] === 1) { mac += 2; windows += 1; }
+  else if (a[0] === 2) { linux += 3; }
+  else if (a[0] === 3) { linux += 3; }
+  else if (a[0] === 4) { windows += 3; }
+  if (a[1] === 0) linux += 3;
+  if (a[1] === 1) linux += 2;
+  if (a[1] === 2) mac += 2;
+  if (a[1] === 3) windows += 2;
+  if (a[2] === 0) linux += 3;
+  if (a[2] === 1) { linux += 1; mac += 1; }
+  if (a[2] === 2) { windows += 2; mac += 1; }
+  if (a[3] === 0) linux += 3;
+  if (a[3] === 1) { linux += 2; mac += 1; }
+  if (a[3] === 2) windows += 1;
+  if (a[3] === 3) windows += 2;
+  const scores = { "Linux (Ubuntu/Fedora)": linux, "Windows": windows, "macOS": mac };
+  return Object.entries(scores).sort((x, y) => y[1] - x[1])[0][0];
+}
+export function ViewOsquiz() {
+  const [qi, setQi] = createSignal(0);
+  const [answers, setAnswers] = createSignal([]);
+  const [msg, setMsg] = createSignal("");
+  const [done, setDone] = createSignal(false);
+  function pick(i) {
+    const a = answers().slice();
+    a[qi()] = i;
+    setAnswers(a);
+    setMsg("");
+  }
+  function next() {
+    if (typeof answers()[qi()] === "undefined") {
+      setMsg("Please select an option.");
+      return;
+    }
+    if (qi() < OSQUESTIONS.length - 1) setQi(qi() + 1);
+    else setDone(true);
+  }
+  function reset() {
+    setQi(0); setAnswers([]); setMsg(""); setDone(false);
+  }
+  const result = () => osRecommend(answers());
+  return (
+    <div>
+      <Show when={!done()} fallback={
+        <div>
+          <p class="meta">We recommend:</p>
+          <h3>{result()}</h3>
+          <p>{OSEXPLAIN[result()]}</p>
+          <button onClick={reset}>Neustart</button>
+        </div>
+      }>
+        <p class="meta">Question {qi() + 1} of {OSQUESTIONS.length}</p>
+        <p>{OSQUESTIONS[qi()].q}</p>
+        <For each={OSQUESTIONS[qi()].options}>{(opt, i) =>
+          <button onClick={() => pick(i())} style={answers()[qi()] === i() ? { border: "2px solid #1d9bf0" } : {}}>{opt}</button>
+        }</For>
+        <div>
+          <button onClick={next}>Next</button>
+        </div>
+        <p class="meta">{msg()}</p>
+      </Show>
+    </div>
+  );
+}

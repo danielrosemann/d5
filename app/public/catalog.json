@@ -34,7 +34,7 @@
     "name": "gpt-5-mini-game",
     "category": "AI & LLM",
     "stack": "Web/JS",
-    "status": "Web project: candidate to integrate into the d5 web app.",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/orb).",
     "path": "segments/ai/gpt-5-mini-game",
     "hasReadme": false,
     "hasLicense": false
@@ -724,7 +724,7 @@
     "name": "10billionvaluation",
     "category": "Archive",
     "stack": "Web/JS",
-    "status": "Web project: candidate to integrate into the d5 web app.",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/osquiz).",
     "path": "segments/archive/10billionvaluation",
     "hasReadme": false,
     "hasLicense": false

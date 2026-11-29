@@ -61,7 +61,7 @@ d5 is one repository and one launcher/catalog app. Not every merged project can 
 - Category: AI & LLM
 - Stack: Web/JS
 - Folder: `app/segments/ai/gpt-5-mini-game`
-- Status: Web project: candidate to integrate into the d5 web app.
+- Status: Native port: #/tool/orb (Orb Runner). Original kept as source below.
 
 ## web-scraping-chatbot
 
@@ -547,7 +547,7 @@ d5 is one repository and one launcher/catalog app. Not every merged project can 
 - Category: Archive
 - Stack: Web/JS
 - Folder: `app/segments/archive/10billionvaluation`
-- Status: Web project: candidate to integrate into the d5 web app.
+- Status: Native port: #/tool/osquiz (OS Picker). Original kept as source below.
 
 ## CascadeProjects
 

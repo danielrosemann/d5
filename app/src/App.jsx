@@ -1,7 +1,7 @@
 import { createSignal, onCleanup, For, Show, createMemo, createEffect } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import { ViewCalc, ViewBmi, ViewBruch, ViewTokyo, ViewVerbrauch, ViewWetter } from "./tools/CalcTools.jsx";
-import { ViewSnake, ViewTictactoe, ViewPong, ViewHangman, ViewGuess, View2048, ViewTank, ViewTama, ViewViz, ViewPark } from "./tools/Games.jsx";
+import { ViewSnake, ViewTictactoe, ViewPong, ViewHangman, ViewGuess, View2048, ViewTank, ViewTama, ViewViz, ViewPark, ViewOrb, ViewOsquiz } from "./tools/Games.jsx";
 import { ViewBedwars, ViewBuildffa, ViewClanwars } from "./tools/McGames.jsx";
 import { ViewGuestbook, ViewSignin, ViewShortener, ViewGo } from "./tools/Apps.jsx";
 import { ViewSplitwise, ViewSpeedtest, ViewSorting, ViewTodo, ViewNotes, ViewDataopt } from "./tools/Apps2.jsx";
@@ -88,6 +88,8 @@ const PORTED = {
   "tank-shooter-browser": "tank",
   "tamagotchi-game": "tama",
   "audio-visualizer": "viz",
+  "gpt-5-mini-game": "orb",
+  "10billionvaluation": "osquiz",
 };
 
 const TOOLS = [
@@ -106,6 +108,8 @@ const TOOLS = [
   { id: "tank", title: "TankBlaster", desc: "Port of tank-shooter-browser: dodge and shoot.", View: ViewTank },
   { id: "tama", title: "Tamagotchi", desc: "Port of tamagotchi-game backend: feed/play/sleep, localStorage.", View: ViewTama },
   { id: "viz", title: "Audio Visualizer", desc: "Port of utilities/audio-visualizer: mic or demo tone bars.", View: ViewViz },
+  { id: "orb", title: "Orb Runner", desc: "Port of ai/gpt-5-mini-game: one-input orbital dodger.", View: ViewOrb },
+  { id: "osquiz", title: "OS Picker", desc: "Port of archive/10billionvaluation: 4-question OS recommender.", View: ViewOsquiz },
   { id: "trip", title: "Trip to the Makers", desc: "Meta HQ pilgrimage: timed days, checklist, budget, sights, videos.", View: ViewTrip },
   { id: "park", title: "Theme Park Tycoon", desc: "Build rides, attract visitors, reach €5000.", View: ViewPark },
   { id: "bedwars", title: "BedWars (web)", desc: "Native rewrite of the Java BedWars plugin: generators, shop tiers, bed armor, events.", View: ViewBedwars },
@@ -152,7 +156,7 @@ const TOOLS = [
 
 const SECTIONS = [
   { id: "everyday", title: "Everyday", ids: ["calc", "bmi", "bruch", "tokyo", "verbrauch", "wetter", "todo", "notes", "shortener", "splitwise", "guestbook", "signin", "speedtest", "sorting", "dataopt", "lock"] },
-  { id: "play", title: "Play", ids: ["snake", "tictactoe", "pong", "hangman", "guess", "play2048", "tank", "tama", "viz", "park", "trip", "stream"] },
+  { id: "play", title: "Play", ids: ["snake", "tictactoe", "pong", "hangman", "guess", "play2048", "tank", "tama", "viz", "park", "trip", "stream", "orb", "osquiz"] },
   { id: "minecraft", title: "Minecraft & servers", ids: ["bedwars", "buildffa", "clanwars", "lobby", "direct", "quests", "chest", "randitem", "arena", "locate", "tnt", "voice", "autosave", "restart", "tablist", "elytra", "horde", "template", "anticheat", "rolesync", "sandstone"] },
   { id: "stories", title: "Worlds & stories", ids: ["hello", "pseudo", "fortune", "apocalypse", "hearth", "realms", "chall", "streuland"] },
 ];
