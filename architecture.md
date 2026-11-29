@@ -1,35 +1,42 @@
 # d5 — Architecture
 
-d5 is a super-app ecosystem — one connected app (like a social super-app in the Twitter/WeChat sense) whose surfaces are the merged projects, not a launcher that merely points elsewhere. Status, identity, and data flow through one shell: the catalog is the shared registry, the native tools are the built-in features, and `localStorage` keys (`d5:*`) are the currently-shared state layer. It is intentionally a monorepo: every historical project under `projects/` is preserved with its original Git history (merged via `git subtree` on one `main`) and wired into the ecosystem as an embedded surface, a native tool, or a source-view surface.
+d5 is one super-app: a single SolidJS shell whose surfaces are the 140
+segments. Status, identity, and data flow through that shell: the catalog is
+the shared registry, the native tools are the built-in features, and
+`localStorage` keys (`d5:*`) are the currently-shared state layer.
 
 ## Layout
 
 | Path | Role |
 | --- | --- |
-| `app/` | The super-app shell — a framework-free single-page app (hash routing: `#/`, `#/catalog`, `#/project/<slug>`, `#/tools`, `#/tool/<id>`). No build step: open `app/index.html` or `python -m http.server 8000 --directory app`. Catalog data in `app/catalog.json` + `app/catalog.js` is the ecosystem registry. |
-| `app-solid/` | SolidJS + Vite re-implementation of the same super-app shell (same catalog/tools parity target). Scripts in its own `package.json` (`npm --prefix app-solid run dev/build`). Its root `package.json` at repo root proxies to it via `build:solid` / `dev:solid`. |
-| `projects/` | Source of truth for all 152 merged projects. Static web projects are embedded surfaces via iframe (entries listed as `RUNNABLE` in `app/app.js`); ported desktop/server projects run as native in-browser features under `#/tools`; everything else is source-only with an in-app source view and a stated reason (`sourceWhy()` in `app/app.js`). Per-project status in `docs/INTEGRATION.md`. |
-| `d5lang/` | The D5 language — a small C99 interpreter/compiler (`d5lang.c`, built with plain `gcc` via `Makefile`: `make -C d5lang build`, `make -C d5lang test`). Spec in `d5lang/spec/`; examples in `d5lang/examples/`. |
-| `d5lang-port/` | D5-language ports/docs of the launcher (`app/*.d5`, generated from `app/`). Not yet the runtime; kept for language dogfooding and documentation. |
-| `services/` | Backend/service helpers referenced by some projects. |
-| `tools/` | Repo-local tooling scripts (merge/port helpers). |
-| `meta-trip/` | Non-code content (trip planning docs) kept in-repo for completeness. |
-| `generated_images/` | Assets used by UI/landing pages. |
-| `docs/` | Integration and port reports (`D5-PORT-REPORT.md`, `GOOSE-PORT-REPORT.md`, …). |
-| `.github/workflows/` | CI (`.github/workflows/ci.yml`): syntax checks for `app/`, build `app-solid/`, build+test `d5lang/`, `verify_port.py` parity. |
+| `app/src/` | The super-app shell source — SolidJS + Vite, Twitter-like 3-column layout, hash routing (`#/`, `#/explore`, `#/segments`, `#/segment/<slug>`, `#/tools`, `#/tool/<id>`, `#/play`, `#/minecraft`, `#/profile`, `#/more`, `#/following`, `#/go/<code>`). `npm run dev` serves it on :5173; `npm run build` + `npm run preview` serve the production build via `app/server.py`. Shell guide: `docs/SHELL.md`. |
+| `app/public/catalog.json` | The single ecosystem registry (140 entries: slug, name, category, stack, status, path, hasReadme, hasLicense). Fetched once at startup; also the speedtest probe target and the file `app/tools/check.py` validates. |
+| `app/public/launch/` | The 1:1 launch film, linked from the More page. |
+| `app/server.py` | Dependency-free production server: `app/dist/` at `/`, `app/segments/` at `/segments`. Same server the Dockerfile uses. |
+| `app/index.html`, `app/vite.config.js`, `app/package.json` | Single-app roots: Vite entry, dev server (+ `/segments` mapping), the only Node manifest. |
+| `app/segments/<category>/<slug>/` | Source of truth for all 140 segments in 12 categories (`ai`, `archive`, `games`, `cloud`, `github`, `learning`, `minecraft-concepts`, `minecraft-plugins`, `websites`, `productivity`, `business`, `utilities`). Static web segments are embedded surfaces via iframe (entries listed as `RUNNABLE` in `app/src/App.jsx`); ported desktop/server segments run as native in-browser features under `#/tools`; everything else is source-only with an in-app source view and a stated reason (`sourceWhy()` in `app/src/App.jsx`). Per-segment status in `docs/INTEGRATION.md`. |
+| `app/d5lang/` | The D5 language — a small C99 interpreter/compiler (`d5lang.c`, built with plain `gcc`: `python app/tools/d5lang.py`, or `make -C app/d5lang build` where make exists). Spec in `app/d5lang/spec/`; examples in `app/d5lang/examples/`. |
+| `app/tools/` | Repo tooling: `check.py` (consistency gate, runs in CI), `d5lang.py` (d5lang build+test without make), `rename-projects.py` + `slug-map.json` (record of the regroup). |
+| `docs/` | Shell guide (`SHELL.md`), integration status (`INTEGRATION.md`), unification decision log (`UNIFICATION.md`), historical port reports (`D5-PORT-REPORT.md`, `GOOSE-PORT-REPORT.md`, `ZIMBU-PORT-REPORT.md`). |
+| `meta-trip/` | Trip content source for the Trip tool (EN + `de/`). |
+| `generated_images/` | Loose image assets, currently unreferenced by the app. |
+| `archive/` | Retired but preserved: `app-static/` (the old framework-free shell), `d5lang-port/` (D5-language port tree), `mirrors/` (all 6,949 `*.goose`/`*.zimbu` mechanical mirrors), `repo-tools/` (one-shot merge/port scripts). Nothing here is loaded by the app, build, or CI. See `archive/README.md`. |
+| `.github/workflows/` | CI (`.github/workflows/ci.yml`): build the shell, build+test `app/d5lang/`, `check.py` consistency, plus the full infra-pilot service lanes. |
 
 ## Runtime data flow (super-app shell)
 
-`app/index.html` → `app/app.js` (router) → `app/catalog.json` (project registry: slug, folder, stack) + per-area scripts (`app/tools.js`, `app/games.js`, `app/mc-*.js`, `app/apps*.js`, `app/trip.js`). Embedded surfaces load from `projects/<slug>/…` relative paths, which is why the repo root must be served (not just `app/`) when following links into `projects/`. Native features (Guestbook, Login, Link Shortener, Splitwise, ToDo, NoteNest, games) persist via `localStorage` under the shared `d5:` prefix (`storeGet`/`storeSet` helpers) — that prefix is the ecosystem's current connective tissue: one state namespace every feature reads/writes. Ports replace server backends (MySQL/SQLite/PHP/Flask) with `localStorage` + WebCrypto where noted in `docs/INTEGRATION.md`. A server-backed shared state (profiles, feed, graph) is the natural next step beyond this single-device layer.
+`app/index.html` → `app/src/index.jsx` → `app/src/App.jsx` (router) → `app/public/catalog.json` (segment registry) + per-area components (`app/src/tools/*.jsx`, `app/src/logic.js`, `app/src/store.js`, `app/src/trip-data.js`). Embedded surfaces load from `/segments/<category>/<slug>/…` URLs, which both the Vite dev middleware and `app/server.py` map to the repo's `app/segments/`. Native features persist via `localStorage` under the shared `d5:` prefix (`storeGet`/`storeSet` helpers) — that prefix is the ecosystem's current connective tissue: one state namespace every feature reads/writes. Ports replace server backends (MySQL/SQLite/PHP/Flask) with `localStorage` + WebCrypto where noted in `docs/INTEGRATION.md`. A server-backed shared state (profiles, feed, graph) is the natural next step beyond this single-device layer.
 
 ## History model
 
-One `main` branch with `git subtree` merges per project (original hashes/authors preserved), plus mirrored refs under `refs/projects/<project>/` so side branches/tags survive (`git log --all`). Four source repos had no readable history and were imported as labeled snapshot commits — see `README.MD` § “How the merge was done”.
+One branch per effort off `main`, full Git history preserved (original project commits came in via `git subtree`; side branches/tags survive under `refs/projects/<project>/`). Restructures keep every file: retired code moved to `archive/`, never deleted.
 
 ## Run
 
 ```powershell
-npm run dev        # launcher on :8000 (app/)
-npm run dev:solid  # SolidJS launcher (app-solid/)
-make -C d5lang build
+cd app
+npm run dev        # shell on :5173 (Vite)
+npm run build      # production build to dist/
+npm run preview    # serve the production build on :3000
+npm test           # d5lang build+test + check.py consistency gate
 ```

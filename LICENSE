@@ -4,7 +4,7 @@ This repository is a super-app ecosystem combining many projects.
 The full text of every merged project's license is collected in
 ALL-LICENSES.md (nothing deleted, only combined into one file).
 Each project's own license file also stays inside its folder under
-projects/. This root file does not relicense any part; it states how
+segments/. This root file does not relicense any part; it states how
 the combined collection applies.
 
 1. How the combined file works
@@ -12,7 +12,7 @@ the combined collection applies.
 - ALL-LICENSES.md is an aggregation: verbatim copies of each
   project's license text, one after another, with attribution
   preserved. It is a finding aid, not a new license.
-- Each file, folder, and project under projects/ remains under its
+- Each file, folder, and project under segments/ remains under its
   own original license terms. Where a project folder contains a
   LICENSE, LICENCE, or COPYING file, that file governs its contents.
 - In case of conflict, the per-project license file prevails over
@@ -23,7 +23,7 @@ the combined collection applies.
 Unless a file or folder states otherwise, all original code,
 documentation, and other works authored by Daniel Rosemann
 (also committed as DaaanielTV, danielatschool, Daniel, Dev Coder)
-— including the super-app shell under app/, app-solid/, and new
+— including the super-app shell under src/ and new
 code added to this repository — is licensed under the MIT License:
 
 MIT License
@@ -67,7 +67,7 @@ on, works whose authors are not Daniel Rosemann. Historical
 contributions (including the InfraPilot examples Tonchain and
 coderabbitai[bot], and Greg Nietsky in ed-docs) keep their
 original terms; see the Contributors section in README.MD and
-projects/github-repos-infra-pilot/README.md.
+segments/github/infra-pilot/README.md.
 
 4. Attribution
 

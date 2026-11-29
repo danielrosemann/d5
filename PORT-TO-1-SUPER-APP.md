@@ -1,5 +1,7 @@
 # PORT-TO-1-SUPER-APP — decision log
 
+> Historical record of the `!Coding-Enviroment` → `projects/` port. The follow-up unification (one shell, regrouped `projects/`, archived mirrors) is logged in `docs/UNIFICATION.md`. This file is frozen below this line.
+
 Goal: merge everything under `!Coding-Enviroment` into the single `d5`
 super-app (`app/` + `projects/` + `app/catalog.*`), then delete every
 repo/feature from `!Coding-Enviroment` that is already implemented in `d5`.

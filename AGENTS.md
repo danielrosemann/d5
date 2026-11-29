@@ -41,7 +41,8 @@ pushing.
 
 Every session ends with a PR title and description in plain language. An
 intern must understand what changed and why within 1 minute. No technical
-bullshit, no jargon dumps.
+bullshit, no jargon dumps. Always list the prompts the user gave during
+the session in the PR description.
 
 ## 7. Clean code readable at 4am
 

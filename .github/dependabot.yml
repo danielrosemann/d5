@@ -1,7 +1,7 @@
 version: 2
 updates:
   - package-ecosystem: "pip"
-    directory: "/projects/github-repos-infra-pilot"
+    directory: "/app/segments/github/infra-pilot"
     schedule:
       interval: "monthly"
       day: "monday"
@@ -23,7 +23,7 @@ updates:
       - "drosemann"
 
   - package-ecosystem: "pip"
-    directory: "/projects/github-repos-infra-pilot/services/orchestrator-agent"
+    directory: "/app/segments/github/infra-pilot/services/orchestrator-agent"
     schedule:
       interval: "monthly"
       day: "monday"
@@ -50,7 +50,7 @@ updates:
       - "drosemann"
 
   - package-ecosystem: "npm"
-    directory: "/projects/github-repos-infra-pilot/services/management-panel"
+    directory: "/app/segments/github/infra-pilot/services/management-panel"
     schedule:
       interval: "weekly"
       day: "monday"
@@ -77,7 +77,7 @@ updates:
       - "drosemann"
 
   - package-ecosystem: "npm"
-    directory: "/projects/github-repos-infra-pilot/services/discord-service"
+    directory: "/app/segments/github/infra-pilot/services/discord-service"
     schedule:
       interval: "weekly"
       day: "monday"
@@ -99,7 +99,7 @@ updates:
       - "drosemann"
 
   - package-ecosystem: "npm"
-    directory: "/app-solid"
+    directory: "/app"
     schedule:
       interval: "weekly"
       day: "monday"

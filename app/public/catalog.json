@@ -1,0 +1,1402 @@
+[
+  {
+    "slug": "ai-chat-website-chat",
+    "name": "chat",
+    "category": "AI & LLM",
+    "stack": "Python, Web/JS",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/ai/ai-chat-website-chat",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "ai-chat-website-super-fast-ai-chat",
+    "name": "super-fast-ai-chat",
+    "category": "AI & LLM",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/ai/ai-chat-website-super-fast-ai-chat",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "ai-chat-website-talkativecloud",
+    "name": "talkativecloud",
+    "category": "AI & LLM",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/ai/ai-chat-website-talkativecloud",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "gpt-5-mini-game",
+    "name": "gpt-5-mini-game",
+    "category": "AI & LLM",
+    "stack": "Web/JS",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/orb).",
+    "path": "segments/ai/gpt-5-mini-game",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "web-scraping-chatbot",
+    "name": "web-scraping-chatbot",
+    "category": "AI & LLM",
+    "stack": "Python, Web/JS",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/ai/web-scraping-chatbot",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "bodymassindex",
+    "name": "bodymassindex",
+    "category": "Archive",
+    "stack": "Python",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/archive/bodymassindex",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "calculator",
+    "name": "calculator",
+    "category": "Archive",
+    "stack": "Python",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/archive/calculator",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "chat-app",
+    "name": "chat app",
+    "category": "Archive",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/archive/chat-app",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "die-klasse-bruch",
+    "name": "die_klasse_bruch",
+    "category": "Archive",
+    "stack": "Python",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/archive/die-klasse-bruch",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "drachen-im-asphalt",
+    "name": "drachen-im-asphalt",
+    "category": "Archive",
+    "stack": "Python",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/archive/drachen-im-asphalt",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "goose-desktop-companion",
+    "name": "goose-desktop-companion",
+    "category": "Archive",
+    "stack": "Python",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/archive/goose-desktop-companion",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "kilometerzaehler",
+    "name": "Kilometerzähler",
+    "category": "Archive",
+    "stack": "Python",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/archive/kilometerzaehler",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "modernize-website-design",
+    "name": "modernize-website-design",
+    "category": "Archive",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/archive/modernize-website-design",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "rebioot",
+    "name": "Rebioot",
+    "category": "Archive",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/archive/rebioot",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "tokyo-metro-pricing",
+    "name": "tokyo-metro-pricing",
+    "category": "Archive",
+    "stack": "Python",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/archive/tokyo-metro-pricing",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "wetter-daten-analyse",
+    "name": "wetter-daten-analyse",
+    "category": "Archive",
+    "stack": "Python",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/archive/wetter-daten-analyse",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "browser-game",
+    "name": "browser game",
+    "category": "Browser Games",
+    "stack": "Java, Web/JS",
+    "status": "Web project: embedded playable game in the d5 app.",
+    "path": "segments/games/browser-game",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "browser-game-online-game-backend",
+    "name": "online-game-backend",
+    "category": "Browser Games",
+    "stack": "Other",
+    "status": "Standalone module: kept as-is, integration not yet planned in detail.",
+    "path": "segments/games/browser-game-online-game-backend",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "tamagotchi-game",
+    "name": "tamagotchi-game",
+    "category": "Browser Games",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/games/tamagotchi-game",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "aktienwerk",
+    "name": "aktienwerk",
+    "category": "Cloud & SaaS",
+    "stack": "Python",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/cloud/aktienwerk",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "hosting-club-discord-bot",
+    "name": "hosting-club-discord-bot",
+    "category": "Cloud & SaaS",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/cloud/hosting-club-discord-bot",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "hosting-club-redesign",
+    "name": "hosting-club-redesign",
+    "category": "Cloud & SaaS",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/cloud/hosting-club-redesign",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "hosting-club-site",
+    "name": "hosting-club-site",
+    "category": "Cloud & SaaS",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/cloud/hosting-club-site",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "minisaas",
+    "name": "minisaas",
+    "category": "Cloud & SaaS",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/cloud/minisaas",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "secure-vps-setup",
+    "name": "secure-vps-setup",
+    "category": "Cloud & SaaS",
+    "stack": "Other",
+    "status": "Standalone module: kept as-is, integration not yet planned in detail.",
+    "path": "segments/cloud/secure-vps-setup",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "uptime-site",
+    "name": "uptime-site",
+    "category": "Cloud & SaaS",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/cloud/uptime-site",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "ai-chat-webui",
+    "name": "ai-chat-webui",
+    "category": "GitHub",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/github/ai-chat-webui",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "cooperating-screen",
+    "name": "cooperating-screen",
+    "category": "GitHub",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/github/cooperating-screen",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "drosemann",
+    "name": "drosemann",
+    "category": "GitHub",
+    "stack": "Other",
+    "status": "Standalone module: kept as-is, integration not yet planned in detail.",
+    "path": "segments/github/drosemann",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "ed-docs",
+    "name": "ed-docs",
+    "category": "GitHub",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/github/ed-docs",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "forgecms",
+    "name": "forgecms",
+    "category": "GitHub",
+    "stack": "Python, Web/JS",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/github/forgecms",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "forum-for-nerds",
+    "name": "forum-for-nerds",
+    "category": "GitHub",
+    "stack": "Python, Web/JS, PHP",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/github/forum-for-nerds",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "forum-for-nerds-blog-cms-and-community-platforms-blog",
+    "name": "blog",
+    "category": "GitHub",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/github/forum-for-nerds-blog-cms-and-community-platforms-blog",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "forum-for-nerds-blog-cms-and-community-platforms-blogforge",
+    "name": "BlogForge",
+    "category": "GitHub",
+    "stack": "Python, Web/JS",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "forum-for-nerds-blog-cms-and-community-platforms-blog-forum-with-z-ai",
+    "name": "blog-forum-with-z.ai",
+    "category": "GitHub",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/github/forum-for-nerds-blog-cms-and-community-platforms-blog-forum-with-z-ai",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "forum-for-nerds-blog-cms-and-community-platforms-blog-website-frontend-backend",
+    "name": "blog-website-frontend---backend",
+    "category": "GitHub",
+    "stack": "Web/JS, PHP",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/github/forum-for-nerds-blog-cms-and-community-platforms-blog-website-frontend-backend",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "forum-for-nerds-blog-cms-and-community-platforms-forumino",
+    "name": "Forumino",
+    "category": "GitHub",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "infra-pilot",
+    "name": "infra-pilot",
+    "category": "GitHub",
+    "stack": "Python, Web/JS",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/github/infra-pilot",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "stranded-horizons",
+    "name": "stranded-horizons",
+    "category": "GitHub",
+    "stack": "Python, Web/JS",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/github/stranded-horizons",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "streuland",
+    "name": "streuland",
+    "category": "GitHub",
+    "stack": "Java, Web/JS",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/streuland).",
+    "path": "segments/github/streuland",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "fun-ccna-learning",
+    "name": "fun_ccna_learning",
+    "category": "Learning",
+    "stack": "Web/JS",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/ccna).",
+    "path": "segments/learning/fun-ccna-learning",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "it-security-learning-platform",
+    "name": "it-security-learning-platform",
+    "category": "Learning",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/learning/it-security-learning-platform",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "katzen-python",
+    "name": "katzen_python",
+    "category": "Learning",
+    "stack": "Python",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/learning/katzen-python",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "pseudocode",
+    "name": "pseudocode",
+    "category": "Learning",
+    "stack": "Java, Python",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/pseudo).",
+    "path": "segments/learning/pseudocode",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "python-code",
+    "name": "python-code",
+    "category": "Learning",
+    "stack": "Python",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/learning/python-code",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "traumalang",
+    "name": "TraumaLang",
+    "category": "Learning",
+    "stack": "Python",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/learning/traumalang",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "arena-auto-reset",
+    "name": "arena-auto-reset",
+    "category": "Minecraft Plugins",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/arena).",
+    "path": "segments/minecraft-plugins/arena-auto-reset",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "bedwars",
+    "name": "bedwars",
+    "category": "Minecraft Plugins",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/bedwars).",
+    "path": "segments/minecraft-plugins/bedwars",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "buildffa-revamp",
+    "name": "buildffa-revamp",
+    "category": "Minecraft Plugins",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/buildffa).",
+    "path": "segments/minecraft-plugins/buildffa-revamp",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "clan-wars",
+    "name": "clan-wars",
+    "category": "Minecraft Plugins",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/clanwars).",
+    "path": "segments/minecraft-plugins/clan-wars",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "locate-structure-minecraft",
+    "name": "locate-structure-minecraft",
+    "category": "Minecraft Plugins",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/locate).",
+    "path": "segments/minecraft-plugins/locate-structure-minecraft",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "tnt-remover",
+    "name": "tnt-remover",
+    "category": "Minecraft Plugins",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/tnt).",
+    "path": "segments/minecraft-plugins/tnt-remover",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "d5niel",
+    "name": "d5niel",
+    "category": "Websites",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/websites/d5niel",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "jonathan-site",
+    "name": "jonathan-site",
+    "category": "Websites",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/websites/jonathan-site",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "portfolio",
+    "name": "portfolio",
+    "category": "Websites",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/websites/portfolio",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "link-shortener",
+    "name": "link shortener",
+    "category": "Productivity",
+    "stack": "PHP",
+    "status": "Standalone module: kept as-is, integration not yet planned in detail.",
+    "path": "segments/productivity/link-shortener",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "notenest",
+    "name": "NoteNest",
+    "category": "Productivity",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/productivity/notenest",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "photoshare",
+    "name": "PhotoShare",
+    "category": "Productivity",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/productivity/photoshare",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "sharebox",
+    "name": "ShareBox",
+    "category": "Productivity",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/productivity/sharebox",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "old-party-planner",
+    "name": "OLD-party-planner",
+    "category": "Business",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/business/old-party-planner",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "party-planner",
+    "name": "Party Planner",
+    "category": "Business",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/business/party-planner",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "scalable-arnoldc-ecommerce",
+    "name": "scalable-ArnoldC-ecommerce",
+    "category": "Business",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/business/scalable-arnoldc-ecommerce",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "audio-visualizer",
+    "name": "audio_visualizer",
+    "category": "Utilities",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/utilities/audio-visualizer",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "clearcall",
+    "name": "ClearCall",
+    "category": "Utilities",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/utilities/clearcall",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "data-optimization",
+    "name": "data-optimization",
+    "category": "Utilities",
+    "stack": "Other",
+    "status": "Standalone module: kept as-is, integration not yet planned in detail.",
+    "path": "segments/utilities/data-optimization",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "ui-optimization",
+    "name": "ui-optimization",
+    "category": "Utilities",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/utilities/ui-optimization",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "youtube-downloader",
+    "name": "youtube-downloader",
+    "category": "Utilities",
+    "stack": "Python",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/utilities/youtube-downloader",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "ai",
+    "name": "AI",
+    "category": "AI & LLM",
+    "stack": "Other",
+    "status": "Standalone module: kept as-is, integration not yet planned in detail.",
+    "path": "segments/ai/ai",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "ai-discord-chatbot",
+    "name": "ai-discord-chatbot",
+    "category": "AI & LLM",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/ai/ai-discord-chatbot",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "ai-productivity-dashboard",
+    "name": "ai-productivity-dashboard",
+    "category": "AI & LLM",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/ai/ai-productivity-dashboard",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "chatbot-html-css-javascript-and-python",
+    "name": "chatbot html, css, javascript and python",
+    "category": "AI & LLM",
+    "stack": "Python, Web/JS",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/ai/chatbot-html-css-javascript-and-python",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "llama-coder",
+    "name": "llama coder",
+    "category": "AI & LLM",
+    "stack": "Other",
+    "status": "Standalone module: kept as-is, integration not yet planned in detail.",
+    "path": "segments/ai/llama-coder",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "10billionvaluation",
+    "name": "10billionvaluation",
+    "category": "Archive",
+    "stack": "Web/JS",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/osquiz).",
+    "path": "segments/archive/10billionvaluation",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "cascadeprojects",
+    "name": "CascadeProjects",
+    "category": "Archive",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/archive/cascadeprojects",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "guestbook-html-css-javascript",
+    "name": "guestbook html,css,javascript",
+    "category": "Archive",
+    "stack": "Web/JS, PHP",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/archive/guestbook-html-css-javascript",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "helloworld",
+    "name": "HelloWorld",
+    "category": "Archive",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/hello).",
+    "path": "segments/archive/helloworld",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "landing-page-revamp",
+    "name": "landing-page-revamp",
+    "category": "Archive",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/archive/landing-page-revamp",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "php-signin",
+    "name": "php-signin",
+    "category": "Archive",
+    "stack": "PHP",
+    "status": "Standalone module: kept as-is, integration not yet planned in detail.",
+    "path": "segments/archive/php-signin",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "pillars-of-fortune",
+    "name": "pillars-of-fortune",
+    "category": "Archive",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/fortune).",
+    "path": "segments/archive/pillars-of-fortune",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "python-spammer",
+    "name": "python-spammer",
+    "category": "Archive",
+    "stack": "Python",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/archive/python-spammer",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "webscrapemaster",
+    "name": "WebScrapeMaster",
+    "category": "Archive",
+    "stack": "Python, Web/JS",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/archive/webscrapemaster",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "2048",
+    "name": "2048",
+    "category": "Browser Games",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/games/2048",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "color-cascade-browser-video-game",
+    "name": "color cascade (browser video game)",
+    "category": "Browser Games",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/games/color-cascade-browser-video-game",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "guess-the-number",
+    "name": "guess the number",
+    "category": "Browser Games",
+    "stack": "Python, Web/JS",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/games/guess-the-number",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "hangmen",
+    "name": "Hangmen",
+    "category": "Browser Games",
+    "stack": "Python, Web/JS",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/games/hangmen",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "ping-pong",
+    "name": "ping pong",
+    "category": "Browser Games",
+    "stack": "Python",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/games/ping-pong",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "shooter-html-css-javascript-and-python",
+    "name": "shooter html,css,javascript and python",
+    "category": "Browser Games",
+    "stack": "Python, Web/JS",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/shoot).",
+    "path": "segments/games/shooter-html-css-javascript-and-python",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "snake",
+    "name": "snake",
+    "category": "Browser Games",
+    "stack": "Python",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/games/snake",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "tank-shooter-browser",
+    "name": "tank shooter (browser)",
+    "category": "Browser Games",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/games/tank-shooter-browser",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "tic-tac-toe",
+    "name": "tic tac toe",
+    "category": "Browser Games",
+    "stack": "Python",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/games/tic-tac-toe",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "netip-cloud",
+    "name": "netip.cloud",
+    "category": "Cloud & SaaS",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/cloud/netip-cloud",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "vercel-clone",
+    "name": "vercel-clone",
+    "category": "Cloud & SaaS",
+    "stack": "Python, Web/JS",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/cloud/vercel-clone",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "vercel-like-lxc-container-platform",
+    "name": "Vercel-Like LXC Container Platform",
+    "category": "Cloud & SaaS",
+    "stack": "Python, Web/JS",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/cloud/vercel-like-lxc-container-platform",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "cssundhtml",
+    "name": "CSSundHTML",
+    "category": "Learning",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/learning/cssundhtml",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "programmierenlernen01",
+    "name": "Programmierenlernen01",
+    "category": "Learning",
+    "stack": "Python",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/learning/programmierenlernen01",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "python-programming",
+    "name": "Python-Programming",
+    "category": "Learning",
+    "stack": "Python",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/learning/python-programming",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "apocalypseunleashed",
+    "name": "ApocalypseUnleashed",
+    "category": "Minecraft Concepts",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/apocalypse).",
+    "path": "segments/minecraft-concepts/apocalypseunleashed",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "challenges-source",
+    "name": "Challenges_Source",
+    "category": "Minecraft Concepts",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/chall).",
+    "path": "segments/minecraft-concepts/challenges-source",
+    "hasReadme": false,
+    "hasLicense": true
+  },
+  {
+    "slug": "nexarena",
+    "name": "NexArena",
+    "category": "Minecraft Concepts",
+    "stack": "Other",
+    "status": "Standalone module: kept as-is, integration not yet planned in detail.",
+    "path": "segments/minecraft-concepts/nexarena",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "old-python-openworldminigame",
+    "name": "old-python-openworldminigame",
+    "category": "Minecraft Concepts",
+    "stack": "Python",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/minecraft-concepts/old-python-openworldminigame",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "open-world-minigame",
+    "name": "open world minigame",
+    "category": "Minecraft Concepts",
+    "stack": "Python",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/minecraft-concepts/open-world-minigame",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "automatic-login-plugin",
+    "name": "automatic-login-plugin",
+    "category": "Minecraft Plugins",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/signin).",
+    "path": "segments/minecraft-plugins/automatic-login-plugin",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "autosaver-minecraft",
+    "name": "autosaver minecraft",
+    "category": "Minecraft Plugins",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/autosave).",
+    "path": "segments/minecraft-plugins/autosaver-minecraft",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "broadcast-restart-plugin",
+    "name": "broadcast-restart-plugin",
+    "category": "Minecraft Plugins",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/restart).",
+    "path": "segments/minecraft-plugins/broadcast-restart-plugin",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "chestspawner",
+    "name": "chestspawner",
+    "category": "Minecraft Plugins",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/chest).",
+    "path": "segments/minecraft-plugins/chestspawner",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "connecthub-java-mc-plugin",
+    "name": "connecthub java (mc plugin)",
+    "category": "Minecraft Plugins",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/lobby).",
+    "path": "segments/minecraft-plugins/connecthub-java-mc-plugin",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "directserverconnect",
+    "name": "DirectServerConnect",
+    "category": "Minecraft Plugins",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/direct).",
+    "path": "segments/minecraft-plugins/directserverconnect",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "elytra-plugin",
+    "name": "elytra-plugin",
+    "category": "Minecraft Plugins",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/elytra).",
+    "path": "segments/minecraft-plugins/elytra-plugin",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "horden-plugin",
+    "name": "horden-plugin",
+    "category": "Minecraft Plugins",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/horde).",
+    "path": "segments/minecraft-plugins/horden-plugin",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "minecraft-minigame-template",
+    "name": "minecraft minigame template",
+    "category": "Minecraft Plugins",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/template).",
+    "path": "segments/minecraft-plugins/minecraft-minigame-template",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "minecraft-anticheat",
+    "name": "minecraft-anticheat",
+    "category": "Minecraft Plugins",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/anticheat).",
+    "path": "segments/minecraft-plugins/minecraft-anticheat",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "questsystem",
+    "name": "questsystem",
+    "category": "Minecraft Plugins",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/quests).",
+    "path": "segments/minecraft-plugins/questsystem",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "randomitem",
+    "name": "RandomItem",
+    "category": "Minecraft Plugins",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/randitem).",
+    "path": "segments/minecraft-plugins/randomitem",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "rolesync",
+    "name": "rolesync",
+    "category": "Minecraft Plugins",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/rolesync).",
+    "path": "segments/minecraft-plugins/rolesync",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "sandstone-remover-pocketmine",
+    "name": "sandstone-remover-pocketmine",
+    "category": "Minecraft Plugins",
+    "stack": "PHP",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/sandstone).",
+    "path": "segments/minecraft-plugins/sandstone-remover-pocketmine",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "sessionlockplugin",
+    "name": "SessionLockPlugin",
+    "category": "Minecraft Plugins",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/lock).",
+    "path": "segments/minecraft-plugins/sessionlockplugin",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "tablist",
+    "name": "Tablist",
+    "category": "Minecraft Plugins",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/tablist).",
+    "path": "segments/minecraft-plugins/tablist",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "voicechat",
+    "name": "voicechat",
+    "category": "Minecraft Plugins",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/voice).",
+    "path": "segments/minecraft-plugins/voicechat",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "internetwebsite",
+    "name": "Internetwebsite",
+    "category": "Websites",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/websites/internetwebsite",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "minecraftseite",
+    "name": "MinecraftSeite",
+    "category": "Websites",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/websites/minecraftseite",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "personal-website",
+    "name": "personal-website",
+    "category": "Websites",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/websites/personal-website",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "shadowunity-website",
+    "name": "ShadowUnity Website",
+    "category": "Websites",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/websites/shadowunity-website",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "website",
+    "name": "Website",
+    "category": "Websites",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/websites/website",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "document-recovery",
+    "name": "document-recovery",
+    "category": "Productivity",
+    "stack": "Other",
+    "status": "Standalone module: kept as-is, integration not yet planned in detail.",
+    "path": "segments/productivity/document-recovery",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "pichosty",
+    "name": "picHosty",
+    "category": "Productivity",
+    "stack": "Python, Web/JS",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/productivity/pichosty",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "react-todo",
+    "name": "react-todo",
+    "category": "Productivity",
+    "stack": "Other",
+    "status": "Standalone module: kept as-is, integration not yet planned in detail.",
+    "path": "segments/productivity/react-todo",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "splitwise",
+    "name": "splitwise",
+    "category": "Productivity",
+    "stack": "Python",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/productivity/splitwise",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "todo",
+    "name": "ToDo",
+    "category": "Productivity",
+    "stack": "Python",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/productivity/todo",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "agentenplattform",
+    "name": "Agentenplattform",
+    "category": "Business",
+    "stack": "Python, Web/JS",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/business/agentenplattform",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "hearthrift",
+    "name": "Hearthrift",
+    "category": "Business",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/hearth).",
+    "path": "segments/business/hearthrift",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "securestream-vpn",
+    "name": "SecureStream VPN",
+    "category": "Business",
+    "stack": "Python, Web/JS",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/business/securestream-vpn",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "video-platform",
+    "name": "video platform",
+    "category": "Business",
+    "stack": "Python, Web/JS",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/business/video-platform",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "zapfile-html-css-javascript",
+    "name": "zapfile html,css,javascript",
+    "category": "Business",
+    "stack": "Web/JS, PHP",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/business/zapfile-html-css-javascript",
+    "hasReadme": true,
+    "hasLicense": true
+  },
+  {
+    "slug": "keyboard-automation-tool-python",
+    "name": "keyboard automation tool python",
+    "category": "Utilities",
+    "stack": "Python",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/utilities/keyboard-automation-tool-python",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "sessionlock",
+    "name": "SessionLock",
+    "category": "Utilities",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/lock).",
+    "path": "segments/utilities/sessionlock",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "sorting-script",
+    "name": "sorting-script",
+    "category": "Utilities",
+    "stack": "Python",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/utilities/sorting-script",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "speedtest",
+    "name": "speedtest",
+    "category": "Utilities",
+    "stack": "Python, Web/JS",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/utilities/speedtest",
+    "hasReadme": true,
+    "hasLicense": false
+  },
+  {
+    "slug": "ai-chat-website-ai",
+    "name": "AI",
+    "category": "AI & LLM",
+    "stack": "Python, Web/JS",
+    "status": "Standalone for now: Python app. Planned port into the d5 app.",
+    "path": "segments/ai/ai-chat-website-ai",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "browser-game-open-world-minigame",
+    "name": "open world minigame",
+    "category": "Browser Games",
+    "stack": "Java",
+    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/realms).",
+    "path": "segments/games/browser-game-open-world-minigame",
+    "hasReadme": false,
+    "hasLicense": false
+  },
+  {
+    "slug": "volcan-chico",
+    "name": "volcan-chico",
+    "category": "Websites",
+    "stack": "Web/JS",
+    "status": "Web project: candidate to integrate into the d5 web app.",
+    "path": "segments/websites/volcan-chico",
+    "hasReadme": false,
+    "hasLicense": false
+  }
+]

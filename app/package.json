@@ -1,0 +1,25 @@
+{
+  "name": "d5",
+  "version": "1.0.0",
+  "private": true,
+  "description": "d5 — one super-app: SolidJS shell in src/ plus 140 segment surfaces in segments/ plus the d5lang language.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "python server.py",
+    "test": "npm run test:d5lang && npm run test:check",
+    "test:d5lang": "python tools/d5lang.py",
+    "test:check": "python tools/check.py"
+  },
+  "dependencies": {
+    "solid-js": "^1.9.5"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11",
+    "vite-plugin-solid": "^2.10.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,762 @@
+{
+  "ai-&-llm-projects-ai-assistant-html,-css,-javascript,-python-(flask)-for-openai-api": {
+    "category": "ai",
+    "slug": "ai-assistant-html-css-javascript-python-flask-for-openai-api",
+    "path": "segments/ai/ai-assistant-html-css-javascript-python-flask-for-openai-api"
+  },
+  "ai-&-llm-projects-ai-chat-website-ai": {
+    "category": "ai",
+    "slug": "ai-chat-website-ai",
+    "path": "segments/ai/ai-chat-website-ai"
+  },
+  "ai-&-llm-projects-ai-chat-website-chat": {
+    "category": "ai",
+    "slug": "ai-chat-website-chat",
+    "path": "segments/ai/ai-chat-website-chat"
+  },
+  "ai-&-llm-projects-ai-chat-website-super-fast-ai-chat": {
+    "category": "ai",
+    "slug": "ai-chat-website-super-fast-ai-chat",
+    "path": "segments/ai/ai-chat-website-super-fast-ai-chat"
+  },
+  "ai-&-llm-projects-ai-chat-website-talkativecloud": {
+    "category": "ai",
+    "slug": "ai-chat-website-talkativecloud",
+    "path": "segments/ai/ai-chat-website-talkativecloud"
+  },
+  "ai-&-llm-projects-gpt-5-mini-game": {
+    "category": "ai",
+    "slug": "gpt-5-mini-game",
+    "path": "segments/ai/gpt-5-mini-game"
+  },
+  "ai-&-llm-projects-web-scraping-chatbot": {
+    "category": "ai",
+    "slug": "web-scraping-chatbot",
+    "path": "segments/ai/web-scraping-chatbot"
+  },
+  "ai-llm-projects-ai": {
+    "category": "ai",
+    "slug": "ai",
+    "path": "segments/ai/ai"
+  },
+  "ai-llm-projects-ai-discord-chatbot": {
+    "category": "ai",
+    "slug": "ai-discord-chatbot",
+    "path": "segments/ai/ai-discord-chatbot"
+  },
+  "ai-llm-projects-ai-productivity-dashboard": {
+    "category": "ai",
+    "slug": "ai-productivity-dashboard",
+    "path": "segments/ai/ai-productivity-dashboard"
+  },
+  "ai-llm-projects-chatbot-html-css-javascript-and-python": {
+    "category": "ai",
+    "slug": "chatbot-html-css-javascript-and-python",
+    "path": "segments/ai/chatbot-html-css-javascript-and-python"
+  },
+  "ai-llm-projects-llama-coder": {
+    "category": "ai",
+    "slug": "llama-coder",
+    "path": "segments/ai/llama-coder"
+  },
+  "archive-unsorted-10billionvaluation": {
+    "category": "archive",
+    "slug": "10billionvaluation",
+    "path": "segments/archive/10billionvaluation"
+  },
+  "archive-unsorted-bodymassindex": {
+    "category": "archive",
+    "slug": "bodymassindex",
+    "path": "segments/archive/bodymassindex"
+  },
+  "archive-unsorted-calculator": {
+    "category": "archive",
+    "slug": "calculator",
+    "path": "segments/archive/calculator"
+  },
+  "archive-unsorted-cascadeprojects": {
+    "category": "archive",
+    "slug": "cascadeprojects",
+    "path": "segments/archive/cascadeprojects"
+  },
+  "archive-unsorted-chat-app": {
+    "category": "archive",
+    "slug": "chat-app",
+    "path": "segments/archive/chat-app"
+  },
+  "archive-unsorted-die_klasse_bruch": {
+    "category": "archive",
+    "slug": "die-klasse-bruch",
+    "path": "segments/archive/die-klasse-bruch"
+  },
+  "archive-unsorted-drachen-im-asphalt": {
+    "category": "archive",
+    "slug": "drachen-im-asphalt",
+    "path": "segments/archive/drachen-im-asphalt"
+  },
+  "archive-unsorted-goose-desktop-companion": {
+    "category": "archive",
+    "slug": "goose-desktop-companion",
+    "path": "segments/archive/goose-desktop-companion"
+  },
+  "archive-unsorted-guestbook-html-css-javascript": {
+    "category": "archive",
+    "slug": "guestbook-html-css-javascript",
+    "path": "segments/archive/guestbook-html-css-javascript"
+  },
+  "archive-unsorted-helloworld": {
+    "category": "archive",
+    "slug": "helloworld",
+    "path": "segments/archive/helloworld"
+  },
+  "archive-unsorted-kilometerz-hler": {
+    "category": "archive",
+    "slug": "kilometerz-hler",
+    "path": "segments/archive/kilometerz-hler"
+  },
+  "archive-unsorted-kilometerzähler": {
+    "category": "archive",
+    "slug": "kilometerzaehler",
+    "path": "segments/archive/kilometerzaehler"
+  },
+  "archive-unsorted-landing-page-revamp": {
+    "category": "archive",
+    "slug": "landing-page-revamp",
+    "path": "segments/archive/landing-page-revamp"
+  },
+  "archive-unsorted-modernize-website-design": {
+    "category": "archive",
+    "slug": "modernize-website-design",
+    "path": "segments/archive/modernize-website-design"
+  },
+  "archive-unsorted-php-signin": {
+    "category": "archive",
+    "slug": "php-signin",
+    "path": "segments/archive/php-signin"
+  },
+  "archive-unsorted-pillars-of-fortune": {
+    "category": "archive",
+    "slug": "pillars-of-fortune",
+    "path": "segments/archive/pillars-of-fortune"
+  },
+  "archive-unsorted-python-spammer": {
+    "category": "archive",
+    "slug": "python-spammer",
+    "path": "segments/archive/python-spammer"
+  },
+  "archive-unsorted-rebioot": {
+    "category": "archive",
+    "slug": "rebioot",
+    "path": "segments/archive/rebioot"
+  },
+  "archive-unsorted-tokyo-metro-pricing": {
+    "category": "archive",
+    "slug": "tokyo-metro-pricing",
+    "path": "segments/archive/tokyo-metro-pricing"
+  },
+  "archive-unsorted-webscrapemaster": {
+    "category": "archive",
+    "slug": "webscrapemaster",
+    "path": "segments/archive/webscrapemaster"
+  },
+  "archive-unsorted-wetter-daten-analyse": {
+    "category": "archive",
+    "slug": "wetter-daten-analyse",
+    "path": "segments/archive/wetter-daten-analyse"
+  },
+  "browser-games-2048": {
+    "category": "games",
+    "slug": "2048",
+    "path": "segments/games/2048"
+  },
+  "browser-games-browser-game": {
+    "category": "games",
+    "slug": "browser-game",
+    "path": "segments/games/browser-game"
+  },
+  "browser-games-browser-game-online-game-backend": {
+    "category": "games",
+    "slug": "browser-game-online-game-backend",
+    "path": "segments/games/browser-game-online-game-backend"
+  },
+  "browser-games-browser-game-open-world-minigame": {
+    "category": "games",
+    "slug": "browser-game-open-world-minigame",
+    "path": "segments/games/browser-game-open-world-minigame"
+  },
+  "browser-games-color-cascade-browser-video-game": {
+    "category": "games",
+    "slug": "color-cascade-browser-video-game",
+    "path": "segments/games/color-cascade-browser-video-game"
+  },
+  "browser-games-guess-the-number": {
+    "category": "games",
+    "slug": "guess-the-number",
+    "path": "segments/games/guess-the-number"
+  },
+  "browser-games-hangmen": {
+    "category": "games",
+    "slug": "hangmen",
+    "path": "segments/games/hangmen"
+  },
+  "browser-games-ping-pong": {
+    "category": "games",
+    "slug": "ping-pong",
+    "path": "segments/games/ping-pong"
+  },
+  "browser-games-shooter-html-css-javascript-and-python": {
+    "category": "games",
+    "slug": "shooter-html-css-javascript-and-python",
+    "path": "segments/games/shooter-html-css-javascript-and-python"
+  },
+  "browser-games-snake": {
+    "category": "games",
+    "slug": "snake",
+    "path": "segments/games/snake"
+  },
+  "browser-games-tamagotchi-game": {
+    "category": "games",
+    "slug": "tamagotchi-game",
+    "path": "segments/games/tamagotchi-game"
+  },
+  "browser-games-tank-shooter-browser": {
+    "category": "games",
+    "slug": "tank-shooter-browser",
+    "path": "segments/games/tank-shooter-browser"
+  },
+  "browser-games-tic-tac-toe": {
+    "category": "games",
+    "slug": "tic-tac-toe",
+    "path": "segments/games/tic-tac-toe"
+  },
+  "cloud,-hosting-&-saas-aktienwerk": {
+    "category": "cloud",
+    "slug": "aktienwerk",
+    "path": "segments/cloud/aktienwerk"
+  },
+  "cloud,-hosting-&-saas-hosting-club-discord-bot": {
+    "category": "cloud",
+    "slug": "hosting-club-discord-bot",
+    "path": "segments/cloud/hosting-club-discord-bot"
+  },
+  "cloud,-hosting-&-saas-hosting-club-redesign": {
+    "category": "cloud",
+    "slug": "hosting-club-redesign",
+    "path": "segments/cloud/hosting-club-redesign"
+  },
+  "cloud,-hosting-&-saas-hosting-club-site": {
+    "category": "cloud",
+    "slug": "hosting-club-site",
+    "path": "segments/cloud/hosting-club-site"
+  },
+  "cloud,-hosting-&-saas-hosting-software-hosting-club-redesign": {
+    "category": "cloud",
+    "slug": "hosting-software-hosting-club-redesign",
+    "path": "segments/cloud/hosting-software-hosting-club-redesign"
+  },
+  "cloud,-hosting-&-saas-hosting-software-hosting-club-site": {
+    "category": "cloud",
+    "slug": "hosting-software-hosting-club-site",
+    "path": "segments/cloud/hosting-software-hosting-club-site"
+  },
+  "cloud,-hosting-&-saas-minisaas": {
+    "category": "cloud",
+    "slug": "minisaas",
+    "path": "segments/cloud/minisaas"
+  },
+  "cloud,-hosting-&-saas-secure-vps-setup": {
+    "category": "cloud",
+    "slug": "secure-vps-setup",
+    "path": "segments/cloud/secure-vps-setup"
+  },
+  "cloud,-hosting-&-saas-uptime-site": {
+    "category": "cloud",
+    "slug": "uptime-site",
+    "path": "segments/cloud/uptime-site"
+  },
+  "cloud-hosting-saas-netip-cloud": {
+    "category": "cloud",
+    "slug": "netip-cloud",
+    "path": "segments/cloud/netip-cloud"
+  },
+  "cloud-hosting-saas-vercel-clone": {
+    "category": "cloud",
+    "slug": "vercel-clone",
+    "path": "segments/cloud/vercel-clone"
+  },
+  "cloud-hosting-saas-vercel-like-lxc-container-platform": {
+    "category": "cloud",
+    "slug": "vercel-like-lxc-container-platform",
+    "path": "segments/cloud/vercel-like-lxc-container-platform"
+  },
+  "github-repos-ai-chat-webui": {
+    "category": "github",
+    "slug": "ai-chat-webui",
+    "path": "segments/github/ai-chat-webui"
+  },
+  "github-repos-cooperating-screen": {
+    "category": "github",
+    "slug": "cooperating-screen",
+    "path": "segments/github/cooperating-screen"
+  },
+  "github-repos-drosemann": {
+    "category": "github",
+    "slug": "drosemann",
+    "path": "segments/github/drosemann"
+  },
+  "github-repos-ed-docs": {
+    "category": "github",
+    "slug": "ed-docs",
+    "path": "segments/github/ed-docs"
+  },
+  "github-repos-forgecms": {
+    "category": "github",
+    "slug": "forgecms",
+    "path": "segments/github/forgecms"
+  },
+  "github-repos-forum-for-nerds": {
+    "category": "github",
+    "slug": "forum-for-nerds",
+    "path": "segments/github/forum-for-nerds"
+  },
+  "github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blog": {
+    "category": "github",
+    "slug": "forum-for-nerds-blog-cms-and-community-platforms-blog",
+    "path": "segments/github/forum-for-nerds-blog-cms-and-community-platforms-blog"
+  },
+  "github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blog-forum-with-z.ai": {
+    "category": "github",
+    "slug": "forum-for-nerds-blog-cms-and-community-platforms-blog-forum-with-z-ai",
+    "path": "segments/github/forum-for-nerds-blog-cms-and-community-platforms-blog-forum-with-z-ai"
+  },
+  "github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blog-website-frontend-backend": {
+    "category": "github",
+    "slug": "forum-for-nerds-blog-cms-and-community-platforms-blog-website-frontend-backend",
+    "path": "segments/github/forum-for-nerds-blog-cms-and-community-platforms-blog-website-frontend-backend"
+  },
+  "github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blogforge": {
+    "category": "github",
+    "slug": "forum-for-nerds-blog-cms-and-community-platforms-blogforge",
+    "path": "segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge"
+  },
+  "github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino": {
+    "category": "github",
+    "slug": "forum-for-nerds-blog-cms-and-community-platforms-forumino",
+    "path": "segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino"
+  },
+  "github-repos-infra-pilot": {
+    "category": "github",
+    "slug": "infra-pilot",
+    "path": "segments/github/infra-pilot"
+  },
+  "github-repos-stranded-horizons": {
+    "category": "github",
+    "slug": "stranded-horizons",
+    "path": "segments/github/stranded-horizons"
+  },
+  "github-repos-streuland": {
+    "category": "github",
+    "slug": "streuland",
+    "path": "segments/github/streuland"
+  },
+  "learning-projects-cssundhtml": {
+    "category": "learning",
+    "slug": "cssundhtml",
+    "path": "segments/learning/cssundhtml"
+  },
+  "learning-projects-fun_ccna_learning": {
+    "category": "learning",
+    "slug": "fun-ccna-learning",
+    "path": "segments/learning/fun-ccna-learning"
+  },
+  "learning-projects-it-security-learning-platform": {
+    "category": "learning",
+    "slug": "it-security-learning-platform",
+    "path": "segments/learning/it-security-learning-platform"
+  },
+  "learning-projects-katzen_python": {
+    "category": "learning",
+    "slug": "katzen-python",
+    "path": "segments/learning/katzen-python"
+  },
+  "learning-projects-programmierenlernen01": {
+    "category": "learning",
+    "slug": "programmierenlernen01",
+    "path": "segments/learning/programmierenlernen01"
+  },
+  "learning-projects-pseudocode": {
+    "category": "learning",
+    "slug": "pseudocode",
+    "path": "segments/learning/pseudocode"
+  },
+  "learning-projects-python": {
+    "category": "learning",
+    "slug": "python",
+    "path": "segments/learning/python"
+  },
+  "learning-projects-python-code": {
+    "category": "learning",
+    "slug": "python-code",
+    "path": "segments/learning/python-code"
+  },
+  "learning-projects-python-programming": {
+    "category": "learning",
+    "slug": "python-programming",
+    "path": "segments/learning/python-programming"
+  },
+  "learning-projects-traumalang": {
+    "category": "learning",
+    "slug": "traumalang",
+    "path": "segments/learning/traumalang"
+  },
+  "minecraft-game-concepts-apocalypseunleashed": {
+    "category": "minecraft-concepts",
+    "slug": "apocalypseunleashed",
+    "path": "segments/minecraft-concepts/apocalypseunleashed"
+  },
+  "minecraft-game-concepts-challenges-source": {
+    "category": "minecraft-concepts",
+    "slug": "challenges-source",
+    "path": "segments/minecraft-concepts/challenges-source"
+  },
+  "minecraft-game-concepts-nexarena": {
+    "category": "minecraft-concepts",
+    "slug": "nexarena",
+    "path": "segments/minecraft-concepts/nexarena"
+  },
+  "minecraft-game-concepts-old-python-openworldminigame": {
+    "category": "minecraft-concepts",
+    "slug": "old-python-openworldminigame",
+    "path": "segments/minecraft-concepts/old-python-openworldminigame"
+  },
+  "minecraft-game-concepts-open-world-minigame": {
+    "category": "minecraft-concepts",
+    "slug": "open-world-minigame",
+    "path": "segments/minecraft-concepts/open-world-minigame"
+  },
+  "minecraft-plugins-&-server-systems-arena-auto-reset": {
+    "category": "minecraft-plugins",
+    "slug": "arena-auto-reset",
+    "path": "segments/minecraft-plugins/arena-auto-reset"
+  },
+  "minecraft-plugins-&-server-systems-bedwars": {
+    "category": "minecraft-plugins",
+    "slug": "bedwars",
+    "path": "segments/minecraft-plugins/bedwars"
+  },
+  "minecraft-plugins-&-server-systems-buildffa-revamp": {
+    "category": "minecraft-plugins",
+    "slug": "buildffa-revamp",
+    "path": "segments/minecraft-plugins/buildffa-revamp"
+  },
+  "minecraft-plugins-&-server-systems-clan-wars": {
+    "category": "minecraft-plugins",
+    "slug": "clan-wars",
+    "path": "segments/minecraft-plugins/clan-wars"
+  },
+  "minecraft-plugins-&-server-systems-locate-structure-minecraft": {
+    "category": "minecraft-plugins",
+    "slug": "locate-structure-minecraft",
+    "path": "segments/minecraft-plugins/locate-structure-minecraft"
+  },
+  "minecraft-plugins-&-server-systems-tnt-remover": {
+    "category": "minecraft-plugins",
+    "slug": "tnt-remover",
+    "path": "segments/minecraft-plugins/tnt-remover"
+  },
+  "minecraft-plugins-server-systems-automatic-login-plugin": {
+    "category": "minecraft-plugins",
+    "slug": "automatic-login-plugin",
+    "path": "segments/minecraft-plugins/automatic-login-plugin"
+  },
+  "minecraft-plugins-server-systems-autosaver-minecraft": {
+    "category": "minecraft-plugins",
+    "slug": "autosaver-minecraft",
+    "path": "segments/minecraft-plugins/autosaver-minecraft"
+  },
+  "minecraft-plugins-server-systems-broadcast-restart-plugin": {
+    "category": "minecraft-plugins",
+    "slug": "broadcast-restart-plugin",
+    "path": "segments/minecraft-plugins/broadcast-restart-plugin"
+  },
+  "minecraft-plugins-server-systems-chestspawner": {
+    "category": "minecraft-plugins",
+    "slug": "chestspawner",
+    "path": "segments/minecraft-plugins/chestspawner"
+  },
+  "minecraft-plugins-server-systems-connecthub-java-mc-plugin": {
+    "category": "minecraft-plugins",
+    "slug": "connecthub-java-mc-plugin",
+    "path": "segments/minecraft-plugins/connecthub-java-mc-plugin"
+  },
+  "minecraft-plugins-server-systems-directserverconnect": {
+    "category": "minecraft-plugins",
+    "slug": "directserverconnect",
+    "path": "segments/minecraft-plugins/directserverconnect"
+  },
+  "minecraft-plugins-server-systems-elytra-plugin": {
+    "category": "minecraft-plugins",
+    "slug": "elytra-plugin",
+    "path": "segments/minecraft-plugins/elytra-plugin"
+  },
+  "minecraft-plugins-server-systems-horden-plugin": {
+    "category": "minecraft-plugins",
+    "slug": "horden-plugin",
+    "path": "segments/minecraft-plugins/horden-plugin"
+  },
+  "minecraft-plugins-server-systems-lobby-system-minecraft": {
+    "category": "minecraft-plugins",
+    "slug": "lobby-system-minecraft",
+    "path": "segments/minecraft-plugins/lobby-system-minecraft"
+  },
+  "minecraft-plugins-server-systems-minecraft-anticheat": {
+    "category": "minecraft-plugins",
+    "slug": "minecraft-anticheat",
+    "path": "segments/minecraft-plugins/minecraft-anticheat"
+  },
+  "minecraft-plugins-server-systems-minecraft-minigame-template": {
+    "category": "minecraft-plugins",
+    "slug": "minecraft-minigame-template",
+    "path": "segments/minecraft-plugins/minecraft-minigame-template"
+  },
+  "minecraft-plugins-server-systems-minigametemplate-java": {
+    "category": "minecraft-plugins",
+    "slug": "minigametemplate-java",
+    "path": "segments/minecraft-plugins/minigametemplate-java"
+  },
+  "minecraft-plugins-server-systems-questsystem": {
+    "category": "minecraft-plugins",
+    "slug": "questsystem",
+    "path": "segments/minecraft-plugins/questsystem"
+  },
+  "minecraft-plugins-server-systems-randomitem": {
+    "category": "minecraft-plugins",
+    "slug": "randomitem",
+    "path": "segments/minecraft-plugins/randomitem"
+  },
+  "minecraft-plugins-server-systems-rolesync": {
+    "category": "minecraft-plugins",
+    "slug": "rolesync",
+    "path": "segments/minecraft-plugins/rolesync"
+  },
+  "minecraft-plugins-server-systems-sandstone-remover-pocketmine": {
+    "category": "minecraft-plugins",
+    "slug": "sandstone-remover-pocketmine",
+    "path": "segments/minecraft-plugins/sandstone-remover-pocketmine"
+  },
+  "minecraft-plugins-server-systems-sessionlockplugin": {
+    "category": "minecraft-plugins",
+    "slug": "sessionlockplugin",
+    "path": "segments/minecraft-plugins/sessionlockplugin"
+  },
+  "minecraft-plugins-server-systems-tablist": {
+    "category": "minecraft-plugins",
+    "slug": "tablist",
+    "path": "segments/minecraft-plugins/tablist"
+  },
+  "minecraft-plugins-server-systems-voicechat": {
+    "category": "minecraft-plugins",
+    "slug": "voicechat",
+    "path": "segments/minecraft-plugins/voicechat"
+  },
+  "personal-&-client-websites-d5niel": {
+    "category": "websites",
+    "slug": "d5niel",
+    "path": "segments/websites/d5niel"
+  },
+  "personal-&-client-websites-jonathan-site": {
+    "category": "websites",
+    "slug": "jonathan-site",
+    "path": "segments/websites/jonathan-site"
+  },
+  "personal-&-client-websites-portfolio": {
+    "category": "websites",
+    "slug": "portfolio",
+    "path": "segments/websites/portfolio"
+  },
+  "personal-client-websites-internetwebsite": {
+    "category": "websites",
+    "slug": "internetwebsite",
+    "path": "segments/websites/internetwebsite"
+  },
+  "personal-client-websites-minecraftseite": {
+    "category": "websites",
+    "slug": "minecraftseite",
+    "path": "segments/websites/minecraftseite"
+  },
+  "personal-client-websites-personal-website": {
+    "category": "websites",
+    "slug": "personal-website",
+    "path": "segments/websites/personal-website"
+  },
+  "personal-client-websites-shadowunity-website": {
+    "category": "websites",
+    "slug": "shadowunity-website",
+    "path": "segments/websites/shadowunity-website"
+  },
+  "personal-client-websites-volcan-chico": {
+    "category": "websites",
+    "slug": "volcan-chico",
+    "path": "segments/websites/volcan-chico"
+  },
+  "personal-client-websites-website": {
+    "category": "websites",
+    "slug": "website",
+    "path": "segments/websites/website"
+  },
+  "productivity-&-sharing-apps-link-shortener": {
+    "category": "productivity",
+    "slug": "link-shortener",
+    "path": "segments/productivity/link-shortener"
+  },
+  "productivity-&-sharing-apps-notenest": {
+    "category": "productivity",
+    "slug": "notenest",
+    "path": "segments/productivity/notenest"
+  },
+  "productivity-&-sharing-apps-photoshare": {
+    "category": "productivity",
+    "slug": "photoshare",
+    "path": "segments/productivity/photoshare"
+  },
+  "productivity-&-sharing-apps-sharebox": {
+    "category": "productivity",
+    "slug": "sharebox",
+    "path": "segments/productivity/sharebox"
+  },
+  "productivity-&-sharing-apps-shortify": {
+    "category": "productivity",
+    "slug": "shortify",
+    "path": "segments/productivity/shortify"
+  },
+  "productivity-sharing-apps-document-recovery": {
+    "category": "productivity",
+    "slug": "document-recovery",
+    "path": "segments/productivity/document-recovery"
+  },
+  "productivity-sharing-apps-pichosty": {
+    "category": "productivity",
+    "slug": "pichosty",
+    "path": "segments/productivity/pichosty"
+  },
+  "productivity-sharing-apps-react-todo": {
+    "category": "productivity",
+    "slug": "react-todo",
+    "path": "segments/productivity/react-todo"
+  },
+  "productivity-sharing-apps-splitwise": {
+    "category": "productivity",
+    "slug": "splitwise",
+    "path": "segments/productivity/splitwise"
+  },
+  "productivity-sharing-apps-todo": {
+    "category": "productivity",
+    "slug": "todo",
+    "path": "segments/productivity/todo"
+  },
+  "startup-&-business-concepts-old-party-planner": {
+    "category": "business",
+    "slug": "old-party-planner",
+    "path": "segments/business/old-party-planner"
+  },
+  "startup-&-business-concepts-online-game-backend": {
+    "category": "business",
+    "slug": "online-game-backend",
+    "path": "segments/business/online-game-backend"
+  },
+  "startup-&-business-concepts-online-game-frontend": {
+    "category": "business",
+    "slug": "online-game-frontend",
+    "path": "segments/business/online-game-frontend"
+  },
+  "startup-&-business-concepts-party-planner": {
+    "category": "business",
+    "slug": "party-planner",
+    "path": "segments/business/party-planner"
+  },
+  "startup-&-business-concepts-party-planner-party-planner": {
+    "category": "business",
+    "slug": "party-planner-party-planner",
+    "path": "segments/business/party-planner-party-planner"
+  },
+  "startup-&-business-concepts-scalable-arnoldc-ecommerce": {
+    "category": "business",
+    "slug": "scalable-arnoldc-ecommerce",
+    "path": "segments/business/scalable-arnoldc-ecommerce"
+  },
+  "startup-business-concepts-agentenplattform": {
+    "category": "business",
+    "slug": "agentenplattform",
+    "path": "segments/business/agentenplattform"
+  },
+  "startup-business-concepts-hearthrift": {
+    "category": "business",
+    "slug": "hearthrift",
+    "path": "segments/business/hearthrift"
+  },
+  "startup-business-concepts-securestream-vpn": {
+    "category": "business",
+    "slug": "securestream-vpn",
+    "path": "segments/business/securestream-vpn"
+  },
+  "startup-business-concepts-video-platform": {
+    "category": "business",
+    "slug": "video-platform",
+    "path": "segments/business/video-platform"
+  },
+  "startup-business-concepts-zapfile-html-css-javascript": {
+    "category": "business",
+    "slug": "zapfile-html-css-javascript",
+    "path": "segments/business/zapfile-html-css-javascript"
+  },
+  "utilities-&-desktop-tools-audio_visualizer": {
+    "category": "utilities",
+    "slug": "audio-visualizer",
+    "path": "segments/utilities/audio-visualizer"
+  },
+  "utilities-&-desktop-tools-clearcall": {
+    "category": "utilities",
+    "slug": "clearcall",
+    "path": "segments/utilities/clearcall"
+  },
+  "utilities-&-desktop-tools-data-optimization": {
+    "category": "utilities",
+    "slug": "data-optimization",
+    "path": "segments/utilities/data-optimization"
+  },
+  "utilities-&-desktop-tools-ui-optimization": {
+    "category": "utilities",
+    "slug": "ui-optimization",
+    "path": "segments/utilities/ui-optimization"
+  },
+  "utilities-&-desktop-tools-youtube-downloader": {
+    "category": "utilities",
+    "slug": "youtube-downloader",
+    "path": "segments/utilities/youtube-downloader"
+  },
+  "utilities-desktop-tools-keyboard-automation-tool-python": {
+    "category": "utilities",
+    "slug": "keyboard-automation-tool-python",
+    "path": "segments/utilities/keyboard-automation-tool-python"
+  },
+  "utilities-desktop-tools-sessionlock": {
+    "category": "utilities",
+    "slug": "sessionlock",
+    "path": "segments/utilities/sessionlock"
+  },
+  "utilities-desktop-tools-sorting-script": {
+    "category": "utilities",
+    "slug": "sorting-script",
+    "path": "segments/utilities/sorting-script"
+  },
+  "utilities-desktop-tools-speedsnap": {
+    "category": "utilities",
+    "slug": "speedsnap",
+    "path": "segments/utilities/speedsnap"
+  },
+  "utilities-desktop-tools-speedtest": {
+    "category": "utilities",
+    "slug": "speedtest",
+    "path": "segments/utilities/speedtest"
+  }
+}

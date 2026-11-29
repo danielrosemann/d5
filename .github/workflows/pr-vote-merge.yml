@@ -53,4 +53,4 @@ jobs:
               ARGS+=("--dry-run")
             fi
           fi
-          python projects/github-repos-infra-pilot/scripts/pr_voting.py "${ARGS[@]}"
+          python app/segments/github/infra-pilot/scripts/pr_voting.py "${ARGS[@]}"
