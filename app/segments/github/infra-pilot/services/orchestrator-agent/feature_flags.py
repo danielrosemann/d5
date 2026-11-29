@@ -68,9 +68,9 @@ class FeatureFlagClient:
     def refresh(
         self, org_id: str = "", project_id: str = "", user_id: str = ""
     ) -> Dict[str, Any]:
+        import json
         import urllib.parse
         import urllib.request
-        import json
 
         if not self.panel_url:
             return dict(self._cache)

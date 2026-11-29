@@ -1,8 +1,7 @@
 """Focused tests for the Living Fleet mood engine and creature store."""
 
-import pytest
-
 import living_fleet
+import pytest
 
 
 @pytest.fixture()
