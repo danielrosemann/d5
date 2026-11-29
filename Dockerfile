@@ -1,12 +1,20 @@
-# d5 super-app — Vercel Container deploy
-# Serves the framework-free app/ shell (static, no build) on $PORT.
-# The SolidJS variant in app-solid/ can be swapped in later;
-# this is the zero-dependency path that works on a fresh import.
+FROM node:20-slim AS build
+
+WORKDIR /src
+COPY package.json ./
+RUN npm install
+COPY index.html vite.config.js ./
+COPY src/ ./src/
+COPY public/ ./public/
+RUN npm run build
+
 FROM python:3.11-slim
 
-WORKDIR /app
-COPY . .
+WORKDIR /srv
+COPY --from=build /src/dist ./dist
+COPY server.py ./
+COPY segments ./segments
 
 EXPOSE 3000
 ENV PORT=3000
-CMD ["sh", "-c", "python3 -m http.server \"$PORT\" --directory app"]
+CMD ["python3", "server.py"]

@@ -1,4 +1,4 @@
-﻿DO NOT DELETE ANY FEATURES JUST MERGE THEM (or archive) 
+DO NOT DELETE ANY FEATURES JUST MERGE THEM (or archive) 
 
 alles in klare microservices
 
@@ -19,31 +19,33 @@ Bau zuerst „Twitter für d5“ mit Beiträgen, Folgen und Profilen. Wenn diese
 
 The result of merging years of experiments, tools, and ideas into one cohesive platform.
 
-d5 is a super-app ecosystem in one repository: it merges all of Daniel Rosemann's projects — their code, their full Git histories, their READMEs and their licenses — into one connected app (in the Twitter/WeChat sense), not a launcher that merely points elsewhere. One app shell (`app/`) catalogs every project as a shared registry; projects that cannot run inside the app yet stay as standalone modules under `projects/` - see `docs/INTEGRATION.md` for the per-project status and the planned rewrites (Java plugins into the browser game, Python apps into the app, websites into the app).
+d5 is a super-app ecosystem in one repository: it merges all of Daniel Rosemann's projects — their code, their full Git histories, their READMEs and their licenses — into one connected app (in the Twitter/WeChat sense), not a launcher that merely points elsewhere. One app shell (`src/`) catalogs every segment as a shared registry; segments that cannot run inside the app yet stay as standalone modules under `segments/` - see `docs/INTEGRATION.md` for the per-segment status and the planned rewrites (Java plugins into the browser game, Python apps into the app, websites into the app). Shell guide: `docs/SHELL.md`.
 
 ## How the merge was done
 
-Each project's history was merged into this repository's single `main` branch with `git subtree` (one merge per project, files under `projects/<project>`), so the original commits, authors and dates are still in `git log`. In addition, every branch, tag and other ref from every source repo was mirrored under `refs/projects/<project>/` in this repository, so side branches and checkpoint refs are not lost; `git log --all` covers them. That is a combined history, not a rewritten cherry-pick timeline: project commits keep their original hashes. Four source repos had no readable commits (two empty, two with a broken `.git`): `ai assistant (flask)`, `chat`, `chat app` and `ClearCall`. Their current files were imported as labeled snapshot commits; no original history existed to merge for them.
+Each project's history was merged into this repository's single `main` branch with `git subtree` (one merge per project, files under `segments/<category>/<slug>` since the unification — see `docs/UNIFICATION.md` and `tools/slug-map.json` for the old→new mapping), so the original commits, authors and dates are still in `git log`. In addition, every branch, tag and other ref from every source repo was mirrored under `refs/segments/<project>/` in this repository, so side branches and checkpoint refs are not lost; `git log --all` covers them. That is a combined history, not a rewritten cherry-pick timeline: project commits keep their original hashes. Four source repos had no readable commits (two empty, two with a broken `.git`): `ai assistant (flask)`, `chat`, `chat app` and `ClearCall`. Their current files were imported as labeled snapshot commits; no original history existed to merge for them.
 
 ## Run the super app
 
-Open `app/index.html` in a browser, or serve it:
+Requires Node.js 18+:
 
 ```powershell
-python -m http.server 8000 --directory app
+npm run dev
 ```
 
-Then open http://localhost:8000 in your browser.
+Then open http://localhost:5173 in your browser. `npm run build` plus
+`npm run preview` serve the production build the same way the Dockerfile does.
+See `docs/UNIFICATION.md` for the layout and every unification decision.
 
 ## Contributors
 
-d5 (formerly ShadowCore) is written and maintained by **Daniel Rosemann** (also committed as DaaanielTV, danielatschool and Daniel). Verified via `git log --all`: 1,394 of 1,598 author commits (87%) are under those four identities (740 + 381 + 233 + 35 + 5); with Dev Coder included, 1,405 (88%). Almost every repository merged here was authored by him alone. Git author metadata alone is not proof of copyright ownership — the notes below record what the history and current tree actually show.
+d5 (formerly d5) is written and maintained by **Daniel Rosemann** (also committed as DaaanielTV, danielatschool and Daniel). Verified via `git log --all`: 1,394 of 1,598 author commits (87%) are under those four identities (740 + 381 + 233 + 35 + 5); with Dev Coder included, 1,405 (88%). Almost every repository merged here was authored by him alone. Git author metadata alone is not proof of copyright ownership — the notes below record what the history and current tree actually show.
 
 Other names in the Git history, so there is no confusion:
 
-- **Dev Coder** (`vicarious.catshark.aokd@hidingmail.com`, 11 commits, Mar–Apr 2026) is Daniel Rosemann himself — a temporary Git configuration, as he confirms in the [InfraPilot contributor records](C:/Users/danie/OneDrive/Documents/d5/projects/github-repos-infra-pilot/README.md) ("Historical contributor records").
-- **InfraPilot**: Server-Filter, Tonchain and coderabbitai[bot] appear in its history. None of their content remains in the current tree (not just "mostly" — entirely absent): Server-Filter (2 commits, 2025-03-15, `test` / `remove test`, each touching only `README.md`) cancels out — pre-test and post-remove blobs are identical (`45aeca9…`). Tonchain (1 commit, `887215e5`, 2026-05-21, added `docs/triage.md` + 2 lines in `CONTRIBUTING.md`) is absent from current `main`; the [InfraPilot README](C:/Users/danie/OneDrive/Documents/d5/projects/github-repos-infra-pilot/README.md) records the guide was omitted from the MIT tree pending separate permission. coderabbitai[bot] (3 commits, PRs #29 / #34 / #242, added `tests/legacy/test_config_modules.py` and `tests/legacy/test_core_modules.py`): those paths and `tests/legacy/` are absent from current `main` — deleted, not rewritten. Their commits are not deleted or rewritten and may remain visible in GitHub's contributor graph.
-- **ed-docs**: Greg Nietsky appears in its history (1 commit, `22635d83`, 2013, "Add Upstream ED", adding the GNU ed C sources plus `doc/ed.1` / `doc/ed.texinfo`). The project was later rewritten in React and the original code Greg's commit relates to is no longer there. The old documentation was removed, not left outdated: current [ed-docs](C:/Users/danie/OneDrive/Documents/d5/projects/github-repos-ed-docs/README.md) contains only `web/` (React 18), `COPYING`, and `README.md` — no `.c` sources and no texinfo/man pages remain (see "Entstehung" in the ed-docs README: PR #3 removed everything except the React TUI).
+- **Dev Coder** (`vicarious.catshark.aokd@hidingmail.com`, 11 commits, Mar–Apr 2026) is Daniel Rosemann himself — a temporary Git configuration, as he confirms in the [InfraPilot contributor records](C:/Users/danie/OneDrive/Documents/d5/segments/github/infra-pilot/README.md) ("Historical contributor records").
+- **InfraPilot**: Server-Filter, Tonchain and coderabbitai[bot] appear in its history. None of their content remains in the current tree (not just "mostly" — entirely absent): Server-Filter (2 commits, 2025-03-15, `test` / `remove test`, each touching only `README.md`) cancels out — pre-test and post-remove blobs are identical (`45aeca9…`). Tonchain (1 commit, `887215e5`, 2026-05-21, added `docs/triage.md` + 2 lines in `CONTRIBUTING.md`) is absent from current `main`; the [InfraPilot README](C:/Users/danie/OneDrive/Documents/d5/segments/github/infra-pilot/README.md) records the guide was omitted from the MIT tree pending separate permission. coderabbitai[bot] (3 commits, PRs #29 / #34 / #242, added `tests/legacy/test_config_modules.py` and `tests/legacy/test_core_modules.py`): those paths and `tests/legacy/` are absent from current `main` — deleted, not rewritten. Their commits are not deleted or rewritten and may remain visible in GitHub's contributor graph.
+- **ed-docs**: Greg Nietsky appears in its history (1 commit, `22635d83`, 2013, "Add Upstream ED", adding the GNU ed C sources plus `doc/ed.1` / `doc/ed.texinfo`). The project was later rewritten in React and the original code Greg's commit relates to is no longer there. The old documentation was removed, not left outdated: current [ed-docs](C:/Users/danie/OneDrive/Documents/d5/segments/github/ed-docs/README.md) contains only `web/` (React 18), `COPYING`, and `README.md` — no `.c` sources and no texinfo/man pages remain (see "Entstehung" in the ed-docs README: PR #3 removed everything except the React TUI).
 - Bots and AI in the history: dependabot[bot] (165 author commits), github-actions[bot] (6), gpt-engineer-app[bot] (6), coderabbitai[bot] (3 author commits + 23 `Co-authored-by` trailers), Copilot (16 trailers) and Copilot Autofix / github-advanced-security[bot] (60 trailers) as co-authors only, Muse Spark (34 trailers, co-author only) and Muse Code (author + co-author: 6 author commits + 99 trailers, `muse-code@meta.com`), and T3 Code (3 checkpoint commits, 2026-05-11, `t3 checkpoint ref=…` turns 0–2 — tool checkpoint artifacts, not product features). GitHub (`noreply@github.com`) appears as committer on 616 web merges, never as author. Daniel's own co-author trailers (`Daniel Rosemann`, `d.rosemann`, `drosemann`) also occur alongside direct author commits.
 
 ## Licenses
@@ -58,9 +60,9 @@ Every merged project's own README follows below, one after another.
 
 ## ai assistant html, css, javascript, python (flask) for openai api
 
-Category: AI & LLM Projects - Stack: Python, Web/JS - Folder: `projects/ai-&-llm-projects-ai-assistant-html,-css,-javascript,-python-(flask)-for-openai-api`
+Category: AI & LLM Projects - Stack: Python, Web/JS - Folder: `segments/ai/ai-assistant-html-css-javascript-python-flask-for-openai-api`
 
-Standalone for now: Python app. Planned port into the ShadowCore app.
+Standalone for now: Python app. Planned port into the d5 app.
 
 ### KI Assistant
 
@@ -202,9 +204,9 @@ Entwickelt mit â¤ï¸ von Daniel
 
 ## chat
 
-Category: AI & LLM Projects\ai chat website - Stack: Python, Web/JS - Folder: `projects/ai-&-llm-projects-ai-chat-website-chat`
+Category: AI & LLM Projects\ai chat website - Stack: Python, Web/JS - Folder: `segments/ai/ai-chat-website-chat`
 
-Standalone for now: Python app. Planned port into the ShadowCore app.
+Standalone for now: Python app. Planned port into the d5 app.
 
 ### KI Assistant
 
@@ -346,9 +348,9 @@ Entwickelt mit â¤ï¸ von Daniel
 
 ## super-fast-ai-chat
 
-Category: AI & LLM Projects\ai chat website - Stack: Web/JS - Folder: `projects/ai-&-llm-projects-ai-chat-website-super-fast-ai-chat`
+Category: AI & LLM Projects\ai chat website - Stack: Web/JS - Folder: `segments/ai/ai-chat-website-super-fast-ai-chat`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 ### 🚀 Ultra-Fast AI Chat | Ollama Web Interface
 
@@ -437,15 +439,15 @@ AI chat, Ollama, local AI, privacy-focused chat, fast AI responses, web interfac
 
 ## talkativecloud
 
-Category: AI & LLM Projects\ai chat website - Stack: Web/JS - Folder: `projects/ai-&-llm-projects-ai-chat-website-talkativecloud`
+Category: AI & LLM Projects\ai chat website - Stack: Web/JS - Folder: `segments/ai/ai-chat-website-talkativecloud`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 ### Welcome to your Lovable project
 
 #### Project info
 
-**URL**: https://lovable.dev/projects/d94e2475-b51b-48dd-ad56-7d11fc11be59
+**URL**: https://lovable.dev/segments/d94e2475-b51b-48dd-ad56-7d11fc11be59
 
 #### How can I edit this code?
 
@@ -453,7 +455,7 @@ There are several ways of editing your application.
 
 **Use Lovable**
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/d94e2475-b51b-48dd-ad56-7d11fc11be59) and start prompting.
+Simply visit the [Lovable Project](https://lovable.dev/segments/d94e2475-b51b-48dd-ad56-7d11fc11be59) and start prompting.
 
 Changes made via Lovable will be committed automatically to this repo.
 
@@ -505,7 +507,7 @@ This project is built with .
 
 #### How can I deploy this project?
 
-Simply open [Lovable](https://lovable.dev/projects/d94e2475-b51b-48dd-ad56-7d11fc11be59) and click on Share -> Publish.
+Simply open [Lovable](https://lovable.dev/segments/d94e2475-b51b-48dd-ad56-7d11fc11be59) and click on Share -> Publish.
 
 #### I want to use a custom domain - is that possible?
 
@@ -516,9 +518,9 @@ We don't support custom domains (yet). If you want to deploy your project under 
 
 ## gpt-5-mini-game
 
-Category: AI & LLM Projects - Stack: Web/JS - Folder: `projects/ai-&-llm-projects-gpt-5-mini-game`
+Category: AI & LLM Projects - Stack: Web/JS - Folder: `segments/ai/gpt-5-mini-game`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 _This project had no README in its original repository._
 
@@ -526,9 +528,9 @@ _This project had no README in its original repository._
 
 ## web-scraping-chatbot
 
-Category: AI & LLM Projects - Stack: Python, Web/JS - Folder: `projects/ai-&-llm-projects-web-scraping-chatbot`
+Category: AI & LLM Projects - Stack: Python, Web/JS - Folder: `segments/ai/web-scraping-chatbot`
 
-Standalone for now: Python app. Planned port into the ShadowCore app.
+Standalone for now: Python app. Planned port into the d5 app.
 
 ### Web Scraping Chatbot
 
@@ -657,9 +659,9 @@ Made with â¤ï¸ by Daniel
 
 ## bodymassindex
 
-Category: Archive - Unsorted - Stack: Python - Folder: `projects/archive-unsorted-bodymassindex`
+Category: Archive - Unsorted - Stack: Python - Folder: `segments/archive/bodymassindex`
 
-Standalone for now: Python app. Planned port into the ShadowCore app.
+Standalone for now: Python app. Planned port into the d5 app.
 
 _This project had no README in its original repository._
 
@@ -667,9 +669,9 @@ _This project had no README in its original repository._
 
 ## calculator
 
-Category: Archive - Unsorted - Stack: Python - Folder: `projects/archive-unsorted-calculator`
+Category: Archive - Unsorted - Stack: Python - Folder: `segments/archive/calculator`
 
-Standalone for now: Python app. Planned port into the ShadowCore app.
+Standalone for now: Python app. Planned port into the d5 app.
 
 ### Advanced Calculator
 
@@ -807,9 +809,9 @@ The calculator includes error handling for common mathematical errors:
 
 ## chat app
 
-Category: Archive - Unsorted - Stack: Web/JS - Folder: `projects/archive-unsorted-chat-app`
+Category: Archive - Unsorted - Stack: Web/JS - Folder: `segments/archive/chat-app`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 ### ClearCall VoIP Service
 
@@ -1048,9 +1050,9 @@ This project is licensed under the MIT License.
 
 ## die_klasse_bruch
 
-Category: Archive - Unsorted - Stack: Python - Folder: `projects/archive-unsorted-die_klasse_bruch`
+Category: Archive - Unsorted - Stack: Python - Folder: `segments/archive/die-klasse-bruch`
 
-Standalone for now: Python app. Planned port into the ShadowCore app.
+Standalone for now: Python app. Planned port into the d5 app.
 
 _This project had no README in its original repository._
 
@@ -1058,9 +1060,9 @@ _This project had no README in its original repository._
 
 ## drachen-im-asphalt
 
-Category: Archive - Unsorted - Stack: Python - Folder: `projects/archive-unsorted-drachen-im-asphalt`
+Category: Archive - Unsorted - Stack: Python - Folder: `segments/archive/drachen-im-asphalt`
 
-Standalone for now: Python app. Planned port into the ShadowCore app.
+Standalone for now: Python app. Planned port into the d5 app.
 
 ### Drachen im Asphalt
 
@@ -1175,9 +1177,9 @@ Das ist beim ersten Start normal. Starte ein neues Spiel und speichere danach.
 
 ## goose-desktop-companion
 
-Category: Archive - Unsorted - Stack: Python - Folder: `projects/archive-unsorted-goose-desktop-companion`
+Category: Archive - Unsorted - Stack: Python - Folder: `segments/archive/goose-desktop-companion`
 
-Standalone for now: Python app. Planned port into the ShadowCore app.
+Standalone for now: Python app. Planned port into the d5 app.
 
 ### Goose Desktop Companion
 
@@ -1298,9 +1300,9 @@ See also:
 
 ## Kilometerzähler
 
-Category: Archive - Unsorted - Stack: Python - Folder: `projects/archive-unsorted-kilometerzähler`
+Category: Archive - Unsorted - Stack: Python - Folder: `segments/archive/kilometerzaehler`
 
-Standalone for now: Python app. Planned port into the ShadowCore app.
+Standalone for now: Python app. Planned port into the d5 app.
 
 _This project had no README in its original repository._
 
@@ -1308,9 +1310,9 @@ _This project had no README in its original repository._
 
 ## Kilometerz-hler
 
-Category: Archive - Unsorted - Stack: Python - Folder: `projects/archive-unsorted-kilometerz-hler`
+Category: Archive - Unsorted - Stack: Python - Folder: `segments/archive/kilometerz-hler`
 
-Standalone for now: Python app. Planned port into the ShadowCore app.
+Standalone for now: Python app. Planned port into the d5 app.
 
 _This project had no README in its original repository._
 
@@ -1318,9 +1320,9 @@ _This project had no README in its original repository._
 
 ## modernize-website-design
 
-Category: Archive - Unsorted - Stack: Web/JS - Folder: `projects/archive-unsorted-modernize-website-design`
+Category: Archive - Unsorted - Stack: Web/JS - Folder: `segments/archive/modernize-website-design`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 _This project had no README in its original repository._
 
@@ -1328,9 +1330,9 @@ _This project had no README in its original repository._
 
 ## Rebioot
 
-Category: Archive - Unsorted - Stack: Web/JS - Folder: `projects/archive-unsorted-rebioot`
+Category: Archive - Unsorted - Stack: Web/JS - Folder: `segments/archive/rebioot`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 ### ðŸš€ Rebioot: Your One-Stop Solution for... Well, Starting Over! ðŸ’¥
 
@@ -1446,9 +1448,9 @@ Rebioot is a powerful tool that should be treated with respect and caution. Use 
 
 ## tokyo-metro-pricing
 
-Category: Archive - Unsorted - Stack: Python - Folder: `projects/archive-unsorted-tokyo-metro-pricing`
+Category: Archive - Unsorted - Stack: Python - Folder: `segments/archive/tokyo-metro-pricing`
 
-Standalone for now: Python app. Planned port into the ShadowCore app.
+Standalone for now: Python app. Planned port into the d5 app.
 
 _This project had no README in its original repository._
 
@@ -1456,9 +1458,9 @@ _This project had no README in its original repository._
 
 ## wetter-daten-analyse
 
-Category: Archive - Unsorted - Stack: Python - Folder: `projects/archive-unsorted-wetter-daten-analyse`
+Category: Archive - Unsorted - Stack: Python - Folder: `segments/archive/wetter-daten-analyse`
 
-Standalone for now: Python app. Planned port into the ShadowCore app.
+Standalone for now: Python app. Planned port into the d5 app.
 
 _This project had no README in its original repository._
 
@@ -1466,9 +1468,9 @@ _This project had no README in its original repository._
 
 ## browser game
 
-Category: Browser Games - Stack: Java, Web/JS - Folder: `projects/browser-games-browser-game`
+Category: Browser Games - Stack: Java, Web/JS - Folder: `segments/games/browser-game`
 
-Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.
+Standalone for now: Minecraft/Java code. Planned rewrite for the d5 browser game.
 
 ### Stranded Horizons
 
@@ -1558,7 +1560,7 @@ Each agent has 4 unique abilities:
 
 ## online-game-backend
 
-Category: Browser Games\browser game - Stack: Other - Folder: `projects/browser-games-browser-game-online-game-backend`
+Category: Browser Games\browser game - Stack: Other - Folder: `segments/games/browser-game-online-game-backend`
 
 Standalone module: kept as-is, integration not yet planned in detail.
 
@@ -1821,9 +1823,9 @@ Aktualisieren der package.json:
 
 ## tamagotchi-game
 
-Category: Browser Games - Stack: Web/JS - Folder: `projects/browser-games-tamagotchi-game`
+Category: Browser Games - Stack: Web/JS - Folder: `segments/games/tamagotchi-game`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 ### Tamagotchi Game
 
@@ -1891,9 +1893,9 @@ A browser-based virtual pet adventure featuring backend storage and real-time st
 
 ## aktienwerk
 
-Category: Cloud, Hosting & SaaS - Stack: Python - Folder: `projects/cloud,-hosting-&-saas-aktienwerk`
+Category: Cloud, Hosting & SaaS - Stack: Python - Folder: `segments/cloud/aktienwerk`
 
-Standalone for now: Python app. Planned port into the ShadowCore app.
+Standalone for now: Python app. Planned port into the d5 app.
 
 ### aktienwerk
 
@@ -2003,9 +2005,9 @@ Neue Releases stehen unter MIT â€“ frei verwendbar, auch als gehosteter Ser
 
 ## hosting-club-discord-bot
 
-Category: Cloud, Hosting & SaaS - Stack: Web/JS - Folder: `projects/cloud,-hosting-&-saas-hosting-club-discord-bot`
+Category: Cloud, Hosting & SaaS - Stack: Web/JS - Folder: `segments/cloud/hosting-club-discord-bot`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 ### ðŸš€ Discord Server Creator Bot ðŸ¤–
 
@@ -2122,9 +2124,9 @@ For support, please open an issue on GitHub. ðŸ™
 
 ## hosting-club-redesign
 
-Category: Cloud, Hosting & SaaS - Stack: Web/JS - Folder: `projects/cloud,-hosting-&-saas-hosting-club-redesign`
+Category: Cloud, Hosting & SaaS - Stack: Web/JS - Folder: `segments/cloud/hosting-club-redesign`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 ### Hosting Club Redesign
 
@@ -2188,9 +2190,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## hosting-club-site
 
-Category: Cloud, Hosting & SaaS - Stack: Web/JS - Folder: `projects/cloud,-hosting-&-saas-hosting-club-site`
+Category: Cloud, Hosting & SaaS - Stack: Web/JS - Folder: `segments/cloud/hosting-club-site`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 _This project had no README in its original repository._
 
@@ -2198,9 +2200,9 @@ _This project had no README in its original repository._
 
 ## hosting-club-redesign
 
-Category: Cloud, Hosting & SaaS\hosting-software - Stack: Web/JS - Folder: `projects/cloud,-hosting-&-saas-hosting-software-hosting-club-redesign`
+Category: Cloud, Hosting & SaaS\hosting-software - Stack: Web/JS - Folder: `segments/cloud/hosting-software-hosting-club-redesign`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 ### Hosting Club Redesign
 
@@ -2264,9 +2266,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## hosting-club-site
 
-Category: Cloud, Hosting & SaaS\hosting-software - Stack: Web/JS - Folder: `projects/cloud,-hosting-&-saas-hosting-software-hosting-club-site`
+Category: Cloud, Hosting & SaaS\hosting-software - Stack: Web/JS - Folder: `segments/cloud/hosting-software-hosting-club-site`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 _This project had no README in its original repository._
 
@@ -2274,9 +2276,9 @@ _This project had no README in its original repository._
 
 ## minisaas
 
-Category: Cloud, Hosting & SaaS - Stack: Web/JS - Folder: `projects/cloud,-hosting-&-saas-minisaas`
+Category: Cloud, Hosting & SaaS - Stack: Web/JS - Folder: `segments/cloud/minisaas`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 ### AI-Native B2B GenAI SaaS
 
@@ -2326,7 +2328,7 @@ docker run -p 3000:3000 minisaas
 
 ## secure-vps-setup
 
-Category: Cloud, Hosting & SaaS - Stack: Other - Folder: `projects/cloud,-hosting-&-saas-secure-vps-setup`
+Category: Cloud, Hosting & SaaS - Stack: Other - Folder: `segments/cloud/secure-vps-setup`
 
 Standalone module: kept as-is, integration not yet planned in detail.
 
@@ -2384,9 +2386,9 @@ Fragen? â†’ youtube.com/@TechInsightsDE
 
 ## uptime-site
 
-Category: Cloud, Hosting & SaaS - Stack: Web/JS - Folder: `projects/cloud,-hosting-&-saas-uptime-site`
+Category: Cloud, Hosting & SaaS - Stack: Web/JS - Folder: `segments/cloud/uptime-site`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 _This project had no README in its original repository._
 
@@ -2394,9 +2396,9 @@ _This project had no README in its original repository._
 
 ## ai-chat-webui
 
-Category: github-repos - Stack: Web/JS - Folder: `projects/github-repos-ai-chat-webui`
+Category: github-repos - Stack: Web/JS - Folder: `segments/github/ai-chat-webui`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 AI Chat WebUI â€“ Lokal & Privat
 
@@ -2510,9 +2512,9 @@ Ab 24.10.2026 MIT License â€“ siehe [LICENSE](LICENSE). Ã„ltere StÃ¤nd
 
 ## cooperating-screen
 
-Category: github-repos - Stack: Web/JS - Folder: `projects/github-repos-cooperating-screen`
+Category: github-repos - Stack: Web/JS - Folder: `segments/github/cooperating-screen`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 Cooperating Screen
 
@@ -2641,7 +2643,7 @@ Ab 24.10.2026 MIT â€“ siehe [LICENSE](LICENSE). Ã„ltere StÃ¤nde bleibe
 
 ## drosemann
 
-Category: github-repos - Stack: Other - Folder: `projects/github-repos-drosemann`
+Category: github-repos - Stack: Other - Folder: `segments/github/drosemann`
 
 Standalone module: kept as-is, integration not yet planned in detail.
 
@@ -2651,9 +2653,9 @@ Hey, I'm Daniel. Hmu at daniel.rosemann10@gmail.com.
 
 ## ed-docs
 
-Category: github-repos - Stack: Web/JS - Folder: `projects/github-repos-ed-docs`
+Category: github-repos - Stack: Web/JS - Folder: `segments/github/ed-docs`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 ### ed-docs
 
@@ -2804,9 +2806,9 @@ GNU GPLv3 â€“ siehe [LICENSE](LICENSE). UrsprÃ¼nglich MIT 2026, am 11.10.
 
 ## forgecms
 
-Category: github-repos - Stack: Python, Web/JS - Folder: `projects/github-repos-forgecms`
+Category: github-repos - Stack: Python, Web/JS - Folder: `segments/github/forgecms`
 
-Standalone for now: Python app. Planned port into the ShadowCore app.
+Standalone for now: Python app. Planned port into the d5 app.
 
  ForgeCMS
 
@@ -2937,9 +2939,9 @@ FÃ¼r mich ist es die Basis fÃ¼r `d5niel.de` und den News-Bereich auf `shadow
 
 ## forum-for-nerds
 
-Category: github-repos - Stack: Python, Web/JS, PHP - Folder: `projects/github-repos-forum-for-nerds`
+Category: github-repos - Stack: Python, Web/JS, PHP - Folder: `segments/github/forum-for-nerds`
 
-Standalone for now: Python app. Planned port into the ShadowCore app.
+Standalone for now: Python app. Planned port into the d5 app.
 
 ### forum-for-nerds
 
@@ -3198,9 +3200,9 @@ no files to this tree, and is therefore not covered by this license.
 
 ## blog
 
-Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms - Stack: Web/JS - Folder: `projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blog`
+Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms - Stack: Web/JS - Folder: `segments/github/forum-for-nerds-blog-cms-and-community-platforms-blog`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 ### Modern Blog
 
@@ -3250,9 +3252,9 @@ MIT License
 
 ## BlogForge
 
-Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms - Stack: Python, Web/JS - Folder: `projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blogforge`
+Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms - Stack: Python, Web/JS - Folder: `segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge`
 
-Standalone for now: Python app. Planned port into the ShadowCore app.
+Standalone for now: Python app. Planned port into the d5 app.
 
 ### BlogForge
 
@@ -3446,9 +3448,9 @@ sudo systemctl restart blogforge
 
 ## blog-forum-with-z.ai
 
-Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms - Stack: Web/JS - Folder: `projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blog-forum-with-z.ai`
+Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms - Stack: Web/JS - Folder: `segments/github/forum-for-nerds-blog-cms-and-community-platforms-blog-forum-with-z-ai`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 ### ðŸš€ Welcome to Z.ai Code Scaffold
 
@@ -3597,9 +3599,9 @@ Built with â¤ï¸ for the developer community. Supercharged by [Z.ai](http
 
 ## blog-website-frontend---backend
 
-Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms - Stack: Web/JS, PHP - Folder: `projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blog-website-frontend-backend`
+Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms - Stack: Web/JS, PHP - Folder: `segments/github/forum-for-nerds-blog-cms-and-community-platforms-blog-website-frontend-backend`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 - Ein PHPâ€‘Backend zum Verwalten und Bereitstellen von Artikeln (Adminâ€‘Bereich und API).
 - Ein Next.jsâ€‘Frontend, das die Artikel abruft und anzeigt.
@@ -3617,9 +3619,9 @@ FÃ¼r Produktionssysteme solltest du CORS jedoch restriktiver konfigurieren.
 
 ## Forumino
 
-Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms - Stack: Web/JS - Folder: `projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino`
+Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms - Stack: Web/JS - Folder: `segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 ### Forum Implementation
   
@@ -3651,9 +3653,9 @@ Check out the [Convex docs](https://docs.convex.dev/) for more information on ho
 
 ## infra-pilot
 
-Category: github-repos - Stack: Python, Web/JS - Folder: `projects/github-repos-infra-pilot`
+Category: github-repos - Stack: Python, Web/JS - Folder: `segments/github/infra-pilot`
 
-Standalone for now: Python app. Planned port into the ShadowCore app.
+Standalone for now: Python app. Planned port into the d5 app.
 
 ### Infra Pilot
 
@@ -4171,9 +4173,9 @@ production-grade hygiene.
 
 ## stranded-horizons
 
-Category: github-repos - Stack: Python, Web/JS - Folder: `projects/github-repos-stranded-horizons`
+Category: github-repos - Stack: Python, Web/JS - Folder: `segments/github/stranded-horizons`
 
-Standalone for now: Python app. Planned port into the ShadowCore app.
+Standalone for now: Python app. Planned port into the d5 app.
 
 ### Stranded Horizons
 
@@ -7273,9 +7275,9 @@ Das Endprodukt soll ein echtes, dauerhaftes Minecraft-Spielsystem sein und nicht
 
 ## streuland
 
-Category: github-repos - Stack: Java, Web/JS - Folder: `projects/github-repos-streuland`
+Category: github-repos - Stack: Java, Web/JS - Folder: `segments/github/streuland`
 
-Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.
+Standalone for now: Minecraft/Java code. Planned rewrite for the d5 browser game.
 
 ### Streuland Plot Plugin
 
@@ -7397,9 +7399,9 @@ FrÃ¼here Releases bleiben unter GNU GPLv3.
 
 ## fun_ccna_learning
 
-Category: Learning Projects - Stack: Web/JS - Folder: `projects/learning-projects-fun_ccna_learning`
+Category: Learning Projects - Stack: Web/JS - Folder: `segments/learning/fun-ccna-learning`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 _This project had no README in its original repository._
 
@@ -7407,9 +7409,9 @@ _This project had no README in its original repository._
 
 ## it-security-learning-platform
 
-Category: Learning Projects - Stack: Web/JS - Folder: `projects/learning-projects-it-security-learning-platform`
+Category: Learning Projects - Stack: Web/JS - Folder: `segments/learning/it-security-learning-platform`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 ### ðŸ›¡ï¸ IT Security Learning Platform
 
@@ -7486,9 +7488,9 @@ This project is MIT licensed.
 
 ## katzen_python
 
-Category: Learning Projects - Stack: Python - Folder: `projects/learning-projects-katzen_python`
+Category: Learning Projects - Stack: Python - Folder: `segments/learning/katzen-python`
 
-Standalone for now: Python app. Planned port into the ShadowCore app.
+Standalone for now: Python app. Planned port into the d5 app.
 
 _This project had no README in its original repository._
 
@@ -7496,9 +7498,9 @@ _This project had no README in its original repository._
 
 ## pseudocode
 
-Category: Learning Projects - Stack: Java, Python - Folder: `projects/learning-projects-pseudocode`
+Category: Learning Projects - Stack: Java, Python - Folder: `segments/learning/pseudocode`
 
-Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.
+Standalone for now: Minecraft/Java code. Planned rewrite for the d5 browser game.
 
 _This project had no README in its original repository._
 
@@ -7506,9 +7508,9 @@ _This project had no README in its original repository._
 
 ## python
 
-Category: Learning Projects - Stack: Python - Folder: `projects/learning-projects-python`
+Category: Learning Projects - Stack: Python - Folder: `segments/learning/python`
 
-Standalone for now: Python app. Planned port into the ShadowCore app.
+Standalone for now: Python app. Planned port into the d5 app.
 
 _This project had no README in its original repository._
 
@@ -7516,9 +7518,9 @@ _This project had no README in its original repository._
 
 ## python-code
 
-Category: Learning Projects - Stack: Python - Folder: `projects/learning-projects-python-code`
+Category: Learning Projects - Stack: Python - Folder: `segments/learning/python-code`
 
-Standalone for now: Python app. Planned port into the ShadowCore app.
+Standalone for now: Python app. Planned port into the d5 app.
 
 _This project had no README in its original repository._
 
@@ -7526,9 +7528,9 @@ _This project had no README in its original repository._
 
 ## TraumaLang
 
-Category: Learning Projects - Stack: Python - Folder: `projects/learning-projects-traumalang`
+Category: Learning Projects - Stack: Python - Folder: `segments/learning/traumalang`
 
-Standalone for now: Python app. Planned port into the ShadowCore app.
+Standalone for now: Python app. Planned port into the d5 app.
 
 ### TraumaLang v2.2 â€” The Unbenchmarkable IT Satire Language
 
@@ -7565,9 +7567,9 @@ sie sind als Anweisungen fuer den Anwender gedacht.
 
 ## arena-auto-reset
 
-Category: Minecraft Plugins & Server Systems - Stack: Java - Folder: `projects/minecraft-plugins-&-server-systems-arena-auto-reset`
+Category: Minecraft Plugins & Server Systems - Stack: Java - Folder: `segments/minecraft-plugins/arena-auto-reset`
 
-Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.
+Standalone for now: Minecraft/Java code. Planned rewrite for the d5 browser game.
 
 ### Arena Reset Plugin for Minecraft
 
@@ -7655,9 +7657,9 @@ This project is licensed under the MIT License. See the `LICENSE` file for detai
 
 ## bedwars
 
-Category: Minecraft Plugins & Server Systems - Stack: Java - Folder: `projects/minecraft-plugins-&-server-systems-bedwars`
+Category: Minecraft Plugins & Server Systems - Stack: Java - Folder: `segments/minecraft-plugins/bedwars`
 
-Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.
+Standalone for now: Minecraft/Java code. Planned rewrite for the d5 browser game.
 
 ### ðŸ° BedWars Project 
 A Minecraft mini-game plugin where you defend your bed and destroy others! Last team standing wins! ðŸ†
@@ -7722,9 +7724,9 @@ Created by DaaanielTV with â¤ï¸
 
 ## buildffa-revamp
 
-Category: Minecraft Plugins & Server Systems - Stack: Java - Folder: `projects/minecraft-plugins-&-server-systems-buildffa-revamp`
+Category: Minecraft Plugins & Server Systems - Stack: Java - Folder: `segments/minecraft-plugins/buildffa-revamp`
 
-Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.
+Standalone for now: Minecraft/Java code. Planned rewrite for the d5 browser game.
 
 ### buildffa-revamp
 
@@ -7733,9 +7735,9 @@ Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore brow
 
 ## clan-wars
 
-Category: Minecraft Plugins & Server Systems - Stack: Java - Folder: `projects/minecraft-plugins-&-server-systems-clan-wars`
+Category: Minecraft Plugins & Server Systems - Stack: Java - Folder: `segments/minecraft-plugins/clan-wars`
 
-Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.
+Standalone for now: Minecraft/Java code. Planned rewrite for the d5 browser game.
 
 ðŸ° Minecraft Clan Wars Plugin ðŸ—¡ï¸
 
@@ -7851,9 +7853,9 @@ Developed with â¤ï¸ by Daniel. Special thanks to all contributors!
 
 ## locate-structure-minecraft
 
-Category: Minecraft Plugins & Server Systems - Stack: Java - Folder: `projects/minecraft-plugins-&-server-systems-locate-structure-minecraft`
+Category: Minecraft Plugins & Server Systems - Stack: Java - Folder: `segments/minecraft-plugins/locate-structure-minecraft`
 
-Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.
+Standalone for now: Minecraft/Java code. Planned rewrite for the d5 browser game.
 
 _This project had no README in its original repository._
 
@@ -7861,9 +7863,9 @@ _This project had no README in its original repository._
 
 ## tnt-remover
 
-Category: Minecraft Plugins & Server Systems - Stack: Java - Folder: `projects/minecraft-plugins-&-server-systems-tnt-remover`
+Category: Minecraft Plugins & Server Systems - Stack: Java - Folder: `segments/minecraft-plugins/tnt-remover`
 
-Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.
+Standalone for now: Minecraft/Java code. Planned rewrite for the d5 browser game.
 
 _This project had no README in its original repository._
 
@@ -7871,9 +7873,9 @@ _This project had no README in its original repository._
 
 ## d5niel
 
-Category: Personal & Client Websites - Stack: Web/JS - Folder: `projects/personal-&-client-websites-d5niel`
+Category: Personal & Client Websites - Stack: Web/JS - Folder: `segments/websites/d5niel`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 ### Welcome to your Lovable project
 
@@ -7932,9 +7934,9 @@ This project is built with:
 
 ## jonathan-site
 
-Category: Personal & Client Websites - Stack: Web/JS - Folder: `projects/personal-&-client-websites-jonathan-site`
+Category: Personal & Client Websites - Stack: Web/JS - Folder: `segments/websites/jonathan-site`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 _This project had no README in its original repository._
 
@@ -7942,9 +7944,9 @@ _This project had no README in its original repository._
 
 ## portfolio
 
-Category: Personal & Client Websites - Stack: Web/JS - Folder: `projects/personal-&-client-websites-portfolio`
+Category: Personal & Client Websites - Stack: Web/JS - Folder: `segments/websites/portfolio`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 _This project had no README in its original repository._
 
@@ -7952,7 +7954,7 @@ _This project had no README in its original repository._
 
 ## link shortener
 
-Category: Productivity & Sharing Apps - Stack: PHP - Folder: `projects/productivity-&-sharing-apps-link-shortener`
+Category: Productivity & Sharing Apps - Stack: PHP - Folder: `segments/productivity/link-shortener`
 
 Standalone module: kept as-is, integration not yet planned in detail.
 
@@ -8039,9 +8041,9 @@ MIT License
 
 ## NoteNest
 
-Category: Productivity & Sharing Apps - Stack: Web/JS - Folder: `projects/productivity-&-sharing-apps-notenest`
+Category: Productivity & Sharing Apps - Stack: Web/JS - Folder: `segments/productivity/notenest`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 ### NoteNest
 
@@ -8143,9 +8145,9 @@ server {
 
 ## PhotoShare
 
-Category: Productivity & Sharing Apps - Stack: Web/JS - Folder: `projects/productivity-&-sharing-apps-photoshare`
+Category: Productivity & Sharing Apps - Stack: Web/JS - Folder: `segments/productivity/photoshare`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 ### Instagram-like Photo Sharing App
   
@@ -8177,9 +8179,9 @@ Check out the [Convex docs](https://docs.convex.dev/) for more information on ho
 
 ## ShareBox
 
-Category: Productivity & Sharing Apps - Stack: Web/JS - Folder: `projects/productivity-&-sharing-apps-sharebox`
+Category: Productivity & Sharing Apps - Stack: Web/JS - Folder: `segments/productivity/sharebox`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 ### File Sharing App Implementation
   
@@ -8211,7 +8213,7 @@ Check out the [Convex docs](https://docs.convex.dev/) for more information on ho
 
 ## Shortify
 
-Category: Productivity & Sharing Apps - Stack: PHP - Folder: `projects/productivity-&-sharing-apps-shortify`
+Category: Productivity & Sharing Apps - Stack: PHP - Folder: `segments/productivity/shortify`
 
 Standalone module: kept as-is, integration not yet planned in detail.
 
@@ -8298,9 +8300,9 @@ MIT License
 
 ## OLD-party-planner
 
-Category: Startup & Business Concepts - Stack: Web/JS - Folder: `projects/startup-&-business-concepts-old-party-planner`
+Category: Startup & Business Concepts - Stack: Web/JS - Folder: `segments/business/old-party-planner`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 âœ… Login/register system (JWT-based)
 âœ… Secure password storage (bcrypt)
@@ -8322,7 +8324,7 @@ Environment Config: dotenv
 
 ## online-game-backend
 
-Category: Startup & Business Concepts - Stack: Other - Folder: `projects/startup-&-business-concepts-online-game-backend`
+Category: Startup & Business Concepts - Stack: Other - Folder: `segments/business/online-game-backend`
 
 Standalone module: kept as-is, integration not yet planned in detail.
 
@@ -8585,9 +8587,9 @@ Aktualisieren der package.json:
 
 ## online-game-frontend
 
-Category: Startup & Business Concepts - Stack: Web/JS - Folder: `projects/startup-&-business-concepts-online-game-frontend`
+Category: Startup & Business Concepts - Stack: Web/JS - Folder: `segments/business/online-game-frontend`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 ### Stranded Horizons
 
@@ -8677,9 +8679,9 @@ Each agent has 4 unique abilities:
 
 ## Party Planner
 
-Category: Startup & Business Concepts - Stack: Web/JS - Folder: `projects/startup-&-business-concepts-party-planner`
+Category: Startup & Business Concepts - Stack: Web/JS - Folder: `segments/business/party-planner`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 ### Party Planner Implementation
   
@@ -8711,9 +8713,9 @@ Check out the [Convex docs](https://docs.convex.dev/) for more information on ho
 
 ## party-planner
 
-Category: Startup & Business Concepts\Party Planner - Stack: Web/JS - Folder: `projects/startup-&-business-concepts-party-planner-party-planner`
+Category: Startup & Business Concepts\Party Planner - Stack: Web/JS - Folder: `segments/business/party-planner-party-planner`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 âœ… Login/register system (JWT-based)
 âœ… Secure password storage (bcrypt)
@@ -8735,9 +8737,9 @@ Environment Config: dotenv
 
 ## scalable-ArnoldC-ecommerce
 
-Category: Startup & Business Concepts - Stack: Web/JS - Folder: `projects/startup-&-business-concepts-scalable-arnoldc-ecommerce`
+Category: Startup & Business Concepts - Stack: Web/JS - Folder: `segments/business/scalable-arnoldc-ecommerce`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 <div align="center">
   <h1>ðŸ›’ Arnold Commerce</h1>
@@ -8962,9 +8964,9 @@ If you find this project useful, please consider giving it a â­ on GitHub!
 
 ## audio_visualizer
 
-Category: Utilities & Desktop Tools - Stack: Web/JS - Folder: `projects/utilities-&-desktop-tools-audio_visualizer`
+Category: Utilities & Desktop Tools - Stack: Web/JS - Folder: `segments/utilities/audio-visualizer`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 _This project had no README in its original repository._
 
@@ -8972,9 +8974,9 @@ _This project had no README in its original repository._
 
 ## ClearCall
 
-Category: Utilities & Desktop Tools - Stack: Web/JS - Folder: `projects/utilities-&-desktop-tools-clearcall`
+Category: Utilities & Desktop Tools - Stack: Web/JS - Folder: `segments/utilities/clearcall`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 ### ClearCall VoIP Service
 
@@ -9067,7 +9069,7 @@ This project is licensed under the MIT License.
 
 ## data-optimization
 
-Category: Utilities & Desktop Tools - Stack: Other - Folder: `projects/utilities-&-desktop-tools-data-optimization`
+Category: Utilities & Desktop Tools - Stack: Other - Folder: `segments/utilities/data-optimization`
 
 Standalone module: kept as-is, integration not yet planned in detail.
 
@@ -9116,9 +9118,9 @@ In this example:
 
 ## ui-optimization
 
-Category: Utilities & Desktop Tools - Stack: Web/JS - Folder: `projects/utilities-&-desktop-tools-ui-optimization`
+Category: Utilities & Desktop Tools - Stack: Web/JS - Folder: `segments/utilities/ui-optimization`
 
-Web project: candidate to integrate into the ShadowCore web app.
+Web project: candidate to integrate into the d5 web app.
 
 _This project had no README in its original repository._
 
@@ -9126,9 +9128,9 @@ _This project had no README in its original repository._
 
 ## youtube-downloader
 
-Category: Utilities & Desktop Tools - Stack: Python - Folder: `projects/utilities-&-desktop-tools-youtube-downloader`
+Category: Utilities & Desktop Tools - Stack: Python - Folder: `segments/utilities/youtube-downloader`
 
-Standalone for now: Python app. Planned port into the ShadowCore app.
+Standalone for now: Python app. Planned port into the d5 app.
 
 Start Command:
 

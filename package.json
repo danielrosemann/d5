@@ -2,20 +2,23 @@
   "name": "d5",
   "version": "1.0.0",
   "private": true,
-  "description": "d5 — super-app ecosystem combining years of experiments, tools, and ideas into one connected platform (app/ shell + projects/).",
+  "description": "d5 — one super-app: SolidJS shell in src/ plus 152 segment surfaces in segments/ plus the d5lang language.",
   "type": "module",
   "scripts": {
-    "dev": "python -m http.server 8000 --directory app",
-    "dev:root": "python -m http.server 8000 --directory .",
-    "dev:solid": "npm --prefix app-solid run dev",
-    "build": "npm run build:solid",
-    "build:solid": "npm --prefix app-solid run build",
-    "test": "npm run test:d5lang && npm run test:verify",
-    "test:d5lang": "make -C d5lang test",
-    "test:verify": "python app-solid/verify_port.py",
-    "check": "node --check app/app.js && node --check app/catalog.js && node --check app/tools.js && node --check app/games.js"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "python server.py",
+    "test": "npm run test:d5lang && npm run test:check",
+    "test:d5lang": "python tools/d5lang.py",
+    "test:check": "python tools/check.py"
   },
-  "workspaces": [],
+  "dependencies": {
+    "solid-js": "^1.9.5"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11",
+    "vite-plugin-solid": "^2.10.2"
+  },
   "engines": {
     "node": ">=18"
   }

@@ -1,0 +1,675 @@
+import { createSignal, onCleanup, For, Show, createMemo, createEffect } from "solid-js";
+import { Dynamic } from "solid-js/web";
+import { ViewCalc, ViewBmi, ViewBruch, ViewTokyo, ViewVerbrauch, ViewWetter } from "./tools/CalcTools.jsx";
+import { ViewSnake, ViewTictactoe, ViewPong, ViewHangman, ViewGuess, View2048, ViewTank, ViewTama, ViewViz, ViewPark } from "./tools/Games.jsx";
+import { ViewBedwars, ViewBuildffa, ViewClanwars } from "./tools/McGames.jsx";
+import { ViewGuestbook, ViewSignin, ViewShortener, ViewGo } from "./tools/Apps.jsx";
+import { ViewSplitwise, ViewSpeedtest, ViewSorting, ViewTodo, ViewNotes, ViewDataopt } from "./tools/Apps2.jsx";
+import { ViewLock, ViewTablist, ViewAutosave, ViewRestart, ViewChest, ViewRanditem, ViewQuests, ViewLobby, ViewDirect, ViewElytra, ViewHorde, ViewTemplate, ViewAnticheat, ViewRolesync, ViewSandstone, ViewArena, ViewLocate, ViewTnt, ViewVoice, ViewHello, ViewPseudo } from "./tools/McTools.jsx";
+import { ViewFortune, ViewApocalypse, ViewHearth, ViewRealms, ViewChall, ViewStreuland } from "./tools/McMisc.jsx";
+import { ViewTrip } from "./tools/Trip.jsx";
+import { ViewStream } from "./tools/Stream.jsx";
+
+const [catalog, setCatalog] = createSignal([]);
+const [catErr, setCatErr] = createSignal("");
+let catLoaded = false;
+function ensureCatalog() {
+  if (catLoaded) return;
+  catLoaded = true;
+  fetch(import.meta.env.BASE_URL + "catalog.json").then((r) => {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }).then((d) => setCatalog(d)).catch((e) => setCatErr("Segments failed to load (" + e.message + ") — serve via the dev server."));
+}
+
+const RUNNABLE = {
+  "stranded-horizons": "game.html",
+  "uptime-site": "public/index.html",
+  "clearcall": "client/index.html",
+  "securestream-vpn": "client/index.html",
+  "zapfile-html-css-javascript": "indexs.html",
+  "color-cascade-browser-video-game": "color-cascade/index.html",
+  "cascadeprojects": "windsurf-project/index.html",
+  "browser-game": "index.html",
+  "volcan-chico": "index.html",
+};
+
+const PORTED = {
+  "calculator": "calc",
+  "bodymassindex": "bmi",
+  "die-klasse-bruch": "bruch",
+  "tokyo-metro-pricing": "tokyo",
+  "kilometerz-hler": "verbrauch",
+  "kilometerzaehler": "verbrauch",
+  "wetter-daten-analyse": "wetter",
+  "snake": "snake",
+  "tic-tac-toe": "tictactoe",
+  "ping-pong": "pong",
+  "guestbook-html-css-javascript": "guestbook",
+  "link-shortener": "shortener",
+  "shortify": "shortener",
+  "splitwise": "splitwise",
+  "todo": "todo",
+  "speedtest": "speedtest",
+  "speedsnap": "speedtest",
+  "sorting-script": "sorting",
+  "bedwars": "bedwars",
+  "buildffa-revamp": "buildffa",
+  "clan-wars": "clanwars",
+  "automatic-login-plugin": "signin",
+  "autosaver-minecraft": "autosave",
+  "broadcast-restart-plugin": "restart",
+  "chestspawner": "chest",
+  "connecthub-java-mc-plugin": "lobby",
+  "directserverconnect": "direct",
+  "elytra-plugin": "elytra",
+  "horden-plugin": "horde",
+  "lobby-system-minecraft": "lobby",
+  "minecraft-minigame-template": "template",
+  "minecraft-anticheat": "anticheat",
+  "minigametemplate-java": "template",
+  "questsystem": "quests",
+  "randomitem": "randitem",
+  "rolesync": "rolesync",
+  "sandstone-remover-pocketmine": "sandstone",
+  "sessionlockplugin": "lock",
+  "tablist": "tablist",
+  "voicechat": "voice",
+  "arena-auto-reset": "arena",
+  "locate-structure-minecraft": "locate",
+  "tnt-remover": "tnt",
+  "sessionlock": "lock",
+  "helloworld": "hello",
+  "pseudocode": "pseudo",
+  "pillars-of-fortune": "fortune",
+  "apocalypseunleashed": "apocalypse",
+  "challenges-source": "chall",
+  "hearthrift": "hearth",
+  "browser-game-open-world-minigame": "realms",
+  "streuland": "streuland",
+  "hangmen": "hangman",
+  "guess-the-number": "guess",
+  "2048": "play2048",
+  "tank-shooter-browser": "tank",
+  "tamagotchi-game": "tama",
+  "audio-visualizer": "viz",
+};
+
+const TOOLS = [
+  { id: "calc", title: "Calculator", desc: "25 ops, mirrors archive/calculator.", View: ViewCalc },
+  { id: "bmi", title: "BMI Rechner", desc: "Mirrors bodymassindex thresholds verbatim.", View: ViewBmi },
+  { id: "bruch", title: "Klasse Bruch", desc: "Fraction reduce via gcd.", View: ViewBruch },
+  { id: "tokyo", title: "Tokyo Metro Pricing", desc: "Fare table by distance.", View: ViewTokyo },
+  { id: "verbrauch", title: "Kilometerzähler", desc: "Fuel consumption per 100 km.", View: ViewVerbrauch },
+  { id: "wetter", title: "Wetter Daten Analyse", desc: "Record parser + sort.", View: ViewWetter },
+  { id: "snake", title: "Snake", desc: "Port of games/snake.", View: ViewSnake },
+  { id: "tictactoe", title: "Tic-Tac-Toe", desc: "Human X vs random bot O + tally.", View: ViewTictactoe },
+  { id: "pong", title: "Ping Pong", desc: "W/S vs AI, first to 5, points shop.", View: ViewPong },
+  { id: "hangman", title: "Hangman", desc: "Port of games/hangmen: German words, 7 tries.", View: ViewHangman },
+  { id: "guess", title: "Guess the Number", desc: "Port of guess-the-number: 1-100, 10 tries.", View: ViewGuess },
+  { id: "play2048", title: "2048", desc: "Port of games/2048: slide and merge to 2048.", View: View2048 },
+  { id: "tank", title: "TankBlaster", desc: "Port of tank-shooter-browser: dodge and shoot.", View: ViewTank },
+  { id: "tama", title: "Tamagotchi", desc: "Port of tamagotchi-game backend: feed/play/sleep, localStorage.", View: ViewTama },
+  { id: "viz", title: "Audio Visualizer", desc: "Port of utilities/audio-visualizer: mic or demo tone bars.", View: ViewViz },
+  { id: "trip", title: "Trip to the Makers", desc: "Meta HQ pilgrimage: timed days, checklist, budget, sights, videos.", View: ViewTrip },
+  { id: "park", title: "Theme Park Tycoon", desc: "Build rides, attract visitors, reach €5000.", View: ViewPark },
+  { id: "bedwars", title: "BedWars (web)", desc: "Native rewrite of the Java BedWars plugin: generators, shop tiers, bed armor, events.", View: ViewBedwars },
+  { id: "buildffa", title: "BuildFFA (web)", desc: "Native rewrite of the Java BuildFFA plugin: arena FFA, kills/deaths/KD.", View: ViewBuildffa },
+  { id: "clanwars", title: "ClanWars (web)", desc: "Native rewrite of the Java ClanWars plugin: clans, battles, ratings.", View: ViewClanwars },
+  { id: "guestbook", title: "Guestbook", desc: "Social feed v2 + DMs: quotes, threads, polls, bookmarks, profiles, lists, drafts, schedule, edits, pins, mutes, permalinks, private Chats mit Sprachnachrichten.", View: ViewGuestbook },
+  { id: "signin", title: "Login Demo", desc: "Local auth demo.", View: ViewSignin },
+  { id: "shortener", title: "Link Shortener", desc: "Base62 + visit counter.", View: ViewShortener },
+  { id: "splitwise", title: "Splitwise", desc: "Equal splits, balances, settle-up.", View: ViewSplitwise },
+  { id: "speedtest", title: "Speedtest", desc: "Live ping + download.", View: ViewSpeedtest },
+  { id: "sorting", title: "Sortier-Planer", desc: "Extension map, exports move scripts.", View: ViewSorting },
+  { id: "todo", title: "ToDo", desc: "Task list with localStorage.", View: ViewTodo },
+  { id: "notes", title: "NoteNest", desc: "AES-GCM encrypted notes.", View: ViewNotes },
+  { id: "dataopt", title: "Edge-Payload-Decoder", desc: "Payload decoder.", View: ViewDataopt },
+  { id: "lock", title: "SessionLock", desc: "Port of SessionLock/sessionlockplugin: PIN lock screen.", View: ViewLock },
+  { id: "tablist", title: "Tablist", desc: "Port of tablist: player list with ping.", View: ViewTablist },
+  { id: "autosave", title: "Autosaver", desc: "Port of autosaver-minecraft: interval world saves.", View: ViewAutosave },
+  { id: "restart", title: "BroadcastRestart", desc: "Port of broadcast-restart-plugin: restart countdown.", View: ViewRestart },
+  { id: "chest", title: "ChestSpawner", desc: "Port of chestspawner: loot chest generator.", View: ViewChest },
+  { id: "randitem", title: "RandomItem", desc: "Port of randomitem: timed random drops.", View: ViewRanditem },
+  { id: "quests", title: "QuestSystem", desc: "Port of questsystem: quest tracker.", View: ViewQuests },
+  { id: "lobby", title: "Lobby + ConnectHub", desc: "Port of lobby-system/connecthub: server selector.", View: ViewLobby },
+  { id: "direct", title: "DirectServerConnect", desc: "Port of directserverconnect: host/port ping.", View: ViewDirect },
+  { id: "elytra", title: "Elytra", desc: "Port of elytra-plugin: glide calculator.", View: ViewElytra },
+  { id: "horde", title: "Horden", desc: "Port of horden-plugin: horde waves.", View: ViewHorde },
+  { id: "template", title: "MinigameTemplate", desc: "Port of minigame-template(s): starter-kit generator.", View: ViewTemplate },
+  { id: "anticheat", title: "AntiCheat", desc: "Port of minecraft-anticheat: CPS detector demo.", View: ViewAnticheat },
+  { id: "rolesync", title: "RoleSync", desc: "Port of rolesync: MC/Discord role mapper.", View: ViewRolesync },
+  { id: "sandstone", title: "SandstoneRemover", desc: "Port of sandstone-remover: block filter sim.", View: ViewSandstone },
+  { id: "arena", title: "ArenaAutoReset", desc: "Port of arena-auto-reset: reset timer.", View: ViewArena },
+  { id: "locate", title: "LocateStructure", desc: "Port of locate-structure: seed-based finder.", View: ViewLocate },
+  { id: "tnt", title: "TNTRemover", desc: "Port of tnt-remover: blast toggle.", View: ViewTnt },
+  { id: "voice", title: "VoiceChat", desc: "Port of voicechat: channel sim.", View: ViewVoice },
+  { id: "hello", title: "HelloWorld", desc: "Port of archive/helloworld.", View: ViewHello },
+  { id: "pseudo", title: "Pseudocode Runner", desc: "Tiny SET/ADD/PRINT/LOOP interpreter.", View: ViewPseudo },
+  { id: "fortune", title: "PillarsOfFortune", desc: "Port of pillars-of-fortune: timed loot pillar.", View: ViewFortune },
+  { id: "apocalypse", title: "ApocalypseUnleashed", desc: "Port of apocalypseunleashed: survive 15 disasters.", View: ViewApocalypse },
+  { id: "hearth", title: "Hearthrift", desc: "Port of hearthrift: daily + PvP rewards.", View: ViewHearth },
+  { id: "realms", title: "RealmOfWonders", desc: "Port of games/browser-game-open-world-minigame: stats + achievements.", View: ViewRealms },
+  { id: "chall", title: "Challenges", desc: "Port of challenges-source: timed challenge runner.", View: ViewChall },
+  { id: "streuland", title: "Streuland Invites", desc: "Port of streuland invite-code signup flow.", View: ViewStreuland },
+  { id: "stream", title: "Stream Studio", desc: "Twitch-artig: Kanal, Live mit Kamera, Chat mit Emotes/Mods/AutoMod/VIPs, Punkten, Vorhersagen, Umfragen, Hype, Clips, VODs mit Kapiteln, Planung.", View: ViewStream },
+];
+
+const SECTIONS = [
+  { id: "everyday", title: "Everyday", ids: ["calc", "bmi", "bruch", "tokyo", "verbrauch", "wetter", "todo", "notes", "shortener", "splitwise", "guestbook", "signin", "speedtest", "sorting", "dataopt", "lock"] },
+  { id: "play", title: "Play", ids: ["snake", "tictactoe", "pong", "hangman", "guess", "play2048", "tank", "tama", "viz", "park", "trip", "stream"] },
+  { id: "minecraft", title: "Minecraft & servers", ids: ["bedwars", "buildffa", "clanwars", "lobby", "direct", "quests", "chest", "randitem", "arena", "locate", "tnt", "voice", "autosave", "restart", "tablist", "elytra", "horde", "template", "anticheat", "rolesync", "sandstone"] },
+  { id: "stories", title: "Worlds & stories", ids: ["hello", "pseudo", "fortune", "apocalypse", "hearth", "realms", "chall", "streuland"] },
+];
+
+function storeGet(k, fb) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? fb : v; } catch { return fb; } }
+function storeSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ } }
+function favs() { return storeGet("d5_fav", []); }
+function isFav(id) { return favs().includes(id); }
+const [favVer, setFavVer] = createSignal(0);
+function toggleFav(id) {
+  const f = favs();
+  const i = f.indexOf(id);
+  if (i >= 0) f.splice(i, 1); else f.push(id);
+  storeSet("d5_fav", f);
+  setFavVer((v) => v + 1);
+}
+function pushRecent(id) {
+  const r = storeGet("d5_recent", []).filter((x) => x !== id);
+  r.unshift(id);
+  storeSet("d5_recent", r.slice(0, 8));
+}
+function toolById(id) { return TOOLS.find((t) => t.id === id) || null; }
+function bySlug(s) { return catalog().find((e) => e.slug === s) || null; }
+function rank(e) { return PORTED[e.slug] ? 0 : (RUNNABLE[e.slug] ? 1 : 2); }
+function searchAll(q) {
+  q = (q || "").toLowerCase().trim();
+  if (!q) return { tools: [], entries: [] };
+  const tools = TOOLS.filter((t) => (t.id + " " + t.title + " " + t.desc).toLowerCase().includes(q)).slice(0, 12);
+  const entries = catalog().filter((e) => (e.slug + " " + e.name + " " + e.category + " " + e.stack).toLowerCase().includes(q));
+  entries.sort((a, b) => rank(a) - rank(b));
+  return { tools, entries: entries.slice(0, 12) };
+}
+const [feedVer, setFeedVer] = createSignal(0);
+function getFeed() { return storeGet("d5_feed", []); }
+function addFeedPost(text) {
+  const posts = getFeed();
+  posts.unshift({ text, time: Date.now(), id: Date.now() });
+  storeSet("d5_feed", posts.slice(0, 50));
+  setFeedVer((v) => v + 1);
+}
+function seededPosts() {
+  return [
+    { who: "d5 · ecosystem", handle: "@d5", badge: "all 152 segments", body: "d5 merges every experiment into one super-app — games, tools, Minecraft ports, and 152 segments share one shell and one d5: state.", time: "now", likes: "1.2K", reposts: "241", replies: "89", views: "48K" },
+    { who: "BedWars (web)", handle: "@minecraft", badge: "native", body: "Native rewrite of the Java BedWars plugin — generators, shop tiers, bed armor, events. Open #/tool/bedwars to play.", time: "2h", likes: "842", reposts: "112", replies: "41", views: "23K" },
+    { who: "Snake · Play", handle: "@games", badge: "play", body: "Classic snake with the For You feed — high score, swipe, and instant retry. Everything runs static, no backend.", time: "4h", likes: "610", reposts: "88", replies: "23", views: "19K" },
+    { who: "Guestbook · Everyday", handle: "@tools", badge: "localStorage", body: "BBCode guestbook now posts into the same d5: store as the composer. Write once, appears in Following.", time: "5h", likes: "432", reposts: "54", replies: "18", views: "12K" },
+    { who: "infra-pilot", handle: "@github", badge: "segments", body: "Python + management panel + discord-service kept under segments/github/infra-pilot. CI remapped to that path — use segments to browse source.", time: "6h", likes: "311", reposts: "42", replies: "9", views: "9K" },
+    { who: "d5niel", handle: "@d5_iel", badge: "profile", body: "I tinkered the last few weeks. No other commits — because d5 is building itself. One app, many surfaces.", time: "8h", likes: "2.1K", reposts: "320", replies: "102", views: "61K" },
+  ];
+}
+function userPost(x) {
+  return { who: "d5niel", handle: "@d5_iel", badge: "you", body: x.text, time: new Date(x.time).toLocaleTimeString(), likes: "0", reposts: "0", replies: "0", views: "0" };
+}
+function sourceWhy(e) {
+  const s = (e.stack || "") + " " + (e.status || "");
+  if (/Minecraft|Bukkit|Spigot|Java/i.test(s)) return "Runs on a Java/Minecraft server (Bukkit/Spigot API) — a browser cannot load it. Play the native rewrite under Tools instead.";
+  if (/Flutter|Dart/.test(s)) return "Needs the Flutter/Dart toolchain to build — not runnable from a static page.";
+  if (/Flask|Django|PHP|MySQL|backend/i.test(s)) return "Needs a server backend (or database) — the static app replaces it with an in-browser port where one exists.";
+  if (/Discord bot/i.test(s)) return "A Discord bot needs tokens and a live gateway connection — kept as source.";
+  return "Kept as source: no browser entry point (desktop tooling, scripts, or data).";
+}
+
+function useHash() {
+  const [hash, setHash] = createSignal(location.hash || "#/");
+  const on = () => { setHash(location.hash || "#/"); window.scrollTo(0, 0); };
+  window.addEventListener("hashchange", on);
+  onCleanup(() => window.removeEventListener("hashchange", on));
+  return hash;
+}
+
+function ToolCard({ t }) {
+  const [fav, setFav] = createSignal(isFav(t.id));
+  return (
+    <div class="card">
+      <strong>{t.title}</strong>
+      <p class="meta">{t.desc}</p>
+      <div class="card-row">
+        <a class="btn" href={"#/tool/" + t.id}>Open</a>
+        <button class="fav" title="Favorite" onClick={() => { toggleFav(t.id); setFav(isFav(t.id)); }}>{fav() ? "★" : "☆"}</button>
+      </div>
+    </div>
+  );
+}
+
+function FeedCard({ p }) {
+  return (
+    <div class="feed-card">
+      <div class="feed-head">
+        <div class="avatar sm">{p.who[0].toUpperCase()}</div>
+        <div>
+          <div><span class="name">{p.who}</span><span class="handle">{" " + p.handle + " · " + p.time}</span>
+            <Show when={p.badge}><span class="badge">{" " + p.badge}</span></Show></div>
+        </div>
+      </div>
+      <div class="feed-body">{p.body}</div>
+      <div class="feed-actions">
+        <span>💬 {p.replies || "12"}</span><span>🔁 {p.reposts || "34"}</span>
+        <span>♥ {p.likes || "120"}</span><span>▭ {p.views || "4K"}</span><span>↥</span>
+        <Show when={p.tool}><a href={"#/tool/" + p.tool}>Open →</a></Show>
+      </div>
+    </div>
+  );
+}
+
+function Home() {
+  const posts = createMemo(() => {
+    feedVer();
+    return [...getFeed().map(userPost), ...seededPosts()].slice(0, 12);
+  });
+  const cont = createMemo(() => storeGet("d5_recent", []).map(toolById).filter(Boolean).slice(0, 3));
+  return (
+    <>
+      <Show when={cont().length}>
+        <h3>Continue — pick up where you left off</h3>
+        <div class="cards"><For each={cont()}>{(t) => <ToolCard t={t} />}</For></div>
+      </Show>
+      <div><For each={posts()}>{(p) => <FeedCard p={p} />}</For></div>
+      <p class="meta"><a href="#/segments">Browse all {catalog().length} segments →</a></p>
+    </>
+  );
+}
+
+function Following() {
+  const posts = createMemo(() => {
+    feedVer();
+    return getFeed();
+  });
+  const fv = createMemo(() => {
+    favVer();
+    return favs().map(toolById).filter(Boolean);
+  });
+  return (
+    <>
+      <h2>Following</h2>
+      <p class="meta">Only your favorites and your own posts. Star tools to pin them here.</p>
+      <Show when={posts().length}>
+        <h3>Your posts</h3>
+        <For each={posts()}>{(x) => <FeedCard p={userPost(x)} />}</For>
+      </Show>
+      <Show when={fv().length} fallback={<p class="meta">No favorites yet. Open any tool and tap ☆.</p>}>
+        <h3>Favorites</h3>
+        <div class="cards"><For each={fv()}>{(t) => <ToolCard t={t} />}</For></div>
+      </Show>
+    </>
+  );
+}
+
+function Explore(props) {
+  const [box, setBox] = createSignal(props.q || "");
+  createEffect(() => setBox(props.q || ""));
+  const res = createMemo(() => searchAll(box()));
+  return (
+    <>
+      <h2>Explore</h2>
+      <p class="meta">Search every tool and every segment in one place.</p>
+      <input type="search" placeholder="Search d5…" value={box()} onInput={(e) => setBox(e.target.value)} class="search" />
+      <div class="cards">
+        <Show when={!box().trim()}>
+          <For each={TOOLS.slice(0, 16)}>{(t) => (
+            <FeedCard p={{ who: t.title, handle: "@tools " + t.id, badge: "tool", body: t.desc, time: "·", likes: "♥", reposts: "🔁", replies: "💬", views: "▭", tool: t.id }} />
+          )}</For>
+        </Show>
+        <Show when={box().trim() && !res().tools.length && !res().entries.length}>
+          <p class="meta">No matches.</p>
+        </Show>
+        <Show when={box().trim()}>
+          <For each={res().tools}>{(t) => (
+            <div class="feed-card">
+              <div class="feed-head"><span class="name">{t.title}</span></div>
+              <div class="feed-body">{t.desc}</div>
+              <a href={"#/tool/" + t.id} class="btn small">Open →</a>
+            </div>
+          )}</For>
+          <For each={res().entries}>{(e) => (
+            <div class="feed-card">
+              <div class="feed-body">{e.name}</div>
+              <p class="meta">{e.category} · {e.stack}</p>
+              <a href={PORTED[e.slug] ? "#/tool/" + PORTED[e.slug] : "#/segment/" + encodeURIComponent(e.slug)}>
+                {PORTED[e.slug] ? "Open native port" : "Details"}
+              </a>
+            </div>
+          )}</For>
+        </Show>
+      </div>
+    </>
+  );
+}
+
+function Segments(props) {
+  const [filter, setFilter] = createSignal(props.q || "");
+  createEffect(() => setFilter(props.q || ""));
+  const list = createMemo(() => {
+    const f = filter().toLowerCase();
+    return catalog().slice().sort((a, b) => rank(a) - rank(b))
+      .filter((e) => !f || (e.slug + " " + e.name + " " + e.category + " " + e.stack).toLowerCase().includes(f));
+  });
+  return (
+    <>
+      <h2>Segments</h2>
+      <p class="meta">{catalog().length} entries. Native ports open directly — this shelf keeps every source segment and embed.</p>
+      <input type="search" placeholder="filter…" value={filter()} onInput={(e) => setFilter(e.target.value)} />
+      <div class="cards">
+        <For each={list()}>{(e) => (
+          <div class="card">
+            <strong>{e.name}</strong>
+            <p class="meta">{e.category} · {e.stack}</p>
+            <a href={PORTED[e.slug] ? "#/tool/" + PORTED[e.slug] : "#/segment/" + encodeURIComponent(e.slug)}>
+              {PORTED[e.slug] ? "Open native port" : "Details"}
+            </a>
+          </div>
+        )}</For>
+      </div>
+    </>
+  );
+}
+
+function Segment(props) {
+  const [readme, setReadme] = createSignal("Loading README…");
+  const entry = createMemo(() => bySlug(props.slug));
+  const tool = createMemo(() => {
+    const e = entry();
+    return e && PORTED[e.slug] ? toolById(PORTED[e.slug]) : null;
+  });
+  createEffect(() => {
+    const e = entry();
+    setReadme("Loading README…");
+    if (!e) return;
+    fetch(import.meta.env.BASE_URL + e.path + "/README.md").then((r) => {
+      if (!r.ok) throw 0;
+      return r.text();
+    }).then((t) => setReadme(t.slice(0, 4000))).catch(() => {
+      setReadme(e.hasReadme ? "README present in repo (fetch blocked — serve via the dev server)." : "No README in repo.");
+    });
+  });
+  return (
+    <Show when={entry()} fallback={<><h2>Not found</h2><p class="meta">No segment with slug {props.slug}</p></>}>
+      <h2>{entry().name}</h2>
+      <p class="meta">{entry().category} · {entry().stack}</p>
+      <p class="meta">{entry().status}</p>
+      <Show when={PORTED[entry().slug]}>
+        <p>Native web port: {tool() ? tool().title : PORTED[entry().slug]}</p>
+        <a class="btn" href={"#/tool/" + PORTED[entry().slug]}>Open the working port</a>
+      </Show>
+      <Show when={!PORTED[entry().slug] && RUNNABLE[entry().slug]}>
+        <iframe class="embed" title={entry().name} src={import.meta.env.BASE_URL + entry().path + "/" + RUNNABLE[entry().slug]} />
+        <p class="meta">Embedded from {entry().path}/{RUNNABLE[entry().slug]}</p>
+      </Show>
+      <Show when={!PORTED[entry().slug] && !RUNNABLE[entry().slug]}>
+        <p>{sourceWhy(entry())}</p>
+        <p class="meta">Source lives in {entry().path} — open it from the repo checkout.</p>
+      </Show>
+      <pre class="meta">{readme()}</pre>
+    </Show>
+  );
+}
+
+function ToolsFiltered(props) {
+  const sec = createMemo(() => SECTIONS.find((s) => s.id === props.sectionId));
+  const favsRow = createMemo(() => {
+    favVer();
+    return favs().map(toolById).filter(Boolean);
+  });
+  const shown = createMemo(() => props.sectionId ? SECTIONS.filter((s) => s.id === props.sectionId) : SECTIONS);
+  return (
+    <>
+      <h2>{sec() ? sec().title : "Tools"}</h2>
+      <p class="meta">{TOOLS.length} working in-browser tools — one ecosystem, no backend.</p>
+      <Show when={favsRow().length}>
+        <h3>Favorites</h3>
+        <div class="cards"><For each={favsRow()}>{(t) => <ToolCard t={t} />}</For></div>
+      </Show>
+      <For each={shown()}>{(s) => (
+        <>
+          <h3>{s.title}</h3>
+          <div class="cards"><For each={s.ids.map(toolById).filter(Boolean)}>{(t) => <ToolCard t={t} />}</For></div>
+        </>
+      )}</For>
+    </>
+  );
+}
+
+function Profile() {
+  const posts = createMemo(() => {
+    feedVer();
+    return getFeed();
+  });
+  const favCount = createMemo(() => {
+    favVer();
+    return favs().length;
+  });
+  const rec = createMemo(() => storeGet("d5_recent", []).map(toolById).filter(Boolean));
+  return (
+    <>
+      <h2>d5niel</h2>
+      <p class="meta">@d5_iel · the builder. One brain, 152 segments.</p>
+      <div class="cards">
+        <div class="card">{TOOLS.length} tools</div>
+        <div class="card">{catalog().length} segments</div>
+        <div class="card">{favCount()} favorites</div>
+        <div class="card">{posts().length} posts</div>
+      </div>
+      <h3>Your posts</h3>
+      <Show when={posts().length} fallback={<p class="meta">No posts yet — use the composer above.</p>}>
+        <For each={posts()}>{(x) => <FeedCard p={{ ...userPost(x), time: new Date(x.time).toLocaleString() }} />}</For>
+      </Show>
+      <Show when={rec().length}>
+        <h3>Recent</h3>
+        <div class="cards"><For each={rec()}>{(t) => <ToolCard t={t} />}</For></div>
+      </Show>
+    </>
+  );
+}
+
+function More() {
+  const links = [["Segments", "#/segments"], ["Tools", "#/tools"], ["Play", "#/play"], ["Minecraft", "#/minecraft"], ["Profile", "#/profile"]];
+  return (
+    <>
+      <h2>More</h2>
+      <p class="meta">Links, docs, and version info.</p>
+      <p class="meta">Docs live in the repo root and docs/: architecture.md · vision.md · docs/UNIFICATION.md</p>
+      <div class="cards">
+        <For each={links}>{(x) => (
+          <div class="card"><a href={x[1]}>{x[0]}</a></div>
+        )}</For>
+        <div class="card"><a href={import.meta.env.BASE_URL + "launch/d5-launch-1x1.html"} target="_blank" rel="noopener">Launch film (1:1)</a></div>
+      </div>
+    </>
+  );
+}
+
+function ToolPage(props) {
+  const tool = createMemo(() => toolById(props.id));
+  const [fav, setFav] = createSignal(false);
+  createEffect(() => {
+    const t = tool();
+    if (!t) return;
+    pushRecent(t.id);
+    setFav(isFav(t.id));
+  });
+  return (
+    <Show when={tool()} fallback={<><h2>No such tool</h2><p class="meta">{props.id}</p></>}>
+      <h2>{tool().title}</h2>
+      <p class="meta">{tool().desc}</p>
+      <a href="#/tools">← all tools</a>
+      <button class="fav-wide" onClick={() => { toggleFav(tool().id); setFav(isFav(tool().id)); }}>{fav() ? "★ Favorited" : "☆ Favorite"}</button>
+      <Dynamic component={tool().View} arg={props.arg} />
+    </Show>
+  );
+}
+
+const [draft, setDraft] = createSignal("");
+function doPost() {
+  const txt = draft().trim();
+  if (!txt) return;
+  addFeedPost(txt);
+  setDraft("");
+  if ((location.hash || "#/") !== "#/") location.hash = "#/";
+}
+
+function LeftNav({ hash }) {
+  const on = (k) => {
+    const h = hash();
+    if (k === "home") return (h === "#/" || h === "" || h === "#/home") ? "on" : "";
+    if (k === "segments") return (h.startsWith("#/segments") || h.startsWith("#/catalog") || h === "#/library") ? "on" : "";
+    return h.startsWith("#/" + k) ? "on" : "";
+  };
+  const item = (k, href, ic, label) => (
+    <a href={href} data-nav={k} class={on(k)}><span class="ic">{ic}</span> {label}</a>
+  );
+  return (
+    <aside class="left">
+      <div class="logo"><a href="#/" aria-label="d5 home"><span class="x">d5</span></a></div>
+      <nav class="nav">
+        {item("home", "#/", "⌂", "Home")}
+        {item("explore", "#/explore", "◎", "Explore")}
+        {item("tools", "#/tools", "▦", "Tools")}
+        {item("play", "#/play", "♟", "Play")}
+        {item("minecraft", "#/minecraft", "⛏", "Minecraft")}
+        {item("segments", "#/segments", "▤", "Segments")}
+        {item("profile", "#/profile", "◉", "Profile")}
+        {item("more", "#/more", "○", "More")}
+      </nav>
+      <button class="post-cta" onClick={doPost}>Post</button>
+      <div class="user-mini">
+        <div class="avatar">d</div>
+        <div class="user-meta"><strong>d5niel</strong><span>@d5_iel</span></div>
+        <span class="dots">···</span>
+      </div>
+    </aside>
+  );
+}
+
+function CenterHead({ hash }) {
+  return (
+    <div class="center-head">
+      <div class="tabs">
+        <a href="#/" class={"tab" + (hash() === "#/" || hash() === "" || hash() === "#/home" ? " on" : "")}>For you</a>
+        <a href="#/following" class={"tab" + (hash() === "#/following" ? " on" : "")}>Following</a>
+        <span class="plus">+</span>
+      </div>
+      <div class="composer">
+        <div class="composer-row">
+          <div class="avatar sm">d</div>
+          <input placeholder="What's happening?" maxlength="280" value={draft()}
+            onInput={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter" && e.ctrlKey) doPost(); }} />
+        </div>
+        <div class="composer-actions">
+          <span class="tool-icons">▣ ▭ ☰ ☺ ◐ ⌖ ⚑</span>
+          <button class="mini-post" onClick={doPost}>Post</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Rails() {
+  const counts = () => {
+    favVer();
+    return TOOLS.length + " tools · " + catalog().length + " segments · " + favs().length + " fav";
+  };
+  const trending = [["#d5 super-app", catalog().length + " segments"],
+    ["Minecraft in browser", "bedwars · buildffa"],
+    ["Play daily", "snake · 2048 · pong"],
+    ["Everyday tools", "calc · splitwise · todo"],
+    ["InfraPilot", "infra-pilot"]];
+  return (
+    <aside class="right">
+      <div class="searchbox"><input placeholder="Search" onInput={(e) => {
+        const v = e.target.value.trim();
+        if (v) location.hash = "#/explore/" + encodeURIComponent(v);
+      }} /><span>⌕</span></div>
+      <section class="rail-card">
+        <h3>Your ecosystem</h3>
+        <p class="meta">{counts()}</p>
+        <a class="btn small" href="#/tools">Open Tools</a>
+      </section>
+      <section class="rail-card">
+        <h3>What's happening</h3>
+        <For each={trending}>{(x) => (
+          <div class="feed-card" style={{ border: "none", padding: "6px 0" }}>
+            <div class="name">{x[0]}</div>
+            <div class="meta">{x[1]}</div>
+          </div>
+        )}</For>
+      </section>
+      <section class="rail-card">
+        <h3>Segments</h3>
+        <p class="meta">152 segments in one registry. Native ports open instantly, the rest is source.</p>
+        <a class="btn small ghost" href="#/segments">Browse segments</a>
+      </section>
+    </aside>
+  );
+}
+
+export default function App() {
+  ensureCatalog();
+  const hash = useHash();
+  const route = createMemo(() => {
+    const h = hash() || "#/";
+    if (h === "#/" || h === "" || h === "#/home") return { kind: "home" };
+    if (h.startsWith("#/explore")) return { kind: "explore", q: decodeURIComponent(h.slice(10) || "") };
+    if (h.startsWith("#/segments")) return { kind: "segments", q: decodeURIComponent(h.slice(11) || "") };
+    if (h.startsWith("#/segment/")) return { kind: "segment", slug: decodeURIComponent(h.slice(10)) };
+    if (h.startsWith("#/tool/")) {
+      const rest = h.slice(7).split("/");
+      return { kind: "tool", id: rest[0], arg: rest[1] && decodeURIComponent(rest[1]) };
+    }
+    if (h.startsWith("#/go/")) return { kind: "go", code: decodeURIComponent(h.slice(5)) };
+    if (h === "#/library") return { kind: "segments", q: "" };
+    if (h.startsWith("#/catalog")) return { kind: "segments", q: decodeURIComponent(h.slice(10) || "") };
+    if (h.startsWith("#/project/")) return { kind: "segment", slug: decodeURIComponent(h.slice(10)) };
+    if (h === "#/tools") return { kind: "tools", sectionId: null };
+    if (h === "#/play") return { kind: "tools", sectionId: "play" };
+    if (h === "#/minecraft") return { kind: "tools", sectionId: "minecraft" };
+    if (h === "#/profile") return { kind: "profile" };
+    if (h === "#/more") return { kind: "more" };
+    if (h === "#/following") return { kind: "following" };
+    return { kind: "notfound", h };
+  });
+  const counts = () => {
+    favVer();
+    return TOOLS.length + " tools · " + catalog().length + " segments · " + favs().length + " fav";
+  };
+  return (
+    <Show when={catalog().length || catErr()} fallback={<main id="view"><p class="meta">Loading segments…</p></main>}>
+      <Show when={!catErr()} fallback={<main id="view"><h2>Segments unavailable</h2><p class="meta">{catErr()}</p></main>}>
+        <div class="shell">
+          <LeftNav hash={hash} />
+          <main class="center">
+            <CenterHead hash={hash} />
+            <div id="view">
+              {(() => {
+                const r = route();
+                if (r.kind === "home") return <Home />;
+                if (r.kind === "explore") return <Explore q={r.q} />;
+                if (r.kind === "segments") return <Segments q={r.q} />;
+                if (r.kind === "segment") return <Segment slug={r.slug} />;
+                if (r.kind === "tool") return <ToolPage id={r.id} arg={r.arg} />;
+                if (r.kind === "go") return <ViewGo code={r.code} />;
+                if (r.kind === "tools") return <ToolsFiltered sectionId={r.sectionId} />;
+                if (r.kind === "profile") return <Profile />;
+                if (r.kind === "more") return <More />;
+                if (r.kind === "following") return <Following />;
+                return <><h2>Not found</h2><p class="meta">{r.h}</p></>;
+              })()}
+            </div>
+          </main>
+          <Rails />
+        </div>
+        <footer class="foot"><p>d5 super-app · static build · no backend · <span>{counts()}</span></p></footer>
+      </Show>
+    </Show>
+  );
+}

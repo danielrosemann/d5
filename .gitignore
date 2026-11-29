@@ -1,5 +1,5 @@
 # Source archive: the original standalone repos live here on disk and are
-# merged into projects/ in this repo. Do not track them twice.
+# merged into segments/ in this repo. Do not track them twice.
 \!Coding-Enviroment/
 
 # Local tooling / other VCS state in this folder
@@ -13,3 +13,8 @@ trajectory-*.json
 
 # Scratch
 _merge_shadowcore.ps1.tmp
+
+# Build output (regenerate with npm run build)
+node_modules/
+dist/
+tools/__pycache__/

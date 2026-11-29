@@ -28,4 +28,5 @@ build.log
 .DS_Store
 Thumbs.db
 
-# NOTE: *.zimbu files are committed on purpose (mechanical mirrors, see README).
+# NOTE: the *.goose/*.zimbu mechanical mirrors used to live next to their
+# sources; they now live under archive/mirrors/ (see docs/UNIFICATION.md).

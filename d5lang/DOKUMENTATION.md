@@ -2,6 +2,11 @@
 
 Alles an einem Ort: Was gebaut wurde, wie es funktioniert, was noch offen ist.
 
+> Stand nach der Unifizierung: Das Port-Skript liegt unter
+> `archive/repo-tools/port-to-d5lang.ps1`, sein letzter Output unter
+> `archive/d5lang-port/`. Pfade unten mit `tools/…` bzw. `d5lang-port/…`
+> beziehen sich auf die Lage vor dem Umzug (siehe `docs/UNIFICATION.md`).
+
 ## 1. Was ist D5Lang?
 
 D5Lang ist Daniels eigene Sprache für das D5-Superapp-Projekt. Jedes Keyword
