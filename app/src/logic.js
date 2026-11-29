@@ -129,3 +129,21 @@ export function runPseudo(src) {
   }
   return res.join("\n") || "(keine Ausgabe)";
 }
+
+export function rollDice(count, sides) {
+  count = Math.trunc(count);
+  sides = Math.trunc(sides);
+  if (!(count >= 1)) count = 1;
+  if (count > 100) count = 100;
+  if (!(sides >= 2)) sides = 6;
+  if (sides > 1000) sides = 1000;
+  const rolls = [];
+  for (let i = 0; i < count; i++) rolls.push(1 + Math.floor(Math.random() * sides));
+  return rolls;
+}
+
+export function diceTotal(rolls) {
+  let total = 0;
+  rolls.forEach((r) => { total += r; });
+  return total;
+}

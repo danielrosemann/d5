@@ -2,6 +2,7 @@
 import { createSignal, createEffect, onCleanup, For, Show } from "solid-js";
 import { storeGet, storeSet } from "../store.js";
 import { CCNADATA } from "../ccna-data.js";
+import { rollDice, diceTotal } from "../logic.js";
 
 function useKeys(handler) {
   const down = (e) => handler(e, true);
@@ -1242,6 +1243,45 @@ export function ViewCcna() {
             {q.title} · {q.questions.length} Fragen{q.description ? " — " + q.description : ""}
           </button>
         }</For>
+      </Show>
+    </div>
+  );
+}
+
+export function ViewDice() {
+  const SIDES = ["4", "6", "8", "10", "12", "20", "100"];
+  const [count, setCount] = createSignal("1");
+  const [sides, setSides] = createSignal("6");
+  const [rolls, setRolls] = createSignal([]);
+  const [history, setHistory] = createSignal(storeGet("dice", []));
+  function save(next) {
+    setHistory(next);
+    storeSet("dice", next);
+  }
+  function roll() {
+    const dice = rollDice(parseInt(count(), 10) || 1, parseInt(sides(), 10) || 6);
+    setRolls(dice);
+    save([(dice.join(" + ") + " = " + diceTotal(dice)), ...history()].slice(0, 20));
+  }
+  function clear() {
+    setRolls([]);
+    save([]);
+  }
+  return (
+    <div class="tool-form">
+      <label>Dice <input type="number" min="1" max="100" value={count()} onInput={(e) => setCount(e.target.value)} /></label>
+      <label>Sides <select value={sides()} onChange={(e) => setSides(e.target.value)}>
+        <For each={SIDES}>{(s) => <option value={s}>d{s}</option>}</For>
+      </select></label>
+      <button onClick={roll}>Roll</button>
+      <button onClick={clear}>Clear</button>
+      <Show when={rolls().length}>
+        <p class="meta">Total: {diceTotal(rolls())}</p>
+        <pre class="result">{rolls().join(" + ") + " = " + diceTotal(rolls())}</pre>
+      </Show>
+      <Show when={history().length}>
+        <p class="meta">History</p>
+        <pre class="result">{history().join("\n")}</pre>
       </Show>
     </div>
   );
