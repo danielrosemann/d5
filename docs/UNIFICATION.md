@@ -21,7 +21,7 @@ d5/
     vite.config.js      dev server (+ /segments mapping)
     server.py           production server (dist at /, segments at /segments)
     package.json        the only Node manifest: dev/build/preview/test
-    segments/<category>/<slug>/   all 152 segments, 12 categories
+    segments/<category>/<slug>/   all 140 segments, 12 categories
     d5lang/             the D5 language (C99)
     tools/              check.py, d5lang.py, rename-projects.py + slug-map.json
     Dockerfile          production image (build context: app/)
@@ -317,6 +317,30 @@ D52 — Docker context is `app/`. `Dockerfile` moved with the code, so its
 COPY lines are unchanged; `archive/` left `.dockerignore` because it is
 outside the context now. `docker build app/` is the new invocation.
 
+D53 — Exact-duplicate segments collapsed, 152 → 140. Twelve pairs of byte-identical
+segment trees were found by hashing every file; each pair merged into one keeper,
+the other tree deleted. Keeper rules: a shell-referenced slug wins (browser-game
+feeds the embed); where both twins were PORTED keys, one key stayed; otherwise the
+shorter/clearer slug won and family coherence broke ties (ai-chat-website-chat
+rejoins its family; the ConnectHub tree kept its own name over lobby-system; the
+ASCII kilometerzaehler over the umlaut leftover). Catalog, shell keys, README,
+INTEGRATION, and ALL-LICENSES dropped the losers together; the duplicate license
+texts were verified identical before removal.
+
+D54 — Committed dependency and cache trees removed. One segment carried a full
+52 MB Python venv in git (blogforge); two more venvs plus a few __pycache__ files
+lived on disk untracked — about 5,300 files / 85 MB of regenerable,
+platform-locked weight, deleted after verifying each app still resolves its deps
+(requirements/pyproject manifests kept; the todo app imports stdlib only, so its
+venv served nothing). Two build/ folders that looked like output turned out to hold
+build scripts plus a pom and were kept.
+
+D55 — Counts follow the merge. Shell copy, package description, docs, and the
+launch film stats line now say 140; the film historical 152-separate-places line
+stays as history. The film 30-embedded/48-tools numbers were already stale before
+this task (9 embeds, 57 tools) and are untouched. check.py needed no changes —
+it validates catalog-vs-disk generically.
+
 ## Verification
 
 `python tools/check.py` → ALL OK (152 catalog entries valid and complete,
@@ -337,7 +361,7 @@ browser.
 
 The `app/` move re-verified the same way: every moved file byte-identical
 (7,636 files at R100; the only content changes are the two intentional
-ones: `check.py` +4 lines, `.dockerignore` −1 line), all 152 catalog paths
+ones: `check.py` +4 lines, `.dockerignore` −1 line), all 140 catalog paths
 resolve under
 `app/segments/`, the five forum gitlinks kept their SHAs, no repo-root
 reference still points at the old layout, and the full diff was re-read.

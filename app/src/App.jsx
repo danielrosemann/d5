@@ -39,7 +39,6 @@ const PORTED = {
   "bodymassindex": "bmi",
   "die-klasse-bruch": "bruch",
   "tokyo-metro-pricing": "tokyo",
-  "kilometerz-hler": "verbrauch",
   "kilometerzaehler": "verbrauch",
   "wetter-daten-analyse": "wetter",
   "snake": "snake",
@@ -47,11 +46,9 @@ const PORTED = {
   "ping-pong": "pong",
   "guestbook-html-css-javascript": "guestbook",
   "link-shortener": "shortener",
-  "shortify": "shortener",
   "splitwise": "splitwise",
   "todo": "todo",
   "speedtest": "speedtest",
-  "speedsnap": "speedtest",
   "sorting-script": "sorting",
   "bedwars": "bedwars",
   "buildffa-revamp": "buildffa",
@@ -64,10 +61,8 @@ const PORTED = {
   "directserverconnect": "direct",
   "elytra-plugin": "elytra",
   "horden-plugin": "horde",
-  "lobby-system-minecraft": "lobby",
   "minecraft-minigame-template": "template",
   "minecraft-anticheat": "anticheat",
-  "minigametemplate-java": "template",
   "questsystem": "quests",
   "randomitem": "randitem",
   "rolesync": "rolesync",
@@ -200,7 +195,7 @@ function addFeedPost(text) {
 }
 function seededPosts() {
   return [
-    { who: "d5 · ecosystem", handle: "@d5", badge: "all 152 segments", body: "d5 merges every experiment into one super-app — games, tools, Minecraft ports, and 152 segments share one shell and one d5: state.", time: "now", likes: "1.2K", reposts: "241", replies: "89", views: "48K" },
+    { who: "d5 · ecosystem", handle: "@d5", badge: "all 140 segments", body: "d5 merges every experiment into one super-app — games, tools, Minecraft ports, and 140 segments share one shell and one d5: state.", time: "now", likes: "1.2K", reposts: "241", replies: "89", views: "48K" },
     { who: "BedWars (web)", handle: "@minecraft", badge: "native", body: "Native rewrite of the Java BedWars plugin — generators, shop tiers, bed armor, events. Open #/tool/bedwars to play.", time: "2h", likes: "842", reposts: "112", replies: "41", views: "23K" },
     { who: "Snake · Play", handle: "@games", badge: "play", body: "Classic snake with the For You feed — high score, swipe, and instant retry. Everything runs static, no backend.", time: "4h", likes: "610", reposts: "88", replies: "23", views: "19K" },
     { who: "Guestbook · Everyday", handle: "@tools", badge: "localStorage", body: "BBCode guestbook now posts into the same d5: store as the composer. Write once, appears in Following.", time: "5h", likes: "432", reposts: "54", replies: "18", views: "12K" },
@@ -452,7 +447,7 @@ function Profile() {
   return (
     <>
       <h2>d5niel</h2>
-      <p class="meta">@d5_iel · the builder. One brain, 152 segments.</p>
+      <p class="meta">@d5_iel · the builder. One brain, 140 segments.</p>
       <div class="cards">
         <div class="card">{TOOLS.length} tools</div>
         <div class="card">{catalog().length} segments</div>
@@ -606,7 +601,7 @@ function Rails() {
       </section>
       <section class="rail-card">
         <h3>Segments</h3>
-        <p class="meta">152 segments in one registry. Native ports open instantly, the rest is source.</p>
+        <p class="meta">140 segments in one registry. Native ports open instantly, the rest is source.</p>
         <a class="btn small ghost" href="#/segments">Browse segments</a>
       </section>
     </aside>

@@ -1,15 +1,5 @@
 [
   {
-    "slug": "ai-assistant-html-css-javascript-python-flask-for-openai-api",
-    "name": "ai assistant html, css, javascript, python (flask) for openai api",
-    "category": "AI & LLM",
-    "stack": "Python, Web/JS",
-    "status": "Standalone for now: Python app. Planned port into the d5 app.",
-    "path": "segments/ai/ai-assistant-html-css-javascript-python-flask-for-openai-api",
-    "hasReadme": true,
-    "hasLicense": true
-  },
-  {
     "slug": "ai-chat-website-chat",
     "name": "chat",
     "category": "AI & LLM",
@@ -130,16 +120,6 @@
     "hasLicense": false
   },
   {
-    "slug": "kilometerz-hler",
-    "name": "Kilometerz-hler",
-    "category": "Archive",
-    "stack": "Python",
-    "status": "Standalone for now: Python app. Planned port into the d5 app.",
-    "path": "segments/archive/kilometerz-hler",
-    "hasReadme": false,
-    "hasLicense": false
-  },
-  {
     "slug": "modernize-website-design",
     "name": "modernize-website-design",
     "category": "Archive",
@@ -246,26 +226,6 @@
     "stack": "Web/JS",
     "status": "Web project: candidate to integrate into the d5 web app.",
     "path": "segments/cloud/hosting-club-site",
-    "hasReadme": false,
-    "hasLicense": false
-  },
-  {
-    "slug": "hosting-software-hosting-club-redesign",
-    "name": "hosting-club-redesign",
-    "category": "Cloud & SaaS",
-    "stack": "Web/JS",
-    "status": "Web project: candidate to integrate into the d5 web app.",
-    "path": "segments/cloud/hosting-software-hosting-club-redesign",
-    "hasReadme": true,
-    "hasLicense": true
-  },
-  {
-    "slug": "hosting-software-hosting-club-site",
-    "name": "hosting-club-site",
-    "category": "Cloud & SaaS",
-    "stack": "Web/JS",
-    "status": "Web project: candidate to integrate into the d5 web app.",
-    "path": "segments/cloud/hosting-software-hosting-club-site",
     "hasReadme": false,
     "hasLicense": false
   },
@@ -480,16 +440,6 @@
     "hasLicense": false
   },
   {
-    "slug": "python",
-    "name": "python",
-    "category": "Learning",
-    "stack": "Python",
-    "status": "Standalone for now: Python app. Planned port into the d5 app.",
-    "path": "segments/learning/python",
-    "hasReadme": false,
-    "hasLicense": false
-  },
-  {
     "slug": "python-code",
     "name": "python-code",
     "category": "Learning",
@@ -640,16 +590,6 @@
     "hasLicense": false
   },
   {
-    "slug": "shortify",
-    "name": "Shortify",
-    "category": "Productivity",
-    "stack": "PHP",
-    "status": "Standalone module: kept as-is, integration not yet planned in detail.",
-    "path": "segments/productivity/shortify",
-    "hasReadme": true,
-    "hasLicense": false
-  },
-  {
     "slug": "old-party-planner",
     "name": "OLD-party-planner",
     "category": "Business",
@@ -660,42 +600,12 @@
     "hasLicense": false
   },
   {
-    "slug": "online-game-backend",
-    "name": "online-game-backend",
-    "category": "Business",
-    "stack": "Other",
-    "status": "Standalone module: kept as-is, integration not yet planned in detail.",
-    "path": "segments/business/online-game-backend",
-    "hasReadme": true,
-    "hasLicense": true
-  },
-  {
-    "slug": "online-game-frontend",
-    "name": "online-game-frontend",
-    "category": "Business",
-    "stack": "Web/JS",
-    "status": "Web project: candidate to integrate into the d5 web app.",
-    "path": "segments/business/online-game-frontend",
-    "hasReadme": true,
-    "hasLicense": true
-  },
-  {
     "slug": "party-planner",
     "name": "Party Planner",
     "category": "Business",
     "stack": "Web/JS",
     "status": "Web project: candidate to integrate into the d5 web app.",
     "path": "segments/business/party-planner",
-    "hasReadme": true,
-    "hasLicense": false
-  },
-  {
-    "slug": "party-planner-party-planner",
-    "name": "party-planner",
-    "category": "Business",
-    "stack": "Web/JS",
-    "status": "Web project: candidate to integrate into the d5 web app.",
-    "path": "segments/business/party-planner-party-planner",
     "hasReadme": true,
     "hasLicense": false
   },
@@ -1180,16 +1090,6 @@
     "hasLicense": false
   },
   {
-    "slug": "lobby-system-minecraft",
-    "name": "lobby system minecraft",
-    "category": "Minecraft Plugins",
-    "stack": "Java",
-    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/lobby).",
-    "path": "segments/minecraft-plugins/lobby-system-minecraft",
-    "hasReadme": true,
-    "hasLicense": true
-  },
-  {
     "slug": "minecraft-minigame-template",
     "name": "minecraft minigame template",
     "category": "Minecraft Plugins",
@@ -1208,16 +1108,6 @@
     "path": "segments/minecraft-plugins/minecraft-anticheat",
     "hasReadme": true,
     "hasLicense": false
-  },
-  {
-    "slug": "minigametemplate-java",
-    "name": "minigametemplate java",
-    "category": "Minecraft Plugins",
-    "stack": "Java",
-    "status": "Ported: native web rewrite runs in the d5 app under Tools (#/tool/template).",
-    "path": "segments/minecraft-plugins/minigametemplate-java",
-    "hasReadme": true,
-    "hasLicense": true
   },
   {
     "slug": "questsystem",
@@ -1467,16 +1357,6 @@
     "status": "Standalone for now: Python app. Planned port into the d5 app.",
     "path": "segments/utilities/sorting-script",
     "hasReadme": false,
-    "hasLicense": false
-  },
-  {
-    "slug": "speedsnap",
-    "name": "SpeedSnap",
-    "category": "Utilities",
-    "stack": "Python, Web/JS",
-    "status": "Standalone for now: Python app. Planned port into the d5 app.",
-    "path": "segments/utilities/speedsnap",
-    "hasReadme": true,
     "hasLicense": false
   },
   {

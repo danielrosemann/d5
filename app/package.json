@@ -2,7 +2,7 @@
   "name": "d5",
   "version": "1.0.0",
   "private": true,
-  "description": "d5 — one super-app: SolidJS shell in src/ plus 152 segment surfaces in segments/ plus the d5lang language.",
+  "description": "d5 — one super-app: SolidJS shell in src/ plus 140 segment surfaces in segments/ plus the d5lang language.",
   "type": "module",
   "scripts": {
     "dev": "vite",

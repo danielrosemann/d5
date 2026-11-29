@@ -4,36 +4,6 @@ Every license found in the merged projects, one after another. Each project's ow
 
 ---
 
-## ai assistant html, css, javascript, python (flask) for openai api
-
-Source: `!Coding-Enviroment\AI & LLM Projects\ai assistant html, css, javascript, python (flask) for openai api` - merged at `app/segments/ai/ai-assistant-html-css-javascript-python-flask-for-openai-api`
-
-```text
-MIT License
-
-Copyright (c) 2024 Daniel
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE. 
-```
-
----
-
 ## chat
 
 Source: `!Coding-Enviroment\AI & LLM Projects\ai chat website\chat` - merged at `app/segments/ai/ai-chat-website-chat`
@@ -1532,14 +1502,6 @@ _No LICENSE or COPYING file in this project._
 
 ---
 
-## Kilometerz-hler
-
-Source: `!Coding-Enviroment\Archive - Unsorted\Kilometerz-hler` - merged at `app/segments/archive/kilometerz-hler`
-
-_No LICENSE or COPYING file in this project._
-
----
-
 ## modernize-website-design
 
 Source: `!Coding-Enviroment\Archive - Unsorted\modernize-website-design` - merged at `app/segments/archive/modernize-website-design`
@@ -1718,44 +1680,6 @@ SOFTWARE.
 ## hosting-club-site
 
 Source: `!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-site` - merged at `app/segments/cloud/hosting-club-site`
-
-_No LICENSE or COPYING file in this project._
-
----
-
-## hosting-club-redesign
-
-Source: `!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-software\hosting-club-redesign` - merged at `app/segments/cloud/hosting-software-hosting-club-redesign`
-
-```text
-MIT License
-
-Copyright (c) 2025 Daniel
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
----
-
-## hosting-club-site
-
-Source: `!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-software\hosting-club-site` - merged at `app/segments/cloud/hosting-software-hosting-club-site`
 
 _No LICENSE or COPYING file in this project._
 
@@ -2842,14 +2766,6 @@ _No LICENSE or COPYING file in this project._
 
 ---
 
-## python
-
-Source: `!Coding-Enviroment\Learning Projects\python` - merged at `app/segments/learning/python`
-
-_No LICENSE or COPYING file in this project._
-
----
-
 ## python-code
 
 Source: `!Coding-Enviroment\Learning Projects\python-code` - merged at `app/segments/learning/python-code`
@@ -3073,14 +2989,6 @@ _No LICENSE or COPYING file in this project._
 
 ---
 
-## Shortify
-
-Source: `!Coding-Enviroment\Productivity & Sharing Apps\Shortify` - merged at `app/segments/productivity/shortify`
-
-_No LICENSE or COPYING file in this project._
-
----
-
 ## OLD-party-planner
 
 Source: `!Coding-Enviroment\Startup & Business Concepts\OLD-party-planner` - merged at `app/segments/business/old-party-planner`
@@ -3089,61 +2997,9 @@ _No LICENSE or COPYING file in this project._
 
 ---
 
-## online-game-backend
-
-Source: `!Coding-Enviroment\Startup & Business Concepts\online-game-backend` - merged at `app/segments/business/online-game-backend`
-
-```text
-Custom MIT-like License (PR-Only Version)
-
-Copyright (c) 2025 Daniel Rosemann
-
-Permission is hereby granted, free of charge, to any person submitting a pull request (PR) to this repository, to include this software in the PR only for the purpose of contributing to the repository (the â€œProjectâ€), subject to the following conditions:
-
-The software may not be used, copied, modified, merged, published, distributed, sublicensed, or sold except as part of a PR submitted to the Project.
-
-Inclusion of the software in the Project via PR does not grant any rights to use the software independently of the Project.
-
-The above rights are granted only for the purposes of contributing to the Project, and do not extend to any other usage scenarios.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE OUTSIDE OF THE PROJECT.
-```
-
----
-
-## online-game-frontend
-
-Source: `!Coding-Enviroment\Startup & Business Concepts\online-game-frontend` - merged at `app/segments/business/online-game-frontend`
-
-```text
-Custom MIT-like License (PR-Only Version)
-
-Copyright (c) 2025 Daniel
-
-Permission is hereby granted, free of charge, to any person submitting a pull request (PR) to this repository, to include this software in the PR only for the purpose of contributing to the repository (the â€œProjectâ€), subject to the following conditions:
-
-The software may not be used, copied, modified, merged, published, distributed, sublicensed, or sold except as part of a PR submitted to the Project.
-
-Inclusion of the software in the Project via PR does not grant any rights to use the software independently of the Project.
-
-The above rights are granted only for the purposes of contributing to the Project, and do not extend to any other usage scenarios.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE OUTSIDE OF THE PROJECT.
-```
-
----
-
 ## Party Planner
 
 Source: `!Coding-Enviroment\Startup & Business Concepts\Party Planner` - merged at `app/segments/business/party-planner`
-
-_No LICENSE or COPYING file in this project._
-
----
-
-## party-planner
-
-Source: `!Coding-Enviroment\Startup & Business Concepts\Party Planner\party-planner` - merged at `app/segments/business/party-planner-party-planner`
 
 _No LICENSE or COPYING file in this project._
 

@@ -4,7 +4,7 @@
 
 ## Runtime layout (what actually runs now)
 
-152 segments are catalogued in the single registry `app/public/catalog.json`: 76 merged git repos, 73 non-git folders copied from `!Coding-Enviroment` into `app/segments/`, plus later additions (ai-chat-website-ai, browser-game-open-world-minigame, volcan-chico). Nothing was deleted; originals stay in `app/segments/`, grouped as `app/segments/<category>/<slug>/` (12 categories, see `docs/UNIFICATION.md`).
+140 segments are catalogued in the single registry `app/public/catalog.json`: 152 trees were imported (76 merged git repos, 73 non-git folders copied from `!Coding-Enviroment` into `app/segments/`, plus later additions ai-chat-website-ai, browser-game-open-world-minigame, volcan-chico) and 12 exact duplicates collapsed into their twins (see D53 in `docs/UNIFICATION.md`). Originals stay in `app/segments/`, grouped as `app/segments/<category>/<slug>/` (12 categories).
 
 - **9 static web segments run inside d5**, embedded via iframe with a standalone fallback link (see `RUNNABLE` in `app/src/App.jsx`, value = entry file). Every entry file is verified to exist by `app/tools/check.py`:
   - `games/browser-game` → `index.html`
@@ -34,13 +34,6 @@ d5 is one repository and one launcher/catalog app. Not every merged project can 
 - Websites: planned to integrate into the app instead of staying separate sites.
 - Everything else: standalone module in `app/segments/`, runnable on its own terms if at all.
 - History note: project histories were merged with `git subtree` (original commits preserved, combined via merge commits on one `main`). Four repos had no readable history (`ai assistant (flask)`, `chat`, `chat app`, `ClearCall`) and were imported as file snapshots only.
-
-## ai assistant html, css, javascript, python (flask) for openai api
-
-- Category: AI & LLM
-- Stack: Python, Web/JS
-- Folder: `app/segments/ai/ai-assistant-html-css-javascript-python-flask-for-openai-api`
-- Status: Standalone for now: Python app. Planned port into the d5 app.
 
 ## chat
 
@@ -126,13 +119,6 @@ d5 is one repository and one launcher/catalog app. Not every merged project can 
 - Folder: `app/segments/archive/kilometerzaehler`
 - Status: Native port: #/tool/verbrauch (Kilometerzähler). Original kept as source below.
 
-## Kilometerz-hler
-
-- Category: Archive
-- Stack: Python
-- Folder: `app/segments/archive/kilometerz-hler`
-- Status: Native port: #/tool/verbrauch (Kilometerzähler). Original kept as source below.
-
 ## modernize-website-design
 
 - Category: Archive
@@ -208,20 +194,6 @@ d5 is one repository and one launcher/catalog app. Not every merged project can 
 - Category: Cloud & SaaS
 - Stack: Web/JS
 - Folder: `app/segments/cloud/hosting-club-site`
-- Status: Web project: candidate to integrate into the d5 web app.
-
-## hosting-club-redesign
-
-- Category: Cloud & SaaS
-- Stack: Web/JS
-- Folder: `app/segments/cloud/hosting-software-hosting-club-redesign`
-- Status: Web project: candidate to integrate into the d5 web app.
-
-## hosting-club-site
-
-- Category: Cloud & SaaS
-- Stack: Web/JS
-- Folder: `app/segments/cloud/hosting-software-hosting-club-site`
 - Status: Web project: candidate to integrate into the d5 web app.
 
 ## minisaas
@@ -371,13 +343,6 @@ d5 is one repository and one launcher/catalog app. Not every merged project can 
 - Folder: `app/segments/learning/pseudocode`
 - Status: Native port: #/tool/pseudo (Pseudocode Runner). Original kept as source below.
 
-## python
-
-- Category: Learning
-- Stack: Python
-- Folder: `app/segments/learning/python`
-- Status: Standalone for now: Python app. Planned port into the d5 app.
-
 ## python-code
 
 - Category: Learning
@@ -483,13 +448,6 @@ d5 is one repository and one launcher/catalog app. Not every merged project can 
 - Folder: `app/segments/productivity/sharebox`
 - Status: Web project: candidate to integrate into the d5 web app.
 
-## Shortify
-
-- Category: Productivity
-- Stack: PHP
-- Folder: `app/segments/productivity/shortify`
-- Status: Native port: #/tool/shortener (Link Shortener). Original kept as source below.
-
 ## OLD-party-planner
 
 - Category: Business
@@ -497,32 +455,11 @@ d5 is one repository and one launcher/catalog app. Not every merged project can 
 - Folder: `app/segments/business/old-party-planner`
 - Status: Web project: candidate to integrate into the d5 web app.
 
-## online-game-backend
-
-- Category: Business
-- Stack: Other
-- Folder: `app/segments/business/online-game-backend`
-- Status: Standalone module: kept as-is, integration not yet planned in detail.
-
-## online-game-frontend
-
-- Category: Business
-- Stack: Web/JS
-- Folder: `app/segments/business/online-game-frontend`
-- Status: Web project: candidate to integrate into the d5 web app.
-
 ## Party Planner
 
 - Category: Business
 - Stack: Web/JS
 - Folder: `app/segments/business/party-planner`
-- Status: Web project: candidate to integrate into the d5 web app.
-
-## party-planner
-
-- Category: Business
-- Stack: Web/JS
-- Folder: `app/segments/business/party-planner-party-planner`
 - Status: Web project: candidate to integrate into the d5 web app.
 
 ## scalable-ArnoldC-ecommerce
@@ -864,13 +801,6 @@ d5 is one repository and one launcher/catalog app. Not every merged project can 
 - Folder: `app/segments/minecraft-plugins/horden-plugin`
 - Status: Native port: #/tool/horde (Horden). Original kept as source below.
 
-## lobby system minecraft
-
-- Category: Minecraft Plugins
-- Stack: Java
-- Folder: `app/segments/minecraft-plugins/lobby-system-minecraft`
-- Status: Native port: #/tool/lobby (Lobby + ConnectHub). Original kept as source below.
-
 ## minecraft minigame template
 
 - Category: Minecraft Plugins
@@ -884,13 +814,6 @@ d5 is one repository and one launcher/catalog app. Not every merged project can 
 - Stack: Java
 - Folder: `app/segments/minecraft-plugins/minecraft-anticheat`
 - Status: Native port: #/tool/anticheat (AntiCheat). Original kept as source below.
-
-## minigametemplate java
-
-- Category: Minecraft Plugins
-- Stack: Java
-- Folder: `app/segments/minecraft-plugins/minigametemplate-java`
-- Status: Native port: #/tool/template (MinigameTemplate). Original kept as source below.
 
 ## questsystem
 
@@ -1066,13 +989,6 @@ d5 is one repository and one launcher/catalog app. Not every merged project can 
 - Stack: Python
 - Folder: `app/segments/utilities/sorting-script`
 - Status: Native port: #/tool/sorting (Sortier-Planer). Original kept as source below.
-
-## SpeedSnap
-
-- Category: Utilities
-- Stack: Python, Web/JS
-- Folder: `app/segments/utilities/speedsnap`
-- Status: Native port: #/tool/speedtest (Speedtest). Original kept as source below.
 
 ## speedtest
 
