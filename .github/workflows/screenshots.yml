@@ -4,15 +4,15 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
-      - 'segments/github/infra-pilot/services/management-panel/**'
-      - 'segments/github/infra-pilot/scripts/capture-screenshots.mjs'
+      - 'app/segments/github/infra-pilot/services/management-panel/**'
+      - 'app/segments/github/infra-pilot/scripts/capture-screenshots.mjs'
       - '.github/workflows/screenshots.yml'
   push:
     branches:
       - main
     paths:
-      - 'segments/github/infra-pilot/services/management-panel/**'
-      - 'segments/github/infra-pilot/scripts/capture-screenshots.mjs'
+      - 'app/segments/github/infra-pilot/services/management-panel/**'
+      - 'app/segments/github/infra-pilot/scripts/capture-screenshots.mjs'
       - '.github/workflows/screenshots.yml'
 
 concurrency:
@@ -40,18 +40,18 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: segments/github/infra-pilot/services/management-panel/package-lock.json
+          cache-dependency-path: app/segments/github/infra-pilot/services/management-panel/package-lock.json
 
       - name: Install panel dependencies
-        working-directory: segments/github/infra-pilot/services/management-panel
+        working-directory: app/segments/github/infra-pilot/services/management-panel
         run: npm ci --legacy-peer-deps
 
       - name: Install Playwright Chromium
-        working-directory: segments/github/infra-pilot/services/management-panel
+        working-directory: app/segments/github/infra-pilot/services/management-panel
         run: npx playwright install --with-deps chromium
 
       - name: Start Vite frontend
-        working-directory: segments/github/infra-pilot/services/management-panel
+        working-directory: app/segments/github/infra-pilot/services/management-panel
         run: |
           (npm run dev:frontend -- --host 127.0.0.1 --port 5173 > /tmp/vite.log 2>&1 &)
           for i in $(seq 1 60); do
@@ -61,20 +61,20 @@ jobs:
           echo "Vite did not start in time"; tail -50 /tmp/vite.log; exit 1
 
       - name: Capture screenshots
-        working-directory: segments/github/infra-pilot/services/management-panel
+        working-directory: app/segments/github/infra-pilot/services/management-panel
         run: node ../../scripts/capture-screenshots.mjs
 
       - name: Rebuild tour GIF
         run: |
           python3 -m pip install --quiet pillow
-          python3 -c "from PIL import Image; from pathlib import Path; p=Path('segments/github/infra-pilot/docs/screenshots'); f=[Image.open(p / n).convert('RGB').resize((800, 450)).convert('P', palette=Image.Palette.ADAPTIVE) for n in ['01-dashboard.png', '02-monitoring.png', '03-applications.png', '04-backups.png', '05-cli-gitops.png', '06-deployments.png']]; f[0].save(p / 'tour.gif', save_all=True, append_images=f[1:], duration=1800, loop=0, optimize=True)"
+          python3 -c "from PIL import Image; from pathlib import Path; p=Path('app/segments/github/infra-pilot/docs/screenshots'); f=[Image.open(p / n).convert('RGB').resize((800, 450)).convert('P', palette=Image.Palette.ADAPTIVE) for n in ['01-dashboard.png', '02-monitoring.png', '03-applications.png', '04-backups.png', '05-cli-gitops.png', '06-deployments.png']]; f[0].save(p / 'tour.gif', save_all=True, append_images=f[1:], duration=1800, loop=0, optimize=True)"
 
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: panel-screenshots
-          path: segments/github/infra-pilot/docs/screenshots/
+          path: app/segments/github/infra-pilot/docs/screenshots/
 
   commit:
     needs: capture
@@ -95,7 +95,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: panel-screenshots
-          path: segments/github/infra-pilot/docs/screenshots/
+          path: app/segments/github/infra-pilot/docs/screenshots/
 
       - name: Commit updated screenshots
         env:
@@ -103,7 +103,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add segments/github/infra-pilot/docs/screenshots/*.png segments/github/infra-pilot/docs/screenshots/tour.gif
+          git add app/segments/github/infra-pilot/docs/screenshots/*.png app/segments/github/infra-pilot/docs/screenshots/tour.gif
           git diff --cached --quiet && echo "Screenshots unchanged" && exit 0
           git commit -m "docs(screenshots): refresh panel captures [skip ci]"
           git push origin "HEAD:$TARGET_BRANCH"

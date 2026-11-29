@@ -7,47 +7,48 @@ in `archive/app-static/`.
 
 ## What lives here
 
-- `src/App.jsx` — hash router (`#/`, `#/explore`, `#/segments`, `#/segment/<slug>`,
+- `app/src/App.jsx` — hash router (`#/`, `#/explore`, `#/segments`, `#/segment/<slug>`,
   `#/tools`, `#/tool/<id>/<arg>`, `#/play`, `#/minecraft`, `#/profile`, `#/more`,
   `#/following`, `#/go/<code>`), feed home, composer, rails, library shelf,
   project detail with embed/README, tool pages.
-- `src/tools/CalcTools.jsx` — Calculator, BMI Rechner, Klasse Bruch,
+- `app/src/tools/CalcTools.jsx` — Calculator, BMI Rechner, Klasse Bruch,
   Tokyo Metro Pricing, Kilometerzähler, Wetter Daten Analyse.
-- `src/tools/Games.jsx` — Snake, Tic-Tac-Toe, Ping Pong, Hangman,
+- `app/src/tools/Games.jsx` — Snake, Tic-Tac-Toe, Ping Pong, Hangman,
   Guess the Number, 2048, TankBlaster, Tamagotchi, Audio Visualizer,
   Theme Park Tycoon.
-- `src/tools/McGames.jsx` — BedWars, BuildFFA, ClanWars (native web rewrites).
-- `src/tools/Apps.jsx` — Guestbook (BBCode), Login Demo, Link Shortener
+- `app/src/tools/McGames.jsx` — BedWars, BuildFFA, ClanWars (native web rewrites).
+- `app/src/tools/Apps.jsx` — Guestbook (BBCode), Login Demo, Link Shortener
   + `#/go` resolver.
-- `src/tools/Apps2.jsx` — Splitwise, Speedtest, Sortier-Planer, ToDo,
+- `app/src/tools/Apps2.jsx` — Splitwise, Speedtest, Sortier-Planer, ToDo,
   NoteNest (AES-GCM), Edge-Payload-Decoder.
-- `src/tools/McTools.jsx` — SessionLock, Tablist, Autosaver, BroadcastRestart,
+- `app/src/tools/McTools.jsx` — SessionLock, Tablist, Autosaver, BroadcastRestart,
   ChestSpawner, RandomItem, QuestSystem, Lobby, DirectServerConnect, Elytra,
   Horden, MinigameTemplate, AntiCheat, RoleSync, SandstoneRemover, ArenaAutoReset,
   LocateStructure, TNTRemover, VoiceChat, HelloWorld, Pseudocode Runner.
-- `src/tools/McMisc.jsx` — PillarsOfFortune, ApocalypseUnleashed, Hearthrift,
+- `app/src/tools/McMisc.jsx` — PillarsOfFortune, ApocalypseUnleashed, Hearthrift,
   RealmOfWonders, Challenges, Streuland Invites.
-- `src/tools/Trip.jsx` + `src/trip-data.js` — Trip to the Makers, all 7 tabs,
+- `app/src/tools/Trip.jsx` + `app/src/trip-data.js` — Trip to the Makers, all 7 tabs,
   EN/DE, checklist state in localStorage.
-- `src/tools/Stream.jsx` — Stream Studio (channel, live chat, predictions,
+- `app/src/tools/Stream.jsx` — Stream Studio (channel, live chat, predictions,
   polls, clips, VODs).
-- `src/logic.js` — pure tool logic (calc/bmi/fractions/tokyo/verbrauch/
+- `app/src/logic.js` — pure tool logic (calc/bmi/fractions/tokyo/verbrauch/
   wetter/pseudo).
-- `src/store.js` — shared localStorage helpers (`d5:` prefix).
-- `src/catalog.js` — gone; the registry is `public/catalog.json`, fetched once
-  at startup. Same file the speedtest probes and `tools/check.py` validate.
-- `public/trip-assets/` — the 4 trip images (single copy).
-- `public/launch/d5-launch-1x1.html` — the 1:1 launch film, linked from More.
-- `vite.config.js` — dev middleware serves `/segments/...` from the repo root
+- `app/src/store.js` — shared localStorage helpers (`d5:` prefix).
+- `app/src/catalog.js` — gone; the registry is `app/public/catalog.json`, fetched once
+  at startup. Same file the speedtest probes and `app/tools/check.py` validate.
+- `app/public/trip-assets/` — the 4 trip images (single copy).
+- `app/public/launch/d5-launch-1x1.html` — the 1:1 launch film, linked from More.
+- `app/vite.config.js` — dev middleware serves `/segments/...` from `app/`
   so embeds and README fetches work.
-- `server.py` — dependency-free production server: `dist/` at `/`,
-  `segments/` at `/segments`. Used by `npm run preview` and the Dockerfile.
+- `app/server.py` — dependency-free production server: `app/dist/` at `/`,
+  `app/segments/` at `/segments`. Used by `npm run preview` and the Dockerfile.
 
 ## Run
 
 Requires Node.js 18+:
 
 ```powershell
+cd app
 npm run dev
 ```
 

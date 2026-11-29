@@ -5,6 +5,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 APP = ROOT
+REPO = ROOT.parent
 SRC = ROOT / "src"
 SEGMENTS = ROOT / "segments"
 failures = []
@@ -128,8 +129,8 @@ skip_dirs = {"archive", ".git", ".hg", ".sl", ".agents", ".eden", ".claude",
              "muse-code", "node_modules", "dist", "__pycache__", ".venv", "cli-sessions"}
 skip_files = {"slug-map.json", "rename-projects.py", "PORT-TO-1-SUPER-APP.md",
               "D5-PORT-REPORT.md", "GOOSE-PORT-REPORT.md", "ZIMBU-PORT-REPORT.md"}
-live = [p for p in ROOT.rglob("*") if p.is_file()
-        and not any(part in skip_dirs for part in p.relative_to(ROOT).parts)
+live = [p for p in REPO.rglob("*") if p.is_file()
+        and not any(part in skip_dirs for part in p.relative_to(REPO).parts)
         and p.name not in skip_files
         and not p.name.startswith("trajectory-")
         and p.suffix.lower() not in {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico",
@@ -157,10 +158,10 @@ for path in live:
     except (UnicodeError, OSError):
         continue
     if hit:
-        stale.append(str(path.relative_to(ROOT)) + " :: " + hit)
+        stale.append(str(path.relative_to(REPO)) + " :: " + hit)
 check("no old project slugs outside the archive", not stale, str(stale[:5]))
 
-stragglers = [str(p.relative_to(ROOT)) for p in live
+stragglers = [str(p.relative_to(REPO)) for p in live
               if p.suffix.lower() in {".goose", ".zimbu"}
               and "sprint.d5" not in p.name]
 check("no mirror stragglers outside the archive", not stragglers, str(stragglers[:3]))

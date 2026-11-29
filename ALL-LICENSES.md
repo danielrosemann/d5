@@ -1,12 +1,12 @@
 # d5 - All Licenses
 
-Every license found in the merged projects, one after another. Each project's own license file also stays inside its folder under `segments/`.
+Every license found in the merged projects, one after another. Each project's own license file also stays inside its folder under `app/segments/`.
 
 ---
 
 ## ai assistant html, css, javascript, python (flask) for openai api
 
-Source: `!Coding-Enviroment\AI & LLM Projects\ai assistant html, css, javascript, python (flask) for openai api` - merged at `segments/ai/ai-assistant-html-css-javascript-python-flask-for-openai-api`
+Source: `!Coding-Enviroment\AI & LLM Projects\ai assistant html, css, javascript, python (flask) for openai api` - merged at `app/segments/ai/ai-assistant-html-css-javascript-python-flask-for-openai-api`
 
 ```text
 MIT License
@@ -36,7 +36,7 @@ SOFTWARE.
 
 ## chat
 
-Source: `!Coding-Enviroment\AI & LLM Projects\ai chat website\chat` - merged at `segments/ai/ai-chat-website-chat`
+Source: `!Coding-Enviroment\AI & LLM Projects\ai chat website\chat` - merged at `app/segments/ai/ai-chat-website-chat`
 
 ```text
 MIT License
@@ -66,7 +66,7 @@ SOFTWARE.
 
 ## super-fast-ai-chat
 
-Source: `!Coding-Enviroment\AI & LLM Projects\ai chat website\super-fast-ai-chat` - merged at `segments/ai/ai-chat-website-super-fast-ai-chat`
+Source: `!Coding-Enviroment\AI & LLM Projects\ai chat website\super-fast-ai-chat` - merged at `app/segments/ai/ai-chat-website-super-fast-ai-chat`
 
 ```text
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the â€œSoftwareâ€), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
@@ -80,7 +80,7 @@ THE SOFTWARE IS PROVIDED â€œAS ISâ€, WITHOUT WARRANTY OF ANY KIND, EXPR
 
 ## talkativecloud
 
-Source: `!Coding-Enviroment\AI & LLM Projects\ai chat website\talkativecloud` - merged at `segments/ai/ai-chat-website-talkativecloud`
+Source: `!Coding-Enviroment\AI & LLM Projects\ai chat website\talkativecloud` - merged at `app/segments/ai/ai-chat-website-talkativecloud`
 
 _No LICENSE or COPYING file in this project._
 
@@ -88,7 +88,7 @@ _No LICENSE or COPYING file in this project._
 
 ## gpt-5-mini-game
 
-Source: `!Coding-Enviroment\AI & LLM Projects\gpt-5-mini-game` - merged at `segments/ai/gpt-5-mini-game`
+Source: `!Coding-Enviroment\AI & LLM Projects\gpt-5-mini-game` - merged at `app/segments/ai/gpt-5-mini-game`
 
 _No LICENSE or COPYING file in this project._
 
@@ -96,7 +96,7 @@ _No LICENSE or COPYING file in this project._
 
 ## web-scraping-chatbot
 
-Source: `!Coding-Enviroment\AI & LLM Projects\web-scraping-chatbot` - merged at `segments/ai/web-scraping-chatbot`
+Source: `!Coding-Enviroment\AI & LLM Projects\web-scraping-chatbot` - merged at `app/segments/ai/web-scraping-chatbot`
 
 ```text
 MIT License
@@ -126,7 +126,7 @@ SOFTWARE.
 
 ## bodymassindex
 
-Source: `!Coding-Enviroment\Archive - Unsorted\bodymassindex` - merged at `segments/archive/bodymassindex`
+Source: `!Coding-Enviroment\Archive - Unsorted\bodymassindex` - merged at `app/segments/archive/bodymassindex`
 
 _No LICENSE or COPYING file in this project._
 
@@ -134,7 +134,7 @@ _No LICENSE or COPYING file in this project._
 
 ## calculator
 
-Source: `!Coding-Enviroment\Archive - Unsorted\calculator` - merged at `segments/archive/calculator`
+Source: `!Coding-Enviroment\Archive - Unsorted\calculator` - merged at `app/segments/archive/calculator`
 
 _No LICENSE or COPYING file in this project._
 
@@ -142,7 +142,7 @@ _No LICENSE or COPYING file in this project._
 
 ## chat app
 
-Source: `!Coding-Enviroment\Archive - Unsorted\chat app` - merged at `segments/archive/chat-app`
+Source: `!Coding-Enviroment\Archive - Unsorted\chat app` - merged at `app/segments/archive/chat-app`
 
 _No LICENSE or COPYING file in this project._
 
@@ -150,7 +150,7 @@ _No LICENSE or COPYING file in this project._
 
 ## die_klasse_bruch
 
-Source: `!Coding-Enviroment\Archive - Unsorted\die_klasse_bruch` - merged at `segments/archive/die-klasse-bruch`
+Source: `!Coding-Enviroment\Archive - Unsorted\die_klasse_bruch` - merged at `app/segments/archive/die-klasse-bruch`
 
 _No LICENSE or COPYING file in this project._
 
@@ -158,7 +158,7 @@ _No LICENSE or COPYING file in this project._
 
 ## drachen-im-asphalt
 
-Source: `!Coding-Enviroment\Archive - Unsorted\drachen-im-asphalt` - merged at `segments/archive/drachen-im-asphalt`
+Source: `!Coding-Enviroment\Archive - Unsorted\drachen-im-asphalt` - merged at `app/segments/archive/drachen-im-asphalt`
 
 ```text
                     GNU GENERAL PUBLIC LICENSE
@@ -842,7 +842,7 @@ Public License instead of this License.  But first, please read
 
 ## goose-desktop-companion
 
-Source: `!Coding-Enviroment\Archive - Unsorted\goose-desktop-companion` - merged at `segments/archive/goose-desktop-companion`
+Source: `!Coding-Enviroment\Archive - Unsorted\goose-desktop-companion` - merged at `app/segments/archive/goose-desktop-companion`
 
 ```text
                     GNU GENERAL PUBLIC LICENSE
@@ -1526,7 +1526,7 @@ Public License instead of this License.  But first, please read
 
 ## Kilometerzähler
 
-Source: `!Coding-Enviroment\Archive - Unsorted\Kilometerzähler` - merged at `segments/archive/kilometerzaehler`
+Source: `!Coding-Enviroment\Archive - Unsorted\Kilometerzähler` - merged at `app/segments/archive/kilometerzaehler`
 
 _No LICENSE or COPYING file in this project._
 
@@ -1534,7 +1534,7 @@ _No LICENSE or COPYING file in this project._
 
 ## Kilometerz-hler
 
-Source: `!Coding-Enviroment\Archive - Unsorted\Kilometerz-hler` - merged at `segments/archive/kilometerz-hler`
+Source: `!Coding-Enviroment\Archive - Unsorted\Kilometerz-hler` - merged at `app/segments/archive/kilometerz-hler`
 
 _No LICENSE or COPYING file in this project._
 
@@ -1542,7 +1542,7 @@ _No LICENSE or COPYING file in this project._
 
 ## modernize-website-design
 
-Source: `!Coding-Enviroment\Archive - Unsorted\modernize-website-design` - merged at `segments/archive/modernize-website-design`
+Source: `!Coding-Enviroment\Archive - Unsorted\modernize-website-design` - merged at `app/segments/archive/modernize-website-design`
 
 _No LICENSE or COPYING file in this project._
 
@@ -1550,7 +1550,7 @@ _No LICENSE or COPYING file in this project._
 
 ## Rebioot
 
-Source: `!Coding-Enviroment\Archive - Unsorted\Rebioot` - merged at `segments/archive/rebioot`
+Source: `!Coding-Enviroment\Archive - Unsorted\Rebioot` - merged at `app/segments/archive/rebioot`
 
 _No LICENSE or COPYING file in this project._
 
@@ -1558,7 +1558,7 @@ _No LICENSE or COPYING file in this project._
 
 ## tokyo-metro-pricing
 
-Source: `!Coding-Enviroment\Archive - Unsorted\tokyo-metro-pricing` - merged at `segments/archive/tokyo-metro-pricing`
+Source: `!Coding-Enviroment\Archive - Unsorted\tokyo-metro-pricing` - merged at `app/segments/archive/tokyo-metro-pricing`
 
 _No LICENSE or COPYING file in this project._
 
@@ -1566,7 +1566,7 @@ _No LICENSE or COPYING file in this project._
 
 ## wetter-daten-analyse
 
-Source: `!Coding-Enviroment\Archive - Unsorted\wetter-daten-analyse` - merged at `segments/archive/wetter-daten-analyse`
+Source: `!Coding-Enviroment\Archive - Unsorted\wetter-daten-analyse` - merged at `app/segments/archive/wetter-daten-analyse`
 
 _No LICENSE or COPYING file in this project._
 
@@ -1574,7 +1574,7 @@ _No LICENSE or COPYING file in this project._
 
 ## browser game
 
-Source: `!Coding-Enviroment\Browser Games\browser game` - merged at `segments/games/browser-game`
+Source: `!Coding-Enviroment\Browser Games\browser game` - merged at `app/segments/games/browser-game`
 
 ```text
 Custom MIT-like License (PR-Only Version)
@@ -1596,7 +1596,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ## online-game-backend
 
-Source: `!Coding-Enviroment\Browser Games\browser game\online-game-backend` - merged at `segments/games/browser-game-online-game-backend`
+Source: `!Coding-Enviroment\Browser Games\browser game\online-game-backend` - merged at `app/segments/games/browser-game-online-game-backend`
 
 ```text
 Custom MIT-like License (PR-Only Version)
@@ -1618,7 +1618,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ## tamagotchi-game
 
-Source: `!Coding-Enviroment\Browser Games\tamagotchi-game` - merged at `segments/games/tamagotchi-game`
+Source: `!Coding-Enviroment\Browser Games\tamagotchi-game` - merged at `app/segments/games/tamagotchi-game`
 
 _No LICENSE or COPYING file in this project._
 
@@ -1626,7 +1626,7 @@ _No LICENSE or COPYING file in this project._
 
 ## aktienwerk
 
-Source: `!Coding-Enviroment\Cloud, Hosting & SaaS\aktienwerk` - merged at `segments/cloud/aktienwerk`
+Source: `!Coding-Enviroment\Cloud, Hosting & SaaS\aktienwerk` - merged at `app/segments/cloud/aktienwerk`
 
 ```text
 MIT License
@@ -1657,7 +1657,7 @@ SOFTWARE.
 
 ## hosting-club-discord-bot
 
-Source: `!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-discord-bot` - merged at `segments/cloud/hosting-club-discord-bot`
+Source: `!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-discord-bot` - merged at `app/segments/cloud/hosting-club-discord-bot`
 
 ```text
 MIT License
@@ -1687,7 +1687,7 @@ SOFTWARE.
 
 ## hosting-club-redesign
 
-Source: `!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-redesign` - merged at `segments/cloud/hosting-club-redesign`
+Source: `!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-redesign` - merged at `app/segments/cloud/hosting-club-redesign`
 
 ```text
 MIT License
@@ -1717,7 +1717,7 @@ SOFTWARE.
 
 ## hosting-club-site
 
-Source: `!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-site` - merged at `segments/cloud/hosting-club-site`
+Source: `!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-site` - merged at `app/segments/cloud/hosting-club-site`
 
 _No LICENSE or COPYING file in this project._
 
@@ -1725,7 +1725,7 @@ _No LICENSE or COPYING file in this project._
 
 ## hosting-club-redesign
 
-Source: `!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-software\hosting-club-redesign` - merged at `segments/cloud/hosting-software-hosting-club-redesign`
+Source: `!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-software\hosting-club-redesign` - merged at `app/segments/cloud/hosting-software-hosting-club-redesign`
 
 ```text
 MIT License
@@ -1755,7 +1755,7 @@ SOFTWARE.
 
 ## hosting-club-site
 
-Source: `!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-software\hosting-club-site` - merged at `segments/cloud/hosting-software-hosting-club-site`
+Source: `!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-software\hosting-club-site` - merged at `app/segments/cloud/hosting-software-hosting-club-site`
 
 _No LICENSE or COPYING file in this project._
 
@@ -1763,7 +1763,7 @@ _No LICENSE or COPYING file in this project._
 
 ## minisaas
 
-Source: `!Coding-Enviroment\Cloud, Hosting & SaaS\minisaas` - merged at `segments/cloud/minisaas`
+Source: `!Coding-Enviroment\Cloud, Hosting & SaaS\minisaas` - merged at `app/segments/cloud/minisaas`
 
 ```text
 MIT License
@@ -1793,7 +1793,7 @@ SOFTWARE.
 
 ## secure-vps-setup
 
-Source: `!Coding-Enviroment\Cloud, Hosting & SaaS\secure-vps-setup` - merged at `segments/cloud/secure-vps-setup`
+Source: `!Coding-Enviroment\Cloud, Hosting & SaaS\secure-vps-setup` - merged at `app/segments/cloud/secure-vps-setup`
 
 ```text
 MIT License
@@ -1824,7 +1824,7 @@ SOFTWARE.
 
 ## uptime-site
 
-Source: `!Coding-Enviroment\Cloud, Hosting & SaaS\uptime-site` - merged at `segments/cloud/uptime-site`
+Source: `!Coding-Enviroment\Cloud, Hosting & SaaS\uptime-site` - merged at `app/segments/cloud/uptime-site`
 
 _No LICENSE or COPYING file in this project._
 
@@ -1832,7 +1832,7 @@ _No LICENSE or COPYING file in this project._
 
 ## ai-chat-webui
 
-Source: `!Coding-Enviroment\github-repos\ai-chat-webui` - merged at `segments/github/ai-chat-webui`
+Source: `!Coding-Enviroment\github-repos\ai-chat-webui` - merged at `app/segments/github/ai-chat-webui`
 
 ```text
 MIT License
@@ -1863,7 +1863,7 @@ SOFTWARE.
 
 ## cooperating-screen
 
-Source: `!Coding-Enviroment\github-repos\cooperating-screen` - merged at `segments/github/cooperating-screen`
+Source: `!Coding-Enviroment\github-repos\cooperating-screen` - merged at `app/segments/github/cooperating-screen`
 
 ```text
 MIT License
@@ -1894,7 +1894,7 @@ SOFTWARE.
 
 ## drosemann
 
-Source: `!Coding-Enviroment\github-repos\drosemann` - merged at `segments/github/drosemann`
+Source: `!Coding-Enviroment\github-repos\drosemann` - merged at `app/segments/github/drosemann`
 
 _No LICENSE or COPYING file in this project._
 
@@ -1902,7 +1902,7 @@ _No LICENSE or COPYING file in this project._
 
 ## ed-docs
 
-Source: `!Coding-Enviroment\github-repos\ed-docs` - merged at `segments/github/ed-docs`
+Source: `!Coding-Enviroment\github-repos\ed-docs` - merged at `app/segments/github/ed-docs`
 
 ```text
 
@@ -2588,7 +2588,7 @@ Public License instead of this License.  But first, please read
 
 ## forgecms
 
-Source: `!Coding-Enviroment\github-repos\forgecms` - merged at `segments/github/forgecms`
+Source: `!Coding-Enviroment\github-repos\forgecms` - merged at `app/segments/github/forgecms`
 
 ```text
 MIT License
@@ -2619,7 +2619,7 @@ SOFTWARE.
 
 ## forum-for-nerds
 
-Source: `!Coding-Enviroment\github-repos\forum-for-nerds` - merged at `segments/github/forum-for-nerds`
+Source: `!Coding-Enviroment\github-repos\forum-for-nerds` - merged at `app/segments/github/forum-for-nerds`
 
 ```text
 MIT License
@@ -2650,7 +2650,7 @@ SOFTWARE.
 
 ## blog
 
-Source: `!Coding-Enviroment\github-repos\forum-for-nerds\Blog, CMS & Community Platforms\blog` - merged at `segments/github/forum-for-nerds-blog-cms-and-community-platforms-blog`
+Source: `!Coding-Enviroment\github-repos\forum-for-nerds\Blog, CMS & Community Platforms\blog` - merged at `app/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blog`
 
 ```text
 MIT License
@@ -2680,7 +2680,7 @@ SOFTWARE.
 
 ## BlogForge
 
-Source: `!Coding-Enviroment\github-repos\forum-for-nerds\Blog, CMS & Community Platforms\BlogForge` - merged at `segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge`
+Source: `!Coding-Enviroment\github-repos\forum-for-nerds\Blog, CMS & Community Platforms\BlogForge` - merged at `app/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge`
 
 _No LICENSE or COPYING file in this project._
 
@@ -2688,7 +2688,7 @@ _No LICENSE or COPYING file in this project._
 
 ## blog-forum-with-z.ai
 
-Source: `!Coding-Enviroment\github-repos\forum-for-nerds\Blog, CMS & Community Platforms\blog-forum-with-z.ai` - merged at `segments/github/forum-for-nerds-blog-cms-and-community-platforms-blog-forum-with-z-ai`
+Source: `!Coding-Enviroment\github-repos\forum-for-nerds\Blog, CMS & Community Platforms\blog-forum-with-z.ai` - merged at `app/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blog-forum-with-z-ai`
 
 _No LICENSE or COPYING file in this project._
 
@@ -2696,7 +2696,7 @@ _No LICENSE or COPYING file in this project._
 
 ## blog-website-frontend---backend
 
-Source: `!Coding-Enviroment\github-repos\forum-for-nerds\Blog, CMS & Community Platforms\blog-website-frontend---backend` - merged at `segments/github/forum-for-nerds-blog-cms-and-community-platforms-blog-website-frontend-backend`
+Source: `!Coding-Enviroment\github-repos\forum-for-nerds\Blog, CMS & Community Platforms\blog-website-frontend---backend` - merged at `app/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blog-website-frontend-backend`
 
 _No LICENSE or COPYING file in this project._
 
@@ -2704,7 +2704,7 @@ _No LICENSE or COPYING file in this project._
 
 ## Forumino
 
-Source: `!Coding-Enviroment\github-repos\forum-for-nerds\Blog, CMS & Community Platforms\Forumino` - merged at `segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino`
+Source: `!Coding-Enviroment\github-repos\forum-for-nerds\Blog, CMS & Community Platforms\Forumino` - merged at `app/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino`
 
 _No LICENSE or COPYING file in this project._
 
@@ -2712,7 +2712,7 @@ _No LICENSE or COPYING file in this project._
 
 ## infra-pilot
 
-Source: `!Coding-Enviroment\github-repos\infra-pilot` - merged at `segments/github/infra-pilot`
+Source: `!Coding-Enviroment\github-repos\infra-pilot` - merged at `app/segments/github/infra-pilot`
 
 ```text
 MIT License
@@ -2743,7 +2743,7 @@ SOFTWARE.
 
 ## stranded-horizons
 
-Source: `!Coding-Enviroment\github-repos\stranded-horizons` - merged at `segments/github/stranded-horizons`
+Source: `!Coding-Enviroment\github-repos\stranded-horizons` - merged at `app/segments/github/stranded-horizons`
 
 ```text
 MIT License
@@ -2774,7 +2774,7 @@ SOFTWARE.
 
 ## streuland
 
-Source: `!Coding-Enviroment\github-repos\streuland` - merged at `segments/github/streuland`
+Source: `!Coding-Enviroment\github-repos\streuland` - merged at `app/segments/github/streuland`
 
 ```text
 MIT License
@@ -2805,7 +2805,7 @@ SOFTWARE.
 
 ## fun_ccna_learning
 
-Source: `!Coding-Enviroment\Learning Projects\fun_ccna_learning` - merged at `segments/learning/fun-ccna-learning`
+Source: `!Coding-Enviroment\Learning Projects\fun_ccna_learning` - merged at `app/segments/learning/fun-ccna-learning`
 
 _No LICENSE or COPYING file in this project._
 
@@ -2813,7 +2813,7 @@ _No LICENSE or COPYING file in this project._
 
 ## it-security-learning-platform
 
-Source: `!Coding-Enviroment\Learning Projects\it-security-learning-platform` - merged at `segments/learning/it-security-learning-platform`
+Source: `!Coding-Enviroment\Learning Projects\it-security-learning-platform` - merged at `app/segments/learning/it-security-learning-platform`
 
 ```text
 Copyright (c) 2025 Daniel
@@ -2828,7 +2828,7 @@ THE SOFTWARE IS PROVIDED â€œAS ISâ€, WITHOUT WARRANTY OF ANY KIND, EXPR
 
 ## katzen_python
 
-Source: `!Coding-Enviroment\Learning Projects\katzen_python` - merged at `segments/learning/katzen-python`
+Source: `!Coding-Enviroment\Learning Projects\katzen_python` - merged at `app/segments/learning/katzen-python`
 
 _No LICENSE or COPYING file in this project._
 
@@ -2836,7 +2836,7 @@ _No LICENSE or COPYING file in this project._
 
 ## pseudocode
 
-Source: `!Coding-Enviroment\Learning Projects\pseudocode` - merged at `segments/learning/pseudocode`
+Source: `!Coding-Enviroment\Learning Projects\pseudocode` - merged at `app/segments/learning/pseudocode`
 
 _No LICENSE or COPYING file in this project._
 
@@ -2844,7 +2844,7 @@ _No LICENSE or COPYING file in this project._
 
 ## python
 
-Source: `!Coding-Enviroment\Learning Projects\python` - merged at `segments/learning/python`
+Source: `!Coding-Enviroment\Learning Projects\python` - merged at `app/segments/learning/python`
 
 _No LICENSE or COPYING file in this project._
 
@@ -2852,7 +2852,7 @@ _No LICENSE or COPYING file in this project._
 
 ## python-code
 
-Source: `!Coding-Enviroment\Learning Projects\python-code` - merged at `segments/learning/python-code`
+Source: `!Coding-Enviroment\Learning Projects\python-code` - merged at `app/segments/learning/python-code`
 
 _No LICENSE or COPYING file in this project._
 
@@ -2860,7 +2860,7 @@ _No LICENSE or COPYING file in this project._
 
 ## TraumaLang
 
-Source: `!Coding-Enviroment\Learning Projects\TraumaLang` - merged at `segments/learning/traumalang`
+Source: `!Coding-Enviroment\Learning Projects\TraumaLang` - merged at `app/segments/learning/traumalang`
 
 ```text
 MIT License
@@ -2891,7 +2891,7 @@ SOFTWARE.
 
 ## arena-auto-reset
 
-Source: `!Coding-Enviroment\Minecraft Plugins & Server Systems\arena-auto-reset` - merged at `segments/minecraft-plugins/arena-auto-reset`
+Source: `!Coding-Enviroment\Minecraft Plugins & Server Systems\arena-auto-reset` - merged at `app/segments/minecraft-plugins/arena-auto-reset`
 
 _No LICENSE or COPYING file in this project._
 
@@ -2899,7 +2899,7 @@ _No LICENSE or COPYING file in this project._
 
 ## bedwars
 
-Source: `!Coding-Enviroment\Minecraft Plugins & Server Systems\bedwars` - merged at `segments/minecraft-plugins/bedwars`
+Source: `!Coding-Enviroment\Minecraft Plugins & Server Systems\bedwars` - merged at `app/segments/minecraft-plugins/bedwars`
 
 ```text
 GNU GENERAL PUBLIC LICENSE
@@ -2987,7 +2987,7 @@ This License is intended to protect your freedom to share and change the Program
 
 ## buildffa-revamp
 
-Source: `!Coding-Enviroment\Minecraft Plugins & Server Systems\buildffa-revamp` - merged at `segments/minecraft-plugins/buildffa-revamp`
+Source: `!Coding-Enviroment\Minecraft Plugins & Server Systems\buildffa-revamp` - merged at `app/segments/minecraft-plugins/buildffa-revamp`
 
 _No LICENSE or COPYING file in this project._
 
@@ -2995,7 +2995,7 @@ _No LICENSE or COPYING file in this project._
 
 ## clan-wars
 
-Source: `!Coding-Enviroment\Minecraft Plugins & Server Systems\clan-wars` - merged at `segments/minecraft-plugins/clan-wars`
+Source: `!Coding-Enviroment\Minecraft Plugins & Server Systems\clan-wars` - merged at `app/segments/minecraft-plugins/clan-wars`
 
 _No LICENSE or COPYING file in this project._
 
@@ -3003,7 +3003,7 @@ _No LICENSE or COPYING file in this project._
 
 ## locate-structure-minecraft
 
-Source: `!Coding-Enviroment\Minecraft Plugins & Server Systems\locate-structure-minecraft` - merged at `segments/minecraft-plugins/locate-structure-minecraft`
+Source: `!Coding-Enviroment\Minecraft Plugins & Server Systems\locate-structure-minecraft` - merged at `app/segments/minecraft-plugins/locate-structure-minecraft`
 
 _No LICENSE or COPYING file in this project._
 
@@ -3011,7 +3011,7 @@ _No LICENSE or COPYING file in this project._
 
 ## tnt-remover
 
-Source: `!Coding-Enviroment\Minecraft Plugins & Server Systems\tnt-remover` - merged at `segments/minecraft-plugins/tnt-remover`
+Source: `!Coding-Enviroment\Minecraft Plugins & Server Systems\tnt-remover` - merged at `app/segments/minecraft-plugins/tnt-remover`
 
 _No LICENSE or COPYING file in this project._
 
@@ -3019,7 +3019,7 @@ _No LICENSE or COPYING file in this project._
 
 ## d5niel
 
-Source: `!Coding-Enviroment\Personal & Client Websites\d5niel` - merged at `segments/websites/d5niel`
+Source: `!Coding-Enviroment\Personal & Client Websites\d5niel` - merged at `app/segments/websites/d5niel`
 
 _No LICENSE or COPYING file in this project._
 
@@ -3027,7 +3027,7 @@ _No LICENSE or COPYING file in this project._
 
 ## jonathan-site
 
-Source: `!Coding-Enviroment\Personal & Client Websites\jonathan-site` - merged at `segments/websites/jonathan-site`
+Source: `!Coding-Enviroment\Personal & Client Websites\jonathan-site` - merged at `app/segments/websites/jonathan-site`
 
 _No LICENSE or COPYING file in this project._
 
@@ -3035,7 +3035,7 @@ _No LICENSE or COPYING file in this project._
 
 ## portfolio
 
-Source: `!Coding-Enviroment\Personal & Client Websites\portfolio` - merged at `segments/websites/portfolio`
+Source: `!Coding-Enviroment\Personal & Client Websites\portfolio` - merged at `app/segments/websites/portfolio`
 
 _No LICENSE or COPYING file in this project._
 
@@ -3043,7 +3043,7 @@ _No LICENSE or COPYING file in this project._
 
 ## link shortener
 
-Source: `!Coding-Enviroment\Productivity & Sharing Apps\link shortener` - merged at `segments/productivity/link-shortener`
+Source: `!Coding-Enviroment\Productivity & Sharing Apps\link shortener` - merged at `app/segments/productivity/link-shortener`
 
 _No LICENSE or COPYING file in this project._
 
@@ -3051,7 +3051,7 @@ _No LICENSE or COPYING file in this project._
 
 ## NoteNest
 
-Source: `!Coding-Enviroment\Productivity & Sharing Apps\NoteNest` - merged at `segments/productivity/notenest`
+Source: `!Coding-Enviroment\Productivity & Sharing Apps\NoteNest` - merged at `app/segments/productivity/notenest`
 
 _No LICENSE or COPYING file in this project._
 
@@ -3059,7 +3059,7 @@ _No LICENSE or COPYING file in this project._
 
 ## PhotoShare
 
-Source: `!Coding-Enviroment\Productivity & Sharing Apps\PhotoShare` - merged at `segments/productivity/photoshare`
+Source: `!Coding-Enviroment\Productivity & Sharing Apps\PhotoShare` - merged at `app/segments/productivity/photoshare`
 
 _No LICENSE or COPYING file in this project._
 
@@ -3067,7 +3067,7 @@ _No LICENSE or COPYING file in this project._
 
 ## ShareBox
 
-Source: `!Coding-Enviroment\Productivity & Sharing Apps\ShareBox` - merged at `segments/productivity/sharebox`
+Source: `!Coding-Enviroment\Productivity & Sharing Apps\ShareBox` - merged at `app/segments/productivity/sharebox`
 
 _No LICENSE or COPYING file in this project._
 
@@ -3075,7 +3075,7 @@ _No LICENSE or COPYING file in this project._
 
 ## Shortify
 
-Source: `!Coding-Enviroment\Productivity & Sharing Apps\Shortify` - merged at `segments/productivity/shortify`
+Source: `!Coding-Enviroment\Productivity & Sharing Apps\Shortify` - merged at `app/segments/productivity/shortify`
 
 _No LICENSE or COPYING file in this project._
 
@@ -3083,7 +3083,7 @@ _No LICENSE or COPYING file in this project._
 
 ## OLD-party-planner
 
-Source: `!Coding-Enviroment\Startup & Business Concepts\OLD-party-planner` - merged at `segments/business/old-party-planner`
+Source: `!Coding-Enviroment\Startup & Business Concepts\OLD-party-planner` - merged at `app/segments/business/old-party-planner`
 
 _No LICENSE or COPYING file in this project._
 
@@ -3091,7 +3091,7 @@ _No LICENSE or COPYING file in this project._
 
 ## online-game-backend
 
-Source: `!Coding-Enviroment\Startup & Business Concepts\online-game-backend` - merged at `segments/business/online-game-backend`
+Source: `!Coding-Enviroment\Startup & Business Concepts\online-game-backend` - merged at `app/segments/business/online-game-backend`
 
 ```text
 Custom MIT-like License (PR-Only Version)
@@ -3113,7 +3113,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ## online-game-frontend
 
-Source: `!Coding-Enviroment\Startup & Business Concepts\online-game-frontend` - merged at `segments/business/online-game-frontend`
+Source: `!Coding-Enviroment\Startup & Business Concepts\online-game-frontend` - merged at `app/segments/business/online-game-frontend`
 
 ```text
 Custom MIT-like License (PR-Only Version)
@@ -3135,7 +3135,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ## Party Planner
 
-Source: `!Coding-Enviroment\Startup & Business Concepts\Party Planner` - merged at `segments/business/party-planner`
+Source: `!Coding-Enviroment\Startup & Business Concepts\Party Planner` - merged at `app/segments/business/party-planner`
 
 _No LICENSE or COPYING file in this project._
 
@@ -3143,7 +3143,7 @@ _No LICENSE or COPYING file in this project._
 
 ## party-planner
 
-Source: `!Coding-Enviroment\Startup & Business Concepts\Party Planner\party-planner` - merged at `segments/business/party-planner-party-planner`
+Source: `!Coding-Enviroment\Startup & Business Concepts\Party Planner\party-planner` - merged at `app/segments/business/party-planner-party-planner`
 
 _No LICENSE or COPYING file in this project._
 
@@ -3151,7 +3151,7 @@ _No LICENSE or COPYING file in this project._
 
 ## scalable-ArnoldC-ecommerce
 
-Source: `!Coding-Enviroment\Startup & Business Concepts\scalable-ArnoldC-ecommerce` - merged at `segments/business/scalable-arnoldc-ecommerce`
+Source: `!Coding-Enviroment\Startup & Business Concepts\scalable-ArnoldC-ecommerce` - merged at `app/segments/business/scalable-arnoldc-ecommerce`
 
 _No LICENSE or COPYING file in this project._
 
@@ -3159,7 +3159,7 @@ _No LICENSE or COPYING file in this project._
 
 ## audio_visualizer
 
-Source: `!Coding-Enviroment\Utilities & Desktop Tools\audio_visualizer` - merged at `segments/utilities/audio-visualizer`
+Source: `!Coding-Enviroment\Utilities & Desktop Tools\audio_visualizer` - merged at `app/segments/utilities/audio-visualizer`
 
 _No LICENSE or COPYING file in this project._
 
@@ -3167,7 +3167,7 @@ _No LICENSE or COPYING file in this project._
 
 ## ClearCall
 
-Source: `!Coding-Enviroment\Utilities & Desktop Tools\ClearCall` - merged at `segments/utilities/clearcall`
+Source: `!Coding-Enviroment\Utilities & Desktop Tools\ClearCall` - merged at `app/segments/utilities/clearcall`
 
 _No LICENSE or COPYING file in this project._
 
@@ -3175,7 +3175,7 @@ _No LICENSE or COPYING file in this project._
 
 ## data-optimization
 
-Source: `!Coding-Enviroment\Utilities & Desktop Tools\data-optimization` - merged at `segments/utilities/data-optimization`
+Source: `!Coding-Enviroment\Utilities & Desktop Tools\data-optimization` - merged at `app/segments/utilities/data-optimization`
 
 ```text
 Copyright (c) <2025> <danielatschool>
@@ -3190,7 +3190,7 @@ THE SOFTWARE IS PROVIDED â€œAS ISâ€, WITHOUT WARRANTY OF ANY KIND, EXPR
 
 ## ui-optimization
 
-Source: `!Coding-Enviroment\Utilities & Desktop Tools\ui-optimization` - merged at `segments/utilities/ui-optimization`
+Source: `!Coding-Enviroment\Utilities & Desktop Tools\ui-optimization` - merged at `app/segments/utilities/ui-optimization`
 
 _No LICENSE or COPYING file in this project._
 
@@ -3198,7 +3198,7 @@ _No LICENSE or COPYING file in this project._
 
 ## youtube-downloader
 
-Source: `!Coding-Enviroment\Utilities & Desktop Tools\youtube-downloader` - merged at `segments/utilities/youtube-downloader`
+Source: `!Coding-Enviroment\Utilities & Desktop Tools\youtube-downloader` - merged at `app/segments/utilities/youtube-downloader`
 
 _No LICENSE or COPYING file in this project._
 

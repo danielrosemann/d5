@@ -17,4 +17,4 @@ _merge_shadowcore.ps1.tmp
 # Build output (regenerate with npm run build)
 node_modules/
 dist/
-tools/__pycache__/
+app/tools/__pycache__/

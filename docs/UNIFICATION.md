@@ -13,16 +13,18 @@ archive mirrors over keeping or deleting them.
 
 ```text
 d5/
-  src/                  the shell (SolidJS + Vite): App.jsx, store.js, logic.js,
+  app/                  the whole codebase:
+    src/                the shell (SolidJS + Vite): App.jsx, store.js, logic.js,
                         trip-data.js, styles.css, tools/*.jsx
-  public/               catalog.json (the registry), trip-assets/, launch/
-  index.html            Vite entry
-  vite.config.js        dev server (+ /segments mapping)
-  server.py             production server (dist at /, segments at /segments)
-  package.json          the only Node manifest: dev/build/preview/test
-  segments/<category>/<slug>/   all 152 segments, 12 categories
-  d5lang/               the D5 language (C99)
-  tools/                check.py, d5lang.py, rename-projects.py + slug-map.json
+    public/             catalog.json (the registry), trip-assets/, launch/
+    index.html          Vite entry
+    vite.config.js      dev server (+ /segments mapping)
+    server.py           production server (dist at /, segments at /segments)
+    package.json        the only Node manifest: dev/build/preview/test
+    segments/<category>/<slug>/   all 152 segments, 12 categories
+    d5lang/             the D5 language (C99)
+    tools/              check.py, d5lang.py, rename-projects.py + slug-map.json
+    Dockerfile          production image (build context: app/)
   docs/                 SHELL.md, INTEGRATION.md, UNIFICATION.md, port reports
   meta-trip/            trip content source
   archive/              app-static/, d5lang-port/, mirrors/, repo-tools/ (frozen)
@@ -30,9 +32,9 @@ d5/
 ```
 
 Decisions D01–D44 describe the unification that produced the `app/` +
-`projects/` layout; D45+ describe the relayout on top (shell to root,
-`projects/` to `segments/`). The older notes keep their original paths as a
-dated record.
+`projects/` layout; D45–D48 describe the relayout on top (shell to root,
+`projects/` to `segments/`); D49+ describe the move of the whole codebase
+into `app/`. The older notes keep their original paths as a dated record.
 
 ## Decisions
 
@@ -291,6 +293,30 @@ bot, which loads the registry at runtime. Its search path was repointed to
 docs updated. Everything else matched is internal to its own segment
 (relative imports, own API routes, foreign URLs).
 
+D49 — Whole codebase into `app/`. `src/`, `public/`, `segments/`, `d5lang/`,
+`tools/`, `server.py`, `index.html`, `vite.config.js`, `package.json`,
+`Dockerfile`, `.dockerignore` moved under `app/`; the repo root keeps `docs/`,
+`archive/`, `README.MD`, the licenses, the meta docs, and `.github`. Scope was
+asked first: code only won over docs+archive and literally everything,
+so the root still reads as a normal repo around the one code folder.
+
+D50 — One subtree, zero internal breakage. Everything moved together with
+its relative layout intact, so `catalog.json` paths, `/segments` URLs,
+`server.py`, `vite.config.js`, the Discord bot registry search, `d5lang.py`,
+and `rename-projects.py` needed no changes at all. Only repo-root-relative
+references moved: CI paths, dependabot directories, `.gitattributes`,
+`.gitignore`, and doc prose.
+
+D51 — Catalog paths are relative to `app/`. Registry values stay
+`segments/<category>/<slug>`; `check.py` resolves them under `app/` while its
+stale-slug sweep still covers the whole repo via a new `REPO` root. npm
+commands run from `app/` (CI sets `working-directory`); the Python tools
+resolve from `__file__`, so they run from anywhere.
+
+D52 — Docker context is `app/`. `Dockerfile` moved with the code, so its
+COPY lines are unchanged; `archive/` left `.dockerignore` because it is
+outside the context now. `docker build app/` is the new invocation.
+
 ## Verification
 
 `python tools/check.py` → ALL OK (152 catalog entries valid and complete,
@@ -309,6 +335,15 @@ first CI run on the branch is the real build proof), `tools/d5lang.py` (repo
 rule: no builds on the dev machine; same CI run covers it), the app in a
 browser.
 
+The `app/` move re-verified the same way: every moved file byte-identical
+(7,636 files at R100; the only content changes are the two intentional
+ones: `check.py` +4 lines, `.dockerignore` −1 line), all 152 catalog paths
+resolve under
+`app/segments/`, the five forum gitlinks kept their SHAs, no repo-root
+reference still points at the old layout, and the full diff was re-read.
+NOT run here, same as before: `npm run build`, `tools/d5lang.py`, the app in
+a browser — first CI run on the branch proves those.
+
 ## Follow-ups (not this task)
 
 - Generate `package-lock.json` on a machine with npm, commit it, and
@@ -326,6 +361,7 @@ browser.
 ## Working reference
 
 ```powershell
+cd app
 npm run dev            # shell on :5173
 npm run build          # production build to dist/
 npm run preview        # serve dist/ + segments/ on :3000
@@ -334,8 +370,9 @@ python tools/check.py  # consistency gate (also a CI lane)
 PORT=4000 python server.py   # preview on another port
 ```
 
-Adding a segment: create `segments/<category>/<slug>/` (lowercase ASCII,
+Adding a segment: create `app/segments/<category>/<slug>/` (lowercase ASCII,
 hyphens; one of the 12 categories), append the same-shaped entry to
-`public/catalog.json`, add the README index row, run `check.py`.
-`tools/rename-projects.py --apply` already ran; it and `slug-map.json` stay as
-the permanent record of the regroup (paths rebased to `segments/`).
+`app/public/catalog.json` (registry `path` stays `segments/...`, resolved
+under `app/`), add the README index row, run `app/tools/check.py`.
+`app/tools/rename-projects.py --apply` already ran; it and `slug-map.json`
+stay as the permanent record of the regroup (paths rebased to `segments/`).

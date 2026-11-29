@@ -1,14 +1,14 @@
-segments/learning/python-programming/chat.json filter=lfs diff=lfs merge=lfs -text
-segments/learning/python-programming/teil1.json filter=lfs diff=lfs merge=lfs -text
-segments/learning/python-programming/teil2.json filter=lfs diff=lfs merge=lfs -text
+app/segments/learning/python-programming/chat.json filter=lfs diff=lfs merge=lfs -text
+app/segments/learning/python-programming/teil1.json filter=lfs diff=lfs merge=lfs -text
+app/segments/learning/python-programming/teil2.json filter=lfs diff=lfs merge=lfs -text
 * !text -filter -merge -diff
-segments/learning/python-programming/*.json filter=lfs diff=lfs merge=lfs -text
+app/segments/learning/python-programming/*.json filter=lfs diff=lfs merge=lfs -text
 AGENTS.md text diff
 *.md text diff
 docs/UNIFICATION.md text diff
-tools/slug-map.json text diff
-tools/rename-projects.py text diff
-tools/check.py text diff
-tools/d5lang.py text diff
-server.py text diff
+app/tools/slug-map.json text diff
+app/tools/rename-projects.py text diff
+app/tools/check.py text diff
+app/tools/d5lang.py text diff
+app/server.py text diff
 archive/README.md text diff

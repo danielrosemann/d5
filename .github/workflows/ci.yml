@@ -53,45 +53,45 @@ jobs:
         with:
           filters: |
             superapp:
-              - 'src/**'
-              - 'public/**'
-              - 'index.html'
-              - 'vite.config.js'
-              - 'server.py'
-              - 'd5lang/**'
-              - 'tools/**'
-              - 'package.json'
-              - 'Dockerfile'
+              - 'app/src/**'
+              - 'app/public/**'
+              - 'app/index.html'
+              - 'app/vite.config.js'
+              - 'app/server.py'
+              - 'app/d5lang/**'
+              - 'app/tools/**'
+              - 'app/package.json'
+              - 'app/Dockerfile'
             cli:
-              - 'segments/github/infra-pilot/cli/**'
-              - 'segments/github/infra-pilot/requirements.txt'
-              - 'segments/github/infra-pilot/pyproject.toml'
-              - 'segments/github/infra-pilot/Makefile'
-              - 'segments/github/infra-pilot/pytest.ini'
-              - 'segments/github/infra-pilot/bandit.yaml'
-              - 'segments/github/infra-pilot/.pre-commit-config.yaml'
-              - 'segments/github/infra-pilot/.isort.cfg'
-              - 'segments/github/infra-pilot/.editorconfig'
+              - 'app/segments/github/infra-pilot/cli/**'
+              - 'app/segments/github/infra-pilot/requirements.txt'
+              - 'app/segments/github/infra-pilot/pyproject.toml'
+              - 'app/segments/github/infra-pilot/Makefile'
+              - 'app/segments/github/infra-pilot/pytest.ini'
+              - 'app/segments/github/infra-pilot/bandit.yaml'
+              - 'app/segments/github/infra-pilot/.pre-commit-config.yaml'
+              - 'app/segments/github/infra-pilot/.isort.cfg'
+              - 'app/segments/github/infra-pilot/.editorconfig'
             dashboard:
-              - 'segments/github/infra-pilot/services/management-panel/**'
+              - 'app/segments/github/infra-pilot/services/management-panel/**'
             discord:
-              - 'segments/github/infra-pilot/services/discord-service/**'
+              - 'app/segments/github/infra-pilot/services/discord-service/**'
             docs:
               - 'docs/**'
-              - 'segments/github/infra-pilot/docs/**'
-              - 'segments/github/infra-pilot/wiki/**'
+              - 'app/segments/github/infra-pilot/docs/**'
+              - 'app/segments/github/infra-pilot/wiki/**'
               - '*.md'
-              - 'segments/github/infra-pilot/*.md'
+              - 'app/segments/github/infra-pilot/*.md'
             infrastructure:
-              - 'segments/github/infra-pilot/infra/**'
+              - 'app/segments/github/infra-pilot/infra/**'
             orchestrator:
-              - 'segments/github/infra-pilot/services/orchestrator-agent/**'
+              - 'app/segments/github/infra-pilot/services/orchestrator-agent/**'
             scripts:
-              - 'segments/github/infra-pilot/scripts/**'
+              - 'app/segments/github/infra-pilot/scripts/**'
             services:
-              - 'segments/github/infra-pilot/services/**'
+              - 'app/segments/github/infra-pilot/services/**'
 
-  # ── Super app (d5 root) ────────────────────────────────────────────
+  # ── Super app (d5 app/) ───────────────────────────────────────────
   app:
     needs: changes
     if: ${{ needs.changes.outputs.superapp == 'true' }}
@@ -103,6 +103,7 @@ jobs:
         with:
           node-version: "20"
       - name: Install and build
+        working-directory: app
         run: |
           npm install
           npm run build
@@ -115,6 +116,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Build and smoke test
+        working-directory: app
         run: python tools/d5lang.py
 
   verify:
@@ -128,6 +130,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Run check.py
+        working-directory: app
         run: python tools/check.py
 
   # ── Full Codebase Test Sweep ─────────────────────────────────────
@@ -144,7 +147,7 @@ jobs:
         with:
           python-version: '3.11'
           cache: 'pip'
-          cache-dependency-path: segments/github/infra-pilot/requirements.txt
+          cache-dependency-path: app/segments/github/infra-pilot/requirements.txt
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
@@ -152,16 +155,16 @@ jobs:
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r segments/github/infra-pilot/requirements.txt
-          pip install ./segments/github/infra-pilot/cli
+          pip install -r app/segments/github/infra-pilot/requirements.txt
+          pip install ./app/segments/github/infra-pilot/cli
       - name: Install Discord service dependencies
-        working-directory: segments/github/infra-pilot/services/discord-service
+        working-directory: app/segments/github/infra-pilot/services/discord-service
         run: npm install --legacy-peer-deps
       - name: Install management panel dependencies
-        working-directory: segments/github/infra-pilot/services/management-panel
+        working-directory: app/segments/github/infra-pilot/services/management-panel
         run: npm ci --legacy-peer-deps
       - name: Run every test suite with coverage
-        run: bash segments/github/infra-pilot/scripts/test.sh --coverage
+        run: bash app/segments/github/infra-pilot/scripts/test.sh --coverage
 
   # ── CLI Service (Python) ───────────────────────────────────────────
   cli-lint:
@@ -180,20 +183,20 @@ jobs:
           python-version: '3.11'
           cache: 'pip'
           cache-dependency-path: |
-            segments/github/infra-pilot/requirements.txt
-            segments/github/infra-pilot/cli/pyproject.toml
+            app/segments/github/infra-pilot/requirements.txt
+            app/segments/github/infra-pilot/cli/pyproject.toml
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install flake8 black isort
       - name: Run flake8
         run: |
-          flake8 segments/github/infra-pilot/cli --count --select=E9,F63,F7,F82 --show-source --statistics
-          flake8 segments/github/infra-pilot/cli --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+          flake8 app/segments/github/infra-pilot/cli --count --select=E9,F63,F7,F82 --show-source --statistics
+          flake8 app/segments/github/infra-pilot/cli --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
       - name: Check black formatting
-        run: black --check segments/github/infra-pilot/cli
+        run: black --check app/segments/github/infra-pilot/cli
       - name: Check import sorting
-        run: isort --check-only segments/github/infra-pilot/cli
+        run: isort --check-only app/segments/github/infra-pilot/cli
 
   cli-test:
     needs: changes
@@ -211,17 +214,17 @@ jobs:
           python-version: '3.11'
           cache: 'pip'
           cache-dependency-path: |
-            segments/github/infra-pilot/requirements.txt
-            segments/github/infra-pilot/cli/pyproject.toml
+            app/segments/github/infra-pilot/requirements.txt
+            app/segments/github/infra-pilot/cli/pyproject.toml
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r segments/github/infra-pilot/requirements.txt
+          pip install -r app/segments/github/infra-pilot/requirements.txt
           pip install pytest pytest-asyncio pytest-cov
-          pip install ./segments/github/infra-pilot/cli
+          pip install ./app/segments/github/infra-pilot/cli
       - name: Run pytest for CLI
         run: |
-          pytest segments/github/infra-pilot/tests/cli/ -q --cov=cli/ipilot --cov-report=xml --cov-report=term-missing --cov-fail-under=100
+          pytest app/segments/github/infra-pilot/tests/cli/ -q --cov=cli/ipilot --cov-report=xml --cov-report=term-missing --cov-fail-under=100
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v7
         with:
@@ -248,11 +251,11 @@ jobs:
         run: |
           pip install bandit pip-audit
       - name: Run Bandit security check
-        run: bandit -c segments/github/infra-pilot/bandit.yaml -r segments/github/infra-pilot/cli -f json -o bandit-report.json
+        run: bandit -c app/segments/github/infra-pilot/bandit.yaml -r app/segments/github/infra-pilot/cli -f json -o bandit-report.json
       - name: Check dependencies for vulnerabilities
         run: |
-          pip install -r segments/github/infra-pilot/requirements.txt
-          pip-audit -r segments/github/infra-pilot/requirements.txt
+          pip install -r app/segments/github/infra-pilot/requirements.txt
+          pip-audit -r app/segments/github/infra-pilot/requirements.txt
 
   cli-build:
     needs: [changes, cli-lint, cli-test, cli-security]
@@ -286,7 +289,7 @@ jobs:
       - name: Build and push Docker image
         uses: docker/build-push-action@v7
         with:
-          context: segments/github/infra-pilot/cli
+          context: app/segments/github/infra-pilot/cli
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
@@ -304,13 +307,13 @@ jobs:
       packages: write
     secrets: inherit
     with:
-      service-path: segments/github/infra-pilot/services/management-panel
+      service-path: app/segments/github/infra-pilot/services/management-panel
       image-name: ${{ github.repository }}/management-panel
       run-build: true
       type-check-command: npm run typecheck
       test-command: npm run test:coverage
       upload-coverage: true
-      coverage-files: ./segments/github/infra-pilot/services/management-panel/coverage/v8
+      coverage-files: ./app/segments/github/infra-pilot/services/management-panel/coverage/v8
       coverage-flag: dashboard
       coverage-name: dashboard-coverage
 
@@ -331,32 +334,32 @@ jobs:
         with:
           node-version: '22.18'
           cache: 'npm'
-          cache-dependency-path: segments/github/infra-pilot/services/management-panel/package-lock.json
+          cache-dependency-path: app/segments/github/infra-pilot/services/management-panel/package-lock.json
       - name: Install dependencies
         run: |
-          cd segments/github/infra-pilot/services/management-panel
+          cd app/segments/github/infra-pilot/services/management-panel
           npm ci --legacy-peer-deps
       - name: Lint
         run: |
-          cd segments/github/infra-pilot/services/management-panel
+          cd app/segments/github/infra-pilot/services/management-panel
           npm run lint
       - name: Build
         run: |
-          cd segments/github/infra-pilot/services/management-panel
+          cd app/segments/github/infra-pilot/services/management-panel
           npm run build
       - name: Install Playwright browsers
         run: |
-          cd segments/github/infra-pilot/services/management-panel
+          cd app/segments/github/infra-pilot/services/management-panel
           npm run playwright:install
       - name: Run Playwright tests (Demo gating enabled)
         run: |
-          cd segments/github/infra-pilot/services/management-panel
+          cd app/segments/github/infra-pilot/services/management-panel
           VITE_DEMO_FEATURE_ENABLED=true npm run test:playwright
         env:
           VITE_DEMO_FEATURE_ENABLED: true
       - name: Run Playwright tests (Demo gating disabled)
         run: |
-          cd segments/github/infra-pilot/services/management-panel
+          cd app/segments/github/infra-pilot/services/management-panel
           VITE_DEMO_FEATURE_ENABLED=false npm run test:playwright
         env:
           VITE_DEMO_FEATURE_ENABLED: false
@@ -372,12 +375,12 @@ jobs:
       packages: write
     secrets: inherit
     with:
-      service-path: segments/github/infra-pilot/services/discord-service
+      service-path: app/segments/github/infra-pilot/services/discord-service
       image-name: ${{ github.repository }}/discord-service
       run-tests: true
       test-command: npm run test:coverage
       upload-coverage: true
-      coverage-files: ./segments/github/infra-pilot/services/discord-service/coverage/v8
+      coverage-files: ./app/segments/github/infra-pilot/services/discord-service/coverage/v8
       coverage-flag: discord-service
       coverage-name: discord-service-coverage
 
@@ -397,19 +400,19 @@ jobs:
         with:
           python-version: '3.11'
           cache: 'pip'
-          cache-dependency-path: segments/github/infra-pilot/services/orchestrator-agent/requirements.txt
+          cache-dependency-path: app/segments/github/infra-pilot/services/orchestrator-agent/requirements.txt
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install flake8 black isort
       - name: Run flake8
         run: |
-          flake8 segments/github/infra-pilot/services/orchestrator-agent --count --select=E9,F63,F7,F82 --show-source --statistics
-          flake8 segments/github/infra-pilot/services/orchestrator-agent --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+          flake8 app/segments/github/infra-pilot/services/orchestrator-agent --count --select=E9,F63,F7,F82 --show-source --statistics
+          flake8 app/segments/github/infra-pilot/services/orchestrator-agent --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
       - name: Check black formatting
-        run: black --check segments/github/infra-pilot/services/orchestrator-agent
+        run: black --check app/segments/github/infra-pilot/services/orchestrator-agent
       - name: Check import sorting
-        run: isort --check-only segments/github/infra-pilot/services/orchestrator-agent
+        run: isort --check-only app/segments/github/infra-pilot/services/orchestrator-agent
 
   orchestrator-test:
     needs: changes
@@ -451,33 +454,33 @@ jobs:
           python-version: '3.11'
           cache: 'pip'
           cache-dependency-path: |
-            segments/github/infra-pilot/services/orchestrator-agent/requirements.txt
-            segments/github/infra-pilot/services/orchestrator-agent/requirements-dev.txt
+            app/segments/github/infra-pilot/services/orchestrator-agent/requirements.txt
+            app/segments/github/infra-pilot/services/orchestrator-agent/requirements-dev.txt
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r segments/github/infra-pilot/services/orchestrator-agent/requirements.txt
-          pip install -r segments/github/infra-pilot/services/orchestrator-agent/requirements-dev.txt
+          pip install -r app/segments/github/infra-pilot/services/orchestrator-agent/requirements.txt
+          pip install -r app/segments/github/infra-pilot/services/orchestrator-agent/requirements-dev.txt
       - name: Run pytest
         env:
           DATABASE_URL: postgresql://test:test@localhost:5432/infra_pilot_test
           REDIS_URL: redis://localhost:6379
         run: |
-          cd segments/github/infra-pilot/services/orchestrator-agent
+          cd app/segments/github/infra-pilot/services/orchestrator-agent
           pytest -q
       - name: Validate database migrations
         env:
           DATABASE_URL: postgresql://test:test@localhost:5432/infra_pilot_test
         run: |
           docker exec "${{ job.services.postgres.id }}" createdb -U test infra_pilot_test
-          cd segments/github/infra-pilot/services/orchestrator-agent
+          cd app/segments/github/infra-pilot/services/orchestrator-agent
           alembic upgrade head
           alembic downgrade base
           alembic upgrade head
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v7
         with:
-          files: ./segments/github/infra-pilot/services/orchestrator-agent/coverage.xml
+          files: ./app/segments/github/infra-pilot/services/orchestrator-agent/coverage.xml
           flags: orchestrator-agent
           name: orchestrator-agent
 
@@ -500,11 +503,11 @@ jobs:
         run: |
           pip install bandit pip-audit
       - name: Run Bandit security check
-        run: bandit -c segments/github/infra-pilot/bandit.yaml -r segments/github/infra-pilot/services/orchestrator-agent/ -f json -o bandit-report.json
+        run: bandit -c app/segments/github/infra-pilot/bandit.yaml -r app/segments/github/infra-pilot/services/orchestrator-agent/ -f json -o bandit-report.json
       - name: Check dependencies for vulnerabilities
         run: |
-          pip install -r segments/github/infra-pilot/services/orchestrator-agent/requirements.txt
-          pip-audit -r segments/github/infra-pilot/services/orchestrator-agent/requirements.txt
+          pip install -r app/segments/github/infra-pilot/services/orchestrator-agent/requirements.txt
+          pip-audit -r app/segments/github/infra-pilot/services/orchestrator-agent/requirements.txt
 
   orchestrator-build:
     needs: [changes, orchestrator-lint, orchestrator-test, orchestrator-security]
@@ -538,7 +541,7 @@ jobs:
       - name: Build and push Docker image
         uses: docker/build-push-action@v7
         with:
-          context: segments/github/infra-pilot/services/orchestrator-agent
+          context: app/segments/github/infra-pilot/services/orchestrator-agent
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
@@ -563,7 +566,7 @@ jobs:
       - name: Install markdownlint
         run: npm install -g markdownlint-cli
       - name: Run markdownlint
-        run: markdownlint 'docs/**/*.md' 'segments/github/infra-pilot/docs/**/*.md' 'segments/github/infra-pilot/wiki/**/*.md' '*.md' --ignore node_modules --ignore .git --ignore '**/node_modules/**' --ignore '**/target/**'
+        run: markdownlint 'docs/**/*.md' 'app/segments/github/infra-pilot/docs/**/*.md' 'app/segments/github/infra-pilot/wiki/**/*.md' '*.md' --ignore node_modules --ignore .git --ignore '**/node_modules/**' --ignore '**/target/**'
 
   docs-check-links:
     needs: changes
@@ -578,7 +581,7 @@ jobs:
       - name: Check broken links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: 'docs/**/*.md segments/github/infra-pilot/docs/**/*.md *.md --exclude "localhost" --exclude "127.0.0.1" --exclude "example.com" --exclude "your-domain.com" --exclude "github.com/your-org" --accept "200,429"'
+          args: 'docs/**/*.md app/segments/github/infra-pilot/docs/**/*.md *.md --exclude "localhost" --exclude "127.0.0.1" --exclude "example.com" --exclude "your-domain.com" --exclude "github.com/your-org" --accept "200,429"'
 
   docs-spell-check:
     needs: changes
@@ -593,7 +596,7 @@ jobs:
       - name: Install codespell
         run: pip install codespell
       - name: Run codespell
-        run: codespell docs segments/github/infra-pilot/docs --skip=".git,node_modules,target,package-lock.json,*.jar,*.png,*.svg" --ignore-words-list="infra,teh,ba,dae,hist,datas,re-use,alle,deine,oder,wege,sie,als,relevante,vor,erro,erros,ist,historial,bord,languagees,nome,manuell,offen"
+        run: codespell docs app/segments/github/infra-pilot/docs --skip=".git,node_modules,target,package-lock.json,*.jar,*.png,*.svg" --ignore-words-list="infra,teh,ba,dae,hist,datas,re-use,alle,deine,oder,wege,sie,als,relevante,vor,erro,erros,ist,historial,bord,languagees,nome,manuell,offen"
 
   # ── Infrastructure ─────────────────────────────────────────────────
   infra-lint-python:
@@ -614,9 +617,9 @@ jobs:
         run: pip install flake8 black isort
       - name: Lint infra
         run: |
-          flake8 segments/github/infra-pilot/infra/ --count --select=E9,F63,F7,F82 --show-source --statistics
-          flake8 segments/github/infra-pilot/infra/ --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
-          black --check segments/github/infra-pilot/infra/
+          flake8 app/segments/github/infra-pilot/infra/ --count --select=E9,F63,F7,F82 --show-source --statistics
+          flake8 app/segments/github/infra-pilot/infra/ --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+          black --check app/segments/github/infra-pilot/infra/
 
   infra-validate-terraform:
     needs: changes
@@ -633,7 +636,7 @@ jobs:
         with:
           terraform_version: 1.5
       - name: Terraform validate
-        working-directory: segments/github/infra-pilot/infra/terraform
+        working-directory: app/segments/github/infra-pilot/infra/terraform
         run: |
           terraform init -backend=false
           terraform validate
@@ -660,16 +663,16 @@ jobs:
           promtool --version
       - name: Check Prometheus config
         run: |
-          if [ -f segments/github/infra-pilot/infra/monitoring/prometheus/prometheus.yml ]; then
-            promtool check config segments/github/infra-pilot/infra/monitoring/prometheus/prometheus.yml
-            if [ -f segments/github/infra-pilot/infra/monitoring/prometheus/alerts.yml ]; then
-              promtool check rules segments/github/infra-pilot/infra/monitoring/prometheus/alerts.yml
+          if [ -f app/segments/github/infra-pilot/infra/monitoring/prometheus/prometheus.yml ]; then
+            promtool check config app/segments/github/infra-pilot/infra/monitoring/prometheus/prometheus.yml
+            if [ -f app/segments/github/infra-pilot/infra/monitoring/prometheus/alerts.yml ]; then
+              promtool check rules app/segments/github/infra-pilot/infra/monitoring/prometheus/alerts.yml
             fi
           fi
       - name: Check alert rules syntax
         run: |
-          if [ -f segments/github/infra-pilot/infra/monitoring/prometheus/alerts.yml ]; then
-            promtool check rules segments/github/infra-pilot/infra/monitoring/prometheus/alerts.yml
+          if [ -f app/segments/github/infra-pilot/infra/monitoring/prometheus/alerts.yml ]; then
+            promtool check rules app/segments/github/infra-pilot/infra/monitoring/prometheus/alerts.yml
           else
             echo "No alerts.yml found, skipping"
           fi
@@ -688,7 +691,7 @@ jobs:
       - name: Run ShellCheck
         uses: ludeeus/action-shellcheck@master
         with:
-          scandir: ./segments/github/infra-pilot/scripts
+          scandir: ./app/segments/github/infra-pilot/scripts
           severity: warning
 
   scripts-verify:
@@ -703,15 +706,15 @@ jobs:
       - uses: actions/checkout@v7
       - name: Check bash syntax
         run: |
-          for script in segments/github/infra-pilot/scripts/*.sh; do
+          for script in app/segments/github/infra-pilot/scripts/*.sh; do
             echo "Checking $script..."
             bash -n "$script"
           done
       - name: Run health check test
         run: |
-          chmod +x segments/github/infra-pilot/scripts/healthcheck.sh
-          bash segments/github/infra-pilot/scripts/healthcheck.sh --dry-run
+          chmod +x app/segments/github/infra-pilot/scripts/healthcheck.sh
+          bash app/segments/github/infra-pilot/scripts/healthcheck.sh --dry-run
       - name: Run verify script
         run: |
-          chmod +x segments/github/infra-pilot/scripts/verify.sh
-          bash segments/github/infra-pilot/scripts/verify.sh --offline
+          chmod +x app/segments/github/infra-pilot/scripts/verify.sh
+          bash app/segments/github/infra-pilot/scripts/verify.sh --offline
