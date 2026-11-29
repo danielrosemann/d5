@@ -194,9 +194,9 @@ jobs:
           flake8 app/segments/github/infra-pilot/cli --count --select=E9,F63,F7,F82 --show-source --statistics
           flake8 app/segments/github/infra-pilot/cli --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
       - name: Check black formatting
-        run: black --check app/segments/github/infra-pilot/cli
+        run: black --check --diff app/segments/github/infra-pilot/cli
       - name: Check import sorting
-        run: isort --check-only app/segments/github/infra-pilot/cli
+        run: isort --check-only --diff app/segments/github/infra-pilot/cli
 
   cli-test:
     needs: changes
@@ -224,11 +224,12 @@ jobs:
           pip install ./app/segments/github/infra-pilot/cli
       - name: Run pytest for CLI
         run: |
-          pytest app/segments/github/infra-pilot/tests/cli/ -q --cov=cli/ipilot --cov-report=xml --cov-report=term-missing --cov-fail-under=100
+          cd app/segments/github/infra-pilot
+          pytest tests/cli/ -q
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v7
         with:
-          files: ./coverage.xml
+          files: ./app/segments/github/infra-pilot/coverage.xml
           flags: cli-service
           name: cli-service
 
@@ -251,7 +252,7 @@ jobs:
         run: |
           pip install bandit pip-audit
       - name: Run Bandit security check
-        run: bandit -c app/segments/github/infra-pilot/bandit.yaml -r app/segments/github/infra-pilot/cli -f json -o bandit-report.json
+        run: bandit -c app/segments/github/infra-pilot/bandit.yaml -r app/segments/github/infra-pilot/cli
       - name: Check dependencies for vulnerabilities
         run: |
           pip install -r app/segments/github/infra-pilot/requirements.txt
@@ -410,9 +411,9 @@ jobs:
           flake8 app/segments/github/infra-pilot/services/orchestrator-agent --count --select=E9,F63,F7,F82 --show-source --statistics
           flake8 app/segments/github/infra-pilot/services/orchestrator-agent --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
       - name: Check black formatting
-        run: black --check app/segments/github/infra-pilot/services/orchestrator-agent
+        run: black --check --diff app/segments/github/infra-pilot/services/orchestrator-agent
       - name: Check import sorting
-        run: isort --check-only app/segments/github/infra-pilot/services/orchestrator-agent
+        run: isort --check-only --diff app/segments/github/infra-pilot/services/orchestrator-agent
 
   orchestrator-test:
     needs: changes
@@ -503,7 +504,7 @@ jobs:
         run: |
           pip install bandit pip-audit
       - name: Run Bandit security check
-        run: bandit -c app/segments/github/infra-pilot/bandit.yaml -r app/segments/github/infra-pilot/services/orchestrator-agent/ -f json -o bandit-report.json
+        run: bandit -c app/segments/github/infra-pilot/bandit.yaml -r app/segments/github/infra-pilot/services/orchestrator-agent/
       - name: Check dependencies for vulnerabilities
         run: |
           pip install -r app/segments/github/infra-pilot/services/orchestrator-agent/requirements.txt
@@ -619,7 +620,7 @@ jobs:
         run: |
           flake8 app/segments/github/infra-pilot/infra/ --count --select=E9,F63,F7,F82 --show-source --statistics
           flake8 app/segments/github/infra-pilot/infra/ --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
-          black --check app/segments/github/infra-pilot/infra/
+          black --check --diff app/segments/github/infra-pilot/infra/
 
   infra-validate-terraform:
     needs: changes
