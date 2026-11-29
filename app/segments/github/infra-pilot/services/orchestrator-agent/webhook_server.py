@@ -40,6 +40,16 @@ LOCAL_DEVELOPMENT_ENVIRONMENTS = frozenset({"dev", "development", "local"})
 # chunked requests, before POST handlers parse or verify them.
 MAX_BODY_BYTES = int(os.getenv("MAX_BODY_BYTES", str(256 * 1024)))
 
+_auth_failure_counters = {}
+
+
+def _count_auth_failure(outcome: str) -> None:
+    _auth_failure_counters[outcome] = _auth_failure_counters.get(outcome, 0) + 1
+
+
+def reset_auth_failure_counters() -> None:
+    _auth_failure_counters.clear()
+
 
 async def _read_json_body(request: web.Request) -> Any:
     """Read and parse a JSON body bounded by MAX_BODY_BYTES.

@@ -86,12 +86,12 @@ def _in_quiet_hours(now: Optional[float] = None) -> bool:
     local = datetime.fromtimestamp(ts)
     pos = local.hour * 60 + local.minute
     if start <= end:
-        return start <= pos < end
-    return pos >= start or pos < end
+        return start <= pos <= end
+    return pos >= start or pos <= end
 
 
 def _now_iso() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return datetime.now(timezone.utc).isoformat(timespec="microseconds")
 
 
 def _load_all() -> Dict[str, Any]:
@@ -221,7 +221,7 @@ def set_status(
     return _store(incident)
 
 
-def add_note(incident_id: str, actor: str, note: str) -> Optional[Dict[str, Any]]:
+def add_note(incident_id: str, note: str, actor: str = "") -> Optional[Dict[str, Any]]:
     """Status-Update an die Timeline haengen (#69)."""
     if not note.strip():
         raise ValueError("note must not be empty")
@@ -447,8 +447,8 @@ async def incident_note(request) -> Any:  # type: ignore[no-untyped-def]
     try:
         incident = add_note(
             request.match_info["incident_id"],
-            str(body.get("actor", "")),
-            str(body.get("note", "")),
+            note=str(body.get("note", "")),
+            actor=str(body.get("actor", "")),
         )
     except ValueError as exc:
         return web.json_response({"error": str(exc)}, status=400)

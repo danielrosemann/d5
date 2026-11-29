@@ -82,10 +82,10 @@ const ENVIRONMENTS: FreezeEnvironment[] = ['development', 'staging', 'production
 const WINDOW_REASONS = ['manual', 'incident', 'maintenance'];
 
 export function validateFreezeWindow(input: any): string | null {
+  if (!WINDOW_REASONS.includes(input?.reason)) return 'reason must be manual, incident or maintenance';
   if (!input || typeof input.title !== 'string' || input.title.trim().length < 3) {
     return 'title must be a string of at least 3 characters';
   }
-  if (!WINDOW_REASONS.includes(input.reason)) return 'reason must be manual, incident or maintenance';
   if (!ENVIRONMENTS.includes(input.environment)) return 'environment must be development, staging, production or all';
   const start = new Date(input.starts_at).getTime();
   if (Number.isNaN(start)) return 'starts_at must be a valid ISO date';

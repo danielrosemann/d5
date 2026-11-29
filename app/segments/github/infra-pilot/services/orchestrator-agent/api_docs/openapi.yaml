@@ -576,6 +576,56 @@ paths:
       responses:
         "200":
           description: Postmortem draft markdown
+  /api/v1/fleet/creatures:
+    get:
+      tags: [LivingFleet]
+      summary: List living-fleet creatures (non-retired workloads)
+      responses:
+        "200":
+          description: Creature list (public view with vitals and mood)
+        "404":
+          description: Living fleet disabled
+  /api/v1/fleet/creatures/{workload_id}:
+    get:
+      tags: [LivingFleet]
+      summary: Show one creature by workload id
+      parameters:
+        - name: workload_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Creature public view
+        "404":
+          description: Unknown workload or living fleet disabled
+  /api/v1/fleet/creatures/{workload_id}/rename:
+    post:
+      tags: [LivingFleet]
+      summary: Rename a creature (the only allowed mutation)
+      parameters:
+        - name: workload_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [display_name]
+              properties:
+                display_name: { type: string }
+      responses:
+        "200":
+          description: Renamed creature public view
+        "400":
+          description: Invalid body or missing display_name
+        "404":
+          description: Unknown or retired workload, or living fleet disabled
   /webhook/gitops:
     post:
       tags: [GitOps]

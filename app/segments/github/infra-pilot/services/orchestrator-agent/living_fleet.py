@@ -29,6 +29,9 @@ ENABLED = os.getenv("LIVING_FLEET_ENABLED", "false").lower() == "true"
 STORE_PATH = os.getenv(
     "LIVING_FLEET_STORE", os.path.join(os.path.dirname(__file__), "living_fleet.json")
 )
+DB_PATH = os.getenv(
+    "LIVING_FLEET_DB", os.path.join(os.path.dirname(__file__), "living_fleet.db")
+)
 
 # Closed mood enum — extend only via the plan file.
 MOODS = (
@@ -252,7 +255,7 @@ def refresh(workload_id: str, signals: Dict[str, Any]) -> Dict[str, Any]:
                 },
                 signals,
             )
-        creature = get_or_birth(workload_id)
+        creature = get_or_birth(workload_id, signals.get("display_name"))
         data[workload_id] = creature
     vitals = compute_vitals(signals)
     down_since = creature.get("down_since")
@@ -288,6 +291,8 @@ def public_view(
 
 
 def rename(workload_id: str, display_name: str) -> Optional[Dict[str, Any]]:
+    if not isinstance(display_name, str) or not display_name.strip():
+        return None
     data = _load_all()
     creature = data.get(workload_id)
     if creature is None or creature.get("retired"):
