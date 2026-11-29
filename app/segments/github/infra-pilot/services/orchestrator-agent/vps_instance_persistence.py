@@ -15,6 +15,7 @@ from vps_docker_support import (
     logger,
 )
 
+
 class PersistenceMixin:
     def _load_instances(self):
         """Load VPS instance metadata from PostgreSQL (primary) or JSON file (fallback)."""

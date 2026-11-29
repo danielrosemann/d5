@@ -20,14 +20,18 @@ def build_database_url() -> str:
     """Build a SQLAlchemy URL from DATABASE_URL or the DB_* variables."""
     database_url = os.getenv("DATABASE_URL", "")
     if database_url:
-        return database_url.replace("postgres://", "postgresql://")
-    return "postgresql://{user}:{password}@{host}:{port}/{name}".format(
-        user=os.getenv("DB_USER", "infra_pilot"),
-        password=os.getenv("DB_PASSWORD", "CHANGE_ME"),
-        host=os.getenv("DB_HOST", "localhost"),
-        port=os.getenv("DB_PORT", "5432"),
-        name=os.getenv("DB_NAME", "infra_pilot"),
-    )
+        url = database_url.replace("postgres://", "postgresql://")
+    else:
+        url = "postgresql://{user}:{password}@{host}:{port}/{name}".format(
+            user=os.getenv("DB_USER", "infra_pilot"),
+            password=os.getenv("DB_PASSWORD", "CHANGE_ME"),
+            host=os.getenv("DB_HOST", "localhost"),
+            port=os.getenv("DB_PORT", "5432"),
+            name=os.getenv("DB_NAME", "infra_pilot"),
+        )
+    if url.startswith("postgresql://"):
+        url = "postgresql+psycopg2://" + url[len("postgresql://") :]
+    return url
 
 
 config.set_main_option("sqlalchemy.url", build_database_url())

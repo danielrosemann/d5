@@ -15,15 +15,18 @@ from typing import Any, Dict, List, Optional
 
 logger = logging.getLogger(__name__)
 
+
 def _flags_enabled() -> bool:
     if os.getenv("FEATURE_FLAGS_ENABLED", "false").lower() != "true":
         return os.getenv("LIVING_FLEET_ENABLED", "false").lower() == "true"
     try:
         from .feature_flags import client as _flag_client, is_enabled
+
         _flag_client.start()
         return is_enabled("living_fleet", default=False)
     except Exception:
         return False
+
 
 ENABLED = os.getenv("LIVING_FLEET_ENABLED", "false").lower() == "true"
 STORE_PATH = os.getenv(
@@ -143,9 +146,9 @@ def compute_mood(
     if signals.get("running") is False:
         # Confirmed stopped: never thriving/sad/content on vitals alone.
         return "sick"
-    if (vitals.get("health") is not None and vitals["health"] <= SICK_MAX) or signals.get(
-        "healthcheck_ok"
-    ) is False:
+    if (
+        vitals.get("health") is not None and vitals["health"] <= SICK_MAX
+    ) or signals.get("healthcheck_ok") is False:
         return "sick"
     cpu = signals.get("cpu_percent") or 0.0
     mem = signals.get("mem_percent") or 0.0
@@ -175,7 +178,9 @@ def stage_for_age_days(age_days: float) -> str:
     return "elder"
 
 
-def explain(vitals: Dict[str, Optional[int]], signals: Dict[str, Any]) -> List[Dict[str, Any]]:
+def explain(
+    vitals: Dict[str, Optional[int]], signals: Dict[str, Any]
+) -> List[Dict[str, Any]]:
     """Per-vital raw-signal trace so the UI can answer 'why does it feel like this?'."""
     watched = {
         "health": ("restart_count_24h", "healthcheck_ok"),
@@ -215,7 +220,9 @@ def _save_all(data: Dict[str, Any]) -> None:
     os.replace(tmp, STORE_PATH)
 
 
-def get_or_birth(workload_id: str, display_name: Optional[str] = None) -> Dict[str, Any]:
+def get_or_birth(
+    workload_id: str, display_name: Optional[str] = None
+) -> Dict[str, Any]:
     data = _load_all()
     creature = data.get(workload_id)
     if creature is None:
@@ -354,4 +361,3 @@ async def fleet_rename(request) -> Any:  # type: ignore[no-untyped-def]
         return web.json_response({"error": "unknown or retired workload"}, status=404)
     logger.info("fleet rename: %s", workload_id)
     return web.json_response(view)
-
