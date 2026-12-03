@@ -19,24 +19,24 @@ Bau zuerst „Twitter für d5“ mit Beiträgen, Folgen und Profilen. Wenn diese
 
 The result of merging years of experiments, tools, and ideas into one cohesive platform.
 
-d5 is a super-app ecosystem in one repository: it merges all of Daniel Rosemann's projects — their code, their full Git histories, their READMEs and their licenses — into one connected app (in the Twitter/WeChat sense), not a launcher that merely points elsewhere. One app shell (`app/src/`) catalogs every segment as a shared registry; segments that cannot run inside the app yet stay as standalone modules under `app/segments/` - see `docs/INTEGRATION.md` for the per-segment status and the planned rewrites (Java plugins into the browser game, Python apps into the app, websites into the app). Shell guide: `docs/SHELL.md`.
+d5 is a super-app ecosystem in one repository: it merges all of Daniel Rosemann's projects — their code, their full Git histories, their READMEs and their licenses — into one connected app (in the Twitter/WeChat sense), not a launcher that merely points elsewhere. One app shell (`d5stack/src/`) catalogs every segment as a shared registry; segments that cannot run inside the app yet stay as standalone modules under `d5stack/segments/` - see `docs/INTEGRATION.md` for the per-segment status and the planned rewrites (Java plugins into the browser game, Python apps into the app, websites into the app). Shell guide: `docs/SHELL.md`.
 
 ## How the merge was done
 
-Each project's history was merged into this repository's single `main` branch with `git subtree` (one merge per project, files under `app/segments/<category>/<slug>` since the unification — see `docs/UNIFICATION.md` and `app/tools/slug-map.json` for the old→new mapping), so the original commits, authors and dates are still in `git log`. In addition, every branch, tag and other ref from every source repo was mirrored under `refs/segments/<project>/` in this repository, so side branches and checkpoint refs are not lost; `git log --all` covers them. That is a combined history, not a rewritten cherry-pick timeline: project commits keep their original hashes. Four source repos had no readable commits (two empty, two with a broken `.git`): `ai assistant (flask)`, `chat`, `chat app` and `ClearCall`. Their current files were imported as labeled snapshot commits; no original history existed to merge for them.
+Each project's history was merged into this repository's single `main` branch with `git subtree` (one merge per project, files under `d5stack/segments/<category>/<slug>` since the unification — see `docs/UNIFICATION.md` and `d5stack/tools/slug-map.json` for the old→new mapping), so the original commits, authors and dates are still in `git log`. In addition, every branch, tag and other ref from every source repo was mirrored under `refs/segments/<project>/` in this repository, so side branches and checkpoint refs are not lost; `git log --all` covers them. That is a combined history, not a rewritten cherry-pick timeline: project commits keep their original hashes. Four source repos had no readable commits (two empty, two with a broken `.git`): `ai assistant (flask)`, `chat`, `chat app` and `ClearCall`. Their current files were imported as labeled snapshot commits; no original history existed to merge for them.
 
 ## Run the super app
 
-Requires Node.js 18+:
+Requires only Python 3 (no Node, no build step, zero dependencies):
 
 ```powershell
-cd app
-npm run dev
+cd d5stack
+python server.py
 ```
 
-Then open http://localhost:5173 in your browser. `npm run build` plus
-`npm run preview` serve the production build the same way the Dockerfile does.
-See `docs/UNIFICATION.md` for the layout and every unification decision.
+Then open http://localhost:3000 in your browser — the same server the
+Dockerfile uses. See `docs/UNIFICATION.md` for the layout and every
+unification decision.
 
 ## Contributors
 
@@ -44,9 +44,9 @@ d5 (formerly d5) is written and maintained by **Daniel Rosemann** (also committe
 
 Other names in the Git history, so there is no confusion:
 
-- **Dev Coder** (`vicarious.catshark.aokd@hidingmail.com`, 11 commits, Mar–Apr 2026) is Daniel Rosemann himself — a temporary Git configuration, as he confirms in the [InfraPilot contributor records](C:/Users/danie/OneDrive/Documents/d5/app/segments/github/infra-pilot/README.md) ("Historical contributor records").
-- **InfraPilot**: Server-Filter, Tonchain and coderabbitai[bot] appear in its history. None of their content remains in the current tree (not just "mostly" — entirely absent): Server-Filter (2 commits, 2025-03-15, `test` / `remove test`, each touching only `README.md`) cancels out — pre-test and post-remove blobs are identical (`45aeca9…`). Tonchain (1 commit, `887215e5`, 2026-05-21, added `docs/triage.md` + 2 lines in `CONTRIBUTING.md`) is absent from current `main`; the [InfraPilot README](C:/Users/danie/OneDrive/Documents/d5/app/segments/github/infra-pilot/README.md) records the guide was omitted from the MIT tree pending separate permission. coderabbitai[bot] (3 commits, PRs #29 / #34 / #242, added `tests/legacy/test_config_modules.py` and `tests/legacy/test_core_modules.py`): those paths and `tests/legacy/` are absent from current `main` — deleted, not rewritten. Their commits are not deleted or rewritten and may remain visible in GitHub's contributor graph.
-- **ed-docs**: Greg Nietsky appears in its history (1 commit, `22635d83`, 2013, "Add Upstream ED", adding the GNU ed C sources plus `doc/ed.1` / `doc/ed.texinfo`). The project was later rewritten in React and the original code Greg's commit relates to is no longer there. The old documentation was removed, not left outdated: current [ed-docs](C:/Users/danie/OneDrive/Documents/d5/app/segments/github/ed-docs/README.md) contains only `web/` (React 18), `COPYING`, and `README.md` — no `.c` sources and no texinfo/man pages remain (see "Entstehung" in the ed-docs README: PR #3 removed everything except the React TUI).
+- **Dev Coder** (`vicarious.catshark.aokd@hidingmail.com`, 11 commits, Mar–Apr 2026) is Daniel Rosemann himself — a temporary Git configuration, as he confirms in the [InfraPilot contributor records](C:/Users/danie/OneDrive/Documents/d5/d5stack/segments/github/infra-pilot/README.md) ("Historical contributor records").
+- **InfraPilot**: Server-Filter, Tonchain and coderabbitai[bot] appear in its history. None of their content remains in the current tree (not just "mostly" — entirely absent): Server-Filter (2 commits, 2025-03-15, `test` / `remove test`, each touching only `README.md`) cancels out — pre-test and post-remove blobs are identical (`45aeca9…`). Tonchain (1 commit, `887215e5`, 2026-05-21, added `docs/triage.md` + 2 lines in `CONTRIBUTING.md`) is absent from current `main`; the [InfraPilot README](C:/Users/danie/OneDrive/Documents/d5/d5stack/segments/github/infra-pilot/README.md) records the guide was omitted from the MIT tree pending separate permission. coderabbitai[bot] (3 commits, PRs #29 / #34 / #242, added `tests/legacy/test_config_modules.py` and `tests/legacy/test_core_modules.py`): those paths and `tests/legacy/` are absent from current `main` — deleted, not rewritten. Their commits are not deleted or rewritten and may remain visible in GitHub's contributor graph.
+- **ed-docs**: Greg Nietsky appears in its history (1 commit, `22635d83`, 2013, "Add Upstream ED", adding the GNU ed C sources plus `doc/ed.1` / `doc/ed.texinfo`). The project was later rewritten in React and the original code Greg's commit relates to is no longer there. The old documentation was removed, not left outdated: current [ed-docs](C:/Users/danie/OneDrive/Documents/d5/d5stack/segments/github/ed-docs/README.md) contains only `web/` (React 18), `COPYING`, and `README.md` — no `.c` sources and no texinfo/man pages remain (see "Entstehung" in the ed-docs README: PR #3 removed everything except the React TUI).
 - Bots and AI in the history: dependabot[bot] (165 author commits), github-actions[bot] (6), gpt-engineer-app[bot] (6), coderabbitai[bot] (3 author commits + 23 `Co-authored-by` trailers), Copilot (16 trailers) and Copilot Autofix / github-advanced-security[bot] (60 trailers) as co-authors only, Muse Spark (34 trailers, co-author only) and Muse Code (author + co-author: 6 author commits + 99 trailers, `muse-code@meta.com`), and T3 Code (3 checkpoint commits, 2026-05-11, `t3 checkpoint ref=…` turns 0–2 — tool checkpoint artifacts, not product features). GitHub (`noreply@github.com`) appears as committer on 616 web merges, never as author. Daniel's own co-author trailers (`Daniel Rosemann`, `d.rosemann`, `drosemann`) also occur alongside direct author commits.
 
 ## Licenses
@@ -61,7 +61,7 @@ Every merged project's own README follows below, one after another.
 
 ## chat
 
-Category: AI & LLM Projects\ai chat website - Stack: Python, Web/JS - Folder: `app/segments/ai/ai-chat-website-chat`
+Category: AI & LLM Projects\ai chat website - Stack: Python, Web/JS - Folder: `d5stack/segments/ai/ai-chat-website-chat`
 
 Standalone for now: Python app. Planned port into the d5 app.
 
@@ -205,7 +205,7 @@ Entwickelt mit â¤ï¸ von Daniel
 
 ## super-fast-ai-chat
 
-Category: AI & LLM Projects\ai chat website - Stack: Web/JS - Folder: `app/segments/ai/ai-chat-website-super-fast-ai-chat`
+Category: AI & LLM Projects\ai chat website - Stack: Web/JS - Folder: `d5stack/segments/ai/ai-chat-website-super-fast-ai-chat`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -296,7 +296,7 @@ AI chat, Ollama, local AI, privacy-focused chat, fast AI responses, web interfac
 
 ## talkativecloud
 
-Category: AI & LLM Projects\ai chat website - Stack: Web/JS - Folder: `app/segments/ai/ai-chat-website-talkativecloud`
+Category: AI & LLM Projects\ai chat website - Stack: Web/JS - Folder: `d5stack/segments/ai/ai-chat-website-talkativecloud`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -375,7 +375,7 @@ We don't support custom domains (yet). If you want to deploy your project under 
 
 ## gpt-5-mini-game
 
-Category: AI & LLM Projects - Stack: Web/JS - Folder: `app/segments/ai/gpt-5-mini-game`
+Category: AI & LLM Projects - Stack: Web/JS - Folder: `d5stack/segments/ai/gpt-5-mini-game`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -385,7 +385,7 @@ _This project had no README in its original repository._
 
 ## web-scraping-chatbot
 
-Category: AI & LLM Projects - Stack: Python, Web/JS - Folder: `app/segments/ai/web-scraping-chatbot`
+Category: AI & LLM Projects - Stack: Python, Web/JS - Folder: `d5stack/segments/ai/web-scraping-chatbot`
 
 Standalone for now: Python app. Planned port into the d5 app.
 
@@ -516,7 +516,7 @@ Made with â¤ï¸ by Daniel
 
 ## bodymassindex
 
-Category: Archive - Unsorted - Stack: Python - Folder: `app/segments/archive/bodymassindex`
+Category: Archive - Unsorted - Stack: Python - Folder: `d5stack/segments/archive/bodymassindex`
 
 Standalone for now: Python app. Planned port into the d5 app.
 
@@ -526,7 +526,7 @@ _This project had no README in its original repository._
 
 ## calculator
 
-Category: Archive - Unsorted - Stack: Python - Folder: `app/segments/archive/calculator`
+Category: Archive - Unsorted - Stack: Python - Folder: `d5stack/segments/archive/calculator`
 
 Standalone for now: Python app. Planned port into the d5 app.
 
@@ -666,7 +666,7 @@ The calculator includes error handling for common mathematical errors:
 
 ## chat app
 
-Category: Archive - Unsorted - Stack: Web/JS - Folder: `app/segments/archive/chat-app`
+Category: Archive - Unsorted - Stack: Web/JS - Folder: `d5stack/segments/archive/chat-app`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -907,7 +907,7 @@ This project is licensed under the MIT License.
 
 ## die_klasse_bruch
 
-Category: Archive - Unsorted - Stack: Python - Folder: `app/segments/archive/die-klasse-bruch`
+Category: Archive - Unsorted - Stack: Python - Folder: `d5stack/segments/archive/die-klasse-bruch`
 
 Standalone for now: Python app. Planned port into the d5 app.
 
@@ -917,7 +917,7 @@ _This project had no README in its original repository._
 
 ## drachen-im-asphalt
 
-Category: Archive - Unsorted - Stack: Python - Folder: `app/segments/archive/drachen-im-asphalt`
+Category: Archive - Unsorted - Stack: Python - Folder: `d5stack/segments/archive/drachen-im-asphalt`
 
 Standalone for now: Python app. Planned port into the d5 app.
 
@@ -1034,7 +1034,7 @@ Das ist beim ersten Start normal. Starte ein neues Spiel und speichere danach.
 
 ## goose-desktop-companion
 
-Category: Archive - Unsorted - Stack: Python - Folder: `app/segments/archive/goose-desktop-companion`
+Category: Archive - Unsorted - Stack: Python - Folder: `d5stack/segments/archive/goose-desktop-companion`
 
 Standalone for now: Python app. Planned port into the d5 app.
 
@@ -1157,7 +1157,7 @@ See also:
 
 ## Kilometerzähler
 
-Category: Archive - Unsorted - Stack: Python - Folder: `app/segments/archive/kilometerzaehler`
+Category: Archive - Unsorted - Stack: Python - Folder: `d5stack/segments/archive/kilometerzaehler`
 
 Standalone for now: Python app. Planned port into the d5 app.
 
@@ -1167,7 +1167,7 @@ _This project had no README in its original repository._
 
 ## modernize-website-design
 
-Category: Archive - Unsorted - Stack: Web/JS - Folder: `app/segments/archive/modernize-website-design`
+Category: Archive - Unsorted - Stack: Web/JS - Folder: `d5stack/segments/archive/modernize-website-design`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -1177,7 +1177,7 @@ _This project had no README in its original repository._
 
 ## Rebioot
 
-Category: Archive - Unsorted - Stack: Web/JS - Folder: `app/segments/archive/rebioot`
+Category: Archive - Unsorted - Stack: Web/JS - Folder: `d5stack/segments/archive/rebioot`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -1295,7 +1295,7 @@ Rebioot is a powerful tool that should be treated with respect and caution. Use 
 
 ## tokyo-metro-pricing
 
-Category: Archive - Unsorted - Stack: Python - Folder: `app/segments/archive/tokyo-metro-pricing`
+Category: Archive - Unsorted - Stack: Python - Folder: `d5stack/segments/archive/tokyo-metro-pricing`
 
 Standalone for now: Python app. Planned port into the d5 app.
 
@@ -1305,7 +1305,7 @@ _This project had no README in its original repository._
 
 ## wetter-daten-analyse
 
-Category: Archive - Unsorted - Stack: Python - Folder: `app/segments/archive/wetter-daten-analyse`
+Category: Archive - Unsorted - Stack: Python - Folder: `d5stack/segments/archive/wetter-daten-analyse`
 
 Standalone for now: Python app. Planned port into the d5 app.
 
@@ -1315,7 +1315,7 @@ _This project had no README in its original repository._
 
 ## browser game
 
-Category: Browser Games - Stack: Java, Web/JS - Folder: `app/segments/games/browser-game`
+Category: Browser Games - Stack: Java, Web/JS - Folder: `d5stack/segments/games/browser-game`
 
 Standalone for now: Minecraft/Java code. Planned rewrite for the d5 browser game.
 
@@ -1407,7 +1407,7 @@ Each agent has 4 unique abilities:
 
 ## online-game-backend
 
-Category: Browser Games\browser game - Stack: Other - Folder: `app/segments/games/browser-game-online-game-backend`
+Category: Browser Games\browser game - Stack: Other - Folder: `d5stack/segments/games/browser-game-online-game-backend`
 
 Standalone module: kept as-is, integration not yet planned in detail.
 
@@ -1670,7 +1670,7 @@ Aktualisieren der package.json:
 
 ## tamagotchi-game
 
-Category: Browser Games - Stack: Web/JS - Folder: `app/segments/games/tamagotchi-game`
+Category: Browser Games - Stack: Web/JS - Folder: `d5stack/segments/games/tamagotchi-game`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -1740,7 +1740,7 @@ A browser-based virtual pet adventure featuring backend storage and real-time st
 
 ## aktienwerk
 
-Category: Cloud, Hosting & SaaS - Stack: Python - Folder: `app/segments/cloud/aktienwerk`
+Category: Cloud, Hosting & SaaS - Stack: Python - Folder: `d5stack/segments/cloud/aktienwerk`
 
 Standalone for now: Python app. Planned port into the d5 app.
 
@@ -1852,7 +1852,7 @@ Neue Releases stehen unter MIT â€“ frei verwendbar, auch als gehosteter Ser
 
 ## hosting-club-discord-bot
 
-Category: Cloud, Hosting & SaaS - Stack: Web/JS - Folder: `app/segments/cloud/hosting-club-discord-bot`
+Category: Cloud, Hosting & SaaS - Stack: Web/JS - Folder: `d5stack/segments/cloud/hosting-club-discord-bot`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -1971,7 +1971,7 @@ For support, please open an issue on GitHub. ðŸ™
 
 ## hosting-club-redesign
 
-Category: Cloud, Hosting & SaaS - Stack: Web/JS - Folder: `app/segments/cloud/hosting-club-redesign`
+Category: Cloud, Hosting & SaaS - Stack: Web/JS - Folder: `d5stack/segments/cloud/hosting-club-redesign`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -2037,7 +2037,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## hosting-club-site
 
-Category: Cloud, Hosting & SaaS - Stack: Web/JS - Folder: `app/segments/cloud/hosting-club-site`
+Category: Cloud, Hosting & SaaS - Stack: Web/JS - Folder: `d5stack/segments/cloud/hosting-club-site`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -2047,7 +2047,7 @@ _This project had no README in its original repository._
 
 ## minisaas
 
-Category: Cloud, Hosting & SaaS - Stack: Web/JS - Folder: `app/segments/cloud/minisaas`
+Category: Cloud, Hosting & SaaS - Stack: Web/JS - Folder: `d5stack/segments/cloud/minisaas`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -2099,7 +2099,7 @@ docker run -p 3000:3000 minisaas
 
 ## secure-vps-setup
 
-Category: Cloud, Hosting & SaaS - Stack: Other - Folder: `app/segments/cloud/secure-vps-setup`
+Category: Cloud, Hosting & SaaS - Stack: Other - Folder: `d5stack/segments/cloud/secure-vps-setup`
 
 Standalone module: kept as-is, integration not yet planned in detail.
 
@@ -2157,7 +2157,7 @@ Fragen? â†’ youtube.com/@TechInsightsDE
 
 ## uptime-site
 
-Category: Cloud, Hosting & SaaS - Stack: Web/JS - Folder: `app/segments/cloud/uptime-site`
+Category: Cloud, Hosting & SaaS - Stack: Web/JS - Folder: `d5stack/segments/cloud/uptime-site`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -2167,7 +2167,7 @@ _This project had no README in its original repository._
 
 ## ai-chat-webui
 
-Category: github-repos - Stack: Web/JS - Folder: `app/segments/github/ai-chat-webui`
+Category: github-repos - Stack: Web/JS - Folder: `d5stack/segments/github/ai-chat-webui`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -2283,7 +2283,7 @@ Ab 24.10.2026 MIT License â€“ siehe [LICENSE](LICENSE). Ã„ltere StÃ¤nd
 
 ## cooperating-screen
 
-Category: github-repos - Stack: Web/JS - Folder: `app/segments/github/cooperating-screen`
+Category: github-repos - Stack: Web/JS - Folder: `d5stack/segments/github/cooperating-screen`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -2414,7 +2414,7 @@ Ab 24.10.2026 MIT â€“ siehe [LICENSE](LICENSE). Ã„ltere StÃ¤nde bleibe
 
 ## drosemann
 
-Category: github-repos - Stack: Other - Folder: `app/segments/github/drosemann`
+Category: github-repos - Stack: Other - Folder: `d5stack/segments/github/drosemann`
 
 Standalone module: kept as-is, integration not yet planned in detail.
 
@@ -2424,7 +2424,7 @@ Hey, I'm Daniel. Hmu at daniel.rosemann10@gmail.com.
 
 ## ed-docs
 
-Category: github-repos - Stack: Web/JS - Folder: `app/segments/github/ed-docs`
+Category: github-repos - Stack: Web/JS - Folder: `d5stack/segments/github/ed-docs`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -2577,7 +2577,7 @@ GNU GPLv3 â€“ siehe [LICENSE](LICENSE). UrsprÃ¼nglich MIT 2026, am 11.10.
 
 ## forgecms
 
-Category: github-repos - Stack: Python, Web/JS - Folder: `app/segments/github/forgecms`
+Category: github-repos - Stack: Python, Web/JS - Folder: `d5stack/segments/github/forgecms`
 
 Standalone for now: Python app. Planned port into the d5 app.
 
@@ -2598,7 +2598,7 @@ Ich wollte immer einen eigenen Blog statt WordPress â€“ leicht, selbst geho
 - Bild Uploads fÃ¼r Posts
 
 ##### Repo Aufbau
-- `app/` â€“ Flask App (Blueprints, Models, App Factory)
+- `d5stack/` â€“ Flask App (Blueprints, Models, App Factory)
 - `templates/` â€“ Jinja2 Templates
 - `static/` â€“ CSS & Uploads
 - `migrations/` â€“ DB Migrationen inkl. `migrations/manual/` SQL
@@ -2710,7 +2710,7 @@ FÃ¼r mich ist es die Basis fÃ¼r `d5niel.de` und den News-Bereich auf `shadow
 
 ## forum-for-nerds
 
-Category: github-repos - Stack: Python, Web/JS, PHP - Folder: `app/segments/github/forum-for-nerds`
+Category: github-repos - Stack: Python, Web/JS, PHP - Folder: `d5stack/segments/github/forum-for-nerds`
 
 Standalone for now: Python app. Planned port into the d5 app.
 
@@ -2971,7 +2971,7 @@ no files to this tree, and is therefore not covered by this license.
 
 ## blog
 
-Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms - Stack: Web/JS - Folder: `app/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blog`
+Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms - Stack: Web/JS - Folder: `d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blog`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -3023,7 +3023,7 @@ MIT License
 
 ## BlogForge
 
-Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms - Stack: Python, Web/JS - Folder: `app/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge`
+Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms - Stack: Python, Web/JS - Folder: `d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge`
 
 Standalone for now: Python app. Planned port into the d5 app.
 
@@ -3219,7 +3219,7 @@ sudo systemctl restart blogforge
 
 ## blog-forum-with-z.ai
 
-Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms - Stack: Web/JS - Folder: `app/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blog-forum-with-z-ai`
+Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms - Stack: Web/JS - Folder: `d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blog-forum-with-z-ai`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -3370,7 +3370,7 @@ Built with â¤ï¸ for the developer community. Supercharged by [Z.ai](http
 
 ## blog-website-frontend---backend
 
-Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms - Stack: Web/JS, PHP - Folder: `app/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blog-website-frontend-backend`
+Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms - Stack: Web/JS, PHP - Folder: `d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blog-website-frontend-backend`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -3390,7 +3390,7 @@ FÃ¼r Produktionssysteme solltest du CORS jedoch restriktiver konfigurieren.
 
 ## Forumino
 
-Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms - Stack: Web/JS - Folder: `app/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino`
+Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms - Stack: Web/JS - Folder: `d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -3424,7 +3424,7 @@ Check out the [Convex docs](https://docs.convex.dev/) for more information on ho
 
 ## infra-pilot
 
-Category: github-repos - Stack: Python, Web/JS - Folder: `app/segments/github/infra-pilot`
+Category: github-repos - Stack: Python, Web/JS - Folder: `d5stack/segments/github/infra-pilot`
 
 Standalone for now: Python app. Planned port into the d5 app.
 
@@ -3944,7 +3944,7 @@ production-grade hygiene.
 
 ## stranded-horizons
 
-Category: github-repos - Stack: Python, Web/JS - Folder: `app/segments/github/stranded-horizons`
+Category: github-repos - Stack: Python, Web/JS - Folder: `d5stack/segments/github/stranded-horizons`
 
 Standalone for now: Python app. Planned port into the d5 app.
 
@@ -7046,7 +7046,7 @@ Das Endprodukt soll ein echtes, dauerhaftes Minecraft-Spielsystem sein und nicht
 
 ## streuland
 
-Category: github-repos - Stack: Java, Web/JS - Folder: `app/segments/github/streuland`
+Category: github-repos - Stack: Java, Web/JS - Folder: `d5stack/segments/github/streuland`
 
 Standalone for now: Minecraft/Java code. Planned rewrite for the d5 browser game.
 
@@ -7170,7 +7170,7 @@ FrÃ¼here Releases bleiben unter GNU GPLv3.
 
 ## fun_ccna_learning
 
-Category: Learning Projects - Stack: Web/JS - Folder: `app/segments/learning/fun-ccna-learning`
+Category: Learning Projects - Stack: Web/JS - Folder: `d5stack/segments/learning/fun-ccna-learning`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -7180,7 +7180,7 @@ _This project had no README in its original repository._
 
 ## it-security-learning-platform
 
-Category: Learning Projects - Stack: Web/JS - Folder: `app/segments/learning/it-security-learning-platform`
+Category: Learning Projects - Stack: Web/JS - Folder: `d5stack/segments/learning/it-security-learning-platform`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -7259,7 +7259,7 @@ This project is MIT licensed.
 
 ## katzen_python
 
-Category: Learning Projects - Stack: Python - Folder: `app/segments/learning/katzen-python`
+Category: Learning Projects - Stack: Python - Folder: `d5stack/segments/learning/katzen-python`
 
 Standalone for now: Python app. Planned port into the d5 app.
 
@@ -7269,7 +7269,7 @@ _This project had no README in its original repository._
 
 ## pseudocode
 
-Category: Learning Projects - Stack: Java, Python - Folder: `app/segments/learning/pseudocode`
+Category: Learning Projects - Stack: Java, Python - Folder: `d5stack/segments/learning/pseudocode`
 
 Standalone for now: Minecraft/Java code. Planned rewrite for the d5 browser game.
 
@@ -7279,7 +7279,7 @@ _This project had no README in its original repository._
 
 ## python-code
 
-Category: Learning Projects - Stack: Python - Folder: `app/segments/learning/python-code`
+Category: Learning Projects - Stack: Python - Folder: `d5stack/segments/learning/python-code`
 
 Standalone for now: Python app. Planned port into the d5 app.
 
@@ -7289,7 +7289,7 @@ _This project had no README in its original repository._
 
 ## TraumaLang
 
-Category: Learning Projects - Stack: Python - Folder: `app/segments/learning/traumalang`
+Category: Learning Projects - Stack: Python - Folder: `d5stack/segments/learning/traumalang`
 
 Standalone for now: Python app. Planned port into the d5 app.
 
@@ -7328,7 +7328,7 @@ sie sind als Anweisungen fuer den Anwender gedacht.
 
 ## arena-auto-reset
 
-Category: Minecraft Plugins & Server Systems - Stack: Java - Folder: `app/segments/minecraft-plugins/arena-auto-reset`
+Category: Minecraft Plugins & Server Systems - Stack: Java - Folder: `d5stack/segments/minecraft-plugins/arena-auto-reset`
 
 Standalone for now: Minecraft/Java code. Planned rewrite for the d5 browser game.
 
@@ -7418,7 +7418,7 @@ This project is licensed under the MIT License. See the `LICENSE` file for detai
 
 ## bedwars
 
-Category: Minecraft Plugins & Server Systems - Stack: Java - Folder: `app/segments/minecraft-plugins/bedwars`
+Category: Minecraft Plugins & Server Systems - Stack: Java - Folder: `d5stack/segments/minecraft-plugins/bedwars`
 
 Standalone for now: Minecraft/Java code. Planned rewrite for the d5 browser game.
 
@@ -7485,7 +7485,7 @@ Created by DaaanielTV with â¤ï¸
 
 ## buildffa-revamp
 
-Category: Minecraft Plugins & Server Systems - Stack: Java - Folder: `app/segments/minecraft-plugins/buildffa-revamp`
+Category: Minecraft Plugins & Server Systems - Stack: Java - Folder: `d5stack/segments/minecraft-plugins/buildffa-revamp`
 
 Standalone for now: Minecraft/Java code. Planned rewrite for the d5 browser game.
 
@@ -7496,7 +7496,7 @@ Standalone for now: Minecraft/Java code. Planned rewrite for the d5 browser game
 
 ## clan-wars
 
-Category: Minecraft Plugins & Server Systems - Stack: Java - Folder: `app/segments/minecraft-plugins/clan-wars`
+Category: Minecraft Plugins & Server Systems - Stack: Java - Folder: `d5stack/segments/minecraft-plugins/clan-wars`
 
 Standalone for now: Minecraft/Java code. Planned rewrite for the d5 browser game.
 
@@ -7614,7 +7614,7 @@ Developed with â¤ï¸ by Daniel. Special thanks to all contributors!
 
 ## locate-structure-minecraft
 
-Category: Minecraft Plugins & Server Systems - Stack: Java - Folder: `app/segments/minecraft-plugins/locate-structure-minecraft`
+Category: Minecraft Plugins & Server Systems - Stack: Java - Folder: `d5stack/segments/minecraft-plugins/locate-structure-minecraft`
 
 Standalone for now: Minecraft/Java code. Planned rewrite for the d5 browser game.
 
@@ -7624,7 +7624,7 @@ _This project had no README in its original repository._
 
 ## tnt-remover
 
-Category: Minecraft Plugins & Server Systems - Stack: Java - Folder: `app/segments/minecraft-plugins/tnt-remover`
+Category: Minecraft Plugins & Server Systems - Stack: Java - Folder: `d5stack/segments/minecraft-plugins/tnt-remover`
 
 Standalone for now: Minecraft/Java code. Planned rewrite for the d5 browser game.
 
@@ -7634,7 +7634,7 @@ _This project had no README in its original repository._
 
 ## d5niel
 
-Category: Personal & Client Websites - Stack: Web/JS - Folder: `app/segments/websites/d5niel`
+Category: Personal & Client Websites - Stack: Web/JS - Folder: `d5stack/segments/websites/d5niel`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -7695,7 +7695,7 @@ This project is built with:
 
 ## jonathan-site
 
-Category: Personal & Client Websites - Stack: Web/JS - Folder: `app/segments/websites/jonathan-site`
+Category: Personal & Client Websites - Stack: Web/JS - Folder: `d5stack/segments/websites/jonathan-site`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -7705,7 +7705,7 @@ _This project had no README in its original repository._
 
 ## portfolio
 
-Category: Personal & Client Websites - Stack: Web/JS - Folder: `app/segments/websites/portfolio`
+Category: Personal & Client Websites - Stack: Web/JS - Folder: `d5stack/segments/websites/portfolio`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -7715,7 +7715,7 @@ _This project had no README in its original repository._
 
 ## link shortener
 
-Category: Productivity & Sharing Apps - Stack: PHP - Folder: `app/segments/productivity/link-shortener`
+Category: Productivity & Sharing Apps - Stack: PHP - Folder: `d5stack/segments/productivity/link-shortener`
 
 Standalone module: kept as-is, integration not yet planned in detail.
 
@@ -7802,7 +7802,7 @@ MIT License
 
 ## NoteNest
 
-Category: Productivity & Sharing Apps - Stack: Web/JS - Folder: `app/segments/productivity/notenest`
+Category: Productivity & Sharing Apps - Stack: Web/JS - Folder: `d5stack/segments/productivity/notenest`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -7906,7 +7906,7 @@ server {
 
 ## PhotoShare
 
-Category: Productivity & Sharing Apps - Stack: Web/JS - Folder: `app/segments/productivity/photoshare`
+Category: Productivity & Sharing Apps - Stack: Web/JS - Folder: `d5stack/segments/productivity/photoshare`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -7940,7 +7940,7 @@ Check out the [Convex docs](https://docs.convex.dev/) for more information on ho
 
 ## ShareBox
 
-Category: Productivity & Sharing Apps - Stack: Web/JS - Folder: `app/segments/productivity/sharebox`
+Category: Productivity & Sharing Apps - Stack: Web/JS - Folder: `d5stack/segments/productivity/sharebox`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -7974,7 +7974,7 @@ Check out the [Convex docs](https://docs.convex.dev/) for more information on ho
 
 ## OLD-party-planner
 
-Category: Startup & Business Concepts - Stack: Web/JS - Folder: `app/segments/business/old-party-planner`
+Category: Startup & Business Concepts - Stack: Web/JS - Folder: `d5stack/segments/business/old-party-planner`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -7998,7 +7998,7 @@ Environment Config: dotenv
 
 ## Party Planner
 
-Category: Startup & Business Concepts - Stack: Web/JS - Folder: `app/segments/business/party-planner`
+Category: Startup & Business Concepts - Stack: Web/JS - Folder: `d5stack/segments/business/party-planner`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -8032,7 +8032,7 @@ Check out the [Convex docs](https://docs.convex.dev/) for more information on ho
 
 ## scalable-ArnoldC-ecommerce
 
-Category: Startup & Business Concepts - Stack: Web/JS - Folder: `app/segments/business/scalable-arnoldc-ecommerce`
+Category: Startup & Business Concepts - Stack: Web/JS - Folder: `d5stack/segments/business/scalable-arnoldc-ecommerce`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -8259,7 +8259,7 @@ If you find this project useful, please consider giving it a â­ on GitHub!
 
 ## audio_visualizer
 
-Category: Utilities & Desktop Tools - Stack: Web/JS - Folder: `app/segments/utilities/audio-visualizer`
+Category: Utilities & Desktop Tools - Stack: Web/JS - Folder: `d5stack/segments/utilities/audio-visualizer`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -8269,7 +8269,7 @@ _This project had no README in its original repository._
 
 ## ClearCall
 
-Category: Utilities & Desktop Tools - Stack: Web/JS - Folder: `app/segments/utilities/clearcall`
+Category: Utilities & Desktop Tools - Stack: Web/JS - Folder: `d5stack/segments/utilities/clearcall`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -8364,7 +8364,7 @@ This project is licensed under the MIT License.
 
 ## data-optimization
 
-Category: Utilities & Desktop Tools - Stack: Other - Folder: `app/segments/utilities/data-optimization`
+Category: Utilities & Desktop Tools - Stack: Other - Folder: `d5stack/segments/utilities/data-optimization`
 
 Standalone module: kept as-is, integration not yet planned in detail.
 
@@ -8413,7 +8413,7 @@ In this example:
 
 ## ui-optimization
 
-Category: Utilities & Desktop Tools - Stack: Web/JS - Folder: `app/segments/utilities/ui-optimization`
+Category: Utilities & Desktop Tools - Stack: Web/JS - Folder: `d5stack/segments/utilities/ui-optimization`
 
 Web project: candidate to integrate into the d5 web app.
 
@@ -8423,7 +8423,7 @@ _This project had no README in its original repository._
 
 ## youtube-downloader
 
-Category: Utilities & Desktop Tools - Stack: Python - Folder: `app/segments/utilities/youtube-downloader`
+Category: Utilities & Desktop Tools - Stack: Python - Folder: `d5stack/segments/utilities/youtube-downloader`
 
 Standalone for now: Python app. Planned port into the d5 app.
 

@@ -16,6 +16,8 @@ history or experiment is lost. Paths below are relative to the repo root.
   project merge, done), `port-to-*.ps1` + `verify-*.ps1` (mirror generators),
   `verify_port.py` (two-shell parity gate, obsolete since the shells unified).
 - `app-static/` — the retired framework-free shell (unified into `app/`).
+- `app-pre-d5stack/` — the full `app/` tree as it was before the move to
+  `d5stack/` (see `PORT-TO-D5STACK.md` at the repo root).
 
 The two untracked `d5lang/examples/sprint.d5.{goose,zimbu}` files were left in
 place next to their untracked source file.

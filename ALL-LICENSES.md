@@ -1,6 +1,6 @@
 # d5 - All Licenses
 
-Every license found in the merged projects, one after another. Each project's own license file also stays inside its folder under `app/segments/`.
+Every license found in the merged projects, one after another. Each project's own license file also stays inside its folder under `d5stack/segments/`.
 
 ---
 

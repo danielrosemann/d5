@@ -1,0 +1,24 @@
+{
+  "name": "discord-service",
+  "version": "1.0.0",
+  "description": "Infra Pilot Discord Bot - Server management and automation",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "check": "node --check index.js",
+    "test": "node --test tests/*.js",
+    "test:coverage": "NODE_V8_COVERAGE=coverage/v8 node --test --experimental-test-coverage tests/*.js --test-coverage-lines=20 --test-coverage-functions=15 --test-coverage-branches=10 --test-coverage-statements=20",
+    "lint": "node --check index.js && node --check integration.js && node --check cli-bridge.js && node --check ./modules/*.js",
+    "type-check": "node --check index.js"
+  },
+  "dependencies": {
+    "@discordjs/builders": "^1.7.0",
+    "axios": "^1.21.0",
+    "discord.js": "^14.14.1",
+    "dotenv": "^18.0.9",
+    "node-cron": "^4.2.1",
+    "pg": "^8.23.1",
+    "quickchart-js": "^4.0.0",
+    "systeminformation": "^5.33.19"
+  }
+}

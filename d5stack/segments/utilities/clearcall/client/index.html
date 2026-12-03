@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClearCall VoIP Service</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; }
+        video { width: 48%; max-width: 340px; background: #111; border-radius: 8px; }
+        #status { color: #555; }
+    </style>
+</head>
+<body>
+    <h1>Welcome to ClearCall</h1>
+    <p>Secure and high-quality voice and video calls.</p>
+    <p id="status">Starting camera…</p>
+    <p><button id="callBtn" disabled>Start call</button></p>
+    <div>
+        <video id="localVideo" muted autoplay playsinline></video>
+        <video id="remoteVideo" autoplay playsinline></video>
+    </div>
+    <p>Open this page in a second tab and press Start call in one of them — the two tabs call each other with no server.</p>
+    <script>
+        // Signaling without socket.io: same-origin tabs talk over BroadcastChannel.
+        const peerId = 'p' + Math.random().toString(36).slice(2);
+        const chan = ('BroadcastChannel' in window) ? new BroadcastChannel('clearcall-v1') : null;
+        const statusEl = document.getElementById('status');
+        const callBtn = document.getElementById('callBtn');
+        const localVideo = document.getElementById('localVideo');
+        const remoteVideo = document.getElementById('remoteVideo');
+        const peerConnection = new RTCPeerConnection();
+        let inCall = false;
+
+        function say(t) { statusEl.textContent = t; }
+        function send(kind, payload) {
+            if (chan) chan.postMessage({ kind, from: peerId, payload });
+        }
+
+        peerConnection.ontrack = (event) => {
+            remoteVideo.srcObject = event.streams[0];
+            say('Connected.');
+        };
+        peerConnection.onicecandidate = (event) => {
+            if (event.candidate) send('candidate', event.candidate);
+        };
+        peerConnection.onconnectionstatechange = () => {
+            if (peerConnection.connectionState === 'connected') { inCall = true; say('Connected.'); }
+            if (peerConnection.connectionState === 'failed') say('Connection failed — try again.');
+        };
+
+        if (chan) {
+            chan.onmessage = async (ev) => {
+                const m = ev.data || {};
+                if (!m.kind || m.from === peerId) return;
+                try {
+                    if (m.kind === 'offer' && !inCall) {
+                        await peerConnection.setRemoteDescription(new RTCSessionDescription(m.payload));
+                        const answer = await peerConnection.createAnswer();
+                        await peerConnection.setLocalDescription(answer);
+                        send('answer', answer);
+                        inCall = true;
+                        say('Incoming call — connecting…');
+                    } else if (m.kind === 'answer' && !inCall) {
+                        await peerConnection.setRemoteDescription(new RTCSessionDescription(m.payload));
+                        inCall = true;
+                        say('Call accepted — connecting…');
+                    } else if (m.kind === 'candidate' && m.payload) {
+                        await peerConnection.addIceCandidate(new RTCIceCandidate(m.payload));
+                    }
+                } catch (err) {
+                    say('Call error: ' + err.message);
+                }
+            };
+        }
+
+        callBtn.addEventListener('click', async () => {
+            if (inCall) return;
+            try {
+                const offer = await peerConnection.createOffer();
+                await peerConnection.setLocalDescription(offer);
+                send('offer', offer);
+                say('Calling… open this page in a second tab to answer.');
+            } catch (err) {
+                say('Call error: ' + err.message);
+            }
+        });
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            say('Camera/mic not available in this browser.');
+        } else {
+            navigator.mediaDevices.getUserMedia({ video: true, audio: true }).then((stream) => {
+                localVideo.srcObject = stream;
+                stream.getTracks().forEach((track) => peerConnection.addTrack(track, stream));
+                callBtn.disabled = false;
+                say(chan ? 'Ready — press Start call.' : 'Ready, but this browser has no BroadcastChannel: calls need two tabs in a supporting browser.');
+            }).catch(() => {
+                say('Camera/mic blocked — allow access to place calls.');
+            });
+        }
+    </script>
+</body>
+</html>

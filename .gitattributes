@@ -1,14 +1,23 @@
-app/segments/learning/python-programming/chat.json filter=lfs diff=lfs merge=lfs -text
-app/segments/learning/python-programming/teil1.json filter=lfs diff=lfs merge=lfs -text
-app/segments/learning/python-programming/teil2.json filter=lfs diff=lfs merge=lfs -text
+d5stack/segments/learning/python-programming/chat.json filter=lfs diff=lfs merge=lfs -text
+d5stack/segments/learning/python-programming/teil1.json filter=lfs diff=lfs merge=lfs -text
+d5stack/segments/learning/python-programming/teil2.json filter=lfs diff=lfs merge=lfs -text
 * !text -filter -merge -diff
-app/segments/learning/python-programming/*.json filter=lfs diff=lfs merge=lfs -text
+d5stack/segments/learning/python-programming/*.json filter=lfs diff=lfs merge=lfs -text
+archive/app-pre-d5stack/segments/learning/python-programming/chat.json filter=lfs diff=lfs merge=lfs -text
+archive/app-pre-d5stack/segments/learning/python-programming/teil1.json filter=lfs diff=lfs merge=lfs -text
+archive/app-pre-d5stack/segments/learning/python-programming/teil2.json filter=lfs diff=lfs merge=lfs -text
+archive/app-pre-d5stack/segments/learning/python-programming/*.json filter=lfs diff=lfs merge=lfs -text
 AGENTS.md text diff
 *.md text diff
 docs/UNIFICATION.md text diff
-app/tools/slug-map.json text diff
-app/tools/rename-projects.py text diff
-app/tools/check.py text diff
-app/tools/d5lang.py text diff
-app/server.py text diff
+d5stack/tools/slug-map.json text diff
+d5stack/tools/rename-projects.py text diff
+d5stack/tools/check.py text diff
+d5stack/tools/d5lang.py text diff
+d5stack/tools/new-segment.py text diff
+d5stack/server.py text diff
+d5stack/index.html text diff
+d5stack/Dockerfile text diff
+d5stack/src/** text diff
+d5stack/public/catalog.json text diff
 archive/README.md text diff

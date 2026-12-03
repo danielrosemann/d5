@@ -1,0 +1,24 @@
+# Zimbu-Port-Spiegel von: d5lang\examples\sprint.d5
+# Quelle unveraendert als Inline-Doku unten. Originaldatei bleibt bestehen.
+# Sprache: Zimbu (Bram Moolenaar). Status: mechanischer Spiegel, Handeintrag noetig.
+MODULE sprint_d5
+IMPORT IO
+
+FUNC Main() int
+  IO.print("Zimbu-Spiegel: d5lang\examples\sprint.d5\n")
+  RETURN 0
+
+# ---- Original-Code (d5lang\examples\sprint.d5), unveraendert, als Inline-Doku ----
+# SHINE, LITTLE BOY, SHINE
+#   WIR MÜSSEN DAS OFFLINE NEHMEN main
+#     ONEDRIVE-ZWEI-EURO runde
+#     ICH-BRAUCHE-DEINE-KLEIDER-DEINE-STIEFEL-UND-DEIN-MOTORRAD runde "Sprint 1"
+#     BLEIB-BIS-ZUM-SPRINT-ENDE 1
+#       DINGE-DIE-GEMESSEN-WERDEN-WERDEN-VERBESSERT
+#       TALK TO THE HAND runde
+#       SCHICK-ES-AN-SLACK runde
+#       PACK-ES-IN-JIRA runde
+#       BETRACHTE-DAS-ALS-SCHEIDUNG
+#   DAS HÄTTE EINE EMAIL SEIN KÖNNEN
+# BOY, DU HAST KI-VERBOT
+#

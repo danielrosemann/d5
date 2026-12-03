@@ -1,0 +1,12 @@
+{
+  "name": "tamagotchi-backend",
+  "version": "1.0.0",
+  "description": "Tamagotchi game backend (manifest rebuilt from observed requires; versions unresolved)",
+  "main": "server.js",
+  "dependencies": {
+    "cors": "*",
+    "dotenv": "*",
+    "express": "*",
+    "mongoose": "*"
+  }
+}
