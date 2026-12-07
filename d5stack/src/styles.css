@@ -96,3 +96,18 @@ h3{padding:16px 16px 0}
   .user-mini{display:none}
   .center{max-width:100%;border-right:none}
 }
+@media print{
+  @page{margin:1.5cm}
+  html,body{background:#fff;color:#000}
+  a{color:#000;text-decoration:underline}
+  .shell{display:block;max-width:100%;min-height:auto}
+  .center{max-width:100%;border:none}
+  .left,.right,.center-head,.searchbox,.foot,.feed-actions,.trip-tabs,.tool-icons,canvas,iframe{display:none}
+  button,input[type="search"]{display:none}
+  .meta,.handle{color:#444}
+  .feed-card,.card{break-inside:avoid;border-bottom:1px solid #999}
+  .result,pre{background:#fff;color:#000;border:1px solid #999;max-width:100%;white-space:pre-wrap;word-break:break-word}
+  input,select,textarea{background:#fff;color:#000;border:1px solid #999}
+  input[type="checkbox"],input[type="radio"]{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .trip-leg{border-left:2px solid #999}
+}
