@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@discordjs/builders": "^1.15.0",
-    "axios": "^1.21.1",
+    "axios": "^1.22.0",
     "canvas": "^3.2.3",
     "discord.js": "^14.28.1",
     "dotenv": "^18.0.10",
@@ -22,6 +22,6 @@
     "pg": "^8.23.1",
     "pretty-bytes": "^7.2.0",
     "quickchart-js": "^4.0.0",
-    "systeminformation": "^5.33.26"
+    "systeminformation": "^5.33.31"
   }
 }
