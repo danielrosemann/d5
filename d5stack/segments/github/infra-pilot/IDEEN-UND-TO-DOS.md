@@ -122,38 +122,50 @@ zugesagten Produktfunktionen.
 
 ## Offene To-dos aus der Portierung
 
-- [ ] **Portierungsstand verifizieren:** Die Notizen widersprechen sich zum
-  Lesestand einzelner Dateien und zu erledigten Teilaufgaben. `TRAUMALANG-GAPS`
-  nennt beispielsweise `test_update_flow.py` teils nur bis Zeile 50 gelesen
-  und später ab Zeile 51 offen, während die Übersicht die Datei als vollständig
-  gelesen aufführt. Auch bei CLI- und Script-Dateien wechseln „offen“ und
-  „erledigt“ zwischen Abschnitten. Vor einer Fortsetzung tatsächliche Dateien
-  und Notizen gegeneinander prüfen.
+- [x] **Portierungsstand verifizieren (geprüft 2026-12-09):** Die
+  referenzierten Notizen `TRAUMALANG-GAPS.md` und `docs/TRAUMALANG.md`
+  existieren in diesem Stand nicht, obwohl `README.md` und
+  `docs/DOCUMENTATION.md` sie verlinken. Der Widerspruch ließ sich daher
+  nicht aus den Notizen auflösen; stattdessen wurde der Stand direkt an den
+  Dateien geprüft, Ergebnis siehe To-dos unten.
 - [ ] **Management-Panel sichten und portieren:** `services/management-panel/`
   (TypeScript/React/Express, unter anderem `server/index.ts`, `src/`,
   `src/components/` und `src/pages/`) war laut Notizen vollständig offen.
   Dateiweise mit kleinen Modulen beginnen; OpenAPI-Verträge als
   Schnittstellenquelle lesen, nicht als Portierungsziel.
-- [ ] **Fehlende Testbereiche inventarisieren:** Dateien in
-  `tests/infrastructure/`, `tests/discord/`, `tests/load/`,
-  `tests/orchestrator/` und `tests/fixtures/` erfassen und entscheiden, ob sie
-  portiert werden sollen.
-- [ ] **Offene CLI-Reste klären:** `cli/ipilot/commands/__init__.py` ab Zeile 51
-  (`__all__`) und `cli/ipilot/commands/pet.py` ab Zeile 61 (`rename`) sind in
-  der Lückenliste als offene Teile aufgeführt; verifizieren, ob sie bereits
-  abgedeckt wurden.
-- [ ] **`test_update_flow.py` vervollständigen oder Status korrigieren:** Die
-  Lückenliste nennt den nicht gelesenen/nicht portierten Rest ab Zeile 51,
-  darunter Stub-Bodies, Tests und Assertions; der abweichende Status in der
-  Übersicht muss dabei aufgelöst werden.
-- [ ] **Semantische Abdeckung nicht überzeichnen:** Die vorhandenen `.tl`-
-  Übertragungen als Skizzen behandeln, solange ihre Funktionen nur aus
-  Hüllen, Kommentaren oder Ausgabetext bestehen. Nicht unterstützte
-  Quellkonstrukte ausdrücklich als Warnung festhalten, nicht als äquivalent
-  darstellen.
+  Stand 2026-12-09: bestätigt, keine einzige `.tl`-Datei unter
+  `services/management-panel/` vorhanden.
+- [x] **Fehlende Testbereiche inventarisieren (geprüft 2026-12-09):**
+  `tests/infrastructure/` vollständig verzwillingt (`test_naming_resolver`,
+  `__init__`); `tests/discord/` verzwillingt (`test_report_bot.js`);
+  `tests/load/k6/` vollständig verzwillingt (`common`, `smoke`, `soak`,
+  `spike`), nur `tests/load/README.md` ohne Zwilling; `tests/orchestrator/`
+  nicht verzwillingt (`test_feature_flags.py` und `test_incidents.py` ohne
+  `.tl`, nur `__init__.tl` vorhanden); `tests/fixtures/` enthält nur
+  `feature-flag-contract.yaml` ohne `.tl`. Empfehlung: Test-Assertions nicht
+  portieren, TraumaLang hat dafür keine Entsprechung (siehe Technische
+  Grenzen unten); fehlende Zwillinge höchstens als Skizzen ergänzen.
+- [x] **Offene CLI-Reste klären (geprüft 2026-12-09):**
+  `cli/ipilot/commands/__init__.py` ist 65 Zeilen lang, `__all__` steht in
+  den Zeilen 47-65 und ist in `__init__.tl` (6 Zeilen Skizze) nicht
+  abgedeckt; der Zwilling nennt außerdem `incidents_app` nicht. `pet.py`
+  ist 65 Zeilen lang, `rename` ist als benannte Hülle `rename_pet` in
+  `pet.tl` (Zeilen 12-14) abgedeckt, Rumpf nur Skizze.
+- [x] **`test_update_flow.py` vervollständigen oder Status korrigieren
+  (geprüft 2026-12-09):** Original hat 212 Zeilen, Zwilling
+  `test_update_flow.tl` nur 16. Der Rest ab Zeile 51 (Großteil der
+  `make_tools`-Stub-Rümpfe in Zeilen 32-87, alle drei Testklassen in
+  Zeilen 88-212) ist nicht portiert. Korrigierter Status: Skizze, die nur
+  Stub- und Testgruppen benennt, kein Ersatz für Tests und Assertions.
+- [x] **Semantische Abdeckung nicht überzeichnen (geprüft 2026-12-09):**
+  Stichprobe an `commands/__init__.tl`, `commands/pet.tl` und
+  `tests/scripts/test_update_flow.tl` bestätigt: Rahmen plus Ausgabezeilen,
+  keine Logik. Alle `.tl`-Zwillinge gelten weiter als Skizzen.
 - [ ] **Build und Tests nachholen:** Die vorhandenen `.tl`-Dateien mit einer
   verfügbaren TraumaLang-Toolchain tatsächlich bauen/testen und Ergebnisse
   dokumentieren. Der dokumentierte Status war „nicht ausgeführt“.
+  Stand 2026-12-09: weiter offen, keine Toolchain auf dieser Maschine und
+  Bauen hier nicht erlaubt.
 
 ## Technische Grenzen und Anforderungen aus den Notizen
 
