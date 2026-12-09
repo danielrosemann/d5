@@ -9,6 +9,7 @@ archive/app-pre-d5stack/segments/learning/python-programming/teil2.json filter=l
 archive/app-pre-d5stack/segments/learning/python-programming/*.json filter=lfs diff=lfs merge=lfs -text
 AGENTS.md text diff
 *.md text diff
+*.tl text diff
 docs/UNIFICATION.md text diff
 d5stack/tools/slug-map.json text diff
 d5stack/tools/rename-projects.py text diff
