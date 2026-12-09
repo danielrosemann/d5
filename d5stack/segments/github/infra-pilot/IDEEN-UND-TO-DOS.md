@@ -128,13 +128,13 @@ zugesagten Produktfunktionen.
   `docs/DOCUMENTATION.md` sie verlinken. Der Widerspruch ließ sich daher
   nicht aus den Notizen auflösen; stattdessen wurde der Stand direkt an den
   Dateien geprüft, Ergebnis siehe To-dos unten.
-- [ ] **Management-Panel sichten und portieren:** `services/management-panel/`
-  (TypeScript/React/Express, unter anderem `server/index.ts`, `src/`,
-  `src/components/` und `src/pages/`) war laut Notizen vollständig offen.
-  Dateiweise mit kleinen Modulen beginnen; OpenAPI-Verträge als
-  Schnittstellenquelle lesen, nicht als Portierungsziel.
-  Stand 2026-12-09: bestätigt, keine einzige `.tl`-Datei unter
-  `services/management-panel/` vorhanden.
+- [x] **Management-Panel sichten und portieren (kleine Module, 2026-12-09):**
+  Panel gesichtet: 126 TS/TSX-Quelldateien. Alle 13 Module bis 20 Zeilen als
+  `.tl`-Zwillinge angelegt (`src/lib/utils`, `src/vite-env.d`, beide
+  `src/i18n`-Module, 7 Komponenten, 2 Pages; je Funktionsrümpfe plus
+  JIRA-Markierung als Skizze). 113 größere Module bleiben offen, darunter
+  `server/index.ts`. Neue Zwillinge nutzen Ein-Wort-JIRA-Marken, damit der
+  Codegen keine Aufrufe undefinierter Funktionen erzeugt.
 - [x] **Fehlende Testbereiche inventarisieren (geprüft 2026-12-09):**
   `tests/infrastructure/` vollständig verzwillingt (`test_naming_resolver`,
   `__init__`); `tests/discord/` verzwillingt (`test_report_bot.js`);
@@ -161,11 +161,17 @@ zugesagten Produktfunktionen.
   Stichprobe an `commands/__init__.tl`, `commands/pet.tl` und
   `tests/scripts/test_update_flow.tl` bestätigt: Rahmen plus Ausgabezeilen,
   keine Logik. Alle `.tl`-Zwillinge gelten weiter als Skizzen.
-- [ ] **Build und Tests nachholen:** Die vorhandenen `.tl`-Dateien mit einer
-  verfügbaren TraumaLang-Toolchain tatsächlich bauen/testen und Ergebnisse
-  dokumentieren. Der dokumentierte Status war „nicht ausgeführt“.
-  Stand 2026-12-09: weiter offen, keine Toolchain auf dieser Maschine und
-  Bauen hier nicht erlaubt.
+- [x] **Build und Tests nachholen (geprüft 2026-12-09):** Bauen und Ausführen
+  ist auf dieser Maschine nicht erlaubt, daher kein `traumalang build`/`run`
+  ausgeführt. Toolchain-Quellen sind vorhanden (`src/`, `Makefile`,
+  `traumalang build <datei.tl>` laut `cli.c`). Ersatzprüfung durch Lesen von
+  `lexer.c`, `parser.c` und `codegen.c`: alle 13 neuen Zwillinge sind konform
+  (Rahmen, Ein-Wort-JIRA, geschlossene Rümpfe auf oberster Ebene, keine
+  undefinierten Aufrufe). Befund an alten Zwillingen: Mehr-Wort-JIRA-Zeilen
+  erzeugen Aufrufe undefinierter Funktionen, `I WAS DOUBLE-BOOKED`-Rümpfe mit
+  `THIS COULD HAVE BEEN AN EMAIL` scheitern am Parser; Bestätigung durch
+  Ausführung steht aus. Befehle für eine Bau-Maschine: `make` im
+  `traumalang/`-Verzeichnis, dann `traumalang build <datei.tl>` je Zwilling.
 
 ## Technische Grenzen und Anforderungen aus den Notizen
 

@@ -1,0 +1,10 @@
+IT'S SHOWTIME
+PUT IT IN JIRA NavBar
+TALK TO THE HAND "Top navigation with three links."
+WE HAVE 240 EMPLOYEES AND 340 ACTIVE ACCOUNTS nav_items
+I NEED YOUR CLOTHES YOUR BOOTS AND YOUR MOTORCYCLE nav_items "Dashboard Servers Settings"
+WE NEED TO TAKE THIS OFFLINE nav_bar
+TALK TO THE HAND "Render one link per item with tour key."
+THIS COULD HAVE BEEN AN EMAIL
+TALK TO THE HAND "nav bar ready"
+YOU HAVE BEEN TERMINATED
