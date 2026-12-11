@@ -21,6 +21,36 @@ Years of experiments, tools, games, dashboards, bots, plugins, and sites — eac
 - Keep the single shell honest: one registry (`d5stack/public/catalog.json`), one toolset, status claims verified by `d5stack/tools/check.py`.
 - Keep `README.MD` as the concatenated project index and `ALL-LICENSES.md` as the license collection, so a fresh clone answers “what is this, who wrote it, under what terms?” without archaeology.
 
+## Open ideas nobody else can build
+
+These only work because d5 already owns all the pieces at once: 140 preserved projects, 57 native tools, one shared `d5:` store, the feed shell, and its own language. Another app would have to build the whole pile first.
+
+### Cross-tool collisions
+
+1. **One fake Minecraft server.** Run BedWars, QuestSystem, AntiCheat, Horden, VoiceChat, and SessionLock together in one persistent browser server instead of as separate simulations. AntiCheat can kick you from BedWars. A quest reward is RandomItem loot. Horden waves attack your ClanWars base while you are offline.
+2. **One cross-tool economy.** One currency earned everywhere and spent everywhere. Snake points buy Pong shop upgrades. Theme Park Tycoon profit funds Stream Studio predictions. A Splitwise debt spawns a Horden enemy named after the person who owes you money.
+3. **Ghost multiplayer.** Every game records your inputs. Tomorrow your Pong, TankBlaster, or BuildFFA opponent is yesterday's you. The leaderboard is just you, getting older and better.
+4. **Feed posts that are programs.** A post can be a tiny `d5lang` script. Scrolling past it runs it: it can feed your Tamagotchi, move money in Splitwise, or change the next game. Posts do things, not just say things.
+
+### Preservation as gameplay
+
+5. **Repo archaeology dungeon.** The 140 segments as a playable map. Embedded segments are open rooms, native ports are cleared rooms, and source-only segments are locked doors that show their `sourceWhy()` reason. `check.py` is the final boss. The save file is the catalog itself.
+6. **Time machine for the whole app.** One global rewind, not per-tool undo. Every `d5:` write is versioned like git, so the entire super-app — feed, notes, game states, trip checklist — can be scrubbed back to last Tuesday and branched from there.
+7. **Follow segments, not people.** Follow `calculator` or `bedwars` and their source changes appear in your Following feed as posts. The repo history becomes the social network.
+
+### Faithful-port quirks as features
+
+8. **The dead ops grimoire.** Calculator ops 22/23 were dead code in the original and BMI has the 24.9–25 gap. Make the preserved bugs collectible spells and hidden rooms. Only d5 kept the bugs on purpose, so only d5 can gamify them.
+9. **Commute simulator from spare parts.** Tokyo Metro Pricing, Kilometerzähler, and Wetter Daten Analyse were never meant to meet. Plan a fictional Tokyo commute where the weather changes the price and your real car consumption judges you.
+10. **Goose and Zimbu mirror dimension.** The archived `.goose` and `.zimbu` mirrors become a toggle on any segment: read the same project in its parallel-universe language. A "what if this had been written in Zimbu" button.
+
+### d5lang everywhere
+
+11. **One script automates the whole app.** A `d5lang` script can span tools: when the ToDo "Buy milk" is completed, feed the Tamagotchi, post it to the Guestbook, and shorten the receipt link. Automation inside one app, in a language the app itself invented.
+12. **A Tamagotchi that lives in the shell.** It does not live on its tool page. It wanders the left nav, sleeps on your Profile, steals Stream Studio chat messages to eat, and dies if you ignore the app itself, not just its page.
+
+First to build: the one fake Minecraft server, the cross-tool economy, and the repo archaeology dungeon.
+
 ## Non-goals
 
 - Not a rewritten history: project commits keep their original hashes; the combined timeline is a mirror of branches, not a re-timestamped squash.
