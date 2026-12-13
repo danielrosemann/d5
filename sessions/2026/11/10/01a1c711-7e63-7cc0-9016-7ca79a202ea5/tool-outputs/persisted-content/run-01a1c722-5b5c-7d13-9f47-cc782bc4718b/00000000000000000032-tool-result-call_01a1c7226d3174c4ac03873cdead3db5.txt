@@ -1,0 +1,122 @@
+Read text file `tools/build-docs.ps1`.
+1|# Builds README.md, ALL-LICENSES.md, docs/INTEGRATION.md and app/catalog.json
+2|# from the source repos under !Coding-Enviroment. Run from workspace root.
+3|$root = (Get-Location).Path
+4|$srcRoot = Join-Path $root "!Coding-Enviroment"
+5|
+6|function Slug($rel) {
+7|  $s = $rel -replace '^!Coding-Enviroment\\', ''
+8|  $s = $s -replace '[\\/:*?"<>|]', '-'
+9|  $s = $s -replace '\s+', '-'
+10|  $s = $s -replace '-+', '-'
+11|  return $s.Trim('-').ToLower()
+12|}
+13|function StackOf($dir) {
+14|  $names = Get-ChildItem -LiteralPath $dir -Recurse -File -ErrorAction SilentlyContinue |
+15|    Where-Object { $_.FullName -notmatch '\\.git\\' } | Select-Object -ExpandProperty Extension -Unique
+16|  $tags = @()
+17|  if ($names -contains '.java') { $tags += 'Java' }
+18|  if ($names -contains '.py') { $tags += 'Python' }
+19|  if ($names -contains '.js' -or $names -contains '.ts' -or $names -contains '.tsx' -or $names -contains '.html') { $tags += 'Web/JS' }
+20|  if ($names -contains '.php') { $tags += 'PHP' }
+21|  if ($names -contains '.cs') { $tags += 'C#' }
+22|  if ($tags.Count -eq 0) { $tags += 'Other' }
+23|  return ($tags -join ', ')
+24|}
+25|function StatusOf($stack, $cat) {
+26|  if ($stack -match 'Java') { return 'Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.' }
+27|  if ($stack -match 'Python') { return 'Standalone for now: Python app. Planned port into the ShadowCore app.' }
+28|  if ($stack -match 'Web') { return 'Web project: candidate to integrate into the ShadowCore web app.' }
+29|  return 'Standalone module: kept as-is, integration not yet planned in detail.'
+30|}
+31|
+32|$repos = @()
+33|Get-ChildItem -Force -Recurse -Directory -ErrorAction SilentlyContinue -Filter ".git" |
+34|  ForEach-Object { if ($_.Parent.FullName -like "$srcRoot*") { $repos += $_.Parent.FullName } }
+35|$repos = $repos | Sort-Object -Unique
+36|
+37|$projects = @()
+38|foreach ($r in $repos) {
+39|  $rel = $r.Replace($root + "\", "")
+40|  $slug = Slug $rel
+41|  $name = Split-Path $r -Leaf
+42|  $cat = (Split-Path $rel -Parent) -replace '^!Coding-Enviroment\\?', ''
+43|  $readmeFile = Get-ChildItem -LiteralPath $r -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -like 'README*' } | Select-Object -First 1
+44|  $licFile = Get-ChildItem -LiteralPath $r -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -like 'LICENSE*' -or $_.Name -like 'COPYING*' } | Select-Object -First 1
+45|  $stack = StackOf $r
+46|  $projects += [ordered]@{
+47|    slug = $slug; name = $name; category = $cat; source = $rel
+48|    mergedPath = "projects/$slug"; stack = $stack; status = (StatusOf $stack $cat)
+49|    hasReadme = [bool]$readmeFile; hasLicense = [bool]$licFile
+50|    readmeSource = if ($readmeFile) { $readmeFile.FullName } else { $null }
+51|    licenseSource = if ($licFile) { $licFile.FullName } else { $null }
+52|  }
+53|}
+54|Write-Output "PROJECTS=$($projects.Count)"
+55|
+56|# ---------- catalog.json ----------
+57|New-Item -ItemType Directory -Force -Path (Join-Path $root "app") | Out-Null
+58|$cat = $projects | ForEach-Object { [ordered]@{ slug=$_.slug; name=$_.name; category=$_.category; stack=$_.stack; status=$_.status; path=$_.mergedPath; hasReadme=$_.hasReadme; hasLicense=$_.hasLicense } }
+59|($cat | ConvertTo-Json -Depth 4) | Out-File -Encoding utf8 (Join-Path $root "app\catalog.json")
+60|"window.SHADOWCORE_CATALOG = " + ($cat | ConvertTo-Json -Depth 4) + ";" | Out-File -Encoding utf8 (Join-Path $root "app\catalog.js")
+61|
+62|# ---------- ALL-LICENSES.md ----------
+63|$lic = New-Object System.Text.StringBuilder
+64|[void]$lic.AppendLine("# ShadowCore - All Licenses")
+65|[void]$lic.AppendLine("")
+66|[void]$lic.AppendLine("Every license found in the merged projects, one after another. Each project's own license file also stays inside its folder under ``projects/``.")
+67|[void]$lic.AppendLine("")
+68|foreach ($p in $projects) {
+69|  [void]$lic.AppendLine("---")
+70|  [void]$lic.AppendLine("")
+71|  [void]$lic.AppendLine("## $($p.name)")
+72|  [void]$lic.AppendLine("")
+73|  [void]$lic.AppendLine("Source: ``$($p.source)`` - merged at ``$($p.mergedPath)``")
+74|  [void]$lic.AppendLine("")
+75|  if ($p.licenseSource) {
+76|    [void]$lic.AppendLine('```text')
+77|    [void]$lic.AppendLine((Get-Content -LiteralPath $p.licenseSource -Raw -ErrorAction SilentlyContinue))
+78|    [void]$lic.AppendLine('```')
+79|  } else {
+80|    [void]$lic.AppendLine("_No LICENSE or COPYING file in this project._")
+81|  }
+82|  [void]$lic.AppendLine("")
+83|}
+84|$lic.ToString() | Out-File -Encoding utf8 (Join-Path $root "ALL-LICENSES.md")
+85|
+86|# ---------- docs/INTEGRATION.md ----------
+87|New-Item -ItemType Directory -Force -Path (Join-Path $root "docs") | Out-Null
+88|$doc = New-Object System.Text.StringBuilder
+89|[void]$doc.AppendLine("# ShadowCore - Integration status")
+90|[void]$doc.AppendLine("")
+91|[void]$doc.AppendLine("ShadowCore is one repository and one launcher/catalog app. Not every merged project can run inside that app yet. This file says, per project, what it is and what is planned. Nothing here claims a project is integrated when it is not.")
+92|[void]$doc.AppendLine("")
+93|[void]$doc.AppendLine("## Rules")
+94|[void]$doc.AppendLine("")
+95|[void]$doc.AppendLine("- Web/JS projects: candidates to integrate into the ShadowCore web app.")
+96|[void]$doc.AppendLine("- Java / Minecraft plugins: standalone for now. Planned: rewrite them to work in the browser game.")
+97|[void]$doc.AppendLine("- Python apps: standalone for now. Planned: port them to work in the app.")
+98|[void]$doc.AppendLine("- Websites: planned to integrate into the app instead of staying separate sites.")
+99|[void]$doc.AppendLine("- Everything else: standalone module in ``projects/``, runnable on its own terms if at all.")
+100|[void]$doc.AppendLine("- History note: project histories were merged with ``git subtree`` (original commits preserved, combined via merge commits on one ``main``). Four repos had no readable history (``ai assistant (flask)``, ``chat``, ``chat app``, ``ClearCall``) and were imported as file snapshots only.")
+101|[void]$doc.AppendLine("")
+102|foreach ($p in $projects) {
+103|  [void]$doc.AppendLine("## $($p.name)")
+104|  [void]$doc.AppendLine("")
+105|  [void]$doc.AppendLine("- Category: $($p.category)")
+106|  [void]$doc.AppendLine("- Stack: $($p.stack)")
+107|  [void]$doc.AppendLine("- Folder: ``$($p.mergedPath)``")
+108|  [void]$doc.AppendLine("- Status: $($p.status)")
+109|  [void]$doc.AppendLine("")
+110|}
+111|$doc.ToString() | Out-File -Encoding utf8 (Join-Path $root "docs\INTEGRATION.md")
+112|
+113|# ---------- README.md ----------
+114|$rm = New-Object System.Text.StringBuilder
+115|[void]$rm.AppendLine("# ShadowCore")
+116|[void]$rm.AppendLine("")
+117|[void]$rm.AppendLine("The result of merging years of experiments, tools, and ideas into one cohesive platform.")
+118|[void]$rm.AppendLine("")
+119|[void]$rm.AppendLine("ShadowCore is a single repository that merges all of Daniel Rosemann's projects: their code, their full Git histories, their READMEs and their licenses. One launcher app (``app/``) catalogs every project. Projects that cannot run inside the app yet stay as standalone modules under ``projects/`` - see ``docs/INTEGRATION.md`` for the per-project status and the planned rewrites (Java plugins into the browser game, Python apps into the app, websites into the app).")
+120|[void]$rm.AppendLine("")
+(more lines below)

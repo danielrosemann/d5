@@ -1,0 +1,45 @@
+[search traversal bounded: reason=max_matches, visited_entries=1, searched_files=1, skipped_dirs=0, skipped_files=0, matches=40]
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:1:data = """
+projects\archive-unsorted-wetter-daten-analyse\analyse.py-2-01.01.2010;01:00;-;991;0,6;201,8;100,0;4,7;24,2;27,5;3,1;
+projects\archive-unsorted-wetter-daten-analyse\analyse.py-3-01.01.2010;02:00;-;991;0,6;144,7;100,0;1,7;25,4;8,5;2,5;
+projects\archive-unsorted-wetter-daten-analyse\analyse.py-113219-01.12.2022;10:00;-;1023;28,4;14,7;78,9;0,8;12,4;2,6;4,2;
+projects\archive-unsorted-wetter-daten-analyse\analyse.py-113220-01.12.2022;11:00;-;1023;26,5;15,9;77,1;0,8;13,1;2,9;4,6;
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113221:"""
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113222:
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113223:import pandas as pd
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113224:from io import StringIO
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113225:
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113226:# String in DataFrame umwandeln
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113227:# Wir ersetzen Kommas durch Punkte (für Dezimalzahlen)
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113228:data_clean = data.replace(',', '.')
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113229:df = pd.read_csv(StringIO(data_clean), sep=';', header=None, decimal='.')
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113230:
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113231:# Spalten benennen (Beispiel)
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113232:df.columns = [
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113233:    "Datum", "Uhrzeit", "x", "Luftdruck", "Temp1", "Temp2",
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113234:    "Feuchtigkeit", "Wind", "Wert1", "Wert2", "Wert3", "leer"
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113235:]
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113236:
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113237:# Spalte "leer" entfernen
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113238:df = df.drop(columns=["leer", "x"])
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113239:
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113240:# Datums- und Zeitspalte kombinieren
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113241:df["Uhrzeit"] = df["Uhrzeit"].replace("24:00", "00:00")
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113242:df["Datetime"] = pd.to_datetime(df["Datum"] + " " + df["Uhrzeit"], format="%d.%m.%Y %H:%M", errors="coerce")
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113243:
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113244:# Nach Datum sortieren
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113245:df = df.sort_values("Datetime").reset_index(drop=True)
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113246:
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113247:# Alle Kommas durch Punkte ersetzen (Dezimalformat)
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113248:data_clean = data.replace(',', '.')
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113249:
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113250:# Einlesen
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113251:df = pd.read_csv(StringIO(data_clean), sep=';', header=None, decimal='.')
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113252:
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113253:# Spalten benennen
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113254:df.columns = [
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113255:    "Datum", "Uhrzeit", "x", "Luftdruck", "Temp1", "Temp2",
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113256:    "Feuchtigkeit", "Wind", "Wert1", "Wert2", "Wert3", "leer"
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113257:]
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113258:
+projects\archive-unsorted-wetter-daten-analyse\analyse.py:113259:# Unnötige Spalten entfernen

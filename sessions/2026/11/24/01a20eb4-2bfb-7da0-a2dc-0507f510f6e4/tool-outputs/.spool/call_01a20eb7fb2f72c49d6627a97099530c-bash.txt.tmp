@@ -1,0 +1,51 @@
+
+Name               Length
+----               ------
+trip-assets              
+app.js             32280 
+app.js.goose       27791 
+apps.js            10397 
+apps.js.goose      11149 
+apps.js.zimbu      10887 
+apps2.js           19329 
+apps2.js.goose     20898 
+apps2.js.zimbu     20456 
+catalog.js         56418 
+catalog.js.goose   59385 
+catalog.js.zimbu   58451 
+catalog.json       56369 
+catalog.json.goose 59342 
+catalog.json.zimbu 58410 
+games.js           39249 
+games.js.goose     42263 
+games.js.zimbu     13030 
+index.html         3312  
+index.html.goose   1449  
+mc-games.js        21329 
+mc-games.js.goose  23059 
+mc-misc.js         10309 
+mc-misc.js.goose   11358 
+mc-tools.js        19324 
+mc-tools.js.goose  20967 
+styles.css         6353  
+styles.css.goose   3784  
+tools.js           6167  
+tools.js.goose     6967  
+tools.js.zimbu     6781  
+trip.js            26408 
+trip.js.goose      28126 
+--- discord ---
+.env               74    
+index.js           1879  
+index.js.goose     2557  
+index.js.zimbu     2431  
+README.md          2082  
+--- todo ---
+venv                     
+main.py            4039  
+main.py.goose      4746  
+main.py.zimbu      4575  
+tasks.pkl          29    
+ToDo.iml           387   
+
+

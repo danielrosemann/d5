@@ -1,0 +1,10 @@
+## Documentation map
+
+- [Installation](01-Installation.md) - ?" prerequisites, required secrets, Compose profiles, and shutdown.
+- [Configuration](03-Configuration.md) - ?" environment variables, CLI configuration, and authentication boundaries.
+- [First Deployment](02-First-Deployment.md) - ?" a minimal CLI workflow.
+- [Usage Examples](04-Usage-Examples.md) and [CLI Reference](05-CLI-Reference.md) - ?" user-facing command guidance.
+- [Architecture](06-Architecture.md) and [Auth Matrix](11-Auth-Matrix.md) - ?" service boundaries and protected interfaces.
+- [Backup & Restore](12-Backup-Restore.md),
+  [Troubleshooting](10-Troubleshooting.md), and [Security](08-Security.md) - ?"
+  operational guidance.

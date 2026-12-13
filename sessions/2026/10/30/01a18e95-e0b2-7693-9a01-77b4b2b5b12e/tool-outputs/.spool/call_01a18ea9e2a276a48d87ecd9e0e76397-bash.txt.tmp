@@ -1,0 +1,52 @@
+
+scripts\capture-screenshots.mjs:2: * Capture real management-panel screenshots with Playwright.
+scripts\capture-screenshots.mjs:7: *   node scripts/capture-screenshots.mjs
+scripts\capture-screenshots.mjs:9: * Output: docs/screenshots/*.png (1600x900).
+scripts\capture-screenshots.mjs:20:const OUT = path.resolve(__dirname, '../docs/screenshots');
+scripts\capture-screenshots.mjs:43: * Seed demo authentication and intercept API requests with screenshot fixtures.
+scripts\capture-screenshots.mjs:49:  await context.addInitScript(() => localStorage.setItem('sb_access_token', 
+'screenshot-demo-token'));
+scripts\capture-screenshots.mjs:136:  // Dismiss the first-run tour so captures show the UI, then expand sidebar
+scripts\capture-screenshots.mjs:151:  await page.screenshot({ path: path.join(OUT, s.file) });
+scripts\capture-screenshots.mjs:152:  console.log(`captured ${s.file}`);
+scripts\capture-screenshots.tl:2:PUT IT IN JIRA Capture real management-panel screenshots with Playwright
+scripts\capture-screenshots.tl:13:TALK TO THE HAND "Skip tour expand sidebar sleep screenshot close"
+scripts\capture-screenshots.tl:14:TALK TO THE HAND "capture screenshots ready"
+scripts\pr_voting.py:61:        capture_output=True,
+
+LastWriteTime : 30.10.2026 22:12:22
+Length        : 325644
+Name          : 01-dashboard.png
+
+
+LastWriteTime : 30.10.2026 22:12:22
+Length        : 314836
+Name          : 02-monitoring.png
+
+
+LastWriteTime : 30.10.2026 20:57:40
+Length        : 245370
+Name          : 03-applications.png
+
+
+LastWriteTime : 30.10.2026 22:12:22
+Length        : 274966
+Name          : 04-backups.png
+
+
+LastWriteTime : 30.10.2026 20:57:40
+Length        : 235725
+Name          : 05-cli-gitops.png
+
+
+LastWriteTime : 30.10.2026 20:57:40
+Length        : 260425
+Name          : 06-deployments.png
+
+
+LastWriteTime : 30.10.2026 22:12:22
+Length        : 517002
+Name          : tour.gif
+
+
+

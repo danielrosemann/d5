@@ -1,0 +1,37 @@
+
+Donnerstag, 26. November 2026 22:19:17
+node : Die Benennung "node" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines 
+ausfhrbaren Programms erkannt. šberprfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern 
+enthalten), und wiederholen Sie den Vorgang.
+In Zeile:1 Zeichen:11
++ Get-Date; node --version; python --version; ffmpeg -version 2>&1 | Se ...
++           ~~~~
+    + CategoryInfo          : ObjectNotFound: (node:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+Fehler beim Ausfhren des Programms "python.exe": Das System kann auf die Datei nicht zugreifenIn Zeile:1 Zeichen:27
++ Get-Date; node --version; python --version; ffmpeg -version 2>&1 | Se ...
++                           ~~~~~~~~~~~~~~~~.
+In Zeile:1 Zeichen:27
++ Get-Date; node --version; python --version; ffmpeg -version 2>&1 | Se ...
++                           ~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+ffmpeg : Die Benennung "ffmpeg" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines 
+ausfhrbaren Programms erkannt. šberprfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern 
+enthalten), und wiederholen Sie den Vorgang.
+In Zeile:1 Zeichen:45
++ Get-Date; node --version; python --version; ffmpeg -version 2>&1 | Se ...
++                                             ~~~~~~
+    + CategoryInfo          : ObjectNotFound: (ffmpeg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+ls : Der Pfad "C:\Users\danie\.cache\ms-playwright" kann nicht gefunden werden, da er nicht vorhanden ist.
+In Zeile:1 Zeichen:193
++ ... ct Name,Source; ls $env:USERPROFILE\.cache\ms-playwright 2>&1 | Selec ...
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\danie\.cache\ms-playwright:String) [Get-ChildItem], ItemNotFou 
+   ndException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 

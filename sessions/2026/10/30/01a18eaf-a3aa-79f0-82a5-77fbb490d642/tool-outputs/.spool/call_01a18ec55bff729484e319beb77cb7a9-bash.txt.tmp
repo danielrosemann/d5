@@ -1,0 +1,5 @@
+ create mode 100644 services/management-panel/src/pages/GitBlame.tsx
+ create mode 100644 services/management-panel/tests/integration/git-blame.test.ts
+ create mode 100644 services/management-panel/tests/unit/git-blame.test.ts
+ create mode 100644 tests/cli/test_gitops_blame.py
+ create mode 100644 tests/cli/test_gitops_blame.tl

@@ -1,0 +1,155 @@
+warning: in the working copy of 'services/management-panel/src/components/BrandCard.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/components/MainLayout.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/components/MetricCard.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/components/ResourceDistribution.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/components/ResourceMonitor.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/components/Sidebar.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/components/SystemOverview.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/index.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/pages/AccessLogs.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/pages/AppDetail.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/pages/Backups.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/pages/Customers.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/pages/Dashboard.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/pages/DeployFreeze.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/pages/Deployments.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/pages/FeatureFlags.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/pages/Monitoring.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/pages/Reports.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/pages/Settings.tsx', LF will be replaced by CRLF the next time Git touches it
+ .../src/components/KnowledgeBase/ArticleViewer.tsx |  22 +-
+ .../src/components/KnowledgeBase/CategoryTree.tsx  |  14 +-
+ .../management-panel/src/components/LiveLogs.tsx   | 107 ++----
+ .../management-panel/src/components/MainLayout.tsx |  49 +--
+ .../src/components/MaintenanceScheduler.tsx        |  44 +--
+ .../management-panel/src/components/MetricCard.tsx |  73 +---
+ .../src/components/MetricsConfig.tsx               |  48 ++-
+ .../src/components/MetricsOverview.tsx             |  28 +-
+ .../src/components/ModpackBrowser.tsx              |  26 +-
+ .../src/components/OnboardingWizard.tsx            |  30 +-
+ .../src/components/PerformanceChart.tsx            |   8 +-
+ .../src/components/PlayerCountChart.tsx            |  14 +-
+ .../management-panel/src/components/PluginCard.tsx |  14 +-
+ .../src/components/RealtimeMetrics.tsx             |  68 ++--
+ .../src/components/ResourceChart.tsx               |   6 +-
+ .../src/components/ResourceDistribution.tsx        | 106 +++---
+ .../src/components/ResourceMonitor.tsx             |  74 +++-
+ .../src/components/ServerOperationsHub.tsx         |  64 ++--
+ .../management-panel/src/components/Sidebar.tsx    | 399 +++------------------
+ .../src/components/SystemGauge.tsx                 |   6 +-
+ .../src/components/SystemOverview.tsx              | 199 +++-------
+ .../src/components/TwoFactorSetup.tsx              |  36 +-
+ services/management-panel/src/index.css            | 345 ++++++------------
+ services/management-panel/src/pages/AccessLogs.tsx |  42 +--
+ services/management-panel/src/pages/AppDetail.tsx  | 369 +++++++------------
+ services/management-panel/src/pages/AppForm.tsx    | 104 +++---
+ services/management-panel/src/pages/AuditLog.tsx   |  66 ++--
+ services/management-panel/src/pages/Backups.tsx    |   6 +-
+ services/management-panel/src/pages/Customers.tsx  | 170 +++++----
+ services/management-panel/src/pages/Dashboard.tsx  | 213 ++---------
+ .../management-panel/src/pages/DeployFreeze.tsx    | 120 ++++---
+ .../management-panel/src/pages/Deployments.tsx     |   8 +-
+ .../management-panel/src/pages/FeatureFlags.tsx    |  42 ++-
+ services/management-panel/src/pages/GitBlame.tsx   |  63 ++--
+ .../management-panel/src/pages/KnowledgeBase.tsx   |  20 +-
+ services/management-panel/src/pages/Monitoring.tsx | 116 ++----
+ services/management-panel/src/pages/Reports.tsx    |  91 +++--
+ services/management-panel/src/pages/Settings.tsx   |  45 +--
+ services/management-panel/src/pages/Setup.tsx      |  74 ++--
+ 63 files changed, 1550 insertions(+), 2532 deletions(-)
+---
+
+Filename                  LineNumber
+--------                  ----------
+AIConfigAdvisor.tsx               79
+AIConfigAdvisor.tsx              111
+AIConfigAdvisor.tsx              121
+AIConfigAdvisor.tsx              125
+AIConfigAdvisor.tsx              129
+AIConfigAdvisor.tsx              155
+AppCard.tsx                       76
+AppCard.tsx                      113
+AppCard.tsx                      127
+AppCard.tsx                      144
+AppCard.tsx                      150
+BillingDashboard.tsx             119
+BillingDashboard.tsx             186
+BillingDashboard.tsx             203
+BillingDashboard.tsx             220
+BillingDashboard.tsx             225
+BillingDashboard.tsx             247
+BillingDashboard.tsx             251
+BillingDashboard.tsx             255
+BillingDashboard.tsx             259
+BulkOperations.tsx               129
+BulkOperations.tsx               160
+BulkOperations.tsx               185
+BulkOperations.tsx               192
+BulkOperations.tsx               222
+ChangeApproval.tsx               105
+ChangeApproval.tsx               114
+ChangeApproval.tsx               123
+ChangeApproval.tsx               155
+ChangeApproval.tsx               205
+CollaborativeTerminal.tsx        134
+CollaborativeTerminal.tsx        160
+ConfigEditor.tsx                 181
+ConfigEditor.tsx                 230
+ConfigEditor.tsx                 246
+ConfigEditor.tsx                 250
+ConfigEditor.tsx                 270
+ConfigEditor.tsx                 277
+ConfigVersionControl.tsx          76
+ConfigVersionControl.tsx          95
+ConfigVersionControl.tsx         107
+ConfigVersionControl.tsx         132
+CronJobManager.tsx               133
+CronJobManager.tsx               140
+CronJobManager.tsx               145
+CronJobManager.tsx               154
+CronJobManager.tsx               166
+CronJobManager.tsx               174
+CronJobManager.tsx               191
+DatabaseManager.tsx              141
+DatabaseManager.tsx              149
+DatabaseManager.tsx              172
+DatabaseManager.tsx              186
+GitDeployManager.tsx             219
+GitDeployManager.tsx             279
+ModpackBrowser.tsx                85
+ModpackBrowser.tsx                97
+ModpackBrowser.tsx               110
+ModpackBrowser.tsx               119
+ModpackBrowser.tsx               141
+ModpackBrowser.tsx               178
+ModpackBrowser.tsx               198
+PluginCard.tsx                    33
+ServerOperationsHub.tsx          191
+ServerOperationsHub.tsx          204
+ServerOperationsHub.tsx          208
+ServerOperationsHub.tsx          235
+ServerOperationsHub.tsx          240
+ServerOperationsHub.tsx          244
+ServerOperationsHub.tsx          257
+ServerOperationsHub.tsx          275
+ServerOperationsHub.tsx          288
+ServerOperationsHub.tsx          293
+ServerOperationsHub.tsx          306
+ArticleEditor.tsx                102
+ArticleEditor.tsx                119
+ArticleEditor.tsx                126
+ArticleEditor.tsx                135
+ArticleEditor.tsx                142
+ArticleEditor.tsx                145
+ArticleList.tsx                   19
+ArticleList.tsx                   44
+ArticleViewer.tsx                 50
+ArticleViewer.tsx                 60
+ArticleViewer.tsx                 76
+ArticleViewer.tsx                 99
+ArticleViewer.tsx                111
+CategoryTree.tsx                  38
+CategoryTree.tsx                  80
+
+
+

@@ -1,0 +1,26 @@
+mergeable=True merged=False state=open
+Orchestrator Build Image:completed:skipped
+Orchestrator Security Checks:completed:skipped
+Orchestrator Unit Tests:completed:skipped
+Infra Validate Prometheus:completed:skipped
+CLI Build Image:completed:skipped
+Infra Validate Terraform:completed:skipped
+Infra Lint Python:completed:skipped
+Management Panel CI:completed:skipped
+Management Panel Playwright:completed:skipped
+Scripts ShellCheck:completed:skipped
+CLI Lint & Format:completed:skipped
+Orchestrator Lint & Format:completed:skipped
+CLI Unit Tests:completed:skipped
+Scripts Verify Syntax:completed:skipped
+Discord Service CI:completed:skipped
+CLI Security Checks:completed:skipped
+Docs Spell Check:completed:failure
+verify consistency:completed:failure
+Docs Check Links:completed:failure
+Docs Markdown Lint:completed:failure
+build (d5lang/):completed:success
+build (shell):completed:failure
+Gitleaks Secrets Scan:completed:success
+Full Codebase Tests:completed:failure
+changes:completed:success

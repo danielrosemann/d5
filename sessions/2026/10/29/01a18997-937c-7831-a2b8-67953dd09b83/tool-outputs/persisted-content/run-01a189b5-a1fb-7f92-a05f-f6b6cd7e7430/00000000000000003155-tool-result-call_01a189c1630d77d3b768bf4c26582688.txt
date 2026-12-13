@@ -1,0 +1,132 @@
+Read text file `services/orchestrator-agent/vps_container_lifecycle.py`.
+1|"""Creation, lifecycle, and resource management for VPS containers."""
+2|
+3|import os
+4|from datetime import datetime
+5|from typing import Any, Dict, List, Optional
+6|
+7|from vps_docker_support import (
+8|    CPU_PERIOD,
+9|    RESTART_POLICY,
+10|    VPSConfig,
+11|    _run_with_storage_opt_fallback,
+12|    _storage_opt,
+13|    _validate_resource_limits,
+14|    _validate_spawn_config,
+15|    logger,
+16|)
+17|
+18|
+19|class LifecycleMixin:
+20|    async def create_vps(self, user_id: str, cfg: VPSConfig) -> Optional[str]:
+21|        """Create a new Docker container as a VPS.
+22|
+23|        Args:
+24|            user_id: The Discord user ID.
+25|            cfg: The VPS configuration.
+26|
+27|        Returns:
+28|            The container ID on success, or ``None``.
+29|        """
+30|        try:
+31|            _validate_spawn_config(cfg)
+32|            run_kwargs: Dict[str, Any] = dict(
+33|                image=cfg.image,
+34|                detach=True,
+35|                cpu_period=CPU_PERIOD,
+36|                cpu_quota=int(cfg.cpu_limit * CPU_PERIOD),
+37|                mem_limit=f"{cfg.memory_limit}m",
+38|                ports=cfg.ports,
+39|                environment=cfg.env_vars,
+40|                restart_policy=RESTART_POLICY,
+41|            )
+42|            storage_opt = _storage_opt(cfg.storage_limit)
+43|            if storage_opt:
+44|                run_kwargs["storage_opt"] = storage_opt
+45|            container = _run_with_storage_opt_fallback(self.client, run_kwargs)
+46|
+47|            instance_info = {
+48|                "container_id": container.id,
+49|                "user_id": user_id,
+50|                "created_at": datetime.now().isoformat(),
+51|                "last_billing": datetime.now().isoformat(),
+52|                "config": {
+53|                    "cpu_limit": cfg.cpu_limit,
+54|                    "memory_limit": cfg.memory_limit,
+55|                    "storage_limit": cfg.storage_limit,
+56|                    "image": cfg.image,
+57|                    "ports": cfg.ports,
+58|                },
+59|                "status": "running",
+60|                "host": (os.uname().nodename if hasattr(os, "uname") else "localhost"),
+61|            }
+62|
+63|            self.vps_instances[container.id] = instance_info
+64|            await self.save_instances()
+65|            return container.id
+66|        except Exception as exc:
+67|            logger.error("Error creating VPS: %s", exc)
+68|            return None
+69|
+70|    async def delete_vps(self, container_id: str) -> bool:
+71|        """Delete (stop and remove) a VPS container.
+72|
+73|        Args:
+74|            container_id: The Docker container ID.
+75|
+76|        Returns:
+77|            ``True`` on success.
+78|        """
+79|        try:
+80|            container = self.client.containers.get(container_id)
+81|            container.stop()
+82|            container.remove()
+83|            self.vps_instances.pop(container_id, None)
+84|            await self.save_instances()
+85|            self.remove_from_database(container_id)
+86|            return True
+87|        except Exception as exc:
+88|            logger.error("Error deleting VPS: %s", exc)
+89|            return False
+90|
+91|    async def start_vps(self, container_id: str) -> bool:
+92|        """Start a stopped VPS container.
+93|
+94|        Args:
+95|            container_id: The Docker container ID.
+96|
+97|        Returns:
+98|            ``True`` on success.
+99|        """
+100|        try:
+101|            container = self.client.containers.get(container_id)
+102|            container.start()
+103|            await self._update_status(container_id, "running")
+104|            return True
+105|        except Exception as exc:
+106|            logger.error("Error starting VPS: %s", exc)
+107|            return False
+108|
+109|    async def stop_vps(self, container_id: str) -> bool:
+110|        """Stop a running VPS container.
+111|
+112|        Args:
+113|            container_id: The Docker container ID.
+114|
+115|        Returns:
+116|            ``True`` on success.
+117|        """
+118|        try:
+119|            container = self.client.containers.get(container_id)
+120|            container.stop()
+121|            await self._update_status(container_id, "stopped")
+122|            return True
+123|        except Exception as exc:
+124|            logger.error("Error stopping VPS: %s", exc)
+125|            return False
+126|
+127|    async def restart_vps(self, container_id: str) -> bool:
+128|        """Restart a VPS container.
+129|
+130|        Args:
+(more lines below)

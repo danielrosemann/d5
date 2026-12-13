@@ -1,0 +1,133 @@
+Read text file `services/orchestrator-agent/vps_backup_snapshots.py`.
+(129 line(s) above)
+130|                "SELECT * FROM backup_rotation WHERE container_id = %s "
+131|                "ORDER BY created_at DESC",
+132|                (container_id,),
+133|            )
+134|            backups = cursor.fetchall()
+135|            cursor.close()
+136|            conn.close()
+137|            return backups
+138|        except Exception as exc:
+139|            logger.error("Error listing backups: %s", exc)
+140|            return self.vps_instances.get(container_id, {}).get("backups", [])
+141|
+142|    async def restore_backup(self, container_id: str, backup_image_id: str) -> bool:
+143|        """Restore a container from a backup image.
+144|
+145|        Args:
+146|            container_id: The current container ID (will be replaced).
+147|            backup_image_id: The Docker image ID to restore from.
+148|
+149|        Returns:
+150|            ``True`` on success.
+151|
+152|        Note: stop is performed before the new container is created; storage_opt
+153|        fallback ensures the replacement still succeeds on hosts without XFS pquota.
+154|        If creation ultimately fails, the caller sees False and the stopped
+155|        container remains for manual recovery.
+156|        """
+157|        try:
+158|            await self.stop_vps(container_id)
+159|            instance_info = self.vps_instances.get(container_id)
+160|            if not instance_info:
+161|                return False
+162|
+163|            cfg = instance_info["config"]
+164|            restore_kwargs: Dict[str, Any] = dict(
+165|                image=backup_image_id,
+166|                detach=True,
+167|                cpu_period=CPU_PERIOD,
+168|                cpu_quota=int(cfg["cpu_limit"] * CPU_PERIOD),
+169|                mem_limit=f"{cfg['memory_limit']}m",
+170|                ports=cfg["ports"],
+171|                restart_policy=RESTART_POLICY,
+172|            )
+173|            so = _storage_opt(int(cfg.get("storage_limit", 0) or 0))
+174|            if so:
+175|                restore_kwargs["storage_opt"] = so
+176|            # Use shared fallback so XFS/pquota absence doesn't leave VPS stopped without replacement
+177|            container = _run_with_storage_opt_fallback(self.client, restore_kwargs)
+178|
+179|            instance_info["container_id"] = container.id
+180|            self.vps_instances[container.id] = instance_info
+181|            self.vps_instances.pop(container_id, None)
+182|            await self.save_instances()
+183|            return True
+184|        except Exception as exc:
+185|            logger.error("Error restoring backup: %s", exc)
+186|            return False
+187|
+188|    async def create_snapshot(
+189|        self, container_id: str, name: Optional[str] = None
+190|    ) -> Optional[str]:
+191|        """Create a named snapshot of a container.
+192|
+193|        Args:
+194|            container_id: The Docker container ID.
+195|            name: Optional snapshot name (auto-generated if not given).
+196|
+197|        Returns:
+198|            The image ID on success, or ``None``.
+199|        """
+200|        try:
+201|            container = self.client.containers.get(container_id)
+202|            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+203|            snapshot_name = name or f"{container.name}_snapshot_{timestamp}"
+204|            image = container.commit(repository=snapshot_name)
+205|
+206|            if container_id in self.vps_instances:
+207|                self.vps_instances[container_id].setdefault("snapshots", [])
+208|                self.vps_instances[container_id]["snapshots"].append(
+209|                    {
+210|                        "image_id": image.id,
+211|                        "created_at": timestamp,
+212|                        "name": snapshot_name,
+213|                    }
+214|                )
+215|                await self.save_instances()
+216|
+217|            self._record_snapshot(container_id, snapshot_name, image.id)
+218|            return image.id
+219|        except Exception as exc:
+220|            logger.error("Error creating snapshot: %s", exc)
+221|            return None
+222|
+223|    def _record_snapshot(self, container_id: str, name: str, image_id: str):
+224|        """Record a snapshot entry in the database.
+225|
+226|        Args:
+227|            container_id: The Docker container ID.
+228|            name: The snapshot name.
+229|            image_id: The committed Docker image ID.
+230|        """
+231|        try:
+232|            conn = self._get_db_connection()
+233|            cursor = conn.cursor()
+234|            cursor.execute(
+235|                "INSERT INTO snapshots "
+236|                "(container_id, name, image_id) VALUES (%s, %s, %s)",
+237|                (container_id, name, image_id),
+238|            )
+239|            conn.commit()
+240|            cursor.close()
+241|            conn.close()
+242|        except Exception as exc:
+243|            logger.error("Error recording snapshot: %s", exc)
+244|
+245|    async def list_snapshots(self, container_id: str) -> List[Dict]:
+246|        """List all snapshots for a container.
+247|
+248|        Args:
+249|            container_id: The Docker container ID.
+250|
+251|        Returns:
+252|            A list of snapshot dicts from the database.
+253|        """
+254|        try:
+255|            conn = self._get_db_connection()
+256|            cursor = conn.cursor(dictionary=True)
+257|            cursor.execute(
+258|                "SELECT * FROM snapshots WHERE container_id = %s "
+259|                "ORDER BY created_at DESC",
+(more lines below)

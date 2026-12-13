@@ -1,0 +1,233 @@
+Read text file `services/orchestrator-agent/resource_monitor.py`.
+1|import json
+2|import logging
+3|import os
+4|import time
+5|from datetime import datetime
+6|from typing import Dict, Optional
+7|
+8|import docker
+9|import mysql.connector
+10|import psutil
+11|
+12|
+13|class ResourceMonitor:
+14|    def __init__(self, config_path: str = "config.json"):
+15|        self.docker_client = docker.from_env()
+16|        self.config = self.load_config(config_path)
+17|        self.db_connection = self.connect_to_database()
+18|        self.containers_cache = {}
+19|
+20|    def load_config(self, config_path: str) -> dict:
+21|        try:
+22|            with open(config_path, "r") as f:
+23|                return json.load(f)
+24|        except Exception as e:
+25|            logging.error(f"Error loading config: {str(e)}")
+26|            return {}
+27|
+28|    def connect_to_database(self) -> mysql.connector.connection.MySQLConnection:
+29|        return mysql.connector.connect(
+30|            host=self.config["db_host"],
+31|            user=self.config["db_user"],
+32|            password=self.config["db_password"],
+33|            database=self.config["db_name"],
+34|        )
+35|
+36|    def collect_system_stats(self) -> Dict:
+37|        """Collect overall system statistics"""
+38|        return {
+39|            "cpu_percent": psutil.cpu_percent(interval=1),
+40|            "memory": dict(psutil.virtual_memory()._asdict()),
+41|            "disk": {
+42|                mount.mountpoint: dict(psutil.disk_usage(mount.mountpoint)._asdict())
+43|                for mount in psutil.disk_partitions()
+44|                if mount.fstype
+45|            },
+46|            "network": dict(psutil.net_io_counters()._asdict()),
+47|            "timestamp": datetime.now().isoformat(),
+48|        }
+49|
+50|    def collect_container_stats(self, container_id: str) -> Optional[Dict]:
+51|        """Collect statistics for a specific container"""
+52|        try:
+53|            container = self.docker_client.containers.get(container_id)
+54|            stats = container.stats(stream=False)
+55|
+56|            # Calculate CPU usage
+57|            cpu_delta = (
+58|                stats["cpu_stats"]["cpu_usage"]["total_usage"]
+59|                - stats["precpu_stats"]["cpu_usage"]["total_usage"]
+60|            )
+61|            system_delta = (
+62|                stats["cpu_stats"]["system_cpu_usage"]
+63|                - stats["precpu_stats"]["system_cpu_usage"]
+64|            )
+65|            cpu_usage = (cpu_delta / system_delta) * 100.0 if system_delta > 0 else 0.0
+66|
+67|            # Calculate memory usage
+68|            memory_usage = stats["memory_stats"]["usage"]
+69|            memory_limit = stats["memory_stats"]["limit"]
+70|            memory_percent = (memory_usage / memory_limit) * 100.0
+71|
+72|            # Calculate network usage
+73|            network_stats = stats["networks"]["eth0"]
+74|            rx_bytes = network_stats["rx_bytes"]
+75|            tx_bytes = network_stats["tx_bytes"]
+76|
+77|            # Get disk usage
+78|            disk_stats = container.exec_run("df -h /").output.decode()
+79|            disk_percent = float(disk_stats.split()[11].strip("%"))
+80|
+81|            return {
+82|                "container_id": container_id,
+83|                "name": container.name,
+84|                "status": container.status,
+85|                "cpu_usage": round(cpu_usage, 2),
+86|                "memory_usage": round(memory_percent, 2),
+87|                "memory_used": memory_usage,
+88|                "memory_total": memory_limit,
+89|                "network": {"rx_bytes": rx_bytes, "tx_bytes": tx_bytes},
+90|                "disk_usage": disk_percent,
+91|                "timestamp": datetime.now().isoformat(),
+92|            }
+93|        except Exception as e:
+94|            logging.error(
+95|                f"Error collecting container stats for {container_id}: {str(e)}"
+96|            )
+97|            return None
+98|
+99|    def update_database(self, container_id: str, stats: Dict):
+100|        """Update container statistics in the database"""
+101|        try:
+102|            cursor = self.db_connection.cursor()
+103|
+104|            # Insert current stats
+105|            query = """
+106|                INSERT INTO vps_statistics 
+107|                (container_id, cpu_usage, memory_usage, memory_used, memory_total,
+108|                network_rx, network_tx, disk_usage, status, timestamp)
+109|                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+110|            """
+111|            values = (
+112|                container_id,
+113|                stats["cpu_usage"],
+114|                stats["memory_usage"],
+115|                stats["memory_used"],
+116|                stats["memory_total"],
+117|                stats["network"]["rx_bytes"],
+118|                stats["network"]["tx_bytes"],
+119|                stats["disk_usage"],
+120|                stats["status"],
+121|                stats["timestamp"],
+122|            )
+123|            cursor.execute(query, values)
+124|
+125|            # Update peak statistics
+126|            peak_query = """
+127|                INSERT INTO vps_peak_statistics 
+128|                (container_id, peak_cpu, peak_memory, peak_network, last_updated)
+129|                VALUES (%s, %s, %s, %s, NOW())
+130|                ON DUPLICATE KEY UPDATE
+131|                peak_cpu = GREATEST(peak_cpu, VALUES(peak_cpu)),
+132|                peak_memory = GREATEST(peak_memory, VALUES(peak_memory)),
+133|                peak_network = GREATEST(peak_network, VALUES(peak_network)),
+134|                last_updated = NOW()
+135|            """
+136|            peak_values = (
+137|                container_id,
+138|                stats["cpu_usage"],
+139|                stats["memory_usage"],
+140|                max(stats["network"]["rx_bytes"], stats["network"]["tx_bytes"]),
+141|            )
+142|            cursor.execute(peak_query, peak_values)
+143|
+144|            self.db_connection.commit()
+145|            cursor.close()
+146|        except Exception as e:
+147|            logging.error(f"Error updating database: {str(e)}")
+148|            if not self.db_connection.is_connected():
+149|                self.db_connection = self.connect_to_database()
+150|
+151|    def cleanup_old_stats(self, days_to_keep: int = 30):
+152|        """Clean up statistics older than specified days"""
+153|        try:
+154|            cursor = self.db_connection.cursor()
+155|            cleanup_query = """
+156|                DELETE FROM vps_statistics 
+157|                WHERE timestamp < DATE_SUB(NOW(), INTERVAL %s DAY)
+158|            """
+159|            cursor.execute(cleanup_query, (days_to_keep,))
+160|            self.db_connection.commit()
+161|            cursor.close()
+162|        except Exception as e:
+163|            logging.error(f"Error cleaning up old stats: {str(e)}")
+164|
+165|    def monitor_resources(self, interval: int = 60):
+166|        """Main monitoring loop"""
+167|        while True:
+168|            try:
+169|                # Update container cache
+170|                containers = self.docker_client.containers.list()
+171|                self.containers_cache = {
+172|                    container.id: container.name for container in containers
+173|                }
+174|
+175|                # Collect and store stats for each container
+176|                for container_id in self.containers_cache:
+177|                    stats = self.collect_container_stats(container_id)
+178|                    if stats:
+179|                        self.update_database(container_id, stats)
+180|
+181|                # Clean up old statistics once per day
+182|                if datetime.now().hour == 0:
+183|                    self.cleanup_old_stats()
+184|
+185|                time.sleep(interval)
+186|            except Exception as e:
+187|                logging.error(f"Error in monitoring loop: {str(e)}")
+188|                time.sleep(10)  # Wait before retrying
+189|
+190|    def get_container_history(
+191|        self, container_id: str, hours: int = 24
+192|    ) -> Optional[Dict]:
+193|        """Get historical statistics for a container"""
+194|        try:
+195|            cursor = self.db_connection.cursor(dictionary=True)
+196|            query = """
+197|                SELECT *
+198|                FROM vps_statistics
+199|                WHERE container_id = %s
+200|                AND timestamp > DATE_SUB(NOW(), INTERVAL %s HOUR)
+201|                ORDER BY timestamp ASC
+202|            """
+203|            cursor.execute(query, (container_id, hours))
+204|            results = cursor.fetchall()
+205|            cursor.close()
+206|            return results
+207|        except Exception as e:
+208|            logging.error(f"Error getting container history: {str(e)}")
+209|            return None
+210|
+211|
+212|class HealthReport:
+213|    """Store container health-check counts, response time, and last success."""
+214|
+215|    def __init__(self):
+216|        """Initialize zero check counts and response time with no last success."""
+217|        self.successful_checks = 0
+218|        self.failed_checks = 0
+219|        self.average_response_time = 0
+220|        self.last_successful_check = None
+221|
+222|
+223|if __name__ == "__main__":
+224|    # Configure logging
+225|    logging.basicConfig(
+226|        level=logging.INFO,
+227|        format="%(asctime)s - %(levelname)s - %(message)s",
+228|        handlers=[logging.FileHandler("resource_monitor.log"), logging.StreamHandler()],
+229|    )
+230|
+231|    monitor = ResourceMonitor()
+232|    monitor.monitor_resources()

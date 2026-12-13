@@ -1,0 +1,98 @@
+# EditorConfig É?" https://editorconfig.org
+root = true
+
+[*]
+indent_style = space
+indent_size = 2
+end_of_line = lf
+charset = utf-8
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+[*.py]
+indent_size = 4
+
+[*.java]
+indent_size = 4
+
+[*.{go,rs,zig}]
+indent_size = 4
+
+[*.{yml,yaml}]
+indent_size = 2
+
+[*.{json,svg}]
+indent_size = 2
+
+[*.xml]
+indent_size = 4
+
+[*.{sh,bash,zsh}]
+indent_size = 2
+
+[Makefile]
+indent_style = tab
+
+[*.{bat,cmd}]
+end_of_line = crlf
+
+[*.{md,markdown}]
+indent_size = 2
+trim_trailing_whitespace = false
+
+[*.{ts,tsx,js,jsx}]
+indent_size = 2
+
+[*.css,*.scss]
+indent_size = 2
+
+[Dockerfile]
+indent_size = 4
+
+[*.{tf,vars}]
+indent_size = 2
+
+[*.ini]
+indent_size = 2
+
+[*.cfg]
+indent_size = 2
+===
+file : Die Benennung "file" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines 
+ausfÅhrbaren Programms erkannt. öberprÅfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern 
+enthalten), und wiederholen Sie den Vorgang.
+In Zeile:1 Zeichen:40
++ Get-Content .editorconfig; echo "==="; file cli/ipilot/commands/gitop ...
++                                        ~~~~
+    + CategoryInfo          : ObjectNotFound: (file:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+Fehler beim AusfÅhren des Programms "python.exe": Das System kann auf die Datei nicht zugreifenIn Zeile:1 Zeichen:93
++ ... py 2>$null; python -c "print(repr(open('cli/ipilot/commands/gitops/__ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.
+In Zeile:1 Zeichen:93
++ ... py 2>$null; python -c "print(repr(open('cli/ipilot/commands/gitops/__ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+===
+Fehler beim AusfÅhren des Programms "python.exe": Das System kann auf die Datei nicht zugreifenIn Zeile:1 Zeichen:204
++ ... echo "==="; python -c "print(repr(open('cli/ipilot/commands/gitops/bl ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.
+In Zeile:1 Zeichen:204
++ ... echo "==="; python -c "print(repr(open('cli/ipilot/commands/gitops/bl ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+===
+Fehler beim AusfÅhren des Programms "python.exe": Das System kann auf die Datei nicht zugreifenIn Zeile:1 Zeichen:312
++ ... echo "==="; python -c "print(repr(open('tests/cli/test_gitops_command ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.
+In Zeile:1 Zeichen:312
++ ... echo "==="; python -c "print(repr(open('tests/cli/test_gitops_command ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 

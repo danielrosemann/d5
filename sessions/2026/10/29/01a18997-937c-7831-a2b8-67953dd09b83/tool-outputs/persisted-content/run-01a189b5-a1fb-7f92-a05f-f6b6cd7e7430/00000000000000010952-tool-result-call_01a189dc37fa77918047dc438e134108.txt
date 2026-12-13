@@ -1,0 +1,87 @@
+Read text file `tests/cli/test_config_profiles.py`.
+1|"""Additional coverage for config profiles, env overrides and error paths."""
+2|
+3|import json
+4|import os
+5|from unittest.mock import patch
+6|
+7|import pytest
+8|
+9|
+10|@pytest.fixture(autouse=True)
+11|def clear_env():
+12|    with patch.dict(os.environ, {}, clear=True):
+13|        yield
+14|
+15|
+16|@pytest.fixture
+17|def config_dir(tmp_path, monkeypatch):
+18|    directory = tmp_path / ".ipilot"
+19|    monkeypatch.setattr("cli.ipilot.config.CONFIG_DIR", str(directory))
+20|    monkeypatch.setattr(
+21|        "cli.ipilot.config.CONFIG_FILE", str(directory / "config.json")
+22|    )
+23|    return directory
+24|
+25|
+26|class TestLoadConfigProfiles:
+27|    def test_loads_profile_from_file(self, config_dir):
+28|        from cli.ipilot.config import load_config
+29|
+30|        config_dir.mkdir(exist_ok=True)
+31|        (config_dir / "config-prod.json").write_text(
+32|            json.dumps({"api_url": "https://prod.example"})
+33|        )
+34|        config = load_config(profile="prod")
+35|        assert config["api_url"] == "https://prod.example"
+36|        assert config["profile"] == "prod"
+37|
+38|    def test_profile_set_from_default_config(self, config_dir):
+39|        from cli.ipilot.config import load_config
+40|
+41|        config_dir.mkdir(exist_ok=True)
+42|        (config_dir / "config.json").write_text(json.dumps({"profile": "prod"}))
+43|        (config_dir / "config-prod.json").write_text(
+44|            json.dumps({"api_url": "https://prod.example"})
+45|        )
+46|        config = load_config()
+47|        assert config["api_url"] == "https://prod.example"
+48|        assert config["profile"] == "prod"
+49|
+50|    def test_missing_profile_file_keeps_defaults(self, config_dir):
+51|        from cli.ipilot.config import load_config
+52|
+53|        config = load_config(profile="nope")
+54|        assert config["api_url"] == "http://localhost:3001"
+55|        assert config["profile"] == "nope"
+56|
+57|    def test_invalid_profile_json_falls_back(self, config_dir, caplog):
+58|        import logging
+59|
+60|        from cli.ipilot.config import load_config
+61|
+62|        config_dir.mkdir(exist_ok=True)
+63|        (config_dir / "config-bad.json").write_text("{broken")
+64|        with caplog.at_level(logging.WARNING):
+65|            config = load_config(profile="bad")
+66|        assert config["profile"] == "bad"
+67|        assert "bad" in caplog.text
+68|
+69|
+70|class TestEnvOverrides:
+71|    def test_env_api_url_overrides_file(self, config_dir):
+72|        from cli.ipilot.config import load_config
+73|
+74|        config_dir.mkdir(exist_ok=True)
+75|        (config_dir / "config.json").write_text(
+76|            json.dumps({"api_url": "https://file.example"})
+77|        )
+78|        with patch.dict(os.environ, {"IPILOT_API_URL": "https://env.example"}):
+79|            config = load_config()
+80|        assert config["api_url"] == "https://env.example"
+81|
+82|    def test_env_token_and_output_overrides(self, config_dir):
+83|        from cli.ipilot.config import load_config
+84|
+85|        with patch.dict(
+(more lines below)

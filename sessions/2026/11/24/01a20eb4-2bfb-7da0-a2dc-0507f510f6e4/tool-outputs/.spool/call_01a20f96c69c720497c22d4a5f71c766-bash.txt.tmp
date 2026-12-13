@@ -1,0 +1,8 @@
+
+LineNumber Line                                                                                                        
+---------- ----                                                                                                        
+        40 var G=null,MG=null,MT=null,MX=null,A=null,A2=null,TR=null;                                                  
+        41 function mods(){ G=window.d5Games; MG=window.d5McGames; MT=window.d5McTools; MX=window.d5McMisc; A=window...
+       102   {id:'everyday',title:'Everyday',ids:['calc','bmi','bruch','tokyo','verbrauch','wetter','todo','notes','...
+
+

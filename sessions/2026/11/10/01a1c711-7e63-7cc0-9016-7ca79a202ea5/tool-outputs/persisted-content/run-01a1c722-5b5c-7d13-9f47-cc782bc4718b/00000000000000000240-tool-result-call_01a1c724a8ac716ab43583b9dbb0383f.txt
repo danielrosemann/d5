@@ -1,0 +1,104 @@
+edited
+changed lines: lines 145-146
+--- original
++++ updated
+@@
+-    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/cloud,-hosting-&-saas-hosting-club-site`
+-    PACK-ES-IN-JIRA ORIGINAL: - Status: Web project: candidate to integrate into the ShadowCore web app.
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/cloud,-hosting-&-saas-hosting-club-site`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Web project: candidate to integrate into the ShadowCore web app.
++    PACK-ES-IN-JIRA ORIGINAL: ## hosting-club-redesign
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Cloud, Hosting & SaaS\hosting-software
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/cloud,-hosting-&-saas-hosting-software-hosting-club-redesign`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Web project: candidate to integrate into the ShadowCore web app.
++    PACK-ES-IN-JIRA ORIGINAL: ## hosting-club-site
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Cloud, Hosting & SaaS\hosting-software
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/cloud,-hosting-&-saas-hosting-software-hosting-club-site`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Web project: candidate to integrate into the ShadowCore web app.
++    PACK-ES-IN-JIRA ORIGINAL: ## minisaas
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Cloud, Hosting & SaaS
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/cloud,-hosting-&-saas-minisaas`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Web project: candidate to integrate into the ShadowCore web app.
++    PACK-ES-IN-JIRA ORIGINAL: ## secure-vps-setup
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Cloud, Hosting & SaaS
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Other
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/cloud,-hosting-&-saas-secure-vps-setup`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Standalone module: kept as-is, integration not yet planned in detail.
++    PACK-ES-IN-JIRA ORIGINAL: ## uptime-site
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Cloud, Hosting & SaaS
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/cloud,-hosting-&-saas-uptime-site`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Web project: candidate to integrate into the ShadowCore web app.
++    PACK-ES-IN-JIRA ORIGINAL: ## ai-chat-webui
++    PACK-ES-IN-JIRA ORIGINAL: - Category: github-repos
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/github-repos-ai-chat-webui`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Web project: candidate to integrate into the ShadowCore web app.
++    PACK-ES-IN-JIRA ORIGINAL: ## cooperating-screen
++    PACK-ES-IN-JIRA ORIGINAL: - Category: github-repos
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/github-repos-cooperating-screen`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Web project: candidate to integrate into the ShadowCore web app.
++    PACK-ES-IN-JIRA ORIGINAL: ## drosemann
++    PACK-ES-IN-JIRA ORIGINAL: - Category: github-repos
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Other
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/github-repos-drosemann`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Standalone module: kept as-is, integration not yet planned in detail.
++    PACK-ES-IN-JIRA ORIGINAL: ## ed-docs
++    PACK-ES-IN-JIRA ORIGINAL: - Category: github-repos
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/github-repos-ed-docs`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Web project: candidate to integrate into the ShadowCore web app.
++    PACK-ES-IN-JIRA ORIGINAL: ## forgecms
++    PACK-ES-IN-JIRA ORIGINAL: - Category: github-repos
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Python, Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/github-repos-forgecms`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Standalone for now: Python app. Planned port into the ShadowCore app.
++    PACK-ES-IN-JIRA ORIGINAL: ## forum-for-nerds
++    PACK-ES-IN-JIRA ORIGINAL: - Category: github-repos
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Python, Web/JS, PHP
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/github-repos-forum-for-nerds`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Standalone for now: Python app. Planned port into the ShadowCore app.
++    PACK-ES-IN-JIRA ORIGINAL: ## blog
++    PACK-ES-IN-JIRA ORIGINAL: - Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blog`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Web project: candidate to integrate into the ShadowCore web app.
++    PACK-ES-IN-JIRA ORIGINAL: ## BlogForge
++    PACK-ES-IN-JIRA ORIGINAL: - Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Python, Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blogforge`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Standalone for now: Python app. Planned port into the ShadowCore app.
++    PACK-ES-IN-JIRA ORIGINAL: ## blog-forum-with-z.ai
++    PACK-ES-IN-JIRA ORIGINAL: - Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blog-forum-with-z.ai`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Web project: candidate to integrate into the ShadowCore web app.
++    PACK-ES-IN-JIRA ORIGINAL: ## blog-website-frontend---backend
++    PACK-ES-IN-JIRA ORIGINAL: - Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Web/JS, PHP
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blog-website-frontend-backend`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Web project: candidate to integrate into the ShadowCore web app.
++    PACK-ES-IN-JIRA ORIGINAL: ## Forumino
++    PACK-ES-IN-JIRA ORIGINAL: - Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Web project: candidate to integrate into the ShadowCore web app.
++    PACK-ES-IN-JIRA ORIGINAL: ## infra-pilot
++    PACK-ES-IN-JIRA ORIGINAL: - Category: github-repos
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Python, Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/github-repos-infra-pilot`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Standalone for now: Python app. Planned port into the ShadowCore app.
++    PACK-ES-IN-JIRA ORIGINAL: ## stranded-horizons
++    PACK-ES-IN-JIRA ORIGINAL: - Category: github-repos
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Python, Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/github-repos-stranded-horizons`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Standalone for now: Python app. Planned port into the ShadowCore app.
++    PACK-ES-IN-JIRA ORIGINAL: ## streuland
++    PACK-ES-IN-JIRA ORIGINAL: - Category: github-repos
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Java, Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/github-repos-streuland`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.

@@ -1,0 +1,24 @@
+warning: in the working copy of 'README.MD', LF will be replaced by CRLF the next time Git touches it
+ README.MD | 9127 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 9126 insertions(+), 1 deletion(-)
+warning: in the working copy of 'README.MD', LF will be replaced by CRLF the next time Git touches it
+diff --git a/README.MD b/README.MD
+index 92a5a665..1a0a083d 100644
+--- a/README.MD
++++ b/README.MD
+@@ -1 +1,9126 @@
+-The result of merging years of experiments, tools, and ideas into one cohesive platform.
+\ No newline at end of file
++﻿# ShadowCore
++
++The result of merging years of experiments, tools, and ideas into one cohesive platform.
++
++ShadowCore is a single repository that merges all of Daniel Rosemann's projects: their code, their full Git histories, their READMEs and their licenses. One launcher app (`app/`) catalogs every project. Projects that cannot run inside the app yet stay as standalone modules under `projects/` - see `docs/INTEGRATION.md` for the per-project status and the planned rewrites (Java plugins into the browser game, Python apps into the app, websites into the app).
++
++## How the merge was done
++
++Each project's history was merged into this repository's single `main` branch with `git subtree` (one merge per project, files under `projects/<project>`), so the original commits, authors and dates are still in `git log`. In addition, every branch, tag and other ref from every source repo was mirrored under `refs/projects/<project>/` in this repository, so side branches and checkpoint refs are not lost; `git log --all` covers them. That is a combined history, not a rewritten cherry-pick timeline: project commits keep their original hashes. Four source repos had no readable commits (two empty, two with a broken `.git`): `ai assistant (flask)`, `chat`, `chat app` and `ClearCall`. Their current files were imported as labeled snapshot commits; no original history existed to merge for them.
++
++## Run the launcher
++
++Open `app/index.html` in a browser, or serve it:

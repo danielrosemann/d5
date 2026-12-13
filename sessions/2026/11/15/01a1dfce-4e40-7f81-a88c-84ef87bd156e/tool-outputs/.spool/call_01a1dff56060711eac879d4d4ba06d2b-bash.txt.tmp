@@ -1,0 +1,65 @@
+Copy-Item : Der Container kann nicht in ein vorhandenes Endknotenelement kopiert werden.
+In Zeile:1 Zeichen:59
++ ... | Out-Null; Copy-Item -Recurse -Force -ErrorAction Continue "$HOME\.l ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\danie\...e\local-tracing:String) [Copy-Item], PSArgumentExcep 
+   tion
+    + FullyQualifiedErrorId : CopyContainerItemToLeafError,Microsoft.PowerShell.Commands.CopyItemCommand
+ 
+Copy-Item : Der Container kann nicht in ein vorhandenes Endknotenelement kopiert werden.
+In Zeile:1 Zeichen:59
++ ... | Out-Null; Copy-Item -Recurse -Force -ErrorAction Continue "$HOME\.l ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\danie\.local\share\muse\memory:String) [Copy-Item], PSArgumen 
+   tException
+    + FullyQualifiedErrorId : CopyContainerItemToLeafError,Microsoft.PowerShell.Commands.CopyItemCommand
+ 
+Copy-Item : Der Container kann nicht in ein vorhandenes Endknotenelement kopiert werden.
+In Zeile:1 Zeichen:59
++ ... | Out-Null; Copy-Item -Recurse -Force -ErrorAction Continue "$HOME\.l ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\danie\...e\model-catalog:String) [Copy-Item], PSArgumentExcep 
+   tion
+    + FullyQualifiedErrorId : CopyContainerItemToLeafError,Microsoft.PowerShell.Commands.CopyItemCommand
+ 
+Copy-Item : Der Container kann nicht in ein vorhandenes Endknotenelement kopiert werden.
+In Zeile:1 Zeichen:59
++ ... | Out-Null; Copy-Item -Recurse -Force -ErrorAction Continue "$HOME\.l ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\danie\...\pace-guardrail:String) [Copy-Item], PSArgumentExcep 
+   tion
+    + FullyQualifiedErrorId : CopyContainerItemToLeafError,Microsoft.PowerShell.Commands.CopyItemCommand
+ 
+Copy-Item : Der Container kann nicht in ein vorhandenes Endknotenelement kopiert werden.
+In Zeile:1 Zeichen:59
++ ... | Out-Null; Copy-Item -Recurse -Force -ErrorAction Continue "$HOME\.l ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\danie\.local\share\muse\plugins:String) [Copy-Item], PSArgume 
+   ntException
+    + FullyQualifiedErrorId : CopyContainerItemToLeafError,Microsoft.PowerShell.Commands.CopyItemCommand
+ 
+Copy-Item : Der Container kann nicht in ein vorhandenes Endknotenelement kopiert werden.
+In Zeile:1 Zeichen:59
++ ... | Out-Null; Copy-Item -Recurse -Force -ErrorAction Continue "$HOME\.l ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\danie\...e\muse\sessions:String) [Copy-Item], PSArgumentExcep 
+   tion
+    + FullyQualifiedErrorId : CopyContainerItemToLeafError,Microsoft.PowerShell.Commands.CopyItemCommand
+ 
+Copy-Item : Der Container kann nicht in ein vorhandenes Endknotenelement kopiert werden.
+In Zeile:1 Zeichen:59
++ ... | Out-Null; Copy-Item -Recurse -Force -ErrorAction Continue "$HOME\.l ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\danie\.local\share\muse\skills:String) [Copy-Item], PSArgumen 
+   tException
+    + FullyQualifiedErrorId : CopyContainerItemToLeafError,Microsoft.PowerShell.Commands.CopyItemCommand
+ 
+Copy-Item : Der Container kann nicht in ein vorhandenes Endknotenelement kopiert werden.
+In Zeile:1 Zeichen:59
++ ... | Out-Null; Copy-Item -Recurse -Force -ErrorAction Continue "$HOME\.l ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\danie\...windows-sandbox:String) [Copy-Item], PSArgumentExcep 
+   tion
+    + FullyQualifiedErrorId : CopyContainerItemToLeafError,Microsoft.PowerShell.Commands.CopyItemCommand
+ 
+DONE

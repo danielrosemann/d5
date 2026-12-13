@@ -1,0 +1,15 @@
+git : remote: 
+In Zeile:1 Zeichen:1
++ git -C C:\Users\danie\OneDrive\Documents\d5 push -u main feature/ai-w ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (remote: :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+remote: Create a pull request for 'feature/ai-workflows-article' on GitHub by visiting:        
+remote:      https://github.com/danielrosemann/d5/pull/new/feature/ai-workflows-article        
+remote: 
+To https://github.com/danielrosemann/d5.git
+ * [new branch]        feature/ai-workflows-article -> feature/ai-workflows-article
+---VERIFY---
+9a82c3eefc8ea189f73bdf3afb35d04a4870812c	refs/heads/feature/ai-workflows-article
+9a82c3eefc8ea189f73bdf3afb35d04a4870812c

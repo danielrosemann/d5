@@ -1,0 +1,27 @@
+[fix/main-checks d363e079] Fix failing main checks: orchestrator, CLI coverage, panel, gitlinks
+ 25 files changed, 5 deletions(-)
+ delete mode 160000 app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/BlogForge
+ delete mode 160000 app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/Forumino
+ delete mode 160000 app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/blog
+ delete mode 160000 app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/blog-forum-with-z.ai
+ delete mode 160000 app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/blog-website-frontend---backend
+ delete mode 100644 app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave1.py
+ delete mode 100644 app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave2.py
+ delete mode 100644 app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave3.py
+ delete mode 100644 app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave4.py
+ delete mode 100644 app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave5.py
+ create mode 100644 app/segments/github/infra-pilot/tests/cli/test_incidents_commands.py
+remote: 
+remote: Create a pull request for 'fix/main-checks' on GitHub by visiting:        
+remote:      https://github.com/danielrosemann/d5/pull/new/fix/main-checks        
+remote: 
+To https://github.com/danielrosemann/d5.git
+ * [new branch]        fix/main-checks -> fix/main-checks
+commit d363e0796b28aec0f5d862ddc087abeb7d860c2d
+Author: Daniel Rosemann <daniel.rosemann10@gmail.com>
+Date:   Sun Nov 29 21:50:41 2026 +0100
+
+    Fix failing main checks: orchestrator, CLI coverage, panel, gitlinks
+    
+    Restore deleted auth-counter helpers, missing imports, DB_PATH, add_note order, openapi fleet routes, flag-hygiene touch logic; delete dead fun_wave CLI modules; add incidents CLI tests; pin panel TypeScript to 5.9.3; fix flag create/mock/freeze validation; drop dead gitlinks; fix CLI coverage path; verbose black/isort/bandit output.
+

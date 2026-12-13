@@ -1,0 +1,26 @@
+Start-Process : Dieser Befehl kann aufgrund des folgenden Fehlers nicht ausgefÅhrt werden: Das System kann auf die 
+Datei nicht zugreifen.
+In Zeile:1 Zeichen:4
++ $p=Start-Process -FilePath python -ArgumentList "-m","http.server","8 ...
++    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Start-Process], InvalidOperationException
+    + FullyQualifiedErrorId : InvalidOperationException,Microsoft.PowerShell.Commands.StartProcessCommand
+ 
+Stop-Process : Das Argument kann nicht an den Parameter "Id" gebunden werden, da es NULL ist.
+In Zeile:1 Zeichen:575
++ ... tch 'SHADOWCORE_CATALOG')" } finally { Stop-Process -Id $p.Id -Force  ...
++                                                             ~~~~~
+    + CategoryInfo          : InvalidData: (:) [Stop-Process], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.StopProcess 
+   Command
+ 
+SERVER_STOPPED
+Invoke-WebRequest : Die Verbindung mit dem Remoteserver kann nicht hergestellt werden.
+In Zeile:1 Zeichen:159
++ ... 2; try { $r=Invoke-WebRequest -Uri "http://localhost:8765/" -UseBasic ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (System.Net.HttpWebRequest:HttpWebRequest) [Invoke-WebRequest], WebExc 
+   eption
+    + FullyQualifiedErrorId : WebCmdletWebResponseException,Microsoft.PowerShell.Commands.InvokeWebRequestCommand
+ 
+NODE_NOT_AVAILABLE

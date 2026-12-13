@@ -1,0 +1,9 @@
+Join-String : Die Benennung "Join-String" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder 
+eines ausfÅhrbaren Programms erkannt. öberprÅfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern 
+enthalten), und wiederholen Sie den Vorgang.
+In Zeile:1 Zeichen:126
++ ... rray() | ForEach-Object { '{0:X4}' -f [int]$_ } | Join-String -Separa ...
++                                                       ~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Join-String:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 

@@ -1,0 +1,69 @@
+477d5ec3 Merge remote-tracking branch 'main/main' into feature/open-ideas-vision
+55126a2d Add open ideas nobody else can build to vision doc
+326210b5 Treat .tl twins as text for readable diffs
+071a7800 Twin 13 small panel modules to .tl, resolve last 2 port todos
+6f6b22e1 Resolve 5 of 7 infra-pilot port todos by verification
+ef31b9b2 Add print stylesheet to d5stack shell
+30cbd3d9 Lab fuer C-Uebung anlegen: main.c-Starter und Plan
+c16ed432 Add detailed plan for a fully privatized state
+c7c649d5 Port the d5 app from app/ to d5stack/
+ .../segments/websites/portfolio/styles/globals.css |  Bin 0 -> 2454 bytes
+ .../segments/websites/portfolio/tailwind.config.ts |  Bin 0 -> 2922 bytes
+ d5stack/segments/websites/portfolio/tsconfig.json  |  Bin 0 -> 595 bytes
+ .../ShadowUnity Website 2.0/css/stylesheet.css     |  Bin 0 -> 3584 bytes
+ .../ShadowUnity Website 2.0/favicon.ico            |  Bin 0 -> 1150 bytes
+ .../ShadowUnity Website 2.0/img/forums.png         |  Bin 0 -> 38243 bytes
+ .../ShadowUnity Website 2.0/img/logo.png           |  Bin 0 -> 41989 bytes
+ .../ShadowUnity Website 2.0/img/minecraft.jpg      |  Bin 0 -> 443763 bytes
+ .../ShadowUnity Website 2.0/img/store.png          |  Bin 0 -> 46413 bytes
+ .../ShadowUnity Website 2.0/img/vote.png           |  Bin 0 -> 24278 bytes
+ .../ShadowUnity Website 2.0/index.html             |  Bin 0 -> 2769 bytes
+ .../ShadowUnity Website 2.0/js/firefly.js          |  Bin 0 -> 2799 bytes
+ .../ShadowUnity Website 2.0/js/main.js             |  Bin 0 -> 2158 bytes
+ .../shadowunity-website/css/stylesheet.css         |  Bin 0 -> 3584 bytes
+ .../websites/shadowunity-website/favicon.ico       |  Bin 0 -> 1150 bytes
+ .../websites/shadowunity-website/img/forums.png    |  Bin 0 -> 38243 bytes
+ .../websites/shadowunity-website/img/logo.png      |  Bin 0 -> 41989 bytes
+ .../websites/shadowunity-website/img/minecraft.jpg |  Bin 0 -> 443763 bytes
+ .../websites/shadowunity-website/img/store.png     |  Bin 0 -> 46413 bytes
+ .../websites/shadowunity-website/img/vote.png      |  Bin 0 -> 24278 bytes
+ .../websites/shadowunity-website/index.html        |  Bin 0 -> 2769 bytes
+ .../websites/shadowunity-website/js/firefly.js     |  Bin 0 -> 2799 bytes
+ .../websites/shadowunity-website/js/main.js        |  Bin 0 -> 2158 bytes
+ d5stack/segments/websites/volcan-chico/app.js      |  Bin 0 -> 7270 bytes
+ d5stack/segments/websites/volcan-chico/index.html  |  Bin 0 -> 12968 bytes
+ d5stack/segments/websites/volcan-chico/styles.css  |  Bin 0 -> 11161 bytes
+ .../websites/website/Website 2.0/header.jpg        |  Bin 0 -> 69158 bytes
+ .../websites/website/Website 2.0/index.html        |  Bin 0 -> 2423 bytes
+ d5stack/segments/websites/website/header.jpg       |  Bin 0 -> 69158 bytes
+ d5stack/segments/websites/website/index.html       |  Bin 0 -> 2423 bytes
+ d5stack/server.py                                  |   69 +
+ d5stack/src/App.js                                 |  642 +++++++++
+ d5stack/src/ccna-data.js                           |  975 +++++++++++++
+ d5stack/src/index.js                               |    4 +
+ d5stack/src/logic.js                               |  149 ++
+ d5stack/src/store.js                               |   21 +
+ d5stack/src/styles.css                             |  113 ++
+ d5stack/src/tools/Apps.js                          | 1014 ++++++++++++++
+ d5stack/src/tools/Apps2.js                         |  350 +++++
+ d5stack/src/tools/CalcTools.js                     |   97 ++
+ d5stack/src/tools/Games.js                         | 1266 +++++++++++++++++
+ d5stack/src/tools/McGames.js                       |  403 ++++++
+ d5stack/src/tools/McMisc.js                        |  217 +++
+ d5stack/src/tools/McTools.js                       |  386 ++++++
+ d5stack/src/tools/Stream.js                        |  817 +++++++++++
+ d5stack/src/tools/Trip.js                          |  121 ++
+ d5stack/src/trip-data.js                           |  269 ++++
+ d5stack/tools/check.py                             |  188 +++
+ d5stack/tools/d5lang.py                            |   27 +
+ d5stack/tools/new-segment.py                       |  171 +++
+ d5stack/tools/rename-projects.py                   |  103 ++
+ d5stack/tools/slug-map.json                        |  762 +++++++++++
+ docs/INTEGRATION.md                                |  292 ++--
+ docs/SHELL.md                                      |   72 +-
+ docs/privatisierter-staat.md                       |  838 ++++++++++++
+ lab/main.c                                         |  Bin 0 -> 102 bytes
+ lab/plan                                           |  Bin 0 -> 227 bytes
+ memory.md                                          |   19 +-
+ vision.md                                          |   38 +-
+ 9032 files changed, 51526 insertions(+), 294 deletions(-)

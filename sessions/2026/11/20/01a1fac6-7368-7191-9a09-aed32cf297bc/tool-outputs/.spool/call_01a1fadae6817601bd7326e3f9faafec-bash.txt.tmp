@@ -1,0 +1,20 @@
+check-done
+# Daniel Rosemann
+**FISI trainee (2nd year) near Frankfurt | Infrastructure, hosting, automation**
+daniel.rosemann10@gmail.com
+
+Hands-on infra generalist self-hosting since 2018 ƒ?" private lab experience predates my Ausbildung. In Betrieb I work on the company stack. I run prod game-server infra, automate with Python, and document reliably.
+
+**Private lab skills (pre-training):** Linux, Docker, Proxmox, KVM, NGINX/Apache, Cloudflare, HetrixTools, MariaDB, Python, HTML/CSS/JS, Java, PHP, Pterodactyl/Coolify (now prefer pure Docker).
+
+**Experience:**
+- ShadowUnity, `play.shadowunity.de` (since 2018, no reset since 2022) ƒ?" full stack: provisioning, Docker, DNS, monitoring, backups.
+- Time-critical migrations with backup integrity and minimal downtime; ran dev / failover / main setups in parallel.
+- DMH Network (Janƒ?"Apr 2025) ƒ?" co-ran network, left for training.
+- 3x helpdesk internships; 2,000+ videos + live ops.
+- Archived private builds, pre-training (high level): container/VPS management tooling, VPS hardening automation, chat-ops server automation, game-server plugins in Java, blog CMS, local-only AI chat UI, small browser game, device-sharing prototype, offline docs workspace, URL shortener, encrypted notes API, event planner with auth; plus sensor + AI prototype and applied hardware/AI-security lab work.
+- Consolidating years of standalone builds into one cohesive super-app platform with shared identity/data and microservices; phased social-core-first (posts/follows/profiles, then chats/groups, then mini-apps), merge or archive, never delete features.
+
+**Focus:** cybersecurity, cloud & virtualization, Python automation. Goal: grow into hosting ops, later scalable cloud on Docker + KVM.
+
+**Open to:** junior sysadmin / hosting ops / DevOps support roles, Frankfurt or remote.

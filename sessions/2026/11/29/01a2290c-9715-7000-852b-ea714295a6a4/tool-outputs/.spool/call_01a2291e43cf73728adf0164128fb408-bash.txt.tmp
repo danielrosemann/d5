@@ -1,0 +1,16 @@
+=== SHELL.md in md-lint? ===
+2026-11-29T21:00:59.7035755Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T21:01:01.9267053Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T21:01:02.9176268Z docs/SHELL.md:21:3 error MD004/ul-style Unordered list style [Expected: dash; Actual: plus]
+2026-11-29T21:01:02.9176879Z docs/SHELL.md:30:81 error MD013/line-length Line length [Expected: 80; Actual: 85]
+2026-11-29T21:01:02.9177592Z docs/SHELL.md:37:81 error MD013/line-length Line length [Expected: 80; Actual: 86]
+2026-11-29T21:01:02.9178276Z docs/SHELL.md:55:11 error MD034/no-bare-urls Bare URL used [Context: "http://localhost:5173/"]
+=== spell flagged files ===
+2026-11-29T21:01:08.8716397Z app/segments/github/infra-pilot/docs/INCIDENTS.md:22: Frist ==> First
+2026-11-29T21:01:08.8717143Z docs/D5-PORT-REPORT.md:73: indexs ==> indexes, indices
+2026-11-29T21:01:08.8717516Z docs/GOOSE-PORT-REPORT.md:26: Komma ==> Comma, Coma
+2026-11-29T21:01:08.8717836Z docs/INTEGRATION.md:17: indexs ==> indexes, indices
+2026-11-29T21:01:08.8718151Z docs/INTEGRATION.md:970: indexs ==> indexes, indices
+2026-11-29T21:01:08.8718442Z docs/UNIFICATION.md:68: ue ==> use, due
+2026-11-29T21:01:08.8718726Z docs/UNIFICATION.md:286: COPYs ==> copies
+2026-11-29T21:01:08.8719031Z docs/UNIFICATION.md:352: retuned ==> returned

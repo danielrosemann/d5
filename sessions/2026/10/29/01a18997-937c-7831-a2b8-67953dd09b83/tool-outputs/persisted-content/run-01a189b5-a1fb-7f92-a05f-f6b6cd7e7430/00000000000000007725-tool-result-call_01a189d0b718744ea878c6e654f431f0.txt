@@ -1,0 +1,132 @@
+Read text file `cli/ipilot/client.py`.
+1|"""HTTP API client for the Infra Pilot backend.
+2|
+3|Provides the ``ApiClient`` class with full coverage of all API endpoints.
+4|"""
+5|
+6|import json
+7|import logging
+8|from typing import Any, Dict, List, Optional
+9|
+10|import requests
+11|
+12|from .core.exceptions import APIError, AuthenticationError, ConnectionError
+13|
+14|logger = logging.getLogger(__name__)
+15|
+16|API_PREFIX = "/api"
+17|DEFAULT_TIMEOUT = 30
+18|
+19|
+20|# Keep the remote side honest; success-shaped responses are not always successful.
+21|class ApiClient:
+22|    """HTTP API client for Infra Pilot backend.
+23|
+24|    Maintains full backward compatibility with existing ``cmd_*`` functions
+25|    while adding session management and better error handling.
+26|
+27|    Args:
+28|        base_url: The base URL of the API server.
+29|        token: Optional Bearer [REDACTED] for authenticated requests.
+30|    """
+31|
+32|    def __init__(self, base_url: str, token: Optional[str] = None):
+33|        self.base_url = base_url.rstrip("/")
+34|        self.session = requests.Session()
+35|        self.session.headers.update(
+36|            {
+37|                "Content-Type": "application/json",
+38|                "Accept": "application/json",
+39|            }
+40|        )
+41|        if token:
+42|            self.session.headers["Authorization"] = f"Bearer {token}"
+43|
+44|    def _headers(self) -> Dict[str, str]:
+45|        """Return a copy of the current session headers.
+46|
+47|        Returns:
+48|            A dictionary of HTTP headers.
+49|        """
+50|        return dict(self.session.headers)
+51|
+52|    def _request(
+53|        self,
+54|        method: str,
+55|        path: str,
+56|        data: Optional[Dict[str, Any]] = None,
+57|    ) -> Any:
+58|        """Send an HTTP request to the API.
+59|
+60|        Args:
+61|            method: HTTP method (GET, POST, PUT, DELETE, PATCH).
+62|            path: API endpoint path (appended to ``/api``).
+63|            data: Optional JSON-serialisable request body.
+64|
+65|        Returns:
+66|            The parsed JSON response, or an error dict on failure.
+67|        """
+68|        url = f"{self.base_url}{API_PREFIX}{path}"
+69|        try:
+70|            resp = self.session.request(method, url, json=data, timeout=DEFAULT_TIMEOUT)
+71|            resp.raise_for_status()
+72|            if resp.content:
+73|                return resp.json()
+74|            return {}
+75|        except requests.HTTPError as exc:
+76|            status = exc.response.status_code
+77|            try:
+78|                msg = exc.response.json().get("message", str(exc))
+79|            except (json.JSONDecodeError, AttributeError):
+80|                msg = str(exc)
+81|            if status == 404:
+82|                logger.warning(
+83|                    "Endpoint not found (404): %s – this endpoint may not be implemented yet",
+84|                    path,
+85|                )
+86|                msg = (
+87|                    f"Not found: {path} – the backend does not implement this endpoint"
+88|                )
+89|            elif status == 501:
+90|                logger.warning(
+91|                    "Not implemented (501): %s – the backend received your request but does not support it",
+92|                    path,
+93|                )
+94|                msg = f"Not implemented: {path} – the backend does not support this operation"
+95|            else:
+96|                logger.warning("HTTP error %s on %s: %s", status, path, msg)
+97|            return {"error": msg}
+98|        except requests.ConnectionError as exc:
+99|            logger.warning("Connection failed: %s", exc)
+100|            return {"error": f"Connection failed: {exc}"}
+101|        except requests.Timeout:
+102|            logger.warning("Request timed out: %s %s", method, path)
+103|            return {"error": "Request timed out"}
+104|
+105|    def _get(self, path: str) -> Any:
+106|        """Send a GET request.
+107|
+108|        Args:
+109|            path: API endpoint path.
+110|
+111|        Returns:
+112|            The parsed JSON response.
+113|        """
+114|        return self._request("GET", path)
+115|
+116|    def _post(self, path: str, data: Optional[Dict[str, Any]] = None) -> Any:
+117|        """Send a POST request.
+118|
+119|        Args:
+120|            path: API endpoint path.
+121|            data: Optional JSON payload.
+122|
+123|        Returns:
+124|            The parsed JSON response.
+125|        """
+126|        return self._request("POST", path, data)
+127|
+128|    def _put(self, path: str, data: Optional[Dict[str, Any]] = None) -> Any:
+129|        """Send a PUT request.
+130|
+(more lines below)

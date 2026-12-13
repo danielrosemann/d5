@@ -1,0 +1,11 @@
+warning: Cannot merge binary files: docs/screenshots/01-dashboard.png (HEAD vs. origin/main)
+Auto-merging docs/screenshots/01-dashboard.png
+CONFLICT (content): Merge conflict in docs/screenshots/01-dashboard.png
+warning: Cannot merge binary files: docs/screenshots/02-monitoring.png (HEAD vs. origin/main)
+Auto-merging docs/screenshots/02-monitoring.png
+CONFLICT (content): Merge conflict in docs/screenshots/02-monitoring.png
+warning: Cannot merge binary files: docs/screenshots/tour.gif (HEAD vs. origin/main)
+Auto-merging docs/screenshots/tour.gif
+CONFLICT (content): Merge conflict in docs/screenshots/tour.gif
+Automatic merge failed; fix conflicts and then commit the result.
+EXIT:1

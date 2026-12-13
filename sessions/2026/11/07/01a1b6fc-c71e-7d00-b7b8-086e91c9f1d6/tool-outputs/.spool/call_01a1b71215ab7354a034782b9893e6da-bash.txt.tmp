@@ -1,0 +1,10 @@
+\perf/server-subprocess :: 7d8b4e8 perf(server): non-blocking CLI bridge and O(n) subprocess capture :: clean=[?? local ?? remote]\
+\perf/ws-metrics-sampler :: 1a6ea1c perf(server): share one docker-stats sampler across metric subscribers :: clean=[?? local ?? remote]\
+\perf/rate-limiter :: 0d34733 perf(agent): drop hot-path asserts, deque-backed sliding window :: clean=[?? local ?? remote]\
+\perf/resource-monitor :: 0dfab8d perf(agent): non-blocking resource samples, lazy connections :: clean=[?? local ?? remote]\
+\perf/frontend-polling :: f9eecb2 perf(panel): shared GET cache with hidden-tab serving :: clean=[?? local ?? remote]\
+\perf/api-payloads :: 1ab3394 perf(server): bound list endpoint payloads with clamped limit :: clean=[?? local ?? remote]\
+\chore/dead-code-build :: 8738bc1 chore: drop tracked binary, modernize web build target :: clean=[?? local ?? remote]\
+?? local
+?? remote
+MAIN-OK

@@ -1,0 +1,10 @@
+Invoke-Expression : In Zeile:1 Zeichen:92
++ ... ts/productivity-sharing-apps-react-todo/*.jsx' 2>/dev/null || Get-Chi ...
++                                                                ~~
+Das Token "||" ist in dieser Version kein gÅltiges Anweisungstrennzeichen.
+In Zeile:1 Zeichen:492
++ ... tCode=$LASTEXITCODE';Invoke-Expression $__tbhProxyOnlyCommand;if($nul ...
++                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ParserError: (:) [Invoke-Expression], ParseException
+    + FullyQualifiedErrorId : InvalidEndOfLine,Microsoft.PowerShell.Commands.InvokeExpressionCommand
+ 

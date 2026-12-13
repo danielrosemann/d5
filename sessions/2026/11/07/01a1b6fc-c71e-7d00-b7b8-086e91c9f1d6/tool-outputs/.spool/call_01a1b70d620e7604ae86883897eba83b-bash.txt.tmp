@@ -1,0 +1,7 @@
+\found at 1-based 94: next=[    }]\
+      client.getInflight.set(key, pending);
+      return pending;
+    }) as typeof client.api.get;
+  }
+
+  setToken(token: string) {

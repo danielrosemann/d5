@@ -1,0 +1,12 @@
+warning: in the working copy of 'services/orchestrator-agent/.env.example', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/orchestrator-agent/api_docs/openapi.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/orchestrator-agent/webhook_server.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/orchestrator-agent/deploy_freeze.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/orchestrator-agent/tests/unit/test_deploy_freeze.py', LF will be replaced by CRLF the next time Git touches it
+M  services/orchestrator-agent/.env.example
+M  services/orchestrator-agent/api_docs/openapi.yaml
+A  services/orchestrator-agent/deploy_freeze.py
+A  services/orchestrator-agent/tests/unit/test_deploy_freeze.py
+M  services/orchestrator-agent/webhook_server.py
+?? local
+?? remote

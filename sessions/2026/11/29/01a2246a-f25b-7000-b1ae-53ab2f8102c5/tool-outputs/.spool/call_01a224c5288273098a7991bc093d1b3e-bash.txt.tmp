@@ -1,0 +1,23 @@
+git : warning: in the working copy of 'docs/building-a-specialized-llm-for-fivem-lua-code-generation.md', LF will be 
+replaced by CRLF the next time Git touches it
+In Zeile:1 Zeichen:1
++ git -C C:\Users\danie\OneDrive\Documents\d5 add docs/building-a-speci ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+git : warning: in the working copy of 'docs/building-a-specialized-llm-for-fivem-lua-code-generation.md', LF will be 
+replaced by CRLF the next time Git touches it
+In Zeile:1 Zeichen:145
++ ... t -First 1; git -C C:\Users\danie\OneDrive\Documents\d5 commit --only ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[feature/ai-workflows-article 9ceaad91] Rewrite FiveM LLM article as honest researched plan
+ 1 file changed, 179 insertions(+)
+ create mode 100644 docs/building-a-specialized-llm-for-fivem-lua-code-generation.md
+---SHOW---
+9ceaad91 Rewrite FiveM LLM article as honest researched plan
+ ...pecialized-llm-for-fivem-lua-code-generation.md | 179 +++++++++++++++++++++
+ 1 file changed, 179 insertions(+)

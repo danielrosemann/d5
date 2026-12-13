@@ -1,0 +1,17 @@
+warning: in the working copy of 'lab/main.c', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lab/plan', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lab/main.c', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lab/plan', LF will be replaced by CRLF the next time Git touches it
+[port-to-d5stack 30cbd3d] Lab fuer C-Uebung anlegen: main.c-Starter und Plan
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 lab/main.c
+ create mode 100644 lab/plan
+commit 30cbd3d9456688b1aca6be4eb9b5f577d06ea7c7
+Author: Daniel Rosemann <daniel.rosemann10@gmail.com>
+Date:   Sat Dec 5 14:57:51 2026 +0100
+
+    Lab fuer C-Uebung anlegen: main.c-Starter und Plan
+
+ lab/main.c | Bin 0 -> 102 bytes
+ lab/plan   | Bin 0 -> 227 bytes
+ 2 files changed, 0 insertions(+), 0 deletions(-)

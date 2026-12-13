@@ -1,0 +1,59 @@
+\      - '.github/workflows/screenshots.yml'
+concurrency:\ : Die Benennung "\      - '.github/workflows/screenshots.yml'
+concurrency:\" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausfÅhrbaren Programms 
+erkannt. öberprÅfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern enthalten), und wiederholen 
+Sie den Vorgang.
+In Zeile:1 Zeichen:66
++ ... ml; $old1 = \"      - '.github/workflows/screenshots.yml'`r`n`r`nconc ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (\      - '.gith...
+concurrency:\:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+\      - '.github/workflows/screenshots.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'services/management-panel/**'
+      - 'scripts/capture-screenshots.mjs'
+      - '.github/workflows/screenshots.yml'
+concurrency:\ : Die Benennung "\      - '.github/workflows/screenshots.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'services/management-panel/**'
+      - 'scripts/capture-screenshots.mjs'
+      - '.github/workflows/screenshots.yml'
+concurrency:\" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausfÅhrbaren Programms 
+erkannt. öberprÅfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern enthalten), und wiederholen 
+Sie den Vorgang.
+In Zeile:1 Zeichen:143
++ ... \"; $new1 = \"      - '.github/workflows/screenshots.yml'`r`n  push:` ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (\      - '.gith...
+concurrency:\:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+\    if: github.event.pull_request.head.repo.full_name == github.repository || github.event_name == 
+'workflow_dispatch'\ : Die Benennung "\    if: github.event.pull_request.head.repo.full_name == github.repository || 
+github.event_name == 'workflow_dispatch'\" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder 
+eines ausfÅhrbaren Programms erkannt. öberprÅfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern 
+enthalten), und wiederholen Sie den Vorgang.
+In Zeile:1 Zeichen:412
++ ... \"; $old2 = \"    if: github.event.pull_request.head.repo.full_name = ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (\    if: github...flow_dispatch'\:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+\    if: github.event_name != 'pull_request'\ : Die Benennung "\    if: github.event_name != 'pull_request'\" wurde 
+nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausfÅhrbaren Programms erkannt. öberprÅfen 
+Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern enthalten), und wiederholen Sie den Vorgang.
+In Zeile:1 Zeichen:544
++ ... h'\"; $new2 = \"    if: github.event_name != 'pull_request'\"; if (!$ ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (\    if: github...'pull_request'\:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+EDIT-OK

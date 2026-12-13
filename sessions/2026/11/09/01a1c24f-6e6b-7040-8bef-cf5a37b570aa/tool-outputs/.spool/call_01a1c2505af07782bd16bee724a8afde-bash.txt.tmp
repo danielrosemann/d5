@@ -1,0 +1,12 @@
+Invoke-Expression : In Zeile:1 Zeichen:412
++ ... ldItem projects/browser-games-tamagotchi-game, projects/ai-\&-llm-pro ...
++                                                                 ~
+Das kaufmÑnnische Und-Zeichen (&) ist nicht zulÑssig. Der &-Operator ist fÅr eine zukÅnftige Verwendung reserviert. 
+Verwenden Sie das kaufmÑnnische Und-Zeichen in doppelten AnfÅhrungszeichen ("&"), um es als Teil einer Zeichenfolge zu 
+Åbergeben.
+In Zeile:1 Zeichen:492
++ ... tCode=$LASTEXITCODE';Invoke-Expression $__tbhProxyOnlyCommand;if($nul ...
++                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ParserError: (:) [Invoke-Expression], ParseException
+    + FullyQualifiedErrorId : AmpersandNotAllowed,Microsoft.PowerShell.Commands.InvokeExpressionCommand
+ 

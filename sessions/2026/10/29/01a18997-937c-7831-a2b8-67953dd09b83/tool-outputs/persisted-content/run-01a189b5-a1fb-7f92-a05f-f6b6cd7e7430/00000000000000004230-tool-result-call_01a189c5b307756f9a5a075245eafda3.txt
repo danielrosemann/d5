@@ -1,0 +1,151 @@
+Read text file `services/discord-service/modules/maintenance.js`.
+1|const { EmbedBuilder } = require('discord.js');
+2|const { docker, exec } = require('./docker');
+3|
+4|const COMMAND_SPECS = [
+5|  {
+6|    name: 'cleanupdryrun',
+7|    description: 'Show what would be cleaned up',
+8|    options: [{ name: 'vps_id', description: 'VPS ID (optional)', type: 3, required: false }],
+9|  },
+10|  {
+11|    name: 'cleanuprun',
+12|    description: 'Run resource cleanup',
+13|    options: [{ name: 'vps_id', description: 'VPS ID (optional - cleans all if omitted)', type: 3, required: false }],
+14|  },
+15|  {
+16|    name: 'updatecheck',
+17|    description: 'Check for OS package updates on a VPS',
+18|    options: [{ name: 'vps_id', description: 'VPS ID', type: 3, required: true }],
+19|  },
+20|  {
+21|    name: 'updateapply',
+22|    description: 'Apply OS package updates on a VPS',
+23|    options: [{ name: 'vps_id', description: 'VPS ID', type: 3, required: true }],
+24|  },
+25|];
+26|
+27|// Maintenance mode: the system equivalent of putting up a wet-floor sign.
+28|function toSpec() {
+29|  return COMMAND_SPECS;
+30|}
+31|
+32|function isParsed(name) {
+33|  return COMMAND_SPECS.some((c) => c.name === name);
+34|}
+35|
+36|async function collectCleanupData(vpsId = null) {
+37|  const data = { docker_images: 0, dangling_images: 0, volumes: 0, container_logs: 0 };
+38|  try {
+39|    if (vpsId) {
+40|      const out = await exec(vpsId, 'du -sh /var/log/ 2>/dev/null | cut -f1').catch(() => '');
+41|      data.container_logs = out.trim() || 0;
+42|    } else {
+43|      const images = await docker(['images', '-q']);
+44|      const dangling = await docker(['images', '-q', '-f', 'dangling=true']);
+45|      const volumes = await docker(['volume', 'ls', '-q']);
+46|      data.docker_images = images ? images.split('\n').length : 0;
+47|      data.dangling_images = dangling ? dangling.split('\n').length : 0;
+48|      data.volumes = volumes ? volumes.split('\n').length : 0;
+49|    }
+50|  } catch (err) {
+51|    console.error('[Maintenance] collect data error:', err.message);
+52|    throw err;
+53|  }
+54|  return data;
+55|}
+56|
+57|async function handle(interaction) {
+58|  const { commandName, options } = interaction;
+59|  await interaction.deferReply({ ephemeral: true });
+60|  const vpsId = options.getString('vps_id');
+61|  const vpsManager = require('./vpsManager');
+62|  let resolved = null;
+63|  if (vpsId) {
+64|    resolved = await vpsManager.resolveContainerForUser(interaction.user.id, vpsId);
+65|    if (!resolved) return interaction.editReply({ content: '❌ VPS not found for your account' });
+66|  }
+67|
+68|  if (commandName === 'cleanupdryrun') {
+69|    const data = await collectCleanupData(resolved ? resolved.container_id : null);
+70|    const embed = new EmbedBuilder()
+71|      .setTitle('Cleanup Dry Run')
+72|      .setColor(0x3498db)
+73|      .setTimestamp()
+74|      .addFields(
+75|        { name: 'Dangling Images', value: String(data.dangling_images), inline: true },
+76|        { name: 'Total Images', value: String(data.docker_images), inline: true },
+77|        { name: 'Volumes', value: String(data.volumes), inline: true }
+78|      );
+79|    if (resolved) {
+80|      embed.addFields({ name: 'Container Logs', value: String(data.container_logs), inline: true });
+81|    }
+82|    embed.addFields({ name: 'Would Clean', value: 'Dangling images, unused volumes, package cache', inline: false });
+83|    return interaction.editReply({ embeds: [embed] });
+84|  }
+85|
+86|  if (commandName === 'cleanuprun') {
+87|    const results = [];
+88|    try {
+89|      if (resolved) {
+90|        await exec(resolved.container_id, 'apt clean -qq 2>&1');
+91|        results.push('Package cache: cleaned');
+92|        await exec(resolved.container_id, 'rm -rf /var/log/*.log 2>&1');
+93|        results.push('Logs: cleaned');
+94|      } else {
+95|        const pruneImages = await docker(['image', 'prune', '-f']);
+96|        results.push(`Dangling images: ${pruneImages ? pruneImages.split('\n').length : 0} removed`);
+97|        const pruneVolumes = await docker(['volume', 'prune', '-f']);
+98|        results.push(`Unused volumes: ${pruneVolumes ? pruneVolumes.split('\n').length : 0} removed`);
+99|      }
+100|    } catch (err) {
+101|      results.push(`Error: ${err.message}`);
+102|    }
+103|    const embed = new EmbedBuilder()
+104|      .setTitle('Cleanup Complete')
+105|      .setColor(0x28a745)
+106|      .setTimestamp()
+107|      .addFields({ name: 'Results', value: results.map((r) => `• ${r}`).join('\n'), inline: false });
+108|    return interaction.editReply({ embeds: [embed] });
+109|  }
+110|
+111|  if (commandName === 'updatecheck') {
+112|    try {
+113|      const out = await exec(resolved.container_id, 'apt list --upgradable 2>/dev/null | tail -n +2');
+114|      const lines = out.trim().split('\n').filter((l) => l.trim());
+115|      const embed = new EmbedBuilder()
+116|        .setTitle(`Available Updates: ${resolved.container_id.slice(0, 12)}`)
+117|        .setColor(0x3498db)
+118|        .setTimestamp()
+119|        .addFields({ name: 'Updates Available', value: String(lines.length), inline: true });
+120|      if (lines.length) {
+121|        let updateList = lines.slice(0, 10).join('\n');
+122|        if (lines.length > 10) updateList += `\n... and ${lines.length - 10} more`;
+123|        embed.addFields({ name: 'Packages', value: updateList.slice(0, 1024), inline: false });
+124|      } else {
+125|        embed.addFields({ name: 'Packages', value: 'All packages up to date', inline: false });
+126|      }
+127|      return interaction.editReply({ embeds: [embed] });
+128|    } catch (err) {
+129|      return interaction.editReply({ content: `❌ Error: ${err.message}` });
+130|    }
+131|  }
+132|
+133|  if (commandName === 'updateapply') {
+134|    try {
+135|      const out = await exec(resolved.container_id, 'apt update -qq && apt upgrade -y -qq 2>&1');
+136|      const result = out.trim().split('\n').slice(-5).join('\n') || 'Update applied';
+137|      const embed = new EmbedBuilder()
+138|        .setTitle(`Updates Applied: ${resolved.container_id.slice(0, 12)}`)
+139|        .setColor(0x28a745)
+140|        .setTimestamp()
+141|        .addFields({ name: 'Result', value: result.slice(0, 1024), inline: false });
+142|      return interaction.editReply({ embeds: [embed] });
+143|    } catch (err) {
+144|      return interaction.editReply({ content: `❌ Update failed: ${err.message}` });
+145|    }
+146|  }
+147|  return null;
+148|}
+149|
+150|module.exports = { toSpec, isParsed, handle };

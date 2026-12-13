@@ -1,0 +1,66 @@
+Read text file `cli/ipilot/commands/pet.py`.
+1|"""Living Fleet pet commands - read-only creature views plus rename."""
+2|
+3|import builtins
+4|from typing import Optional
+5|
+6|import typer
+7|
+8|from ..client import ApiClient
+9|from ..config import DEFAULT_API_URL, load_config
+10|from ..output.formatters import print_output
+11|
+12|app = typer.Typer(help="Living Fleet creature status (read-only, plus rename)")
+13|
+14|
+15|def _get_client(ctx: typer.Context) -> ApiClient:
+16|    config = load_config(profile=ctx.obj.get("profile"))
+17|    return ApiClient(config.get("api_url", DEFAULT_API_URL), config.get("token"))
+18|
+19|
+20|@app.command(name="list")
+21|def list_pets(
+22|    ctx: typer.Context,
+23|    output: Optional[str] = typer.Option(None, "--output", "-o", help="Output format"),
+24|):
+25|    """List all creatures with mood and stage.
+26|
+27|    Examples:
+28|        ipilot pet list
+29|    """
+30|    client = _get_client(ctx)
+31|    result = client.list_creatures()
+32|    print_output(result, output or ctx.obj.get("output", "table"))
+33|
+34|
+35|@app.command()
+36|def status(
+37|    ctx: typer.Context,
+38|    workload_id: str = typer.Argument(..., help="Workload ID of the creature"),
+39|    output: Optional[str] = typer.Option(None, "--output", "-o", help="Output format"),
+40|):
+41|    """Show one creature with vitals and explanation.
+42|
+43|    Examples:
+44|        ipilot pet status my-api
+45|    """
+46|    client = _get_client(ctx)
+47|    result = client.get_creature(workload_id)
+48|    print_output(result, output or ctx.obj.get("output", "table"))
+49|
+50|
+51|@app.command()
+52|def rename(
+53|    ctx: typer.Context,
+54|    workload_id: str = typer.Argument(..., help="Workload ID of the creature"),
+55|    display_name: str = typer.Argument(..., help="New display name (max 64 chars)"),
+56|    output: Optional[str] = typer.Option(None, "--output", "-o", help="Output format"),
+57|):
+58|    """Rename a creature (the only allowed mutation).
+59|
+60|    Examples:
+61|        ipilot pet rename my-api "Sir Deploys-a-Lot"
+62|    """
+63|    client = _get_client(ctx)
+64|    result = client.rename_creature(workload_id, display_name)
+65|    print_output(result, output or ctx.obj.get("output", "table"))

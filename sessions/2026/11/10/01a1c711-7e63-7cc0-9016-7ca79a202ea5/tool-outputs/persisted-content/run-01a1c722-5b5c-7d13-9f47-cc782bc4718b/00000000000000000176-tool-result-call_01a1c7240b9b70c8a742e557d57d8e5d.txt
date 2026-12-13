@@ -1,0 +1,181 @@
+Read text file `docs/INTEGRATION.md`. Line endings: CRLF (rendered as LF).
+(380 line(s) above)
+381|- Folder: `projects/learning-projects-traumalang`
+382|- Status: Standalone for now: Python app. Planned port into the ShadowCore app.
+383|
+384|## arena-auto-reset
+385|
+386|- Category: Minecraft Plugins & Server Systems
+387|- Stack: Java
+388|- Folder: `projects/minecraft-plugins-&-server-systems-arena-auto-reset`
+389|- Status: Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.
+390|
+391|## bedwars
+392|
+393|- Category: Minecraft Plugins & Server Systems
+394|- Stack: Java
+395|- Folder: `projects/minecraft-plugins-&-server-systems-bedwars`
+396|- Status: Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.
+397|
+398|## buildffa-revamp
+399|
+400|- Category: Minecraft Plugins & Server Systems
+401|- Stack: Java
+402|- Folder: `projects/minecraft-plugins-&-server-systems-buildffa-revamp`
+403|- Status: Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.
+404|
+405|## clan-wars
+406|
+407|- Category: Minecraft Plugins & Server Systems
+408|- Stack: Java
+409|- Folder: `projects/minecraft-plugins-&-server-systems-clan-wars`
+410|- Status: Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.
+411|
+412|## locate-structure-minecraft
+413|
+414|- Category: Minecraft Plugins & Server Systems
+415|- Stack: Java
+416|- Folder: `projects/minecraft-plugins-&-server-systems-locate-structure-minecraft`
+417|- Status: Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.
+418|
+419|## tnt-remover
+420|
+421|- Category: Minecraft Plugins & Server Systems
+422|- Stack: Java
+423|- Folder: `projects/minecraft-plugins-&-server-systems-tnt-remover`
+424|- Status: Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.
+425|
+426|## d5niel
+427|
+428|- Category: Personal & Client Websites
+429|- Stack: Web/JS
+430|- Folder: `projects/personal-&-client-websites-d5niel`
+431|- Status: Web project: candidate to integrate into the ShadowCore web app.
+432|
+433|## jonathan-site
+434|
+435|- Category: Personal & Client Websites
+436|- Stack: Web/JS
+437|- Folder: `projects/personal-&-client-websites-jonathan-site`
+438|- Status: Web project: candidate to integrate into the ShadowCore web app.
+439|
+440|## portfolio
+441|
+442|- Category: Personal & Client Websites
+443|- Stack: Web/JS
+444|- Folder: `projects/personal-&-client-websites-portfolio`
+445|- Status: Web project: candidate to integrate into the ShadowCore web app.
+446|
+447|## link shortener
+448|
+449|- Category: Productivity & Sharing Apps
+450|- Stack: PHP
+451|- Folder: `projects/productivity-&-sharing-apps-link-shortener`
+452|- Status: Standalone module: kept as-is, integration not yet planned in detail.
+453|
+454|## NoteNest
+455|
+456|- Category: Productivity & Sharing Apps
+457|- Stack: Web/JS
+458|- Folder: `projects/productivity-&-sharing-apps-notenest`
+459|- Status: Web project: candidate to integrate into the ShadowCore web app.
+460|
+461|## PhotoShare
+462|
+463|- Category: Productivity & Sharing Apps
+464|- Stack: Web/JS
+465|- Folder: `projects/productivity-&-sharing-apps-photoshare`
+466|- Status: Web project: candidate to integrate into the ShadowCore web app.
+467|
+468|## ShareBox
+469|
+470|- Category: Productivity & Sharing Apps
+471|- Stack: Web/JS
+472|- Folder: `projects/productivity-&-sharing-apps-sharebox`
+473|- Status: Web project: candidate to integrate into the ShadowCore web app.
+474|
+475|## Shortify
+476|
+477|- Category: Productivity & Sharing Apps
+478|- Stack: PHP
+479|- Folder: `projects/productivity-&-sharing-apps-shortify`
+480|- Status: Standalone module: kept as-is, integration not yet planned in detail.
+481|
+482|## OLD-party-planner
+483|
+484|- Category: Startup & Business Concepts
+485|- Stack: Web/JS
+486|- Folder: `projects/startup-&-business-concepts-old-party-planner`
+487|- Status: Web project: candidate to integrate into the ShadowCore web app.
+488|
+489|## online-game-backend
+490|
+491|- Category: Startup & Business Concepts
+492|- Stack: Other
+493|- Folder: `projects/startup-&-business-concepts-online-game-backend`
+494|- Status: Standalone module: kept as-is, integration not yet planned in detail.
+495|
+496|## online-game-frontend
+497|
+498|- Category: Startup & Business Concepts
+499|- Stack: Web/JS
+500|- Folder: `projects/startup-&-business-concepts-online-game-frontend`
+501|- Status: Web project: candidate to integrate into the ShadowCore web app.
+502|
+503|## Party Planner
+504|
+505|- Category: Startup & Business Concepts
+506|- Stack: Web/JS
+507|- Folder: `projects/startup-&-business-concepts-party-planner`
+508|- Status: Web project: candidate to integrate into the ShadowCore web app.
+509|
+510|## party-planner
+511|
+512|- Category: Startup & Business Concepts\Party Planner
+513|- Stack: Web/JS
+514|- Folder: `projects/startup-&-business-concepts-party-planner-party-planner`
+515|- Status: Web project: candidate to integrate into the ShadowCore web app.
+516|
+517|## scalable-ArnoldC-ecommerce
+518|
+519|- Category: Startup & Business Concepts
+520|- Stack: Web/JS
+521|- Folder: `projects/startup-&-business-concepts-scalable-arnoldc-ecommerce`
+522|- Status: Web project: candidate to integrate into the ShadowCore web app.
+523|
+524|## audio_visualizer
+525|
+526|- Category: Utilities & Desktop Tools
+527|- Stack: Web/JS
+528|- Folder: `projects/utilities-&-desktop-tools-audio_visualizer`
+529|- Status: Web project: candidate to integrate into the ShadowCore web app.
+530|
+531|## ClearCall
+532|
+533|- Category: Utilities & Desktop Tools
+534|- Stack: Web/JS
+535|- Folder: `projects/utilities-&-desktop-tools-clearcall`
+536|- Status: Web project: candidate to integrate into the ShadowCore web app.
+537|
+538|## data-optimization
+539|
+540|- Category: Utilities & Desktop Tools
+541|- Stack: Other
+542|- Folder: `projects/utilities-&-desktop-tools-data-optimization`
+543|- Status: Standalone module: kept as-is, integration not yet planned in detail.
+544|
+545|## ui-optimization
+546|
+547|- Category: Utilities & Desktop Tools
+548|- Stack: Web/JS
+549|- Folder: `projects/utilities-&-desktop-tools-ui-optimization`
+550|- Status: Web project: candidate to integrate into the ShadowCore web app.
+551|
+552|## youtube-downloader
+553|
+554|- Category: Utilities & Desktop Tools
+555|- Stack: Python
+556|- Folder: `projects/utilities-&-desktop-tools-youtube-downloader`
+557|- Status: Standalone for now: Python app. Planned port into the ShadowCore app.
+558|
+559|

@@ -1,0 +1,24 @@
+python : Traceback (most recent call last):
+In Zeile:1 Zeichen:12
++ cd d5lang; python -c "import PIL; print('PIL-OK')" 2>&1; gcc -O2 -std ...
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<string>", line 1, in <module>
+    import PIL; print('PIL-OK')
+    ^^^^^^^^^^
+ModuleNotFoundError: No module named 'PIL'
+gcc : d5lang.c:15:12: warning: 'd5_is_win' defined but not used [-Wunused-variable]
+In Zeile:1 Zeichen:58
++ ... IL-OK')" 2>&1; gcc -O2 -std=c99 -Wall -o d5lang d5lang.c 2>&1; if ($? ...
++                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (d5lang.c:15:12:...nused-variable]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   15 | static int d5_is_win = 1;
+      |            ^~~~~~~~~
+d5lang.c:14:13: warning: 'd5_sleep' defined but not used [-Wunused-function]
+   14 | static void d5_sleep(int s) { Sleep(s * 1000); }
+      |             ^~~~~~~~
+=== BUILD-FAILED ===

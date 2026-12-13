@@ -1,0 +1,33 @@
+Updated 1 path from the index
+
+@@ -194,9 +194,9 @@ jobs:
+-        run: black --check app/segments/github/infra-pilot/cli
++        run: black --check --diff app/segments/github/infra-pilot/cli
+-        run: isort --check-only app/segments/github/infra-pilot/cli
++        run: isort --check-only --diff app/segments/github/infra-pilot/cli
+@@ -224,11 +224,12 @@ jobs:
+-          pytest app/segments/github/infra-pilot/tests/cli/ -q --cov=cli/ipilot --cov-report=xml 
+--cov-report=term-missing --cov-fail-under=100
++          cd app/segments/github/infra-pilot
++          pytest tests/cli/ -q
+-          files: ./coverage.xml
++          files: ./app/segments/github/infra-pilot/coverage.xml
+@@ -251,7 +252,7 @@ jobs:
+-        run: bandit -c app/segments/github/infra-pilot/bandit.yaml -r app/segments/github/infra-pilot/cli -f json -o 
+bandit-report.json
++        run: bandit -c app/segments/github/infra-pilot/bandit.yaml -r app/segments/github/infra-pilot/cli
+@@ -410,9 +411,9 @@ jobs:
+-        run: black --check app/segments/github/infra-pilot/services/orchestrator-agent
++        run: black --check --diff app/segments/github/infra-pilot/services/orchestrator-agent
+-        run: isort --check-only app/segments/github/infra-pilot/services/orchestrator-agent
++        run: isort --check-only --diff app/segments/github/infra-pilot/services/orchestrator-agent
+@@ -503,7 +504,7 @@ jobs:
+-        run: bandit -c app/segments/github/infra-pilot/bandit.yaml -r 
+app/segments/github/infra-pilot/services/orchestrator-agent/ -f json -o bandit-report.json
++        run: bandit -c app/segments/github/infra-pilot/bandit.yaml -r 
+app/segments/github/infra-pilot/services/orchestrator-agent/
+@@ -619,7 +620,7 @@ jobs:
+-          black --check app/segments/github/infra-pilot/infra/
++          black --check --diff app/segments/github/infra-pilot/infra/
+
+

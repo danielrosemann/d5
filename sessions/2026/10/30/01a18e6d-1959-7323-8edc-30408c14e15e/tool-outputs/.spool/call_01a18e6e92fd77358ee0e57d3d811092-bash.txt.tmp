@@ -1,0 +1,20 @@
+
+Name                
+----                
+design              
+screenshots         
+ARCHITECTURE.md     
+DOCUMENTATION.md    
+LIVING-FLEET-PLAN.md
+OPERATIONS.md       
+TRAUMALANG.md       
+---
+head : Die Benennung "head" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines 
+ausfÅhrbaren Programms erkannt. öberprÅfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern 
+enthalten), und wiederholen Sie den Vorgang.
+In Zeile:1 Zeichen:52
++ Get-ChildItem docs | Select-Object Name; echo ---; head -60 "traumala ...
++                                                    ~~~~
+    + CategoryInfo          : ObjectNotFound: (head:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 

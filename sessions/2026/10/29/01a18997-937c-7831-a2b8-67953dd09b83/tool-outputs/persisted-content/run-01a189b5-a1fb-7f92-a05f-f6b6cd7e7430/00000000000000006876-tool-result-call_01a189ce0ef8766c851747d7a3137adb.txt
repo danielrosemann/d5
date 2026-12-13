@@ -1,0 +1,133 @@
+Read text file `services/orchestrator-agent/rate_limiter.py`.
+(50 line(s) above)
+51|class TokenBucket:
+52|    tokens: float
+53|    capacity: float
+54|    refill_rate: float
+55|    last_refill: float = field(default_factory=time.time)
+56|
+57|    def consume_at(self, now: float, tokens: float = 1.0) -> bool:
+58|        assert now >= 0.0
+59|        assert 0.0 < tokens <= self.capacity
+60|        assert 0.0 <= self.tokens <= self.capacity
+61|        assert self.refill_rate > 0.0
+62|
+63|        elapsed = max(0.0, now - self.last_refill)
+64|        self.tokens = min(self.capacity, self.tokens + elapsed * self.refill_rate)
+65|        self.last_refill = now
+66|        assert 0.0 <= self.tokens <= self.capacity
+67|
+68|        if self.tokens >= tokens:
+69|            self.tokens -= tokens
+70|            assert 0.0 <= self.tokens <= self.capacity
+71|            return True
+72|        return False
+73|
+74|    def consume(self, tokens: float = 1.0) -> bool:
+75|        return self.consume_at(time.time(), tokens)
+76|
+77|    def refill_at(self, now: float) -> None:
+78|        assert now >= 0.0
+79|        assert 0.0 <= self.tokens <= self.capacity
+80|        elapsed = max(0.0, now - self.last_refill)
+81|        self.tokens = min(self.capacity, self.tokens + elapsed * self.refill_rate)
+82|        self.last_refill = now
+83|        assert 0.0 <= self.tokens <= self.capacity
+84|
+85|    def refill(self) -> None:
+86|        self.refill_at(time.time())
+87|
+88|
+89|@dataclass
+90|class SlidingWindowEntry:
+91|    capacity: int
+92|    timestamps: List[float] = field(init=False)
+93|    start: int = 0
+94|    count_used: int = 0
+95|
+96|    def __post_init__(self) -> None:
+97|        assert 1 <= self.capacity <= MAX_REQUESTS_PER_WINDOW
+98|        self.timestamps = [0.0] * self.capacity
+99|        assert len(self.timestamps) == self.capacity
+100|
+101|    def prune_at(self, now: float, window_seconds: float) -> None:
+102|        assert now >= 0.0
+103|        assert window_seconds > 0.0
+104|        cutoff = now - window_seconds
+105|        while self.count_used > 0 and self.timestamps[self.start] <= cutoff:
+106|            self.start = (self.start + 1) % self.capacity
+107|            self.count_used -= 1
+108|        assert 0 <= self.count_used <= self.capacity
+109|
+110|    def add_at(self, now: float, window_seconds: float) -> bool:
+111|        assert now >= 0.0
+112|        assert window_seconds > 0.0
+113|        self.prune_at(now, window_seconds)
+114|        if self.count_used >= self.capacity:
+115|            return False
+116|        pos = (self.start + self.count_used) % self.capacity
+117|        self.timestamps[pos] = now
+118|        self.count_used += 1
+119|        assert 0 < self.count_used <= self.capacity
+120|        return True
+121|
+122|    def count_at(self, now: float, window_seconds: float) -> int:
+123|        assert now >= 0.0
+124|        assert window_seconds > 0.0
+125|        self.prune_at(now, window_seconds)
+126|        assert 0 <= self.count_used <= self.capacity
+127|        return self.count_used
+128|
+129|    def oldest(self) -> Optional[float]:
+130|        assert 0 <= self.count_used <= self.capacity
+131|        if self.count_used == 0:
+132|            return None
+133|        return self.timestamps[self.start]
+134|
+135|    # Compatibility helpers for existing callers/tests.
+136|    def prune(self, window_seconds: float) -> None:
+137|        self.prune_at(time.time(), window_seconds)
+138|
+139|    def add(self) -> None:
+140|        assert self.add_at(time.time(), float("inf"))
+141|
+142|    def count(self, window_seconds: float) -> int:
+143|        return self.count_at(time.time(), window_seconds)
+144|
+145|
+146|class RateLimiter:
+147|    def __init__(self, config: Optional[RateLimitConfig] = None):
+148|        self.config = config or RateLimitConfig()
+149|        assert isinstance(self.config.strategy, RateLimitStrategy)
+150|        assert self.config.max_keys <= MAX_RATE_LIMIT_KEYS
+151|        self._token_buckets: OrderedDict[str, TokenBucket] = OrderedDict()
+152|        self._sliding_windows: OrderedDict[str, SlidingWindowEntry] = OrderedDict()
+153|        self._fixed_windows: OrderedDict[str, Tuple[int, int, float]] = OrderedDict()
+154|        self._concurrency: OrderedDict[str, int] = OrderedDict()
+155|
+156|    def _ensure_capacity(self, table: OrderedDict, key: str) -> None:
+157|        assert isinstance(key, str) and key != ""
+158|        assert len(table) <= self.config.max_keys
+159|        if key in table:
+160|            table.move_to_end(key)
+161|            return
+162|        if len(table) >= self.config.max_keys:
+163|            table.popitem(last=False)
+164|        assert len(table) < self.config.max_keys
+165|
+166|    def _get_bucket(self, key: str, now: Optional[float] = None) -> TokenBucket:
+167|        assert key
+168|        assert self.config.window_seconds > 0
+169|        self._ensure_capacity(self._token_buckets, key)
+170|        if key not in self._token_buckets:
+171|            refill_rate = self.config.requests / self.config.window_seconds
+172|            capacity = float(self.config.requests + self.config.burst_size)
+173|            self._token_buckets[key] = TokenBucket(
+174|                capacity, capacity, refill_rate, now or time.time()
+175|            )
+176|        return self._token_buckets[key]
+177|
+178|    def check_token_bucket_at(self, key: str, now: float, cost: float = 1.0) -> bool:
+179|        assert key
+180|        assert now >= 0.0
+(more lines below)

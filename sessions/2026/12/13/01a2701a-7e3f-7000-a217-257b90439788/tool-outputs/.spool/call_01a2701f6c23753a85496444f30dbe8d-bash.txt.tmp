@@ -1,0 +1,15 @@
+ docs/25-more-open-ideas.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+---
+diff --git a/docs/25-more-open-ideas.md b/docs/25-more-open-ideas.md
+index 07dfae95..21efba92 100644
+--- a/docs/25-more-open-ideas.md
++++ b/docs/25-more-open-ideas.md
+@@ -1893,7 +1893,7 @@ writes 6.50 from you to Jonas, note attached, and the group pot shows
+ exists until they open the entry and read the duel. Numbers: games are
+ capped at about three minutes by their existing rules; the tax is
+ fixed, never a percentage, so small and large debts feel the same
+-sting; a duel may only be offered on balances between 1 and 50 euros,
++pinch; a duel may only be offered on balances between 1 and 50 euros,
+ because duelling over rent is not fun. Failure modes: sore losers are
+ handled by never forcing rematch and by the plain Pay button always

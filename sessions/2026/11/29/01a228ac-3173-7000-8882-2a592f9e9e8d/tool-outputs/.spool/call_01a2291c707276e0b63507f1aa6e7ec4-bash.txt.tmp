@@ -1,0 +1,43 @@
+=== CLI ===
+
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141492658558.txt:301:2026-11-29T20:59:39.5711258Z ERROR: 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/cli/ipilot/commands/__init__.py Imports are incorrectly sorted 
+and/or formatted.
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141492658558.txt:302:2026-11-29T20:59:39.5924707Z ERROR: 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/cli/ipilot/output/styling.py Imports are incorrectly sorted 
+and/or formatted.
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141492658558.txt:303:2026-11-29T20:59:39.5966217Z --- 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/cli/ipilot/commands/__init__.py:before	2026-11-29 
+20:59:32.810796
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141492658558.txt:304:2026-11-29T20:59:39.5967281Z +++ 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/cli/ipilot/commands/__init__.py:after	2026-11-29 
+20:59:39.571621
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141492658558.txt:324:2026-11-29T20:59:39.5996843Z --- 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/cli/ipilot/output/styling.py:before	2026-11-29 20:59:32.813421
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141492658558.txt:325:2026-11-29T20:59:39.5997830Z +++ 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/cli/ipilot/output/styling.py:after	2026-11-29 20:59:39.592707
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141492658558.txt:336:2026-11-29T20:59:39.6116369Z ##[error]Process 
+completed with exit code 1.
+=== ORCH ===
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141492658297.txt:320:2026-11-29T20:59:42.7864229Z ERROR: 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/services/orchestrator-agent/vps_manager.py Imports are 
+incorrectly sorted and/or formatted.
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141492658297.txt:321:2026-11-29T20:59:42.7947418Z ERROR: 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/services/orchestrator-agent/living_fleet.py Imports are 
+incorrectly sorted and/or formatted.
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141492658297.txt:322:2026-11-29T20:59:42.8084867Z ERROR: 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/services/orchestrator-agent/feature_flags.py Imports are 
+incorrectly sorted and/or formatted.
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141492658297.txt:323:2026-11-29T20:59:42.8306171Z ERROR: 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/services/orchestrator-agent/vps_instance_persistence.py 
+Imports are incorrectly sorted and/or formatted.
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141492658297.txt:324:2026-11-29T20:59:42.8890350Z ERROR: /home/runner/work/
+d5/d5/app/segments/github/infra-pilot/services/orchestrator-agent/tests/unit/test_auth_observability.py Imports are 
+incorrectly sorted and/or formatted.
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141492658297.txt:325:2026-11-29T20:59:42.9043372Z ERROR: 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/services/orchestrator-agent/tests/unit/test_living_fleet.py 
+Imports are incorrectly sorted and/or formatted.
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141492658297.txt:407:2026-11-29T20:59:42.9256154Z ##[error]Process 
+completed with exit code 1.
+
+

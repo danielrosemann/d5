@@ -1,0 +1,64 @@
+Read text file `projects/utilities-desktop-tools-sorting-script/sort.py`. Line endings: CRLF (rendered as LF).
+1|import os
+2|import shutil
+3|from colorama import init, Fore, Style
+4|
+5|init(autoreset=True)
+6|
+7|basis = r"E:\Sortiert"
+8|
+9|# Liste der bekannten Dateiendungen → {'.mp4': 'Videos', ...}
+10|bekannte_endungen = {
+11|    ".jpg": "Bilder", ".jpeg": "Bilder", ".png": "Bilder", ".gif": "Bilder", ".webp": "Bilder",
+12|    ".mp4": "Videos", ".mkv": "Videos", ".mov": "Videos", ".avi": "Videos",
+13|    ".mp3": "Musik", ".wav": "Musik", ".flac": "Musik",
+14|    ".zip": "Archive", ".rar": "Archive", ".7z": "Archive",
+15|    ".pdf": "PDFs", ".docx": "Dokumente", ".xlsx": "Dokumente", ".pptx": "Dokumente", ".txt": "Textdateien",
+16|    ".py": "Code", ".js": "Code", ".html": "Code", ".css": "Code",
+17|    ".exe": "Programme", ".msi": "Programme"
+18|}
+19|unbekannt_ordner = os.path.join(basis, "Unbekannt")
+20|ordner_ziel = os.path.join(basis, "Ordner")
+21|
+22|# Zielordner vorbereiten
+23|os.makedirs(unbekannt_ordner, exist_ok=True)
+24|os.makedirs(ordner_ziel, exist_ok=True)
+25|
+26|print(Fore.CYAN + "\n🔍 Starte Sortierung in:", basis)
+27|
+28|# Alle Elemente im Basisordner durchgehen
+29|for name in os.listdir(basis):
+30|    vollpfad = os.path.join(basis, name)
+31|
+32|    # 1. Ordner behandeln (außer unseren Zielordnern)
+33|    if os.path.isdir(vollpfad) and name not in ["Unbekannt", "Ordner"] and name not in set(bekannte_endungen.values()):
+34|        print(Fore.YELLOW + f"📁 Ordner gefunden: {name} → wird verschoben in 'Ordner/'")
+35|        shutil.move(vollpfad, os.path.join(ordner_ziel, name))
+36|        continue
+37|
+38|    # 2. Dateien behandeln
+39|    if os.path.isfile(vollpfad):
+40|        ext = os.path.splitext(name)[1].lower()
+41|
+42|        # Zielordner ermitteln
+43|        if ext in bekannte_endungen:
+44|            ziel_unterordner = bekannte_endungen[ext]
+45|        else:
+46|            ziel_unterordner = "Unbekannt"
+47|
+48|        zielpfad = os.path.join(basis, ziel_unterordner)
+49|        os.makedirs(zielpfad, exist_ok=True)
+50|
+51|        neues_ziel = os.path.join(zielpfad, name)
+52|
+53|        # Kollisionen vermeiden
+54|        counter = 1
+55|        base, extension = os.path.splitext(name)
+56|        while os.path.exists(neues_ziel):
+57|            neues_ziel = os.path.join(zielpfad, f"{base}_{counter}{extension}")
+58|            counter += 1
+59|
+60|        shutil.move(vollpfad, neues_ziel)
+61|        print(Fore.GREEN + f"✅ {name} → {ziel_unterordner}/")
+62|
+63|print(Style.BRIGHT + Fore.MAGENTA + "\n🎉 Sortierung abgeschlossen!")

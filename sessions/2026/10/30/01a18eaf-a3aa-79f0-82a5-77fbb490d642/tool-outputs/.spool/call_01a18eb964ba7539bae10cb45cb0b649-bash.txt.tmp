@@ -1,0 +1,13 @@
+| Local stack, ports, profiles, required secrets | `docker-compose.yml`, `.env.example` | `README.md`, `wiki/01-Installation.md`, `wiki/03-Configuration.md` |
+| CLI commands, global options, profiles | `cli/ipilot/main.py`, `cli/ipilot/commands/`, `cli/ipilot/config.py` | `cli/README.md`, `wiki/05-CLI-Reference.md` |
+| Panel routes and user-facing features | `services/management-panel/server/index.ts`, `src/` | `services/management-panel/README.md`, OpenAPI at `/api/openapi.json` |
+| Orchestrator routes, manifests, providers, RBAC | `services/orchestrator-agent/webhook_server.py`, `manifest/`, `compute/`, `rbac/` | `services/orchestrator-agent/README.md`, `wiki/06-Architecture.md`, `wiki/11-Auth-Matrix.md` |
+| Backup and recovery scripts | `scripts/db-backup.sh`, `scripts/db-restore.sh` | `wiki/12-Backup-Restore.md` |
+| Panel screenshots and visual docs | `services/management-panel/src/pages/`, `src/components/` | `docs/screenshots/`, root `README.md` |
+| Architecture invariants | `docker-compose.yml`, service routers, `helm/` | `docs/ARCHITECTURE.md`, `wiki/06-Architecture.md` |
+| TraumaLang port (`.tl` mirrors) | `cli/`, `scripts/`, `services/`, `tests/` sources with `.tl` twins | `docs/TRAUMALANG.md`, root `TRAUMALANG-GAPS.md` |
+for the installed CLI, `/api/openapi.json` for panel requests, and the
+orchestrator's `api_docs/openapi.yaml` for its contract.
+3. A contract artifact such as OpenAPI, a schema, or a tested example, linked from the relevant README.
+Review this guide, the root README, and the wiki
+routes, or CLI registration changes. Review service READMEs whenever their

@@ -1,0 +1,43 @@
+=== tools dir ===
+=== healthcheck docker handling ===
+
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\scripts\healthcheck.sh:2:set -euo 
+pipefail
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\scripts\healthcheck.sh:26:  --strict   
+Exit with error if any warnings are present
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\scripts\healthcheck.sh:27:  --dry-run  
+Skip live Docker service checks (validation only)
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\scripts\healthcheck.sh:30:  exit 0
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\scripts\healthcheck.sh:35:DRY_RUN=false
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\scripts\healthcheck.sh:41:    --dry-run) 
+DRY_RUN=true; shift ;;
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\scripts\healthcheck.sh:58:check_docker_se
+rvice() {
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\scripts\healthcheck.sh:61:  if command 
+-v docker &> /dev/null; then
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\scripts\healthcheck.sh:63:    
+status=$(docker ps --filter "name=${service}" --format "{{.Status}}" 2>/dev/null || true)
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\scripts\healthcheck.sh:81:check_file 
+"$ROOT_DIR/docker-compose.yml" "docker compose config present" && OK=$((OK + 1)) || WARN=$((WARN + 1))
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\scripts\healthcheck.sh:89:echo "--- 
+Docker Service Checks ---"
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\scripts\healthcheck.sh:90:if [ 
+"$DRY_RUN" = true ]; then
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\scripts\healthcheck.sh:92:    echo 
+"Dry-run mode: skipping live Docker service checks" >&2
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\scripts\healthcheck.sh:94:    info 
+"Dry-run mode: skipping live Docker service checks"
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\scripts\healthcheck.sh:97:  
+check_docker_service "infra-pilot-postgres" "PostgreSQL" && OK=$((OK + 1)) || WARN=$((WARN + 1))
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\scripts\healthcheck.sh:98:  
+check_docker_service "infra-pilot-redis" "Redis" && OK=$((OK + 1)) || WARN=$((WARN + 1))
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\scripts\healthcheck.sh:99:  
+check_docker_service "infra-pilot-management-panel" "Management Panel" && OK=$((OK + 1)) || WARN=$((WARN + 1))
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\scripts\healthcheck.sh:100:  
+check_docker_service "infra-pilot-orchestrator" "Orchestrator Agent" && OK=$((OK + 1)) || WARN=$((WARN + 1))
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\scripts\healthcheck.sh:101:  
+check_docker_service "infra-pilot-discord" "Discord Service" && OK=$((OK + 1)) || WARN=$((WARN + 1))
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\scripts\healthcheck.sh:111:  exit 1
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\scripts\healthcheck.sh:113:exit 0
+
+

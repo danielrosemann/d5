@@ -1,0 +1,99 @@
+Read text file `projects/productivity-sharing-apps-react-todo/index.jsx`.
+1|import React, { useState } from 'react';
+2|
+3|function App() {
+4| 
+5|  const [todos, setTodos] = useState([
+6|    { id: 1, title: 'To-Do 1' },
+7|    { id: 2, title: 'To-Do 2' },
+8|    { id: 3, title: 'To-Do 3' },    
+9|  ]);
+10|
+11|  const [inputValue, setInputValue] = useState('');
+12|  const [editingId, setEditingId] = useState(null);
+13|
+14|    if (inputValue.trim() !== '') {
+15|      setTodos([...todos, { id: todos.length + 1, title: inputValue }]);
+16|      setInputValue('');
+17|    }
+18|
+19|  const addTodo = () => {
+20|    if (inputValue.trim() !== '') {
+21|      setTodos([...todos, { id: todos.length + 1, title: inputValue }]);
+22|      setInputValue('');
+23|    }
+24|  };
+25|
+26|  const deleteTodo = (id) => {
+27|    setTodos(todos.filter(todo => todo.id !== id));
+28|  };
+29|
+30|  const editTodo = (id, newTitle) => {
+31|    setTodos(todos.map(todo => todo.id === id ? { ...todo, title: newTitle } : todo));
+32|    setEditingId(null);
+33|  };
+34|
+35|  const toggleEdit = (id) => {
+36|    setEditingId(id);
+37|  };
+38|
+39|  return (
+40|    <div>
+41|      <h1>To-Do App</h1>
+42|      <input 
+43|        type="text" 
+44|        value={inputValue} 
+45|        onChange={(e) => setInputValue(e.target.value)}
+46|      />
+47|      <button onClick={addTodo}>Add</button>
+48|      <ul>
+49|        {todos.map(todo => (
+50|          <li key={todo.id}>
+51|            {editingId === todo.id ? (
+52|              <input 
+53|                type="text" 
+54|                defaultValue={todo.title} 
+55|                onBlur={(e) => editTodo(todo.id, e.target.value)}
+56|              />
+57|            ) : (
+58|              <span>{todo.title}</span>
+59|            )}
+60|            <button onClick={() => toggleEdit(todo.id)}>Edit</button>
+61|            <button onClick={() => deleteTodo(todo.id)}>Delete</button>
+62|          </li>
+63|        ))}
+64|      </ul>
+65|    </div>
+66|  );
+67|}
+68|export default App;
+69|function deleteTodo(id) {
+70|  const todoIndex = todos.findIndex((todo) => todo.id === id);
+71|  if (todoIndex !== -1) {
+72|    todos.splice(todoIndex, 1);
+73|    renderTodos();
+74|  }
+75|
+76|export default deleteTodo
+77|function Gui;
+78|
+79|button.addEventListener("click", () => {
+80|  showGui();
+81|});   
+82|
+83|if (AnimationPlaybackEvent !== undefined) {
+84|  button.addEventListener("click", () => {
+85|    showGui();
+86|  });
+87|}
+88|
+89|deleteTodo if (AnimationPlaybackEvent !== undefined) {
+90|  button.addEventListener("click", () => {
+91|    showGui();
+92|  });
+93|}
+94|
+95|
+96|}
+97|
+98|export defazkt Gui;

@@ -1,0 +1,83 @@
+Read text file `scripts/setup.ps1`.
+1|<# .SYNOPSIS
+2|Set up the Infra Pilot development environment on Windows.
+3|.DESCRIPTION
+4|Checks prerequisites, validates infrastructure files, and creates .env from .env.example.
+5|.PARAMETER Offline
+6|Skip package downloads (use cached artifacts only)
+7|#>
+8|param([switch]$Offline)
+9|
+10|$ErrorActionPreference = "Stop"
+11|$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+12|$RootDir = Split-Path -Parent $ScriptDir
+13|
+14|function Info  { Write-Host "[INFO] $($args[0])" -ForegroundColor Blue }
+15|function Success { Write-Host "[OK]   $($args[0])" -ForegroundColor Green }
+16|function Warn  { Write-Host "[WARN] $($args[0])" -ForegroundColor Yellow }
+17|function Error { Write-Host "[ERR]  $($args[0])" -ForegroundColor Red }
+18|
+19|function CheckCommand($cmd, $name) {
+20|    if (!(Get-Command $cmd -ErrorAction SilentlyContinue)) {
+21|        Warn "$name is not installed"
+22|        return $false
+23|    }
+24|    return $true
+25|}
+26|
+27|$Services = @(
+28|    "services/orchestrator-agent",
+29|    "services/discord-service",
+30|    "services/management-panel"
+31|)
+32|
+33|Info "Checking prerequisites..."
+34|if ($Offline) { Info "Offline mode enabled: package installation steps skipped" }
+35|
+36|$MissingDeps = 0
+37|if (!(CheckCommand git "Git")) { $MissingDeps = 1 }
+38|if (!(CheckCommand docker "Docker")) { Warn "Docker not found - using local setup" }
+39|if (!(CheckCommand python "Python 3")) { Warn "Python 3 not found - skipping orchestrator-agent setup" }
+40|if (!(CheckCommand node "Node.js")) { Warn "Node.js not found - skipping Node.js services setup" }
+41|if (!(CheckCommand npm "npm")) { Warn "npm not found - skipping Node.js services setup" }
+42|
+43|if ($MissingDeps -eq 1) { Error "Missing critical dependencies"; exit 1 }
+44|Success "Prerequisites check passed"
+45|
+46|Info "Validating infrastructure files..."
+47|$InfraFiles = @(
+48|    "docker-compose.yml",
+49|    ".env.example",
+50|    "infra/monitoring/prometheus/prometheus.yml",
+51|    "infra/monitoring/grafana/provisioning/datasources/prometheus.yml"
+52|)
+53|foreach ($file in $InfraFiles) {
+54|    $path = Join-Path $RootDir $file
+55|    if (Test-Path $path) { Success "Found $file" }
+56|    else { Warn "Missing $file - some features may not work" }
+57|}
+58|
+59|foreach ($service in $Services) {
+60|    $path = Join-Path $RootDir $service
+61|    if (!(Test-Path $path)) { Warn "Service directory not found: $service"; continue }
+62|    $name = Split-Path $service -Leaf
+63|    $df = Join-Path $path "Dockerfile"
+64|    $di = Join-Path $path ".dockerignore"
+65|    if ((Test-Path $df) -and (Test-Path $di)) { Info "$name is Docker-ready" }
+66|}
+67|
+68|$envExample = Join-Path $RootDir ".env.example"
+69|$envFile = Join-Path $RootDir ".env"
+70|if ((Test-Path $envExample) -and !(Test-Path $envFile)) {
+71|    Copy-Item $envExample $envFile
+72|    Warn "Created .env from .env.example - please configure with your settings"
+73|} elseif (Test-Path $envFile) { Success ".env already exists" }
+74|else { Warn "No .env.example found - you may need to create .env manually" }
+75|
+76|Success "Setup complete!"
+77|Info "Next steps:"
+78|Write-Host "  1. Configure .env if needed"
+79|Write-Host "  2. Run tests: .\scripts\test.ps1"
+80|Write-Host "  3. Start services: docker compose up -d"
+81|Write-Host "  4. Or run individually from services/ directories"
+82|Info "For more info, see: README.md"

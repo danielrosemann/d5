@@ -1,0 +1,14 @@
+Invoke-Expression : In Zeile:1 Zeichen:92
++ ... l/server/index.ts'; $l = Get-Content $f; $l[3737..3745] -join \"`n\"; ...
++                                                                  ~
+Sie mÅssen nach dem Operator "-join" einen Wertausdruck bereitstellen.
+In Zeile:1 Zeichen:93
++ ... r/index.ts'; $l = Get-Content $f; $l[3737..3745] -join \"`n\"; echo = ...
++                                                            ~~~~~~
+Unerwartetes Token "\"`n\"" in Ausdruck oder Anweisung.
+In Zeile:1 Zeichen:492
++ ... tCode=$LASTEXITCODE';Invoke-Expression $__tbhProxyOnlyCommand;if($nul ...
++                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ParserError: (:) [Invoke-Expression], ParseException
+    + FullyQualifiedErrorId : ExpectedValueExpression,Microsoft.PowerShell.Commands.InvokeExpressionCommand
+ 

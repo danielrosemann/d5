@@ -1,0 +1,57 @@
+
+Name                    
+----                    
+01-Pers”nliches & Alltag
+02-Ausbildung & Karriere
+03-IT & Projekte        
+05-YouTube & Content    
+a34-to-ios-project      
+Battlefield 4           
+Bewerbungen             
+BFH                     
+Blocs-notes OneNote     
+claude-haiku-planung    
+Criterion Games         
+Electronic Arts         
+Euro Truck Simulator 2  
+My Games                
+OfficeWeb               
+ProgrammingProjects     
+Rockstar Games          
+Screenshots             
+ShadowCore              
+usb-drive-data          
+== home dirs ==
+== catalog head ==
+window.SHADOWCORE_CATALOG = [
+    {
+        "slug":  "ai-\u0026-llm-projects-ai-assistant-html,-css,-javascript,-python-(flask)-for-openai-api",
+        "name":  "ai assistant html, css, javascript, python (flask) for openai api",
+        "category":  "AI \u0026 LLM Projects",
+        "stack":  "Python, Web/JS",
+        "status":  "Standalone for now: Python app. Planned port into the ShadowCore app.",
+        "path":  "projects/ai-\u0026-llm-projects-ai-assistant-html,-css,-javascript,-python-(flask)-for-openai-api",
+        "hasReadme":  true,
+        "hasLicense":  true
+    },
+    {
+        "slug":  "ai-\u0026-llm-projects-ai-chat-website-chat",
+        "name":  "chat",
+        "category":  "AI \u0026 LLM Projects\\ai chat website",
+        "stack":  "Python, Web/JS",
+        "status":  "Standalone for now: Python app. Planned port into the ShadowCore app.",
+        "path":  "projects/ai-\u0026-llm-projects-ai-chat-website-chat",
+        "hasReadme":  true,
+        "hasLicense":  true
+    },
+    {
+        "slug":  "ai-\u0026-llm-projects-ai-chat-website-super-fast-ai-chat",
+        "name":  "super-fast-ai-chat",
+        "category":  "AI \u0026 LLM Projects\\ai chat website",
+        "stack":  "Web/JS",
+        "status":  "Web project: candidate to integrate into the ShadowCore web app.",
+        "path":  "projects/ai-\u0026-llm-projects-ai-chat-website-super-fast-ai-chat",
+        "hasReadme":  true,
+        "hasLicense":  true
+
+

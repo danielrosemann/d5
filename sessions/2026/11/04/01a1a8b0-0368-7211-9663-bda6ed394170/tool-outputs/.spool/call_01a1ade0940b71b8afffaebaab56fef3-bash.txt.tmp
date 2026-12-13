@@ -1,0 +1,44 @@
+- Monitoring: throughput, health checks, live logs.
+- Applications: status, resources, uptime, ports.
+- Backups: retention policy and recent runs.
+- CLI and GitOps: `ipilot` plus signed webhook flow.
+
+Start with Installation below, then open
+`http://localhost:5173` after `docker compose up -d`.
+
+## Documentation map
+
+- [Installation](01-Installation.md) - ?" prerequisites, required secrets, Compose profiles, and shutdown.
+- [Configuration](03-Configuration.md) - ?" environment variables, CLI configuration, and authentication boundaries.
+- [First Deployment](02-First-Deployment.md) - ?" a minimal CLI workflow.
+- [Usage Examples](04-Usage-Examples.md) and [CLI Reference](05-CLI-Reference.md) - ?" user-facing command guidance.
+- [Architecture](06-Architecture.md) and [Auth Matrix](11-Auth-Matrix.md) - ?" service boundaries and protected interfaces.
+- [Backup & Restore](12-Backup-Restore.md),
+  [Troubleshooting](10-Troubleshooting.md), and [Security](08-Security.md) - ?"
+  operational guidance.
+
+The checked-in source of truth for public APIs is
+`services/orchestrator-agent/api_docs/openapi.yaml` for the orchestrator and
+the running panel's `/api/openapi.json` for the panel. Run `ipilot --help`
+for the CLI installed in your environment.
+===
+# Infra Pilot Wiki
+
+- [Home](Home.md)
+- [Installation](01-Installation.md)
+- [First Deployment](02-First-Deployment.md)
+- [Configuration](03-Configuration.md)
+- [Usage Examples](04-Usage-Examples.md)
+- [CLI Reference](05-CLI-Reference.md)
+- [Architecture](06-Architecture.md)
+- [Contributing](07-Contributing.md)
+- [Security](08-Security.md)
+- [FAQ](09-FAQ.md)
+- [Troubleshooting](10-Troubleshooting.md)`r`n- [Auth Matrix](11-Auth-Matrix.md)
+- [Backup & Restore](12-Backup-Restore.md)
+- [Update Flow](13-Update-Flow.md)`r`n- [Two-Factor Auth](14-Two-Factor-Auth.md)
+
+## Quick Links
+
+| Feature | CLI Command |
+| --------- | ------------- |

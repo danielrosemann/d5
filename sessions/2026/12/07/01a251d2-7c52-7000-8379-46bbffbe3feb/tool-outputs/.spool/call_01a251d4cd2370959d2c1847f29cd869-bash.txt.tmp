@@ -1,0 +1,24 @@
+ M .github/workflows/release.yml
+ M AGENTS.md
+ M PORT-TO-1-SUPER-APP.md
+ M archive/app-static/app.js
+ M archive/app-static/apps2.js
+ M archive/app-static/catalog.js
+ M archive/app-static/catalog.json
+ M archive/app-static/games.js
+ M archive/app-static/index.html
+ M archive/app-static/mc-games.js
+ M archive/app-static/mc-misc.js
+ M archive/app-static/mc-tools.js
+ M archive/app-static/stream.js
+ M archive/app-static/styles.css
+ M archive/app-static/tools.js
+ M archive/app-static/trip.js
+ M archive/d5lang-port/app/app.d5
+ M archive/d5lang-port/app/apps.d5
+ M archive/d5lang-port/app/apps2.d5
+ M archive/d5lang-port/app/catalog-js.d5
+port-to-d5stack
+ef31b9b2 Add print stylesheet to d5stack shell
+30cbd3d9 Lab fuer C-Uebung anlegen: main.c-Starter und Plan
+c16ed432 Add detailed plan for a fully privatized state

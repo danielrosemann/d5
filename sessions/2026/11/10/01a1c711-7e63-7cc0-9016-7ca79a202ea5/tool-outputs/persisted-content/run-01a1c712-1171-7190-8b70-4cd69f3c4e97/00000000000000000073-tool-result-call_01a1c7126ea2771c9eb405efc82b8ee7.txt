@@ -1,0 +1,502 @@
+Read text file `d5lang/d5lang.c`.
+1|/* D5Lang v1 - Der Transpiler. Nur C. Kein Python, kein Rust, kein Go.
+2| * Daniel aus Hanau. ShadowUnity seit 2018, kein Reset.
+3| * Bauen: gcc d5lang.c -o d5lang
+4| * Benutzen: ./d5lang run hello.d5
+5| */
+6|#include <stdio.h>
+7|#include <stdlib.h>
+8|#include <string.h>
+9|#include <ctype.h>
+10|
+11|#ifdef _WIN32
+12|#include <windows.h>
+13|static void d5_sleep(int s) { Sleep(s * 1000); }
+14|static int d5_is_win = 1;
+15|#else
+16|#include <unistd.h>
+17|static void d5_sleep(int s) { sleep((unsigned int)s); }
+18|static int d5_is_win = 0;
+19|#endif
+20|
+21|/* ---------- kleine Helfer, alle handgeschrieben, keine Lib ---------- */
+22|
+23|static int starts_with(const char *line, const char *kw) {
+24|    size_t n = strlen(kw);
+25|    if (strncmp(line, kw, n) != 0) return 0;
+26|    return line[n] == '\0' || line[n] == ' ' || line[n] == '\t';
+27|}
+28|
+29|static const char *skip_spaces(const char *s) {
+30|    while (*s == ' ' || *s == '\t') s++;
+31|    return s;
+32|}
+33|
+34|/* Macht aus beliebigem Text einen gueltigen C-Namen: alles ausser
+35| * alnum wird '_'. Leerer Text -> "d5_leer". */
+36|static char *sanitize(const char *in) {
+37|    size_t i, n = strlen(in);
+38|    char *out = (char *)malloc(n + 16);
+39|    size_t j = 0;
+40|    if (!out) exit(1);
+41|    for (i = 0; i < n && j < n + 15; i++) {
+42|        char c = in[i];
+43|        if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+44|            (c >= '0' && c <= '9') || c == '_') {
+45|            out[j++] = c;
+46|        } else if (c == ' ' || c == '\t' || c == '-') {
+47|            if (j > 0 && out[j - 1] != '_') out[j++] = '_';
+48|        }
+49|    }
+50|    while (j > 0 && out[j - 1] == '_') j--;
+51|    out[j] = '\0';
+52|    if (j == 0 || (out[0] >= '0' && out[0] <= '9')) {
+53|        memmove(out + 3, out, j + 1);
+54|        out[0] = 'd'; out[1] = '5'; out[2] = '_';
+55|    }
+56|    return out;
+57|}
+58|
+59|/* Erstes Wort (bis Space) als C-Namen, Rest dahinter. */
+60|static char *first_word(const char *args) {
+61|    const char *e = args;
+62|    while (*e && *e != ' ' && *e != '\t' && *e != '\r' && *e != '\n') e++;
+63|    {
+64|        size_t n = (size_t)(e - args);
+65|        char *tmp = (char *)malloc(n + 1);
+66|        char *out;
+67|        if (!tmp) exit(1);
+68|        memcpy(tmp, args, n);
+69|        tmp[n] = '\0';
+70|        out = sanitize(tmp);
+71|        free(tmp);
+72|        return out;
+73|    }
+74|}
+75|
+76|/* Rest der Zeile nach dem ersten Wort (kann leer sein). */
+77|static const char *rest_after_first(const char *args) {
+78|    while (*args && *args != ' ' && *args != '\t') args++;
+79|    return skip_spaces(args);
+80|}
+81|
+82|/* Wert fuer Zuweisung: "Text" und NULL bleiben, alles andere wird String. */
+83|static void emit_value(FILE *out, const char *v) {
+84|    char *end = NULL;
+85|    if (v[0] == '\0') { fprintf(out, "\"\""); return; }
+86|    if (v[0] == '"' || strcmp(v, "NULL") == 0) { fprintf(out, "%s", v); return; }
+87|    strtod(v, &end);
+88|    if (end && *end == '\0') { fprintf(out, "\"%s\"", v); return; }
+89|    if (strchr(v, ' ') != NULL) { fprintf(out, "\"%s\"", v); return; }
+90|    {
+91|        char *s = sanitize(v);
+92|        fprintf(out, "%s", s);
+93|        free(s);
+94|    }
+95|}
+96|
+97|/* Print-Argument: "Literal" geht direkt, einzelnes Wort ist Variable. */
+98|static void emit_print_arg(FILE *out, const char *arg) {
+99|    if (arg[0] == '\0') { fprintf(out, "\"\""); return; }
+100|    if (arg[0] == '"') { fprintf(out, "%s", arg); return; }
+101|    if (strchr(arg, ' ') != NULL) { fprintf(out, "\"%s\"", arg); return; }
+102|    {
+103|        char *s = sanitize(arg);
+104|        fprintf(out, "%s", s);
+105|        free(s);
+106|    }
+107|}
+108|
+109|static void emit_banner(FILE *out) {
+110|    fprintf(out, "  printf(\"LOADING D5... CHECKING 340 ACCOUNTS FOR 240 EMPLOYEES...\\n\");\n");
+111|    fprintf(out, "  printf(\"FRUEHER WAR ICH BANK BERATER UND MUSSTE UM 8 DA SEIN...\\n\");\n");
+112|    fprintf(out, "  printf(\"IT'S PROBABLY DNS...\\n\");\n");
+113|    fprintf(out, "  printf(\"SHINE, LITTLE BOY, SHINE...\\n\");\n");
+114|    fprintf(out, "  fflush(stdout);\n");
+115|    fprintf(out, "  d5_sleep(8);\n");
+116|}
+117|
+118|static void emit_header(FILE *out) {
+119|    fprintf(out, "/* Von D5Lang transpiliert. SHINE, LITTLE BOY, SHINE. */\n");
+120|    fprintf(out, "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n");
+121|    fprintf(out, "#ifdef _WIN32\n#include <windows.h>\n");
+122|    fprintf(out, "static void d5_sleep(int s){ Sleep(s*1000); }\n#else\n");
+123|    fprintf(out, "#include <unistd.h>\nstatic void d5_sleep(int s){ sleep(s); }\n#endif\n");
+124|}
+125|
+126|/* ---------- Transpiler: eine Zeile D5Lang -> C ---------- */
+127|
+128|typedef struct {
+129|    char **names;
+130|    int count;
+131|    int cap;
+132|    int has_d5_main;
+133|} FnTable;
+134|
+135|static void fnt_add(FnTable *t, const char *name) {
+136|    if (t->count >= t->cap) {
+137|        t->cap = t->cap ? t->cap * 2 : 16;
+138|        t->names = (char **)realloc(t->names, (size_t)t->cap * sizeof(char *));
+139|        if (!t->names) exit(1);
+140|    }
+141|    t->names[t->count] = (char *)malloc(strlen(name) + 1);
+142|    if (!t->names[t->count]) exit(1);
+143|    strcpy(t->names[t->count], name);
+144|    t->count++;
+145|    if (strcmp(name, "d5_main") == 0) t->has_d5_main = 1;
+146|}
+147|
+148|static int fnt_has(FnTable *t, const char *name) {
+149|    int i;
+150|    for (i = 0; i < t->count; i++)
+151|        if (strcmp(t->names[i], name) == 0) return 1;
+152|    return 0;
+153|}
+154|
+155|/* Eine logische Zeile emittieren. Gibt 1 zurueck wenn C-Code (kein Kommentar). */
+156|static void emit_line(FILE *out, const char *line, FnTable *fns, int *depth) {
+157|    const char *a;
+158|    char *v;
+159|    const char *r;
+160|
+161|    if (line[0] == '\0') { fprintf(out, "\n"); return; }
+162|
+163|    if (starts_with(line, "SHINE, LITTLE BOY, SHINE")) {
+164|        fprintf(out, "int main(void) {\n");
+165|        emit_banner(out);
+166|        (*depth)++;
+167|        return;
+168|    }
+169|    if (starts_with(line, "BOY, DU HAST KI-VERBOT")) {
+170|        if (fns->has_d5_main && *depth == 1) fprintf(out, "  d5_main();\n");
+171|        fprintf(out, "  return 0;\n}\n");
+172|        (*depth)--;
+173|        if (*depth < 0) *depth = 0;
+174|        return;
+175|    }
+176|    if (starts_with(line, "WIR MÜSSEN DAS OFFLINE NEHMEN") ||
+177|        starts_with(line, "WIR MUESSEN DAS OFFLINE NEHMEN")) {
+178|        a = skip_spaces(line + strlen("WIR MÜSSEN DAS OFFLINE NEHMEN"));
+179|        if (*a == '\0') {
+180|            static int n = 0;
+181|            fprintf(out, "void d5_fn_%d(void) {\n", n++);
+182|        } else {
+183|            v = first_word(a);
+184|            if (strcmp(v, "main") == 0) {
+185|                fprintf(out, "void d5_main(void) {\n");
+186|                fnt_add(fns, "d5_main");
+187|            } else {
+188|                fprintf(out, "void %s(void) {\n", v);
+189|                fnt_add(fns, v);
+190|            }
+191|            free(v);
+192|        }
+193|        (*depth)++;
+194|        return;
+195|    }
+196|    if (starts_with(line, "DAS HÄTTE EINE EMAIL SEIN KÖNNEN") ||
+197|        starts_with(line, "DAS HAETTE EINE EMAIL SEIN KOENNEN")) {
+198|        fprintf(out, "}\n");
+199|        (*depth)--;
+200|        if (*depth < 0) *depth = 0;
+201|        return;
+202|    }
+203|    if (starts_with(line, "SHADOWUNITY-SEIT-2018-KEIN-RESET")) {
+204|        a = skip_spaces(line + strlen("SHADOWUNITY-SEIT-2018-KEIN-RESET"));
+205|        v = first_word(a);
+206|        fprintf(out, "  static char *%s = NULL; /* seit 2018, kein Reset */\n", v);
+207|        free(v);
+208|        return;
+209|    }
+210|    if (starts_with(line, "ONEDRIVE-ZWEI-EURO")) {
+211|        a = skip_spaces(line + strlen("ONEDRIVE-ZWEI-EURO"));
+212|        v = first_word(a);
+213|        r = rest_after_first(a);
+214|        fprintf(out, "  char *%s = ", v);
+215|        if (*r) emit_value(out, r); else fprintf(out, "NULL");
+216|        fprintf(out, "; /* 100GB reserviert, 2-3GB benutzt */\n");
+217|        free(v);
+218|        return;
+219|    }
+220|    if (starts_with(line, "ZEHN-TOTE-FOREN-EIN-NERD-FORUM")) {
+221|        a = skip_spaces(line + strlen("ZEHN-TOTE-FOREN-EIN-NERD-FORUM"));
+222|        v = first_word(a);
+223|        fprintf(out, "  char *%s = NULL; /* 10 tote Foren, 1 Forum */\n", v);
+224|        free(v);
+225|        return;
+226|    }
+227|    if (starts_with(line, "ICH-BRAUCHE-DEINE-KLEIDER-DEINE-STIEFEL-UND-DEIN-MOTORRAD")) {
+228|        a = skip_spaces(line + strlen("ICH-BRAUCHE-DEINE-KLEIDER-DEINE-STIEFEL-UND-DEIN-MOTORRAD"));
+229|        v = first_word(a);
+230|        r = rest_after_first(a);
+231|        fprintf(out, "  %s = ", v);
+232|        emit_value(out, r);
+233|        fprintf(out, ";\n");
+234|        free(v);
+235|        return;
+236|    }
+237|    if (starts_with(line, "DU-BIST-NICHT-DU-DU-BIST-ICH")) {
+238|        a = skip_spaces(line + strlen("DU-BIST-NICHT-DU-DU-BIST-ICH"));
+239|        v = first_word(a);
+240|        r = rest_after_first(a);
+241|        {
+242|            char *w = first_word(r);
+243|            fprintf(out, "  %s = %s;\n", v, w);
+244|            free(w);
+245|        }
+246|        free(v);
+247|        return;
+248|    }
+249|    if (starts_with(line, "WIR-MÜSSEN-SKALIEREN") || starts_with(line, "WIR-MUESSEN-SKALIEREN")) {
+250|        a = skip_spaces(line + strlen("WIR-MÜSSEN-SKALIEREN"));
+251|        v = first_word(a);
+252|        fprintf(out, "  %s++;\n", v);
+253|        free(v);
+254|        return;
+255|    }
+256|    if (starts_with(line, "WIR-MÜSSEN-DOWNSIZEN") || starts_with(line, "WIR-MUESSEN-DOWNSIZEN")) {
+257|        a = skip_spaces(line + strlen("WIR-MÜSSEN-DOWNSIZEN"));
+258|        v = first_word(a);
+259|        fprintf(out, "  %s--;\n", v);
+260|        free(v);
+261|        return;
+262|    }
+263|    if (starts_with(line, "FRÜHER-WAR-ICH-BANK-BERATER") || starts_with(line, "FRUEHER-WAR-ICH-BANK-BERATER")) {
+264|        fprintf(out, "  d5_sleep(8); /* Gleitzeit? Frueher Bank, 8 Uhr da. */\n");
+265|        return;
+266|    }
+267|    if (starts_with(line, "DANIEL-DU-HAST-KI-VERBOT")) {
+268|        fprintf(out, "  exit(1); /* Hard Stop. Keine Subagents. Tokens sparen. */\n");
+269|        return;
+270|    }
+271|    if (starts_with(line, "MACH-ES-FÜR-DIE-METRIKEN") || starts_with(line, "MACH-ES-FUER-DIE-METRIKEN")) {
+272|        a = skip_spaces(line + strlen("MACH-ES-FÜR-DIE-METRIKEN"));
+273|        fprintf(out, "  if (%s) {\n", *a ? a : "1");
+274|        (*depth)++;
+275|        return;
+276|    }
+277|    if (starts_with(line, "BLAU-IST-KAPUTT-GRÜN-IST-SCHLIMMER") ||
+278|        starts_with(line, "BLAU-IST-KAPUTT-GRUEN-IST-SCHLIMMER")) {
+279|        fprintf(out, "  } else {\n");
+280|        return;
+281|    }
+282|    if (starts_with(line, "BLEIB-BIS-ZUM-SPRINT-ENDE")) {
+283|        a = skip_spaces(line + strlen("BLEIB-BIS-ZUM-SPRINT-ENDE"));
+284|        fprintf(out, "  while (%s) {\n", *a ? a : "0");
+285|        (*depth)++;
+286|        return;
+287|    }
+288|    if (starts_with(line, "LASS-UNS-SPÄTER-DRÜBER-SPRECHEN") ||
+289|        starts_with(line, "LASS-UNS-SPAETER-DRUEBER-SPRECHEN")) {
+290|        fprintf(out, "  continue;\n");
+291|        return;
+292|    }
+293|    if (starts_with(line, "BETRACHTE-DAS-ALS-SCHEIDUNG")) {
+294|        fprintf(out, "  break;\n");
+295|        return;
+296|    }
+297|    if (starts_with(line, "TALK TO THE HAND")) {
+298|        a = skip_spaces(line + strlen("TALK TO THE HAND"));
+299|        fprintf(out, "  printf(\"%%s\\n\", ");
+300|        emit_print_arg(out, a);
+301|        fprintf(out, ");\n");
+302|        return;
+303|    }
+304|    if (starts_with(line, "SCHICK-ES-AN-SLACK")) {
+305|        a = skip_spaces(line + strlen("SCHICK-ES-AN-SLACK"));
+306|        fprintf(out, "  printf(\"[SLACK] %%s\\n\", ");
+307|        emit_print_arg(out, a);
+308|        fprintf(out, "); /* jeder liest es, keiner reagiert */\n");
+309|        return;
+310|    }
+311|    if (starts_with(line, "PACK-ES-IN-JIRA")) {
+312|        a = skip_spaces(line + strlen("PACK-ES-IN-JIRA"));
+313|        fprintf(out, "  /* TODO: %s (wird ignoriert) */\n", a);
+314|        return;
+315|    }
+316|    if (starts_with(line, "PACK-ES-IN-CONFLUENCE")) {
+317|        a = skip_spaces(line + strlen("PACK-ES-IN-CONFLUENCE"));
+318|        fprintf(out, "  /* CONFLUENCE: %s (Wissen geht rein, kommt nicht raus) */\n", a);
+319|        return;
+320|    }
+321|    if (starts_with(line, "SCHICK-ES-AN-DATADOG")) {
+322|        a = skip_spaces(line + strlen("SCHICK-ES-AN-DATADOG"));
+323|        fprintf(out, "  printf(\"[DATADOG] %%s\\n\", ");
+324|        emit_print_arg(out, a);
+325|        fprintf(out, "); /* +80MB SBOM, keiner fragt */\n");
+326|        return;
+327|    }
+328|    if (starts_with(line, "SCHICK-ES-IN-DIE-CLOUD")) {
+329|        a = skip_spaces(line + strlen("SCHICK-ES-IN-DIE-CLOUD"));
+330|        fprintf(out, "  printf(\"[CLOUD] %%s (0.30 Euro)\\n\", ");
+331|        emit_print_arg(out, a);
+332|        fprintf(out, ");\n  d5_sleep(2);\n");
+333|        return;
+334|    }
+335|    if (starts_with(line, "WIR-MÜSSEN-SYNCHEN") || starts_with(line, "WIR-MUESSEN-SYNCHEN")) {
+336|        fprintf(out, "  d5_sleep(8); /* Java Delay Prinzip */\n");
+337|        return;
+338|    }
+339|    if (starts_with(line, "DEPLOY-ES-AM-FREITAG-UM-16-59")) {
+340|        a = skip_spaces(line + strlen("DEPLOY-ES-AM-FREITAG-UM-16-59"));
+341|        fprintf(out, "  printf(\"[PROD] %%s\\n\", ");
+342|        emit_print_arg(out, a);
+343|        fprintf(out, ");\n  exit(1); /* Freitag 16:59. Mutig. */\n");
+344|        return;
+345|    }
+346|    /* Alles mit Story aber ohne sicheres C: ehrlicher Kommentar. Kompiliert immer. */
+347|    if (starts_with(line, "EDGE-GOBLIN") ||
+348|        starts_with(line, "ES-IST-WAHRSCHEINLICH-DNS") ||
+349|        starts_with(line, "ICH-HABE-DIR-GESAGT-NUR-CODE-KEIN-RUN") ||
+350|        starts_with(line, "DEIN-REGEX-WAR-SCHLAMPIG-MACH-ES-NEU") ||
+351|        starts_with(line, "EIN-SESSION-NUR-NIE-SUBAGENTS") ||
+352|        starts_with(line, "ICH-HABE-KEIN-SAAS-ABER-JETZT-ZWEI") ||
+353|        starts_with(line, "META-MACHT-FÜNF-DOLLAR-TIER") ||
+354|        starts_with(line, "META-MACHT-FUENF-DOLLAR-TIER") ||
+355|        starts_with(line, "WISSEN-GEHT-REIN-KOMMT-NICHT-RAUS") ||
+356|        starts_with(line, "HAST-DU-ES-SCHON-MAL-AUS-UND-AN-GEMACHT") ||
+357|        starts_with(line, "BEI-MIR-GEHT-ES") ||
+358|        starts_with(line, "ICH-HATTE-DREI-VIER-SERVER-PARALLEL") ||
+359|        starts_with(line, "ATERNOS-BIS-INDEX-HOSTING") ||
+360|        starts_with(line, "HT-HOSTING-IST-PLEITE") ||
+361|        starts_with(line, "ST-HOSTING-NACH-EINEM-MONAT-GECANCELT") ||
+362|        starts_with(line, "ICH-BIN-DOPPELT-GEBUCHT-AUF-ZWEI-OFFSITES") ||
+363|        starts_with(line, "DINGE-DIE-GEMESSEN-WERDEN-WERDEN-VERBESSERT") ||
+364|        starts_with(line, "WIR-HABEN-ANGEFANGEN-DIE-DINGE-ZU-MESSEN") ||
+365|        starts_with(line, "ICH-MAG-SEHR-VAGE-ZIELE") ||
+366|        starts_with(line, "FOKUS-IST-WICHTIG-PRODUKT-WELCHES-PRODUKT") ||
+367|        starts_with(line, "ICH-BRAUCHE-OWNER-KEINE-MIETER") ||
+368|        starts_with(line, "ES-IST-EIN-TEMPORÄRES-SKRIPT-SEIT-2018") ||
+369|        starts_with(line, "ES-IST-EIN-TEMPORAERES-SKRIPT-SEIT-2018") ||
+370|        starts_with(line, "WIR-HABEN-VIEL-GOVERNANCE") ||
+371|        starts_with(line, "GRIEFERPRINZ-BIS-SHADOWUNITY")) {
+372|        fprintf(out, "  /* D5: %s */\n", line);
+373|        return;
+374|    }
+375|
+376|    /* Funktionsaufruf: einzelne Zeile = bekannter Funktionsname. */
+377|    if (*depth > 0 && strchr(line, ' ') == NULL) {
+378|        v = sanitize(line);
+379|        if (fnt_has(fns, v)) {
+380|            fprintf(out, "  %s();\n", v);
+381|            free(v);
+382|            return;
+383|        }
+384|        free(v);
+385|    }
+386|
+387|    /* Unbekannt: ehrlich als Kommentar, damit es immer kompiliert. */
+388|    fprintf(out, "  /* UNBEKANNT (Edge-Goblin war hier): %s */\n", line);
+389|}
+390|
+391|static int transpile(const char *in_path, const char *c_path) {
+392|    FILE *in = fopen(in_path, "r");
+393|    FILE *out;
+394|    FnTable fns = { NULL, 0, 0, 0 };
+395|    char buf[4096];
+396|    char **lines = NULL;
+397|    int nlines = 0, cap = 0, i, depth = 0;
+398|    int j;
+399|    if (!in) { fprintf(stderr, "d5lang: Datei nicht gefunden: %s\n", in_path); return 1; }
+400|    while (fgets(buf, sizeof(buf), in)) {
+401|        size_t n = strlen(buf);
+402|        char *cp;
+403|        while (n > 0 && (buf[n-1] == '\n' || buf[n-1] == '\r')) buf[--n] = '\0';
+404|        cp = (char *)malloc(n + 1);
+405|        if (!cp) { fclose(in); return 1; }
+406|        strcpy(cp, buf);
+407|        /* Pass 1 merken: OFFLINE-Namen sammeln (main -> d5_main). */
+408|        {
+409|            const char *t = skip_spaces(cp);
+410|            if (starts_with(t, "WIR MÜSSEN DAS OFFLINE NEHMEN") ||
+411|                starts_with(t, "WIR MUESSEN DAS OFFLINE NEHMEN")) {
+412|                const char *a = skip_spaces(t + strlen("WIR MÜSSEN DAS OFFLINE NEHMEN"));
+413|                if (*a) {
+414|                    char *w = first_word(a);
+415|                    if (strcmp(w, "main") == 0) fnt_add(&fns, "d5_main");
+416|                    else fnt_add(&fns, w);
+417|                    free(w);
+418|                }
+419|            }
+420|        }
+421|        if (nlines >= cap) {
+422|            cap = cap ? cap * 2 : 128;
+423|            lines = (char **)realloc(lines, (size_t)cap * sizeof(char *));
+424|            if (!lines) { fclose(in); return 1; }
+425|        }
+426|        lines[nlines++] = cp;
+427|    }
+428|    fclose(in);
+429|    out = fopen(c_path, "w");
+430|    if (!out) { fprintf(stderr, "d5lang: kann nicht schreiben: %s\n", c_path); return 1; }
+431|    emit_header(out);
+432|    for (i = 0; i < nlines; i++) {
+433|        const char *t = skip_spaces(lines[i]);
+434|        if (t[0] == '/' && t[1] == '/') {
+435|            fprintf(out, "/* %s */\n", t);
+436|            continue;
+437|        }
+438|        emit_line(out, t, &fns, &depth);
+439|    }
+440|    while (depth-- > 0) fprintf(out, "}\n");
+441|    fclose(out);
+442|    for (j = 0; j < nlines; j++) free(lines[j]);
+443|    free(lines);
+444|    for (j = 0; j < fns.count; j++) free(fns.names[j]);
+445|    free(fns.names);
+446|    return 0;
+447|}
+448|
+449|/* ---------- build & run ---------- */
+450|
+451|static char *base_without_ext(const char *path) {
+452|    const char *dot = strrchr(path, '.');
+453|    const char *slash1 = strrchr(path, '/');
+454|    const char *slash2 = strrchr(path, '\\');
+455|    const char *slash = slash1 > slash2 ? slash1 : slash2;
+456|    size_t n;
+457|    char *out;
+458|    if (!dot || (slash && dot < slash)) dot = path + strlen(path);
+459|    n = (size_t)(dot - path);
+460|    out = (char *)malloc(n + 1);
+461|    if (!out) exit(1);
+462|    memcpy(out, path, n);
+463|    out[n] = '\0';
+464|    return out;
+465|}
+466|
+467|static int do_build(const char *d5_path) {
+468|    char *base = base_without_ext(d5_path);
+469|    char *c_path = (char *)malloc(strlen(base) + 4);
+470|    char *bin = (char *)malloc(strlen(base) + 8);
+471|    char *cmd;
+472|    int rc;
+473|    if (!c_path || !bin) exit(1);
+474|    sprintf(c_path, "%s.c", base);
+475|#ifdef _WIN32
+476|    sprintf(bin, "%s.exe", base);
+477|#else
+478|    sprintf(bin, "%s", base);
+479|#endif
+480|    if (transpile(d5_path, c_path) != 0) return 1;
+481|    cmd = (char *)malloc(strlen(c_path) + strlen(bin) + 32);
+482|    if (!cmd) exit(1);
+483|    sprintf(cmd, "gcc \"%s\" -o \"%s\"", c_path, bin);
+484|    printf("D5Lang: %s -> %s -> %s\n", d5_path, c_path, bin);
+485|    rc = system(cmd);
+486|    free(cmd); free(c_path);
+487|    if (rc != 0) {
+488|        fprintf(stderr, "d5lang: gcc ist fehlgeschlagen. Edge-Goblin? (gcc installiert?)\n");
+489|        free(base); free(bin);
+490|        return 1;
+491|    }
+492|    printf("D5Lang: fertig. Binary: %s\n", bin);
+493|    free(base); free(bin);
+494|    return 0;
+495|}
+496|
+497|static int do_run(const char *d5_path) {
+498|    char *base = base_without_ext(d5_path);
+499|    char *cmd;
+500|    int rc;
+(more lines below)

@@ -1,0 +1,10 @@
+Invoke-Expression : In Zeile:5 Zeichen:19
++ assert old in t, 'not found'
++                   ~~~
+Unerwartetes Token "not" in Ausdruck oder Anweisung.
+In Zeile:1 Zeichen:492
++ ... tCode=$LASTEXITCODE';Invoke-Expression $__tbhProxyOnlyCommand;if($nul ...
++                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ParserError: (:) [Invoke-Expression], ParseException
+    + FullyQualifiedErrorId : UnexpectedToken,Microsoft.PowerShell.Commands.InvokeExpressionCommand
+ 

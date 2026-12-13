@@ -1,0 +1,23 @@
+HEAD files=9025
+
+Name               Count
+----               -----
+d5stack             4493
+archive             4492
+app                   18
+"archive               4
+"d5stack               4
+.github                4
+docs                   2
+vision.md              1
+memory.md              1
+ALL-LICENSES.md        1
+.gitignore             1
+.gitattributes         1
+architecture.md        1
+README.MD              1
+PORT-TO-D5STACK.md     1
+
+
+--- forbidden-path check ---
+(empty above = clean)

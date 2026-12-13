@@ -1,0 +1,68 @@
+Read text file `tests/cli/test_output.py`.
+(74 line(s) above)
+75|        assert "a" in result
+76|        assert "b" in result
+77|        assert result.count("\n") >= 3
+78|
+79|    def test_format_table_empty_list(self):
+80|        from cli.ipilot.output import format_table
+81|
+82|        assert format_table([]) == "(no data)"
+83|
+84|    def test_format_table_list_of_strings(self):
+85|        from cli.ipilot.output import format_table
+86|
+87|        result = format_table(["foo", "bar"])
+88|        assert "foo" in result
+89|        assert "bar" in result
+90|
+91|    def test_format_table_dict_with_error(self):
+92|        from cli.ipilot.output import format_table
+93|
+94|        result = format_table({"error": "not found"})
+95|        assert "Error: not found" in result
+96|
+97|    def test_format_table_dict_with_list_value(self):
+98|        from cli.ipilot.output import format_table
+99|
+100|        data = {"items": [{"x": 1}, {"x": 2}]}
+101|        result = format_table(data)
+102|        assert "x" in result
+103|
+104|    def test_format_table_dict_key_value(self):
+105|        from cli.ipilot.output import format_table
+106|
+107|        data = {"name": "test", "status": "active"}
+108|        result = format_table(data)
+109|        assert "name" in result
+110|        assert "test" in result
+111|        assert "status" in result
+112|        assert "active" in result
+113|
+114|    def test_format_table_plain_string(self):
+115|        from cli.ipilot.output import format_table
+116|
+117|        assert format_table("hello") == "hello"
+118|
+119|
+120|class TestFormatYaml:
+121|    def test_format_yaml_dict(self):
+122|        from cli.ipilot.output import format_yaml
+123|
+124|        result = format_yaml({"name": "test", "count": 42})
+125|        assert "name: test" in result
+126|        assert "count: 42" in result
+127|
+128|    def test_format_yaml_nested(self):
+129|        from cli.ipilot.output import format_yaml
+130|
+131|        result = format_yaml({"server": {"host": "localhost", "port": 8080}})
+132|        assert "server:" in result
+133|        assert "host: localhost" in result
+134|        assert "port: 8080" in result
+135|
+136|    def test_format_yaml_list(self):
+137|        from cli.ipilot.output import format_yaml
+138|
+139|        result = format_yaml(["a", "b", "c"])
+(more lines below)

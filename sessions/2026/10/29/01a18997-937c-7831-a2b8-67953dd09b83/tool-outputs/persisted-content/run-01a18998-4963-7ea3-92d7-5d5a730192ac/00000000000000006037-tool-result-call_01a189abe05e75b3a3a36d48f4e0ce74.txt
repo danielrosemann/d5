@@ -1,0 +1,133 @@
+Read text file `tests/scripts/test_backup_scripts.py`.
+(119 line(s) above)
+120|    def test_help_mentions_gpg_and_volumes(self):
+121|        """Verify restore help describes encrypted files and Redis artifacts."""
+122|        proc = run(RESTORE, "--help")
+123|        assert proc.returncode == 0
+124|        assert ".gpg" in proc.stdout
+125|        assert "redis" in proc.stdout.lower()
+126|
+127|    def test_missing_file_fails(self):
+128|        """Verify restoring a nonexistent dump fails."""
+129|        proc = run(RESTORE, "/tmp/does-not-exist.dump", "--yes")
+130|        assert proc.returncode != 0
+131|
+132|    def test_unknown_flag_fails(self):
+133|        """Verify an unsupported option causes the script to fail."""
+134|        proc = run(RESTORE, "--nope")
+135|        assert proc.returncode != 0
+136|
+137|    def test_dry_run_rejects_non_dump(self, tmp_path):
+138|        """Verify dry-run fails for files without a pg_dump header."""
+139|        bad = tmp_path / "bad.dump"
+140|        bad.write_text("not a dump")
+141|        proc = run(RESTORE, str(bad), "--dry-run")
+142|        assert proc.returncode != 0
+143|
+144|    def test_dry_run_accepts_dump_header_without_docker(self, tmp_path):
+145|        """Verify dry-run passes on header check alone (no daemon needed)."""
+146|        good = tmp_path / "good.dump"
+147|        good.write_bytes(b"PGDMPfake-toc")
+148|        proc = run(RESTORE, str(good), "--dry-run")
+149|        assert proc.returncode == 0
+150|        assert "Dry-run OK" in proc.stdout
+151|
+152|
+153|@pytest.fixture
+154|def backup_tools(tmp_path):
+155|    """Use only explicitly supplied tools, with no inherited user configuration."""
+156|    tool_dir = tmp_path / "bin"
+157|    tool_dir.mkdir()
+158|    for tool in (
+159|        "dirname",
+160|        "grep",
+161|        "mkdir",
+162|        "date",
+163|        "du",
+164|        "cut",
+165|        "ls",
+166|        "tail",
+167|        "rm",
+168|        "basename",
+169|        "sha256sum",
+170|    ):
+171|        (tool_dir / tool).symlink_to(shutil.which(tool))
+172|    env = {
+173|        "PATH": str(tool_dir),
+174|        "HOME": str(tmp_path),
+175|        "TOOL_LOG": str(tmp_path / "tools.log"),
+176|    }
+177|
+178|    def stub(name, body):
+179|        """Write an executable Bash stub with the supplied name and body."""
+180|        path = tool_dir / name
+181|        path.write_text(f"#!{BASH}\nset -eu\n" + body)
+182|        path.chmod(0o755)
+183|
+184|    stub(
+185|        "docker",
+186|        r"""printf 'docker %s\n' "$*" >> "$TOOL_LOG"
+187|case "$*" in
+188|  'compose ls') echo infra-pilot ;;
+189|  *pg_dump*) echo dump ;;
+190|  'volume inspect infra-pilot_grafana_data') exit "${VOLUME_STATUS:-0}" ;;
+191|  'run '*) ;;
+192|  *) exit 99 ;;
+193|esac
+194|""",
+195|    )
+196|    stub(
+197|        "gpg",
+198|        r"""printf 'gpg %s\n' "$*" >> "$TOOL_LOG"
+199|while [[ "$1" != --output ]]; do shift; done
+200|printf encrypted > "$2"
+201|""",
+202|    )
+203|    stub(
+204|        "aws",
+205|        r"""printf 'aws %s\n' "$*" >> "$TOOL_LOG"
+206|[[ "$1 $2" == 's3 cp' && -f "$3" ]]
+207|""",
+208|    )
+209|    return env
+210|
+211|
+212|@pytest.mark.parametrize(
+213|    "encrypted,no_plaintext", [(False, False), (True, False), (True, True)]
+214|)
+215|def test_upload_selects_only_requested_artifact(
+216|    tmp_path, backup_tools, encrypted, no_plaintext
+217|):
+218|    """Verify S3 receives the selected artifact and plaintext retention is honored."""
+219|    args = [
+220|        "--out",
+221|        str(tmp_path / "backups"),
+222|        "--skip-redis",
+223|        "--skip-grafana",
+224|        "--s3",
+225|        "s3://bucket/prefix",
+226|    ]
+227|    if encrypted:
+228|        args += ["--encrypt-to", "test-key"]
+229|    if no_plaintext:
+230|        args += ["--no-plaintext"]
+231|    proc = run(BACKUP, *args, env=backup_tools)
+232|    assert proc.returncode == 0, proc.stderr
+233|    uploads = [
+234|        line.split()[3]
+235|        for line in Path(backup_tools["TOOL_LOG"]).read_text().splitlines()
+236|        if line.startswith("aws ")
+237|    ]
+238|    assert len(uploads) == 1
+239|    artifact = Path(uploads[0])
+240|    assert artifact.suffix == (".gpg" if encrypted else ".dump")
+241|    assert artifact.read_text() == ("encrypted" if encrypted else "dump\n")
+242|    assert bool(list((tmp_path / "backups").glob("*.dump"))) == (not no_plaintext)
+243|
+244|
+245|def test_missing_grafana_volume_does_not_start_archive(tmp_path, backup_tools):
+246|    """Verify an absent Grafana volume skips archiving without failing backup."""
+247|    backup_tools["VOLUME_STATUS"] = "1"
+248|    proc = run(
+249|        BACKUP, "--out", str(tmp_path / "backups"), "--skip-redis", env=backup_tools
+(more lines below)

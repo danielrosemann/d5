@@ -1,0 +1,10 @@
+201: run: black --check d5stack/segments/github/infra-pilot/cli
+203: run: isort --check-only d5stack/segments/github/infra-pilot/cli
+231: pytest d5stack/segments/github/infra-pilot/tests/cli/ -q --cov=cli/ipilot --cov-report=xml --cov-report=term-missing --cov-fail-under=100
+235: files: ./coverage.xml
+258: run: bandit -c d5stack/segments/github/infra-pilot/bandit.yaml -r d5stack/segments/github/infra-pilot/cli -f json -o bandit-report.json
+417: run: black --check d5stack/segments/github/infra-pilot/services/orchestrator-agent
+419: run: isort --check-only d5stack/segments/github/infra-pilot/services/orchestrator-agent
+487: files: ./d5stack/segments/github/infra-pilot/services/orchestrator-agent/coverage.xml
+510: run: bandit -c d5stack/segments/github/infra-pilot/bandit.yaml -r d5stack/segments/github/infra-pilot/services/orchestrator-agent/ -f json -o bandit-report.json
+626: black --check d5stack/segments/github/infra-pilot/infra/

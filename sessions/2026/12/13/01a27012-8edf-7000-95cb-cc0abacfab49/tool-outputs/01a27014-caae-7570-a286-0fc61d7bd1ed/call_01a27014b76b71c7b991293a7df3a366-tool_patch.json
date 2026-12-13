@@ -1,0 +1,1 @@
+{"files":[{"path":"\\\\?\\C:\\Users\\danie\\.t3\\worktrees\\d5\\feature-open-ideas-visi-808e37e8b48fc131\\d5stack\\segments\\github\\infra-pilot\\services\\orchestrator-agent\\requirements.txt","hunks":[{"oldStart":7,"oldLines":4,"newStart":7,"newLines":4,"lines":[" aiofiles==25.1.0"," alembic==1.20.1"," hvac==2.4.0","-pyyaml==6.0.3","+pyyaml==6.0.4"]}]}]}

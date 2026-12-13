@@ -1,0 +1,147 @@
+Read text file `tests/cli/test_config.py`.
+1|import json
+2|import os
+3|from unittest.mock import patch, mock_open
+4|import pytest
+5|
+6|
+7|@pytest.fixture(autouse=True)
+8|def clear_env():
+9|    with patch.dict(os.environ, {}, clear=True):
+10|        yield
+11|
+12|
+13|class TestConfigDefaults:
+14|    def test_default_api_url(self):
+15|        from cli.ipilot.config import DEFAULT_CONFIG
+16|
+17|        assert DEFAULT_CONFIG["api_url"] == "http://localhost:3001"
+18|
+19|    def test_default_api_url_from_env(self):
+20|        import importlib
+21|        from cli.ipilot import config as cfg
+22|
+23|        with patch.dict(
+24|            os.environ, {"IPILOT_API_URL": "http://example.com"}, clear=False
+25|        ):
+26|            importlib.reload(cfg)
+27|            assert cfg.DEFAULT_CONFIG["api_url"] == "http://example.com"
+28|        importlib.reload(cfg)
+29|
+30|    def test_default_output_format(self):
+31|        from cli.ipilot.config import DEFAULT_CONFIG
+32|
+33|        assert DEFAULT_CONFIG["output_format"] == "table"
+34|
+35|
+36|class TestLoadConfig:
+37|    def test_load_config_returns_defaults_when_no_file(self, tmp_path):
+38|        config_dir = tmp_path / ".ipilot"
+39|        config_file = config_dir / "config.json"
+40|        with patch("cli.ipilot.config.CONFIG_DIR", str(config_dir)):
+41|            with patch("cli.ipilot.config.CONFIG_FILE", str(config_file)):
+42|                from cli.ipilot.config import load_config
+43|
+44|                config = load_config()
+45|                assert config["api_url"] == "http://localhost:3001"
+46|
+47|    def test_load_config_merges_with_defaults(self, tmp_path):
+48|        config_dir = tmp_path / ".ipilot"
+49|        config_file = config_dir / "config.json"
+50|        config_dir.mkdir(parents=True, exist_ok=True)
+51|        config_file.write_text(
+52|            json.dumps({"api_key": "test-key", "token": "test-token"})
+53|        )
+54|        with patch("cli.ipilot.config.CONFIG_DIR", str(config_dir)):
+55|            with patch("cli.ipilot.config.CONFIG_FILE", str(config_file)):
+56|                from cli.ipilot.config import load_config
+57|
+58|                config = load_config()
+59|                assert config["api_key"] == "test-key"
+60|                assert config["token"] == "test-token"
+61|                assert config["api_url"] == "http://localhost:3001"
+62|
+63|    def test_load_config_invalid_json(self, tmp_path):
+64|        config_dir = tmp_path / ".ipilot"
+65|        config_file = config_dir / "config.json"
+66|        config_dir.mkdir(parents=True, exist_ok=True)
+67|        config_file.write_text("{invalid")
+68|        with patch("cli.ipilot.config.CONFIG_DIR", str(config_dir)):
+69|            with patch("cli.ipilot.config.CONFIG_FILE", str(config_file)):
+70|                from cli.ipilot.config import load_config
+71|
+72|                config = load_config()
+73|                assert config["api_url"] == "http://localhost:3001"
+74|
+75|
+76|class TestSaveConfig:
+77|    def test_save_config_writes_file(self, tmp_path):
+78|        config_dir = tmp_path / ".ipilot"
+79|        config_file = config_dir / "config.json"
+80|        with patch("cli.ipilot.config.CONFIG_DIR", str(config_dir)):
+81|            with patch("cli.ipilot.config.CONFIG_FILE", str(config_file)):
+82|                from cli.ipilot.config import save_config
+83|
+84|                save_config({"api_url": "http://test", "api_key": "key"})
+85|                assert config_file.exists()
+86|                data = json.loads(config_file.read_text())
+87|                assert data["api_url"] == "http://test"
+88|                assert data["api_key"] == "key"
+89|
+90|
+91|class TestGetSetUnset:
+92|    def test_get_returns_value(self):
+93|        with patch("cli.ipilot.config.load_config", return_value={"api_key": "mykey"}):
+94|            from cli.ipilot.config import get
+95|
+96|            assert get("api_key") == "mykey"
+97|
+98|    def test_get_returns_none_for_missing(self):
+99|        with patch("cli.ipilot.config.load_config", return_value={}):
+100|            from cli.ipilot.config import get
+101|
+102|            assert get("nonexistent") is None
+103|
+104|    def test_set_key_updates_config(self):
+105|        config = {}
+106|
+107|        def fake_save(c):
+108|            config.update(c)
+109|
+110|        with patch("cli.ipilot.config.load_config", return_value=config):
+111|            with patch("cli.ipilot.config.save_config", side_effect=fake_save):
+112|                from cli.ipilot.config import set_key
+113|
+114|                set_key("api_key", "new-key")
+115|                assert config.get("api_key") == "new-key"
+116|
+117|    def test_unset_key_removes_value(self):
+118|        saved = {}
+119|        config = {"api_key": "old-key", "token": "tok"}
+120|
+121|        def fake_save(c):
+122|            saved.clear()
+123|            saved.update(c)
+124|
+125|        with patch("cli.ipilot.config.load_config", return_value=config):
+126|            with patch("cli.ipilot.config.save_config", side_effect=fake_save):
+127|                from cli.ipilot.config import unset_key
+128|
+129|                unset_key("api_key")
+130|                assert "api_key" not in saved
+131|                assert saved["token"] == "tok"
+132|
+133|    def test_unset_nonexistent_key_does_nothing(self):
+134|        saved = {}
+135|        config = {"token": "tok"}
+136|
+137|        def fake_save(c):
+138|            saved.clear()
+139|            saved.update(c)
+140|
+141|        with patch("cli.ipilot.config.load_config", return_value=config):
+142|            with patch("cli.ipilot.config.save_config", side_effect=fake_save):
+143|                from cli.ipilot.config import unset_key
+144|
+145|                unset_key("nonexistent")
+146|                assert saved["token"] == "tok"

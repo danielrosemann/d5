@@ -1,0 +1,29 @@
+
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-fd24-7e
+83-bc9f-baa671f0fdb5\call_01a1e4e1f4b97420af410418e42fb838-web_fetch-page.txt:8:    *   [1. Lexical 
+structure](#1-lexical-structure)
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-fd24-7e
+83-bc9f-baa671f0fdb5\call_01a1e4e1f4b97420af410418e42fb838-web_fetch-page.txt:144:## 1\. Lexical structure
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-fd24-7e
+83-bc9f-baa671f0fdb5\call_01a1e4e1f4b97420af410418e42fb838-web_fetch-page.txt:148:**Comments** are `//` to the end of 
+the line and `/* . */`, which nests: `/* a /* b */ c */` is one comment.
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-fd24-7e
+83-bc9f-baa671f0fdb5\call_01a1e4e1f4b97420af410418e42fb838-web_fetch-page.txt:2489:*   A `return` inside a block 
+returns from the **lexically enclosing named function**, not from the function calling the block, so a hand-written 
+iterator has the same structuring power as `for`. A reference returned this way may be one that the function calling 
+the block handed to it, which points where that call's argument does. It may not point into that function's own locals 
+or the block's, which die as the return leaves them.
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-fd24-7e
+83-bc9f-baa671f0fdb5\call_01a1e4e1f4b97420af410418e42fb838-web_fetch-page.txt:2710:An unqualified name resolves 
+lexically first (locals, type parameters, nested functions), then in the current declaration's namespace, then in the 
+global namespace and the builtins. A function name's overload set is that of the first namespace in this order that 
+declares the name at all. Sets never merge across namespaces, so a namespaced `hash` overload reaches the global ones 
+as `::hash(x)`. A UFCS call looks in the namespace of its receiver's struct or enum type first, past the lexical 
+scopes, where that namespace declares the name. So `p.norm1()` finds `geo::norm1` for a `geo::Pt` from any namespace, 
+even one with a `norm1` of its own, and so does a generic body's `x.norm1()`; a plain call `norm1(p)` does not. The 
+`format` hook follows the type too: `print(p)` finds `geo::format` for a `geo::Pt` from anywhere. A global variable 
+and functions may share a name, since a call resolves past variables to functions. Namespaces affect only name 
+resolution, type identity and generated C names. There is no privacy, no re-export and no nesting of namespaces. Spec 
+õ11.1, `docs/design/namespaces.md`.
+
+

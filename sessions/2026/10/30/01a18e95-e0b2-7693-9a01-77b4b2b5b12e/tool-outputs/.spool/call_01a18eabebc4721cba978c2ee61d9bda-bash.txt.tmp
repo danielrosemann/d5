@@ -1,0 +1,5 @@
+warning: in the working copy of '.github/workflows/screenshots.yml', LF will be replaced by CRLF the next time Git touches it
+[ci/screenshots-main-only d3324ac] ci(screenshots): commit captures to main only, not PR branches
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+d3324ac ci(screenshots): commit captures to main only, not PR branches
+4dc9b00 chore(deps): bump systeminformation in /services/discord-service (#468)

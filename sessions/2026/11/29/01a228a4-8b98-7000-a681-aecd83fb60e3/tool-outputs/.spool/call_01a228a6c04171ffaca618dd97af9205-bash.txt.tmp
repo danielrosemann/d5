@@ -1,0 +1,6 @@
+ M .github/dependabot.yml
+---DIFF---
+warning: in the working copy of '.github/dependabot.yml', LF will be replaced by CRLF the next time Git touches it
+ .github/dependabot.yml | Bin 2896 -> 2564 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+warning: in the working copy of '.github/dependabot.yml', LF will be replaced by CRLF the next time Git touches it

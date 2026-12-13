@@ -1,0 +1,11 @@
+Get-Item : Der Pfad "C:\Users\danie\OneDrive\Documents\d5\verify.png" kann nicht gefunden werden, da er nicht 
+vorhanden ist.
+In Zeile:1 Zeichen:151
++ ... OneDrive/Documents/d5/app/__verify.html'; Get-Item verify.png | Selec ...
++                                               ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\danie\...s\d5\verify.png:String) [Get-Item], ItemNotFoundExcep 
+   tion
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetItemCommand
+ 
+*** You are running in headless mode.
+[ERROR cert_storage] error getting security_state path

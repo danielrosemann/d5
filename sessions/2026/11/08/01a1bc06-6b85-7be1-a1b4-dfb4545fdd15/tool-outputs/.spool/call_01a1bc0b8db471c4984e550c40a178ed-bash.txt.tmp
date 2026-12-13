@@ -1,0 +1,35 @@
+fatal: detected dubious ownership in repository at 'C:/Users/danie/OneDrive/Documents/ShadowCore/!Coding-Enviroment/Learning Projects/python-code'
+'C:/Users/danie/OneDrive/Documents/ShadowCore/!Coding-Enviroment/Learning Projects/python-code' is owned by:
+	DESKTOP-EQSTMGS/danie (S-1-5-21-3847753050-59663446-417543816-1001)
+but the current user is:
+	DESKTOP-EQSTMGS/muse-sbx-r1 (S-1-5-21-3847753050-59663446-417543816-1003)
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory 'C:/Users/danie/OneDrive/Documents/ShadowCore/'\!'Coding-Enviroment/Learning Projects/python-code'
+EXIT=128
+git : fatal: detected dubious ownership in repository at 
+'C:/Users/danie/OneDrive/Documents/ShadowCore/!Coding-Enviroment/Learning Projects/python-code'
+In Zeile:1 Zeichen:170
++ ...  -3; Write-Output "EXIT=$LASTEXITCODE"; git -C $r status 2>&1 | Selec ...
++                                             ~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: detected...ts/python-code':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+'C:/Users/danie/OneDrive/Documents/ShadowCore/!Coding-Enviroment/Learning Projects/python-code' is owned by:
+	DESKTOP-EQSTMGS/danie (S-1-5-21-3847753050-59663446-417543816-1001)
+but the current user is:
+	DESKTOP-EQSTMGS/muse-sbx-r1 (S-1-5-21-3847753050-59663446-417543816-1003)
+---simple format---
+git : fatal: detected dubious ownership in repository at 
+'C:/Users/danie/OneDrive/Documents/ShadowCore/!Coding-Enviroment/Learning Projects/python-code'
+In Zeile:1 Zeichen:254
++ ... ple format---"; git -C $r log --all --format="%an <%ae>" 2>&1 | Selec ...
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: detected...ts/python-code':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+'C:/Users/danie/OneDrive/Documents/ShadowCore/!Coding-Enviroment/Learning Projects/python-code' is owned by:
+	DESKTOP-EQSTMGS/danie (S-1-5-21-3847753050-59663446-417543816-1001)
+but the current user is:
+	DESKTOP-EQSTMGS/muse-sbx-r1 (S-1-5-21-3847753050-59663446-417543816-1003)
+EXIT2=128

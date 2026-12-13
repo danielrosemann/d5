@@ -1,0 +1,30 @@
+---USERS---
+
+Name                   Mode  
+----                   ----  
+All Users              d--hsl
+danie                  da----
+Default                d-rh--
+Default User           d--hsl
+muse-sbx-r1            d-----
+muse-sbx-u1            d-----
+Public                 d-r---
+desktop.ini            -a-hs-
+---MUSE-DATA---
+feature-config         d-----
+local-tracing          d-----
+memory                 d-----
+model-catalog          d-----
+pace-guardrail         d-----
+plugins                d-----
+sessions               d-----
+skills                 d-----
+windows-sandbox        d-----
+serve-exit.jsonl       -a----
+session-index.db       -a----
+session-index.db-shm   -a----
+session-index.db-wal   -a----
+tui-history.jsonl      -a----
+tui-history.jsonl.lock -a----
+
+

@@ -1,0 +1,122 @@
+Read text file `tests/scripts/test_backup_scripts.py`.
+1|"""Smoke tests for the backup/restore helper scripts.
+2|
+3|Exercises argument parsing and backup boundaries with isolated tool stubs;
+4|no running Docker daemon, cloud credentials, or encryption keys are needed.
+5|"""
+6|
+7|import shutil
+8|import subprocess
+9|from pathlib import Path
+10|
+11|import pytest
+12|
+13|ROOT = Path(__file__).resolve().parents[2]
+14|BACKUP = ROOT / "scripts" / "db-backup.sh"
+15|RESTORE = ROOT / "scripts" / "db-restore.sh"
+16|
+17|
+18|BASH = shutil.which("bash")
+19|
+20|
+21|def run(script: Path, *args: str, **kwargs) -> subprocess.CompletedProcess:
+22|    """Run a helper script with captured text output and a 30-second timeout."""
+23|    return subprocess.run(
+24|        [BASH, str(script), *args],
+25|        capture_output=True,
+26|        text=True,
+27|        timeout=30,
+28|        **kwargs,
+29|    )
+30|
+31|
+32|class TestDbBackupHelp:
+33|    def test_help_lists_offsite_options(self):
+34|        """Verify backup help lists S3, encryption, and retention options."""
+35|        proc = run(BACKUP, "--help")
+36|        assert proc.returncode == 0
+37|        for flag in (
+38|            "--s3",
+39|            "--encrypt-to",
+40|            "--no-plaintext",
+41|            "--keep",
+42|            "--keep-daily",
+43|            "--keep-weekly",
+44|            "--keep-monthly",
+45|        ):
+46|            assert flag in proc.stdout
+47|
+48|    def test_help_lists_selfhosted_options(self):
+49|        """Verify backup help lists Borg and rclone destinations."""
+50|        proc = run(BACKUP, "--help")
+51|        assert proc.returncode == 0
+52|        for flag in ("--borg-repo", "--rclone-remote"):
+53|            assert flag in proc.stdout
+54|        assert "borgbackup" in proc.stdout.lower() or "borg" in proc.stdout.lower()
+55|        assert "rclone" in proc.stdout.lower()
+56|
+57|    def test_unknown_flag_fails(self):
+58|        """Verify an unsupported option causes the script to fail."""
+59|        proc = run(BACKUP, "--nope")
+60|        assert proc.returncode != 0
+61|
+62|    def test_missing_cli_dependency_fails_fast(self, tmp_path):
+63|        """Verify missing AWS CLI fails before Docker runs or output is created."""
+64|        tool_dir = tmp_path / "bin"
+65|        tool_dir.mkdir()
+66|        (tool_dir / "dirname").symlink_to(shutil.which("dirname"))
+67|        marker = tmp_path / "docker-was-run"
+68|        docker = tool_dir / "docker"
+69|        docker.write_text(f'#!{BASH}\n: > "{marker}"\nexit 99\n')
+70|        docker.chmod(0o755)
+71|        output_dir = tmp_path / "backups"
+72|        proc = run(
+73|            BACKUP,
+74|            "--s3",
+75|            "s3://bucket/prefix",
+76|            "--out",
+77|            str(output_dir),
+78|            env={"PATH": str(tool_dir), "HOME": str(tmp_path)},
+79|        )
+80|        assert proc.returncode == 1
+81|        assert "aws CLI not found in PATH (required for --s3)" in proc.stderr
+82|        assert not proc.stdout
+83|        assert not marker.exists()
+84|        assert not output_dir.exists()
+85|
+86|    def test_missing_borg_fails_fast(self, tmp_path):
+87|        """Verify requesting Borg without its CLI reports the missing dependency."""
+88|        tool_dir = tmp_path / "bin"
+89|        tool_dir.mkdir()
+90|        (tool_dir / "dirname").symlink_to(shutil.which("dirname"))
+91|        proc = run(
+92|            BACKUP,
+93|            "--borg-repo",
+94|            "/mnt/backup/borg",
+95|            "--out",
+96|            str(tmp_path / "backups"),
+97|            env={"PATH": str(tool_dir), "HOME": str(tmp_path)},
+98|        )
+99|        assert proc.returncode == 1
+100|        assert "borg not found in PATH (required for --borg-repo)" in proc.stderr
+101|
+102|    def test_missing_rclone_fails_fast(self, tmp_path):
+103|        """Verify requesting rclone without its CLI reports the missing dependency."""
+104|        tool_dir = tmp_path / "bin"
+105|        tool_dir.mkdir()
+106|        (tool_dir / "dirname").symlink_to(shutil.which("dirname"))
+107|        proc = run(
+108|            BACKUP,
+109|            "--rclone-remote",
+110|            "myremote:infra-pilot",
+111|            "--out",
+112|            str(tmp_path / "backups"),
+113|            env={"PATH": str(tool_dir), "HOME": str(tmp_path)},
+114|        )
+115|        assert proc.returncode == 1
+116|        assert "rclone not found in PATH (required for --rclone-remote)" in proc.stderr
+117|
+118|
+119|class TestDbRestoreHelp:
+120|    def test_help_mentions_gpg_and_volumes(self):
+(more lines below)

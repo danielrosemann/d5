@@ -1,0 +1,198 @@
+Read text file `app/apps.js`. Line endings: CRLF (rendered as LF).
+1|// In-browser ports of form/table apps. Persistence is localStorage (the
+2|// originals used PHP/MySQL or Flask/SQLite backends, which cannot run from a
+3|// static page); all validation, formatting and balance rules mirror the
+4|// original sources.
+5|window.d5Apps = (function () {
+6|  var store = {
+7|    get: function (k, d) {
+8|      try { var v = localStorage.getItem('d5:' + k); return v == null ? d : JSON.parse(v); }
+9|      catch (e) { return d; }
+10|    },
+11|    set: function (k, v) { try { localStorage.setItem('d5:' + k, JSON.stringify(v)); } catch (e) {} }
+12|  };
+13|  function el(tag, text, attrs) {
+14|    var e = document.createElement(tag);
+15|    if (text != null) e.textContent = text;
+16|    if (attrs) for (var k in attrs) { if (k === 'html') e.innerHTML = attrs[k]; else e.setAttribute(k, attrs[k]); }
+17|    return e;
+18|  }
+19|  function esc(s) {
+20|    return String(s).replace(/[&<>"']/g, function (c) {
+21|      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+22|    });
+23|  }
+24|  function field(label, input) {
+25|    var l = el('label'); l.appendChild(document.createTextNode(label + ' ')); l.appendChild(input);
+26|    return l;
+27|  }
+28|  function input(id, type, value, placeholder) {
+29|    return el('input', null, { id: id, type: type || 'text', value: value == null ? '' : value, placeholder: placeholder || '' });
+30|  }
+31|
+32|  // ---------- Guestbook (guestbook html,css,javascript; php/* backend) ----------
+33|  // Keeps: validation (message 10-1000 chars, email format), BBCode toolbar
+34|  // (B/I/U/url/img/emoji), entry list with BBCode rendering + XSS escaping,
+35|  // stats. Not ported: PHP storage (localStorage instead), weather API key,
+36|  // voice recording, visitor map, WebSocket placeholder.
+37|  function bbcode(s) {
+38|    return esc(s)
+39|      .replace(/\[b\](.*?)\[\/b\]/g, '<strong>$1</strong>')
+40|      .replace(/\[i\](.*?)\[\/i\]/g, '<em>$1</em>')
+41|      .replace(/\[u\](.*?)\[\/u\]/g, '<u>$1</u>')
+42|      .replace(/\[url\](.*?)\[\/url\]/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
+43|      .replace(/\[img\](.*?)\[\/img\]/g, '<img src="$1" alt="User posted image" class="user-image">');
+44|  }
+45|  function viewGuestbook(root) {
+46|    var entries = store.get('guestbook', []);
+47|    var wrap = el('div', null, { 'class': 'tool-form' });
+48|    var name = input('gb-name', 'text', '', 'Your Name');
+49|    var email = input('gb-email', 'email', '', 'Your Email');
+50|    var message = el('textarea', null, { id: 'gb-msg', placeholder: 'Your Message (10-1000 Zeichen)' });
+51|    var toolbar = el('div');
+52|    [['B', '[b]', '[/b]'], ['I', '[i]', '[/i]'], ['U', '[u]', '[/u]'],
+53|     ['Link', '[url]', '[/url]'], ['Bild', '[img]', '[/img]'], ['Emoji', null, null]
+54|    ].forEach(function (b) {
+55|      var btn = el('button', b[0], { type: 'button' });
+56|      btn.addEventListener('click', function () {
+57|        if (!b[1]) { message.value += '😊'; message.focus(); return; }
+58|        var s = message.selectionStart || 0, e2 = message.selectionEnd || 0;
+59|        message.value = message.value.slice(0, s) + b[1] + message.value.slice(s, e2) + b[2] + message.value.slice(e2);
+60|        message.focus();
+61|      });
+62|      toolbar.appendChild(btn); toolbar.appendChild(document.createTextNode(' '));
+63|    });
+64|    var send = el('button', 'Submit', { type: 'button' });
+65|    var out = el('div', null, { id: 'gb-out' });
+66|    var list = el('div');
+67|    wrap.appendChild(field('Name', name)); wrap.appendChild(field('Email', email));
+68|    wrap.appendChild(field('Nachricht', message)); wrap.appendChild(toolbar);
+69|    wrap.appendChild(send); wrap.appendChild(out); wrap.appendChild(list);
+70|    root.appendChild(wrap);
+71|    function render() {
+72|      out.innerHTML = '<p class="meta">' + entries.length + ' Einträge</p>';
+73|      list.innerHTML = entries.map(function (en, i) {
+74|        return '<article class="card"><h3>' + esc(en.name) + '</h3>' +
+75|          '<p class="meta">' + esc(en.date) + '</p><p>' + bbcode(en.message) + '</p>' +
+76|          '<p class="meta"><button type="button" data-del="' + i + '">Löschen</button></p></article>';
+77|      }).join('') || '<p class="meta">Noch keine Einträge.</p>';
+78|      list.querySelectorAll('[data-del]').forEach(function (b) {
+79|        b.addEventListener('click', function () { entries.splice(+b.getAttribute('data-del'), 1); store.set('guestbook', entries); render(); });
+80|      });
+81|    }
+82|    send.addEventListener('click', function () {
+83|      var fd = { name: name.value.trim(), email: email.value.trim(), message: message.value.trim() };
+84|      if (!fd.name) { out.textContent = 'Bitte einen Namen eingeben.'; return; }
+85|      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fd.email)) { out.textContent = 'Invalid email format.'; return; }
+86|      if (fd.message.length < 10 || fd.message.length > 1000) { out.textContent = 'Message must be between 10 and 1000 characters.'; return; }
+87|      entries.unshift({ name: fd.name, message: fd.message, date: new Date().toLocaleString() });
+88|      store.set('guestbook', entries);
+89|      name.value = ''; email.value = ''; message.value = '';
+90|      out.textContent = 'Gespeichert.'; render();
+91|    });
+92|    render();
+93|  }
+94|
+95|  // ---------- Signin demo (php-signin: Benutzername/Passwort login) ----------
+96|  // The original posts to a non-functional PHP stub; ported as a working
+97|  // local demo auth: register, login, logout, session in sessionStorage.
+98|  function hash(s) {
+99|    var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+100|    for (var i = 0; i < s.length; i++) {
+101|      var ch = s.charCodeAt(i);
+102|      h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677);
+103|    }
+104|    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+105|    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+106|    return (h2 >>> 0).toString(16) + (h1 >>> 0).toString(16);
+107|  }
+108|  function viewSignin(root) {
+109|    var wrap = el('div', null, { 'class': 'tool-form' });
+110|    var user = input('si-user', 'text', '', 'Benutzername');
+111|    var pass = input('si-pass', 'password', '', 'Passwort');
+112|    var login = el('button', 'Login', { type: 'button' });
+113|    var reg = el('button', 'Registrieren', { type: 'button' });
+114|    var out = el('div', null, { 'class': 'output' });
+115|    wrap.appendChild(field('Benutzername', user)); wrap.appendChild(field('Passwort', pass));
+116|    wrap.appendChild(login); wrap.appendChild(reg); wrap.appendChild(out);
+117|    root.appendChild(wrap);
+118|    function users() { return store.get('users', {}); }
+119|    function refresh() {
+120|      var cur = null;
+121|      try { cur = sessionStorage.getItem('d5:session'); } catch (e) {}
+122|      out.textContent = cur ? 'Eingeloggt als: ' + cur + ' (Logout: einfach anderen Benutzer anmelden oder Sitzung schließen)' : 'Nicht eingeloggt.';
+123|    }
+124|    login.addEventListener('click', function () {
+125|      var u = users();
+126|      if (u[user.value] && u[user.value] === hash(pass.value)) {
+127|        try { sessionStorage.setItem('d5:session', user.value); } catch (e) {}
+128|        out.textContent = 'Login erfolgreich: ' + user.value;
+129|      } else out.textContent = 'Fehler: ungültige Anmeldedaten.';
+130|      refresh();
+131|    });
+132|    reg.addEventListener('click', function () {
+133|      if (!user.value || !pass.value) { out.textContent = 'Benutzername und Passwort eingeben.'; return; }
+134|      var u = users();
+135|      if (u[user.value]) { out.textContent = 'Benutzer existiert bereits.'; return; }
+136|      u[user.value] = hash(pass.value); store.set('users', u);
+137|      out.textContent = 'Registriert: ' + user.value + '. Jetzt einloggen.';
+138|    });
+139|    refresh();
+140|  }
+141|
+142|  // ---------- Link shortener (link shortener + Shortify PHP apps) ----------
+143|  // Faithful rules: random 6-char base62 code, unique, visit counter on
+144|  // resolve. Links resolve inside d5 (d5 cannot own a public short domain).
+145|  var B62 = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+146|  function viewShortener(root) {
+147|    var links = store.get('shortlinks', {});
+148|    var wrap = el('div', null, { 'class': 'tool-form' });
+149|    var url = input('sh-url', 'url', '', 'https://example.com/seite');
+150|    var add = el('button', 'Kürzen', { type: 'button' });
+151|    var out = el('div', null, { id: 'sh-out' });
+152|    var list = el('div');
+153|    wrap.appendChild(field('Original-URL', url)); wrap.appendChild(add);
+154|    wrap.appendChild(out); wrap.appendChild(list);
+155|    root.appendChild(wrap);
+156|    function render() {
+157|      var keys = Object.keys(links);
+158|      out.innerHTML = '<p class="meta">' + keys.length + ' Kurzlinks gespeichert.</p>';
+159|      list.innerHTML = keys.map(function (code) {
+160|        var l = links[code];
+161|        var href = '#/go/' + code;
+162|        return '<article class="card"><h3><a href="' + href + '">d5:' + esc(code) + '</a></h3>' +
+163|          '<p class="meta">' + esc(l.url) + '</p><p class="meta">Aufrufe: ' + l.visits + '</p></article>';
+164|      }).join('') || '<p class="meta">Noch keine Links.</p>';
+165|    }
+166|    add.addEventListener('click', function () {
+167|      var u = url.value.trim();
+168|      if (!/^https?:\/\/.+\..+/.test(u)) { out.textContent = 'Bitte eine gültige http(s)-URL eingeben.'; return; }
+169|      var code;
+170|      do {
+171|        code = '';
+172|        for (var i = 0; i < 6; i++) code += B62[Math.floor(Math.random() * 62)];
+173|      } while (links[code]);
+174|      links[code] = { url: u, visits: 0 };
+175|      store.set('shortlinks', links);
+176|      url.value = '';
+177|      out.textContent = 'Kurzlink: d5:' + code;
+178|      render();
+179|    });
+180|    render();
+181|  }
+182|  // Resolves #/go/<code>: counts the visit and forwards to the stored URL.
+183|  function viewGo(root, code) {
+184|    var links = store.get('shortlinks', {});
+185|    var l = links[code];
+186|    if (!l) { root.innerHTML = '<p>Unbekannter Kurzlink: ' + esc(code) + '</p><p><a href="#/catalog">Zum Katalog</a></p>'; return; }
+187|    l.visits++; store.set('shortlinks', links);
+188|    root.innerHTML = '<h1>d5:' + esc(code) + '</h1><p class="meta">Weiterleitung zu ' + esc(l.url) + ' …</p>' +
+189|      '<p><a href="' + esc(l.url) + '" rel="noopener">Falls nichts passiert, hier klicken</a></p>';
+190|    setTimeout(function () { window.location.href = l.url; }, 600);
+191|  }
+192|
+193|  return {
+194|    viewGuestbook: viewGuestbook, viewSignin: viewSignin,
+195|    viewShortener: viewShortener, viewGo: viewGo
+196|  };
+197|})();

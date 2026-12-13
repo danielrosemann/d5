@@ -1,0 +1,11 @@
+Fehler beim AusfÅhren des Programms "python.exe": Das System kann auf die Datei nicht zugreifenIn Zeile:1 Zeichen:1
++ python --version; Get-ChildItem 'C:\Program Files\Microsoft\Edge\Appl ...
++ ~~~~~~~~~~~~~~~~.
+In Zeile:1 Zeichen:1
++ python --version; Get-ChildItem 'C:\Program Files\Microsoft\Edge\Appl ...
++ ~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+INFORMATION: Es konnten keine Dateien mit dem angegebenen
+Muster gefunden werden.

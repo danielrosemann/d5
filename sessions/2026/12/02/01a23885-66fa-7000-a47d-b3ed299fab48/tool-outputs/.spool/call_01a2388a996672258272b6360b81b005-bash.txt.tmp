@@ -1,0 +1,19 @@
+fatal: Unable to create 'C:/Users/danie/OneDrive/Documents/d5/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, or the lock file may be stale
+error: pathspec 'generated_images/house-woods-dusk.svg' did not match any file(s) known to git
+error: pathspec 'generated_images/house-woods-autumn.svg' did not match any file(s) known to git
+error: pathspec 'generated_images/house-woods-birch.svg' did not match any file(s) known to git
+error: pathspec 'generated_images/house-woods-lakeside.svg' did not match any file(s) known to git
+error: pathspec 'generated_images/woodland-houses.html' did not match any file(s) known to git
+commit b0fb032eecae693578122efd62ea01568d917e64
+Author: Daniel Rosemann <daniel.rosemann10@gmail.com>
+Date:   Sun Nov 29 21:52:58 2026 +0100
+
+    Add Dice roller tool to Play
+
+ app/src/App.jsx         | Bin 34106 -> 34224 bytes
+ app/src/logic.js        | Bin 5674 -> 6139 bytes
+ app/src/tools/Games.jsx | Bin 52396 -> 53879 bytes
+ docs/SHELL.md           |   4 ++--
+ 4 files changed, 2 insertions(+), 2 deletions(-)

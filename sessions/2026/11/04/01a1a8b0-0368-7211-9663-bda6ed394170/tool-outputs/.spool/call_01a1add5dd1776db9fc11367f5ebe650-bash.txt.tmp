@@ -1,0 +1,14 @@
+Invoke-Expression : In Zeile:1 Zeichen:1528
++ ... lace ", target: '#dashboard-welcome', position: 'bottom'",""); $u=$u  ...
++                                                                 ~
+Unerwartetes Token ")" in Ausdruck oder Anweisung.
+In Zeile:1 Zeichen:1608
++ ...  target: '\[data-tour=\\`"apps\\`"\]', position: 'right'",""); $u=$u  ...
++                                                                 ~
+Unerwartetes Token ")" in Ausdruck oder Anweisung.
+In Zeile:1 Zeichen:492
++ ... tCode=$LASTEXITCODE';Invoke-Expression $__tbhProxyOnlyCommand;if($nul ...
++                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ParserError: (:) [Invoke-Expression], ParseException
+    + FullyQualifiedErrorId : UnexpectedToken,Microsoft.PowerShell.Commands.InvokeExpressionCommand
+ 

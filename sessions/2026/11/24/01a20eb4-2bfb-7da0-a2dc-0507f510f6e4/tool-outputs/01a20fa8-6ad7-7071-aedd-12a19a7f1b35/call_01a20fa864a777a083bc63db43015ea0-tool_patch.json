@@ -1,0 +1,1 @@
+{"files":[{"path":"\\\\?\\C:\\Users\\danie\\OneDrive\\Documents\\d5\\app\\stream.js","hunks":[{"oldStart":879,"oldLines":7,"newStart":879,"newLines":7,"lines":["         });","       });","     }","-    renderHolds(); renderCard();","+    renderHolds(); renderCard(); renderPred(); renderPoll();","   }"," ","   return { viewStream: viewStream };"]}]}]}

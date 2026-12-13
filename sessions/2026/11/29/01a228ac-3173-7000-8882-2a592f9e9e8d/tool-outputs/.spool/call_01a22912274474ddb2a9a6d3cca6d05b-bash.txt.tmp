@@ -1,0 +1,29 @@
+app/segments/github/infra-pilot/services/orchestrator-agent/webhook_server.py: diff: unset
+app/segments/github/infra-pilot/services/orchestrator-agent/webhook_server.py: merge: unset
+app/segments/github/infra-pilot/services/orchestrator-agent/webhook_server.py: filter: unset
+true
+=== gitattributes ===
+app/segments/learning/python-programming/chat.json filter=lfs diff=lfs merge=lfs -text
+app/segments/learning/python-programming/teil1.json filter=lfs diff=lfs merge=lfs -text
+app/segments/learning/python-programming/teil2.json filter=lfs diff=lfs merge=lfs -text
+* !text -filter -merge -diff
+app/segments/learning/python-programming/*.json filter=lfs diff=lfs merge=lfs -text
+AGENTS.md text diff
+*.md text diff
+docs/UNIFICATION.md text diff
+app/tools/slug-map.json text diff
+app/tools/rename-projects.py text diff
+=== head bytes ===
+34 34 34 97 105 111 104 116 116 112 32 119 101 98 104 111
+=== blob bytes ===
+
+
+           00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F
+
+00000000   22 22 22 61 69 6F 68 74 74 70 20 77 65 62 68 6F  """aiohttp webho
+00000010   6F 6B 20 73 65 72 76 65 72 20 66 6F 72 20 47 69  ok server for Gi
+00000020   74 4F 70 73 2C 20 68 65 61 6C 74 68 20 61 6E 64  tOps, health and
+00000030   20 6D 65 74 72 69 63 73 20 65 6E 64 70 6F 69 6E   metrics endpoin
+00000040   74 73 2E                                         ts.             
+
+

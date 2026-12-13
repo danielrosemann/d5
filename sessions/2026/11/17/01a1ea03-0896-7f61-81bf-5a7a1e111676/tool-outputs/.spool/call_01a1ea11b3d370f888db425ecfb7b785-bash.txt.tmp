@@ -1,0 +1,3 @@
+34: Future<void> _editDevice(PairedDevice device) async {
+221: onTap: () => _editDevice(device),
+

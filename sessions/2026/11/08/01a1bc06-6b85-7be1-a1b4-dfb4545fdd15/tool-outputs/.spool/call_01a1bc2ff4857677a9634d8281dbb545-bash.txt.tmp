@@ -1,0 +1,12 @@
+JOB_STATE=Completed
+HTTP_FAILED: Die Verbindung mit dem Remoteserver kann nicht hergestellt werden.
+Traceback (most recent call last):
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+    + PSComputerName        : localhost
+ 
+  File "<frozen runpy>", line 201, in _run_module_as_main
+  File "<frozen runpy>", line 87, in _run_code
+  File "C:\Users\danie\AppData\Local\Python\pythoncore-3.15-64\Lib\http\server.py", line 1177, in <module>
+    _main()
+JOB_STOPPED

@@ -1,0 +1,125 @@
+Read text file `scripts/pr_voting.py`.
+(198 line(s) above)
+199|            repo,
+200|            f"--{method}",
+201|            "--delete-branch",
+202|        ],
+203|        check=False,
+204|    )
+205|    if proc.returncode != 0:
+206|        print(
+207|            f"Error: gh pr merge for #{number} failed:\n{proc.stderr.strip()}",
+208|            file=sys.stderr,
+209|        )
+210|    return proc.returncode == 0
+211|
+212|
+213|def comment_on_pr(repo: str, number: int, body: str) -> None:
+214|    """Post a comment on the PR (winner announcement / merge failure).
+215|
+216|    Comment failures are logged but never raised: posting a comment must not
+217|    mask the deliberate return code of the caller.
+218|    """
+219|    proc = run_gh(
+220|        ["pr", "comment", str(number), "--repo", repo, "--body", body],
+221|        check=False,
+222|    )
+223|    if proc.returncode != 0:
+224|        stderr = proc.stderr.strip() if proc.stderr else ""
+225|        print(
+226|            f"Warning: failed to post comment on #{number}: {stderr}",
+227|            file=sys.stderr,
+228|        )
+229|
+230|
+231|def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
+232|    parser = argparse.ArgumentParser(
+233|        description="Score open PRs by 👍/👎 reactions and merge the winner.",
+234|        formatter_class=argparse.ArgumentDefaultsHelpFormatter,
+235|    )
+236|    parser.add_argument("--repo", required=True, help="Repository as owner/name")
+237|    parser.add_argument(
+238|        "--dry-run", action="store_true", help="Score and report without merging"
+239|    )
+240|    parser.add_argument(
+241|        "--min-voters", type=int, default=2, help="Minimum number of unique voters"
+242|    )
+243|    parser.add_argument(
+244|        "--merge-method",
+245|        choices=["squash", "merge", "rebase"],
+246|        default="squash",
+247|        help="Merge method used by gh pr merge",
+248|    )
+249|    parser.add_argument(
+250|        "--skip-ci-check",
+251|        action="store_true",
+252|        help="Do not require all status checks to be green",
+253|    )
+254|    return parser.parse_args(argv)
+255|
+256|
+257|def main(argv: Optional[Sequence[str]] = None) -> int:
+258|    args = parse_args(argv)
+259|    prs = fetch_open_prs(args.repo)
+260|    candidates = [score_candidate(args.repo, pr, args) for pr in prs]
+261|
+262|    winner = select_winner(candidates)
+263|    print(f"=== Weekly PR vote: {args.repo} ===")
+264|    if not candidates:
+265|        print("No open pull requests.")
+266|    for candidate in candidates:
+267|        status = "winner" if candidate is winner else "open"
+268|        suffix = f"  [{candidate.reason}]" if candidate.reason else ""
+269|        print(
+270|            f"#{candidate.number:>5} {candidate.title[:60]:<60} "
+271|            f"{candidate.up:+d}/{candidate.down:+d} (net {candidate.score:+d}, "
+272|            f"{candidate.voters} voters) {status}{suffix}"
+273|        )
+274|
+275|    if winner is None:
+276|        print("No eligible winner this week.")
+277|        print(json.dumps({"winner": None, "merged": False}))
+278|        return 0
+279|
+280|    if args.dry_run:
+281|        print(f"Winner: #{winner.number} {winner.title}")
+282|        print(json.dumps({"winner": winner.number, "merged": False, "dry_run": True}))
+283|        return 0
+284|
+285|    if not merge_pr(args.repo, winner.number, args.merge_method):
+286|        print(
+287|            f"Error: merge of #{winner.number} failed (conflicts or "
+288|            "branch protection).",
+289|            file=sys.stderr,
+290|        )
+291|        comment_on_pr(
+292|            args.repo,
+293|            winner.number,
+294|            f":warning: {winner.title} won the weekly community vote "
+295|            f"(:+1: {winner.up} / :-1: {winner.down}) but could not be merged "
+296|            "automatically (merge conflict or branch protection).",
+297|        )
+298|        return 1
+299|
+300|    comment_on_pr(
+301|        args.repo,
+302|        winner.number,
+303|        f":tada: Merged by the weekly community vote: "
+304|        f":+1: {winner.up} / :-1: {winner.down} (net {winner.score:+d}).",
+305|    )
+306|    print(
+307|        json.dumps(
+308|            {
+309|                "winner": winner.number,
+310|                "merged": True,
+311|                "up": winner.up,
+312|                "down": winner.down,
+313|                "net": winner.score,
+314|            }
+315|        )
+316|    )
+317|    return 0
+318|
+319|
+320|if __name__ == "__main__":
+321|    sys.exit(main())

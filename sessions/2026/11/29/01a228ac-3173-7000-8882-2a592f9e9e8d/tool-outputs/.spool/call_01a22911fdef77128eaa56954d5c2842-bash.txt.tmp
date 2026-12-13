@@ -1,0 +1,53 @@
+warning: in the working copy of 'app/segments/github/infra-pilot/tests/cli/test_incidents_commands.py', LF will be replaced by CRLF the next time Git touches it
+M  .github/workflows/ci.yml
+D  "app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/BlogForge"
+D  "app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/Forumino"
+D  "app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/blog"
+D  "app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/blog-forum-with-z.ai"
+D  "app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/blog-website-frontend---backend"
+D  app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave1.py
+D  app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave2.py
+D  app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave3.py
+D  app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave4.py
+D  app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave5.py
+M  app/segments/github/infra-pilot/scripts/flag-hygiene.py
+M  app/segments/github/infra-pilot/services/management-panel/package-lock.json
+M  app/segments/github/infra-pilot/services/management-panel/package.json
+M  app/segments/github/infra-pilot/services/management-panel/server/deploy-freeze.ts
+M  app/segments/github/infra-pilot/services/management-panel/server/index.ts
+M  app/segments/github/infra-pilot/services/management-panel/tests/helpers/supabase-mock.ts
+M  app/segments/github/infra-pilot/services/orchestrator-agent/api_docs/openapi.yaml
+M  app/segments/github/infra-pilot/services/orchestrator-agent/incidents.py
+M  app/segments/github/infra-pilot/services/orchestrator-agent/living_fleet.py
+M  app/segments/github/infra-pilot/services/orchestrator-agent/vps_instance_persistence.py
+M  app/segments/github/infra-pilot/services/orchestrator-agent/webhook_server.py
+M  app/segments/github/infra-pilot/tests/cli/test_client.py
+M  app/segments/github/infra-pilot/tests/cli/test_feature_flags.py
+A  app/segments/github/infra-pilot/tests/cli/test_incidents_commands.py
+=== STAT ===
+ .github/workflows/ci.yml                           | Bin 27482 -> 27421 bytes
+ .../Blog, CMS & Community Platforms/BlogForge      |   1 -
+ .../Blog, CMS & Community Platforms/Forumino       |   1 -
+ .../Blog, CMS & Community Platforms/blog           |   1 -
+ .../blog-forum-with-z.ai                           |   1 -
+ .../blog-website-frontend---backend                |   1 -
+ .../infra-pilot/cli/ipilot/commands/fun_wave1.py   | Bin 1036 -> 0 bytes
+ .../infra-pilot/cli/ipilot/commands/fun_wave2.py   | Bin 1124 -> 0 bytes
+ .../infra-pilot/cli/ipilot/commands/fun_wave3.py   | Bin 1328 -> 0 bytes
+ .../infra-pilot/cli/ipilot/commands/fun_wave4.py   | Bin 1254 -> 0 bytes
+ .../infra-pilot/cli/ipilot/commands/fun_wave5.py   | Bin 1494 -> 0 bytes
+ .../github/infra-pilot/scripts/flag-hygiene.py     | Bin 3659 -> 3625 bytes
+ .../services/management-panel/package-lock.json    | Bin 203233 -> 191442 bytes
+ .../services/management-panel/package.json         | Bin 3067 -> 3067 bytes
+ .../management-panel/server/deploy-freeze.ts       | Bin 7337 -> 7338 bytes
+ .../services/management-panel/server/index.ts      | Bin 202861 -> 202879 bytes
+ .../tests/helpers/supabase-mock.ts                 | Bin 3778 -> 4006 bytes
+ .../orchestrator-agent/api_docs/openapi.yaml       | Bin 22726 -> 24207 bytes
+ .../services/orchestrator-agent/incidents.py       | Bin 17931 -> 17954 bytes
+ .../services/orchestrator-agent/living_fleet.py    | Bin 11480 -> 11704 bytes
+ .../orchestrator-agent/vps_instance_persistence.py | Bin 9419 -> 9502 bytes
+ .../services/orchestrator-agent/webhook_server.py  | Bin 41556 -> 41795 bytes
+ .../github/infra-pilot/tests/cli/test_client.py    | Bin 17048 -> 18647 bytes
+ .../infra-pilot/tests/cli/test_feature_flags.py    | Bin 4048 -> 4626 bytes
+ .../tests/cli/test_incidents_commands.py           | Bin 0 -> 4470 bytes
+ 25 files changed, 5 deletions(-)

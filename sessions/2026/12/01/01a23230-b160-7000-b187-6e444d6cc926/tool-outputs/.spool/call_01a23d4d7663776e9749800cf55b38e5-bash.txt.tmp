@@ -1,0 +1,25 @@
+app exists=False
+
+Name         
+----         
+d5lang       
+public       
+segments     
+src          
+tools        
+.dockerignore
+Dockerfile   
+index.html   
+README.md    
+server.py    
+
+
+archive app-pre-d5stack exists=True
+git : Switched to a new branch 'port-to-d5stack'
+In Zeile:1 Zeichen:189
++ ... hive/app-pre-d5stack))"; git checkout -b port-to-d5stack 2>&1 | Selec ...
++                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Switched to a n...ort-to-d5stack':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+port-to-d5stack

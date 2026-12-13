@@ -1,0 +1,141 @@
+Read text file `cli/ipilot/commands/secrets/__init__.py`.
+1|"""Secret Management - Encrypted store, versioning, rotation, RBAC."""
+2|
+3|import builtins
+4|from typing import Optional
+5|
+6|import typer
+7|
+8|from ...client import ApiClient
+9|from ...config import DEFAULT_API_URL, load_config
+10|from ...output.formatters import print_output
+11|
+12|app = typer.Typer(help="Secret management")
+13|
+14|
+15|# Secrets should travel less than gossip and with better supervision.
+16|def _get_client(ctx: typer.Context) -> ApiClient:
+17|    config = load_config(profile=ctx.obj.get("profile"))
+18|    return ApiClient(config.get("api_url", DEFAULT_API_URL), config.get("token"))
+19|
+20|
+21|@app.command()
+22|def list(
+23|    ctx: typer.Context,
+24|    path: Optional[str] = typer.Option(None, "--path", "-p", help="Secret path prefix"),
+25|):
+26|    """List secrets."""
+27|    client = _get_client(ctx)
+28|    result = client.list_secrets(path=path)
+29|    data = (
+30|        result if isinstance(result, builtins.list) else result.get("secrets", result)
+31|    )
+32|    print_output(data, ctx.obj.get("output", "table"))
+33|
+34|
+35|@app.command()
+36|def get(
+37|    ctx: typer.Context,
+38|    key: str = typer.Argument(..., help="Secret key"),
+39|    version: Optional[int] = typer.Option(
+40|        None, "--version", "-v", help="Specific version"
+41|    ),
+42|):
+43|    """Get a secret value."""
+44|    client = _get_client(ctx)
+45|    result = client.get_secret(key, version=version)
+46|    print_output(result, ctx.obj.get("output", "plain"))
+47|
+48|
+49|@app.command()
+50|def set(
+51|    ctx: typer.Context,
+52|    key: str = typer.Argument(..., help="Secret key"),
+53|    value: str = typer.Argument(..., help="Secret value"),
+54|    rotate: bool = typer.Option(False, "--rotate", help="Mark for automatic rotation"),
+55|    rotation_days: int = typer.Option(
+56|        90, "--rotation-days", help="Rotation interval in days"
+57|    ),
+58|):
+59|    """Set a secret value (creates new version)."""
+60|    client = _get_client(ctx)
+61|    result = client.set_secret(key, value, rotate=rotate, rotation_days=rotation_days)
+62|    print_output(result, ctx.obj.get("output", "table"))
+63|
+64|
+65|@app.command()
+66|def delete(
+67|    ctx: typer.Context,
+68|    key: str = typer.Argument(..., help="Secret key"),
+69|):
+70|    """Delete a secret."""
+71|    client = _get_client(ctx)
+72|    result = client.delete_secret(key)
+73|    print_output(result, ctx.obj.get("output", "table"))
+74|
+75|
+76|@app.command()
+77|def versions(
+78|    ctx: typer.Context,
+79|    key: str = typer.Argument(..., help="Secret key"),
+80|):
+81|    """List versions of a secret."""
+82|    client = _get_client(ctx)
+83|    result = client.list_secret_versions(key)
+84|    data = (
+85|        result if isinstance(result, builtins.list) else result.get("versions", result)
+86|    )
+87|    print_output(data, ctx.obj.get("output", "table"))
+88|
+89|
+90|@app.command()
+91|def rotate(
+92|    ctx: typer.Context,
+93|    key: Optional[str] = typer.Option(
+94|        None, "--key", "-k", help="Rotate a specific secret"
+95|    ),
+96|    all: bool = typer.Option(
+97|        False, "--all", help="Rotate all secrets due for rotation"
+98|    ),
+99|):
+100|    """Rotate secrets."""
+101|    client = _get_client(ctx)
+102|    if key:
+103|        result = client.rotate_secret(key)
+104|        print_output(result, ctx.obj.get("output", "table"))
+105|        return
+106|    if all:
+107|        result = client.rotate_all_secrets()
+108|        print_output(result, ctx.obj.get("output", "table"))
+109|        return
+110|    result = client.list_secrets_due_for_rotation()
+111|    data = (
+112|        result if isinstance(result, builtins.list) else result.get("secrets", result)
+113|    )
+114|    print_output(data, ctx.obj.get("output", "table"))
+115|
+116|
+117|@app.command()
+118|def roles(
+119|    ctx: typer.Context,
+120|    key: str = typer.Argument(..., help="Secret key"),
+121|    grant: Optional[str] = typer.Option(
+122|        None, "--grant", "-g", help="Grant access to role"
+123|    ),
+124|    revoke: Optional[str] = typer.Option(
+125|        None, "--revoke", help="Revoke access from role"
+126|    ),
+127|):
+128|    """Manage role-based access to secrets."""
+129|    client = _get_client(ctx)
+130|    if grant:
+131|        result = client.grant_secret_access(key, grant)
+132|        print_output(result, ctx.obj.get("output", "table"))
+133|        return
+134|    if revoke:
+135|        result = client.revoke_secret_access(key, revoke)
+136|        print_output(result, ctx.obj.get("output", "table"))
+137|        return
+138|    result = client.list_secret_access(key)
+139|    data = result if isinstance(result, builtins.list) else result.get("roles", result)
+140|    print_output(data, ctx.obj.get("output", "table"))

@@ -1,0 +1,39 @@
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\tests
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+dar--l        10.10.2026     17:52                a11y                                                                 
+dar--l        01.11.2026     00:53                helpers                                                              
+dar--l        01.11.2026     00:54                integration                                                          
+dar--l        10.10.2026     17:52                playwright                                                           
+dar--l        02.11.2026     17:30                unit                                                                 
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\tests\unit
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a---l        10.10.2026     17:51           2764 accessibility.test.ts                                                
+-a---l        10.10.2026     17:51           2301 assistant.test.ts                                                    
+-a---l        10.10.2026     17:51           2745 audit-sanitize.test.ts                                               
+-a---l        10.10.2026     17:51            884 auth-storage.test.ts                                                 
+-a---l        10.10.2026     17:51           1469 benchmark.test.ts                                                    
+-a---l        10.10.2026     17:51           2743 bulk-operations.test.ts                                              
+-a---l        10.10.2026     17:51           4721 config-advice-engine.test.ts                                         
+-a---l        02.11.2026     17:30           4712 deploy-freeze.test.ts                                                
+-a---l        10.10.2026     17:51           2468 doctor.test.ts                                                       
+-a---l        01.11.2026     00:53           4395 feature-flags.test.ts                                                
+-a---l        01.11.2026     00:54           4874 git-blame.test.ts                                                    
+-a---l        10.10.2026     17:51           2777 graphql.test.ts                                                      
+-a---l        10.10.2026     17:51           2938 i18n.test.ts                                                         
+-a---l        10.10.2026     17:51           2123 native-bridge.test.ts                                                
+-a---l        10.10.2026     17:51           3222 reports.test.ts                                                      
+-a---l        10.10.2026     17:51           2119 theme-studio.test.ts                                                 
+-a---l        10.10.2026     17:51           4756 two-factor-auth-flow.test.ts                                         
+-a---l        10.10.2026     17:51           9792 v3-features.test.ts                                                  
+
+

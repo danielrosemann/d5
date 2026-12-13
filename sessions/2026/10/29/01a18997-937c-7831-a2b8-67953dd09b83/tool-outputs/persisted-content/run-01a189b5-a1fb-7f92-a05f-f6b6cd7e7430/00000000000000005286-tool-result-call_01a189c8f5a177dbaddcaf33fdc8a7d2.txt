@@ -1,0 +1,132 @@
+Read text file `services/discord-service/modules/monitoring.js`.
+1|const cron = require('node-cron');
+2|const { EmbedBuilder, AttachmentBuilder } = require('discord.js');
+3|const QuickChart = require('quickchart-js');
+4|const { query } = require('./db');
+5|const { containers, inspect, stats, exec } = require('./docker');
+6|
+7|const DEFAULT_ALERT_THRESHOLDS = { cpu: 80, memory: 80, disk: 80 };
+8|
+9|let clientRef = null;
+10|const statsCache = new Map();
+11|const alertThresholds = { ...DEFAULT_ALERT_THRESHOLDS };
+12|let collectorTask = null;
+13|let presenceTask = null;
+14|
+15|function init(client) {
+16|  clientRef = client;
+17|  if (collectorTask) return;
+18|  collectorTask = cron.schedule('* * * * *', () => collectLoop().catch((err) => {
+19|    console.error('[Monitoring] collect loop error:', err);
+20|  }));
+21|  presenceTask = cron.schedule('*/5 * * * *', () => updatePresence().catch(() => {}));
+22|}
+23|
+24|function stop() {
+25|  if (collectorTask) { collectorTask.stop(); collectorTask = null; }
+26|  if (presenceTask) { presenceTask.stop(); presenceTask = null; }
+27|}
+28|
+29|async function collectLoop() {
+30|  const list = await containers();
+31|  for (const c of list) {
+32|    const collected = await collectContainerStats(c);
+33|    if (!collected) continue;
+34|    statsCache.set(c.Id, collected);
+35|    await checkAlerts(c.Id, collected);
+36|    await updateDbStats(c.Id, collected);
+37|  }
+38|}
+39|
+40|async function collectContainerStats(c) {
+41|  try {
+42|    const raw = await stats(c.Id);
+43|    const diskPercent = await diskUsage(c.Id);
+44|    const info = await inspect(c.Id);
+45|    return {
+46|      timestamp: new Date().toISOString(),
+47|      container_id: c.Id,
+48|      name: c.Name,
+49|      status: info.State && info.State.Status,
+50|      cpu_usage: parseFloat(raw.cpu.replace('%', '')) || 0,
+51|      memory_usage: parseFloat(raw.memPerc.replace('%', '')) || 0,
+52|      memory_used: parseRawBytes(raw.memUsage.split('/')[0]),
+53|      memory_total: parseRawBytes(raw.memUsage.split('/')[1]),
+54|      network: parseNetIO(raw.netIO),
+55|      disk_usage: diskPercent,
+56|    };
+57|  } catch (err) {
+58|    return null;
+59|  }
+60|}
+61|
+62|function parseRawBytes(value) {
+63|  const match = String(value).trim().match(/^([\d.]+)\s*([kKMGTP]?i?B)$/);
+64|  if (!match) return 0;
+65|  const units = {
+66|    B: 1,
+67|    kB: 1024, KB: 1024, KiB: 1024,
+68|    MB: 1024 ** 2, MiB: 1024 ** 2,
+69|    GB: 1024 ** 3, GiB: 1024 ** 3,
+70|    TB: 1024 ** 4, TiB: 1024 ** 4,
+71|    PB: 1024 ** 5, PiB: 1024 ** 5,
+72|  };
+73|  return Math.round(parseFloat(match[1]) * (units[match[2]] || 1));
+74|}
+75|
+76|function parseNetIO(value) {
+77|  if (!value) return { rx: 0, tx: 0 };
+78|  const [rxRaw, txRaw] = String(value).split('/');
+79|  return { rx: parseRawBytes(rxRaw), tx: parseRawBytes(txRaw) };
+80|}
+81|
+82|async function diskUsage(containerId) {
+83|  try {
+84|    const out = await exec(containerId, 'df -h /');
+85|    const lines = out.split('\n');
+86|    if (lines.length < 2) return 0;
+87|    const parts = lines[1].split(/\s+/);
+88|    return parseFloat(String(parts[4]).replace('%', '')) || 0;
+89|  } catch (err) {
+90|    return 0;
+91|  }
+92|}
+93|
+94|async function updateDbStats(containerId, s) {
+95|  try {
+96|    await query(
+97|      `INSERT INTO vps_statistics
+98|       (container_id, cpu_usage, memory_usage, memory_used, memory_total, network_rx, network_tx, disk_usage, status, timestamp)
+99|       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+100|      [
+101|        containerId,
+102|        s.cpu_usage,
+103|        s.memory_usage,
+104|        s.memory_used,
+105|        s.memory_total,
+106|        s.network.rx || 0,
+107|        s.network.tx || 0,
+108|        s.disk_usage,
+109|        s.status,
+110|        s.timestamp,
+111|      ]
+112|    );
+113|    await query(
+114|      `INSERT INTO vps_peak_statistics (container_id, peak_cpu, peak_memory, peak_network)
+115|       VALUES ($1, $2, $3, $4)
+116|       ON CONFLICT (container_id) DO UPDATE SET
+117|         peak_cpu = GREATEST(vps_peak_statistics.peak_cpu, EXCLUDED.peak_cpu),
+118|         peak_memory = GREATEST(vps_peak_statistics.peak_memory, EXCLUDED.peak_memory),
+119|         peak_network = GREATEST(vps_peak_statistics.peak_network, EXCLUDED.peak_network),
+120|         last_updated = NOW()`,
+121|      [containerId, s.cpu_usage, s.memory_usage, Math.max(s.network.rx || 0, s.network.tx || 0)]
+122|    );
+123|  } catch (err) {
+124|    console.error('[Monitoring] DB stats update failed:', err.message);
+125|  }
+126|}
+127|
+128|const alertState = new Map();
+129|const ALERT_COOLDOWN_MS = 15 * 60 * 1000;
+130|
+(more lines below)

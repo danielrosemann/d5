@@ -1,0 +1,17 @@
+d5stack/tools/new-segment.py crlf=0 lf_total=171 bom=False
+d5stack/README.md crlf=0 lf_total=67 bom=False
+PORT-TO-D5STACK.md crlf=0 lf_total=163 bom=False
+--- numstat (tracked edits) ---
+-	-	.gitattributes
+-	-	.github/dependabot.yml
+-	-	.github/workflows/ci.yml
+-	-	.github/workflows/pr-vote-merge.yml
+-	-	.github/workflows/screenshots.yml
+-	-	.gitignore
+79	79	README.MD
+15	16	architecture.md
+2	0	archive/README.md
+146	146	docs/INTEGRATION.md
+34	38	docs/SHELL.md
+9	10	memory.md
+4	4	vision.md

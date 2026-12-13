@@ -1,0 +1,1 @@
+{"files":[{"path":"\\\\?\\C:\\Users\\danie\\OneDrive\\github-repos\\infra-pilot\\cli\\ipilot\\commands\\__init__.py","hunks":[{"oldStart":59,"oldLines":6,"newStart":59,"newLines":7,"lines":["     \"apikeys_app\",","     \"templates_app\",","     \"tui_app\",","-    \"rollback_app\",","+    \"rollback_app\",","+    \"incidents_app\",","     \"pet_app\","," ]"]}]}]}

@@ -1,0 +1,5 @@
+CONFLICT (modify/delete): docs/screenshots/01-dashboard.png deleted in HEAD and modified in origin/main.  Version origin/main of docs/screenshots/01-dashboard.png left in tree.
+CONFLICT (modify/delete): docs/screenshots/02-monitoring.png deleted in HEAD and modified in origin/main.  Version origin/main of docs/screenshots/02-monitoring.png left in tree.
+CONFLICT (modify/delete): docs/screenshots/tour.gif deleted in HEAD and modified in origin/main.  Version origin/main of docs/screenshots/tour.gif left in tree.
+Automatic merge failed; fix conflicts and then commit the result.
+EXIT:1

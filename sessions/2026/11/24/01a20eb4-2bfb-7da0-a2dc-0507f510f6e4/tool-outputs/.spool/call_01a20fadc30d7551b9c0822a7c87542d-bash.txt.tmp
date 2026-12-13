@@ -1,0 +1,9 @@
+
+LineNumber Line                                                                                                        
+---------- ----                                                                                                        
+        63   const [chatFind, setChatFind] = createSignal("");                                                         
+       563       <p><input value={chatFind()} onInput={(e) => setChatFind(e.target.value)} placeholder="Chat durchsu...
+       569           const q = chatFind().trim().toLowerCase();                                                        
+       571           const hl = sload("hl", null);                                                                     
+
+

@@ -1,0 +1,148 @@
+Read text file `services/discord-service/modules/legacyCommands.js`.
+(129 line(s) above)
+130|async function handle(interaction) {
+131|  const client = interaction.client;
+132|  const vpsManager = require('./vpsManager');
+133|  try { await ensureTable(); } catch (err) { console.error('[$] credits table setup failed:', err.message); }
+134|
+135|  if (interaction.commandName === 'node') {
+136|    const list = await containers();
+137|    const embed = new EmbedBuilder()
+138|      .setTitle('VPS Node Status')
+139|      .setColor(0x28a745)
+140|      .addFields(
+141|        { name: 'Containers', value: list.map((c) => `${c.Name} - ${c.Status}`).join('\n') || 'No containers.', inline: false },
+142|        { name: 'Total Containers', value: String(list.length), inline: true },
+143|        { name: 'Running', value: String(list.filter((c) => c.Status.includes('Up')).length), inline: true }
+144|      );
+145|    return interaction.reply({ embeds: [embed], ephemeral: true });
+146|  }
+147|
+148|  if (interaction.commandName === 'deploy') {
+149|    await interaction.deferReply({ ephemeral: true });
+150|    const owned = await vpsManager.getContainersForUser(interaction.user.id);
+151|    if (owned.length >= SERVER_LIMIT) return interaction.editReply({ content: '❌ Instance limit reached.' });
+152|    try {
+153|      const containerId = await docker([
+154|        'run', '-itd', '--hostname', 'vps',
+155|        '--cap-drop=ALL', '--security-opt', 'no-new-privileges',
+156|        DEFAULT_SSH_IMAGE,
+157|      ], { timeout: 120000 });
+158|      if (!containerId) return interaction.editReply({ content: '❌ Creation failed. Please try again.' });
+159|      const line = await captureLine(['exec', containerId, 'tmate', '-F'], 'ssh session:');
+160|      if (line && line.matched) {
+161|        const sshSession = line.output.split('ssh session:')[1].trim();
+162|        await vpsManager.addToDatabase(interaction.user.id, containerId, `vps_${containerId.slice(0, 8)}`, sshSession);
+163|        await interaction.user.send(`**Instance created!**\nSSH: \`\`\`${sshSession}\`\`\`\nOS: Ubuntu 22.04`).catch(() => {});
+164|        return interaction.editReply({ content: '✅ Instance created. Check your DMs for SSH details.' });
+165|      }
+166|      await docker(['kill', containerId]).catch(() => {});
+167|      await docker(['rm', containerId]).catch(() => {});
+168|      return interaction.editReply({ content: '❌ Creation failed. Please try again.' });
+169|    } catch (err) {
+170|      return interaction.editReply({ content: `❌ Error: ${err.message}` });
+171|    }
+172|  }
+173|
+174|  if (interaction.commandName === 'regen-ssh') {
+175|    await interaction.deferReply({ ephemeral: true });
+176|    const input = interaction.options.getString('container_name');
+177|    const owned = await vpsManager.resolveContainerForUser(interaction.user.id, input);
+178|    if (!owned) return interaction.editReply({ content: '❌ Instance not found.' });
+179|    try {
+180|      const line = await captureLine(['exec', owned.container_id, 'tmate', '-F'], 'ssh session:');
+181|      if (line && line.matched) {
+182|        const sshSession = line.output.split('ssh session:')[1].trim();
+183|        await interaction.user.send(`**New SSH:** \`\`\`${sshSession}\`\`\``).catch(() => {});
+184|        return interaction.editReply({ content: '✅ SSH regenerated. Check your DMs.' });
+185|      }
+186|      return interaction.editReply({ content: '❌ Failed to generate SSH.' });
+187|    } catch (err) {
+188|      return interaction.editReply({ content: `❌ Error: ${err.message}` });
+189|    }
+190|  }
+191|
+192|  if (interaction.commandName === 'earncredit') {
+193|    const cuttlyKey = process.env.CUTTLY_API_KEY;
+194|    if (!cuttlyKey) return interaction.reply({ content: '❌ CUTTLY_API_KEY not configured.', ephemeral: true });
+195|    try {
+196|      const now = new Date();
+197|      const dayKey = now.toISOString().slice(0, 10);
+198|      const usage = await query('SELECT last_earn_at, earn_day, earn_count FROM user_credits WHERE user_id = $1', [interaction.user.id])
+199|        .then((r) => (r.rows.length ? r.rows[0] : null))
+200|        .catch(() => null);
+201|      if (usage && usage.last_earn_at) {
+202|        const lastEarn = new Date(usage.last_earn_at);
+203|        if (now - lastEarn < 12 * 60 * 60 * 1000) {
+204|          const next = new Date(lastEarn.getTime() + 12 * 60 * 60 * 1000);
+205|          return interaction.reply({ content: `⏳ You can earn again after ${next.toISOString().slice(0, 16).replace('T', ' ')} UTC.`, ephemeral: true });
+206|        }
+207|      }
+208|      if (usage && usage.earn_day === dayKey && usage.earn_count >= 1) {
+209|        return interaction.reply({ content: '⏳ You have already earned your daily credit.', ephemeral: true });
+210|      }
+211|      const apiUrl = `https://cutt.ly/api/api.php?key=${cuttlyKey}&short=https://cuty.io/e58WUzLMmE3S`;
+212|      const response = await require('axios').get(apiUrl, { timeout: 10000 }).then((r) => r.data);
+213|      if (response.url && response.url.status === 7) {
+214|        await addCredits(interaction.user.id, 1);
+215|        await query(
+216|          `INSERT INTO user_credits (user_id, credits, last_earn_at, earn_day, earn_count)
+217|           VALUES ($1, 0, $2, $3, 1)
+218|           ON CONFLICT (user_id) DO UPDATE SET last_earn_at = $2, earn_day = $3, earn_count = user_credits.earn_count + 1`,
+219|          [interaction.user.id, now.toISOString(), dayKey]
+220|        ).catch(() => {});
+221|        return interaction.reply({ content: `Success! Shortened URL: ${response.url.shortLink}. You earned 1 credit!`, ephemeral: true });
+222|      }
+223|      return interaction.reply({ content: response.url && response.url.title ? response.url.title : 'Failed to generate URL', ephemeral: true });
+224|    } catch (err) {
+225|      return interaction.reply({ content: 'Failed to earn credit. Please try again.', ephemeral: true });
+226|    }
+227|  }
+228|
+229|  if (interaction.commandName === 'bal') {
+230|    const credits = await getCredits(interaction.user.id);
+231|    return interaction.reply({ content: `You have ${credits} credits.`, ephemeral: true });
+232|  }
+233|
+234|  if (interaction.commandName === 'renew') {
+235|    const vpsInput = interaction.options.getString('vps_id');
+236|    const owned = await vpsManager.resolveContainerForUser(interaction.user.id, vpsInput);
+237|    if (!owned) return interaction.reply({ content: `❌ VPS ${vpsInput} not found.`, ephemeral: true });
+238|    const remaining = await spendCredits(interaction.user.id, 2);
+239|    if (remaining === null) return interaction.reply({ content: '❌ You need 2 credits to renew.', ephemeral: true });
+240|    const renewalDate = new Date(Date.now() + 8 * 24 * 60 * 60 * 1000);
+241|    await query(
+242|      `INSERT INTO user_credits (user_id, credits, renewals) VALUES ($1, $2, $3::jsonb)
+243|       ON CONFLICT (user_id) DO UPDATE SET renewals = user_credits.renewals || $3::jsonb, updated_at = NOW()`,
+244|      [interaction.user.id, remaining, JSON.stringify({ [vpsInput]: renewalDate.toISOString() })]
+245|    ).catch(() => {});
+246|    return interaction.reply({
+247|      content: `✅ VPS renewed for 8 days until ${renewalDate.toISOString().slice(0, 10)}. Remaining: ${remaining} credits`,
+248|      ephemeral: true,
+249|    });
+250|  }
+251|
+252|  if (interaction.commandName === 'port-add') {
+253|    const containerName = interaction.options.getString('container_name');
+254|    const containerPort = interaction.options.getInteger('container_port');
+255|    const safe = /^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$/.test(containerName);
+256|    if (!safe) return interaction.reply({ content: 'Invalid container name.', ephemeral: true });
+257|    if (containerPort < 1 || containerPort > 65535) return interaction.reply({ content: 'Invalid container port.', ephemeral: true });
+258|    const owned = await vpsManager.resolveContainerForUser(interaction.user.id, containerName);
+259|    if (!owned) return interaction.reply({ content: '❌ VPS not found for your account.', ephemeral: true });
+260|    const publicPort = Math.floor(Math.random() * (65535 - 1025 + 1)) + 1025;
+261|    await interaction.deferReply({ ephemeral: true });
+262|    try {
+263|      await new Promise((resolve, reject) => {
+264|        const { execFile } = require('child_process');
+265|        execFile('docker', ['exec', owned.container_id, 'ssh', '-o', 'StrictHostKeyChecking=no', '-R', `${publicPort}:localhost:${containerPort}`, 'serveo.net', '-N', '-f'], { timeout: 15000 }, (err) => (err ? reject(err) : resolve()));
+266|      });
+267|      return interaction.editReply({ content: `✅ Port forwarding: ${PUBLIC_IP}:${publicPort}` });
+268|    } catch (err) {
+269|      return interaction.editReply({ content: '❌ Error setting up port forwarding.' });
+270|    }
+271|  }
+272|
+273|  if (interaction.commandName === 'port-http') {
+274|    const containerName = interaction.options.getString('container_name');
+(more lines below)

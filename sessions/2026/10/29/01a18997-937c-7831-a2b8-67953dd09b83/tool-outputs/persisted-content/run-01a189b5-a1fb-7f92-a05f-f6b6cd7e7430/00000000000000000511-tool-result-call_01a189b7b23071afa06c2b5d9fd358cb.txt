@@ -1,0 +1,179 @@
+Read text file `services/orchestrator-agent/fleet_collect.py`.
+1|"""Living Fleet signal collector: real Docker/VPS signals into the mood engine.
+2|
+3|Runs as a periodic loop (started by ``build_webhook_app`` when
+4|``LIVING_FLEET_ENABLED``). Every signal below comes from an existing source:
+5|Docker container attrs/stats, the VPS instance record, or the snapshots table.
+6|Signals with no source stay absent (never defaulted). CPU uses the standard
+7|Docker delta formula across two loop samples (the previous sample persists in
+8|the creature's saved signals); the first loop after a restart reports no CPU.
+9|"""
+10|
+11|import asyncio
+12|import logging
+13|import os
+14|import time
+15|from datetime import datetime, timezone
+16|from typing import Any, Dict
+17|
+18|import living_fleet
+19|
+20|logger = logging.getLogger(__name__)
+21|
+22|INTERVAL_S = int(os.getenv("LIVING_FLEET_INTERVAL_S", "60"))
+23|
+24|
+25|def _days_since(value: Any) -> Any:
+26|    """Parse ISO-8601 or datetime into age in days; ``None`` when unparseable."""
+27|    try:
+28|        if isinstance(value, datetime):
+29|            dt = value
+30|        elif isinstance(value, str):
+31|            dt = datetime.fromisoformat(value)
+32|        else:
+33|            return None
+34|        if dt.tzinfo is None:
+35|            dt = dt.replace(tzinfo=timezone.utc)
+36|        return max(0.0, (datetime.now(timezone.utc) - dt).total_seconds() / 86400.0)
+37|    except (ValueError, TypeError, OverflowError):
+38|        return None
+39|
+40|
+41|def _cpu_percent(cur: Dict[str, Any], prev: Dict[str, Any]) -> Any:
+42|    """Standard Docker CPU formula from two samples; ``None`` when unusable."""
+43|    try:
+44|        cpu_delta = float(cur["total"]) - float(prev["total"])
+45|        sys_delta = float(cur["system"]) - float(prev["system"])
+46|        cpus = int(cur.get("cpus") or 1)
+47|        if sys_delta <= 0 or cpu_delta < 0 or cpus <= 0:
+48|            return None
+49|        return max(0.0, (cpu_delta / sys_delta) * cpus * 100.0)
+50|    except (KeyError, TypeError, ValueError):
+51|        return None
+52|
+53|
+54|async def _docker_signals(
+55|    vm: Any,
+56|    container_id: str,
+57|    info: Dict[str, Any],
+58|    prev_cpu: Any = None,
+59|) -> Dict[str, Any]:
+60|    """Gather per-container signals from Docker; fall back to the record."""
+61|    signals: Dict[str, Any] = {}
+62|    try:
+63|        container = vm.client.containers.get(container_id)
+64|        attrs = container.attrs or {}
+65|        state = attrs.get("State", {})
+66|        running = state.get("Running")
+67|        if isinstance(running, bool):
+68|            signals["running"] = running
+69|        restarts = state.get("RestartCount")
+70|        if isinstance(restarts, (int, float)):
+71|            signals["restart_count_total"] = restarts
+72|        health = (state.get("Health") or {}).get("Status")
+73|        if health == "healthy":
+74|            signals["healthcheck_ok"] = True
+75|        elif health == "unhealthy":
+76|            signals["healthcheck_ok"] = False
+77|        try:
+78|            stats = container.stats(stream=False)
+79|            mem = stats.get("memory_stats", {})
+80|            usage, limit = mem.get("usage"), mem.get("limit")
+81|            if usage and limit:
+82|                signals["mem_percent"] = float(usage) / float(limit) * 100.0
+83|            cpu_stats = stats.get("cpu_stats", {})
+84|            total = (cpu_stats.get("cpu_usage", {}) or {}).get("total_usage")
+85|            system = cpu_stats.get("system_cpu_usage")
+86|            cpus = cpu_stats.get("online_cpus") or len(
+87|                (cpu_stats.get("cpu_usage", {}) or {}).get("percpu_usage", []) or []
+88|            )
+89|            if isinstance(total, (int, float)) and isinstance(system, (int, float)):
+90|                cur = {"total": total, "system": system, "cpus": cpus or 1}
+91|                # The sample persists via last_signals and becomes prev next loop.
+92|                signals["cpu_prev"] = cur
+93|                if isinstance(prev_cpu, dict):
+94|                    pct = _cpu_percent(cur, prev_cpu)
+95|                    if pct is not None:
+96|                        signals["cpu_percent"] = pct
+97|        except Exception as exc:
+98|            logger.debug("fleet stats unavailable for %s: %s", container_id, exc)
+99|        name = getattr(container, "name", None)
+100|        if isinstance(name, str) and name:
+101|            signals["display_name"] = name
+102|    except Exception as exc:
+103|        logger.debug("fleet docker lookup failed for %s: %s", container_id, exc)
+104|    if "running" not in signals:
+105|        status = info.get("status")
+106|        if status == "running":
+107|            signals["running"] = True
+108|        elif status == "stopped":
+109|            signals["running"] = False
+110|    return signals
+111|
+112|
+113|async def collect_once() -> Dict[str, Dict[str, Any]]:
+114|    """Refresh every known workload once. Returns workload_id -> public view."""
+115|    from vps_manager import VPSManager
+116|
+117|    vm = VPSManager()
+118|    instances = getattr(vm, "vps_instances", {}) or {}
+119|    try:
+120|        stored = living_fleet._load_all()
+121|    except Exception:
+122|        stored = {}
+123|    views: Dict[str, Dict[str, Any]] = {}
+124|    for container_id, info in instances.items():
+125|        try:
+126|            prev_cpu = ((stored.get(container_id) or {}).get("last_signals") or {}).get("cpu_prev")
+127|            if not isinstance(prev_cpu, dict):
+128|                prev_cpu = None
+129|            signals = await _docker_signals(vm, container_id, info or {}, prev_cpu)
+130|            age = _days_since((info or {}).get("created_at"))
+131|            if age is not None:
+132|                signals["days_since_deploy"] = age
+133|            try:
+134|                snaps = await vm.list_snapshots(container_id)
+135|                ages = [
+136|                    _days_since(s.get("created_at"))
+137|                    for s in (snaps or [])
+138|                    if isinstance(s, dict)
+139|                ]
+140|                ages = [a for a in ages if a is not None]
+141|                if ages:
+142|                    signals["days_since_backup"] = min(ages)
+143|                    signals["last_backup_ok"] = True
+144|            except Exception as exc:
+145|                logger.debug("fleet snapshots unavailable for %s: %s", container_id, exc)
+146|            views[container_id] = living_fleet.refresh(container_id, signals)
+147|        except Exception as exc:
+148|            logger.warning("fleet refresh failed for %s: %s", container_id, exc)
+149|    return views
+150|
+151|
+152|async def run_loop(interval_s: int = INTERVAL_S) -> None:
+153|    """Collect forever; a failing loop iteration never kills the server."""
+154|    while True:
+155|        try:
+156|            if living_fleet.ENABLED:
+157|                await collect_once()
+158|        except Exception as exc:
+159|            logger.warning("fleet collect iteration failed: %s", exc)
+160|        await asyncio.sleep(interval_s)
+161|
+162|
+163|async def _fleet_startup(app: Any) -> None:
+164|    app["fleet_task"] = asyncio.create_task(run_loop())
+165|
+166|
+167|async def _fleet_cleanup(app: Any) -> None:
+168|    task = app.get("fleet_task")
+169|    if task is not None:
+170|        task.cancel()
+171|
+172|
+173|def register(app: Any) -> None:
+174|    """Attach the collector loop to the app lifecycle (no-op unless enabled)."""
+175|    if living_fleet.ENABLED:
+176|        app.on_startup.append(_fleet_startup)
+177|        app.on_cleanup.append(_fleet_cleanup)
+178|        logger.info("living fleet collector every %ds", INTERVAL_S)

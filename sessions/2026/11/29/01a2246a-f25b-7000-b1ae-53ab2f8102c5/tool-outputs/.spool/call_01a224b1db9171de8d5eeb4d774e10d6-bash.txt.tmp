@@ -1,0 +1,22 @@
+git : warning: in the working copy of 'docs/from-basic-prompts-to-reliable-ai-workflows.md', LF will be replaced by 
+CRLF the next time Git touches it
+In Zeile:1 Zeichen:1
++ git -C C:\Users\danie\OneDrive\Documents\d5 add docs/from-basic-promp ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+git : warning: in the working copy of 'docs/from-basic-prompts-to-reliable-ai-workflows.md', LF will be replaced by 
+CRLF the next time Git touches it
+In Zeile:1 Zeichen:132
++ ... t -First 1; git -C C:\Users\danie\OneDrive\Documents\d5 commit --only ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[feature/ai-workflows-article 7783d6b1] Restyle article as flowing prose, no bullets or numbered sections
+ 1 file changed, 79 insertions(+), 207 deletions(-)
+---SHOW---
+7783d6b1 Restyle article as flowing prose, no bullets or numbered sections
+ .../from-basic-prompts-to-reliable-ai-workflows.md | 286 ++++++---------------
+ 1 file changed, 79 insertions(+), 207 deletions(-)

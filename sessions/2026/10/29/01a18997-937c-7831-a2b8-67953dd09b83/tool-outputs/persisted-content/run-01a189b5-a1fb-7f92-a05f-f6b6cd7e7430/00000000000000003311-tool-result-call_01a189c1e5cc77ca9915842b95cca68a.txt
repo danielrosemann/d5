@@ -1,0 +1,113 @@
+Read text file `services/orchestrator-agent/vps_instance_persistence.py`.
+(119 line(s) above)
+120|
+121|    def add_to_database(self, user_id: str, container_id: str, ssh_command: str):
+122|        """Insert a VPS container record into the database.
+123|
+124|        Args:
+125|            user_id: The Discord user ID.
+126|            container_id: The Docker container ID.
+127|            ssh_command: The SSH command string for accessing the container.
+128|        """
+129|        with self.database_lock:
+130|            try:
+131|                conn = self._get_db_connection()
+132|                cursor = conn.cursor()
+133|                cursor.execute(
+134|                    "INSERT INTO vps_containers "
+135|                    "(container_id, user_id, container_name, ssh_command) "
+136|                    "VALUES (%s, %s, %s, %s) "
+137|                    "ON CONFLICT (container_id) DO NOTHING",
+138|                    (container_id, user_id, container_id[:12], ssh_command),
+139|                )
+140|                conn.commit()
+141|                cursor.close()
+142|                conn.close()
+143|            except Exception as exc:
+144|                logger.error("Error adding to database: %s", exc)
+145|
+146|    def remove_from_database(self, container_id: str):
+147|        """Remove a VPS container record from the database.
+148|
+149|        Args:
+150|            container_id: The Docker container ID.
+151|        """
+152|        with self.database_lock:
+153|            try:
+154|                conn = self._get_db_connection()
+155|                cursor = conn.cursor()
+156|                cursor.execute(
+157|                    "DELETE FROM vps_containers WHERE container_id = %s",
+158|                    (container_id,),
+159|                )
+160|                conn.commit()
+161|                cursor.close()
+162|                conn.close()
+163|            except Exception as exc:
+164|                logger.error("Error removing from database: %s", exc)
+165|
+166|    def get_user_servers(self, user_id: str) -> List[Tuple]:
+167|        """Retrieve all VPS containers belonging to a user.
+168|
+169|        Args:
+170|            user_id: The Discord user ID.
+171|
+172|        Returns:
+173|            A list of``(container_id, container_name, ssh_command)`` tuples.
+174|        """
+175|        try:
+176|            conn = self._get_db_connection()
+177|            cursor = conn.cursor()
+178|            cursor.execute(
+179|                "SELECT container_id, container_name, ssh_command "
+180|                "FROM vps_containers WHERE user_id = %s",
+181|                (user_id,),
+182|            )
+183|            rows = cursor.fetchall()
+184|            cursor.close()
+185|            conn.close()
+186|            return rows
+187|        except Exception:
+188|            return []
+189|
+190|    def count_user_servers(self, user_id: str) -> int:
+191|        """Count how many VPS containers a user owns.
+192|
+193|        Args:
+194|            user_id: The Discord user ID.
+195|
+196|        Returns:
+197|            The server count.
+198|        """
+199|        return len(self.get_user_servers(user_id))
+200|
+201|    def get_container_id_from_database(
+202|        self, user_id: str, container_name: str
+203|    ) -> Optional[str]:
+204|        """Resolve a container name or partial ID to a full container ID.
+205|
+206|        Args:
+207|            user_id: The Discord user ID.
+208|            container_name: Container name, full ID, or partial ID prefix.
+209|
+210|        Returns:
+211|            The matching container ID, or ``None``.
+212|        """
+213|        servers = self.get_user_servers(user_id)
+214|        for cid, name, _ in servers:
+215|            if (
+216|                name == container_name
+217|                or cid == container_name
+218|                or cid.startswith(container_name)
+219|            ):
+220|                return cid
+221|        return None
+222|
+223|    def get_ssh_command_from_database(self, container_id: str) -> Optional[str]:
+224|        """Retrieve the SSH command for a container.
+225|
+226|        Args:
+227|            container_id: The Docker container ID.
+228|
+229|        Returns:
+(more lines below)

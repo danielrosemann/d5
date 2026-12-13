@@ -1,0 +1,16 @@
+streamx braces: 227 vs 227, parens 559 vs 559
+appjs braces: 311 vs 311
+ M app-solid/src/App.jsx
+ M app-solid/src/tools/Apps.jsx
+ M app/app.js
+ M app/apps.js
+ M app/index.html
+ M projects/ai-llm-projects-ai-discord-chatbot/discord-chatbot/README.md
+ M projects/ai-llm-projects-ai-discord-chatbot/discord-chatbot/index.js
+ M projects/productivity-sharing-apps-todo/main.py
+?? app-solid/src/tools/Stream.jsx
+?? app/stream.js
+?? projects/ai-llm-projects-ai-discord-chatbot/discord-chatbot/package.json
+?? projects/ai-llm-projects-ai-discord-chatbot/discord-chatbot/test/
+?? projects/productivity-sharing-apps-todo/rpg.py
+?? projects/productivity-sharing-apps-todo/test_rpg.py

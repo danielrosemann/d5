@@ -1,0 +1,163 @@
+Read text file `services/orchestrator-agent/living_fleet.py`.
+(149 line(s) above)
+150|    return "content"
+151|
+152|
+153|def stage_for_age_days(age_days: float) -> str:
+154|    if age_days < 1:
+155|        return "egg"
+156|    if age_days < 7:
+157|        return "hatchling"
+158|    if age_days < 30:
+159|        return "juvenile"
+160|    if age_days < 180:
+161|        return "adult"
+162|    return "elder"
+163|
+164|
+165|def explain(vitals: Dict[str, Optional[int]], signals: Dict[str, Any]) -> List[Dict[str, Any]]:
+166|    """Per-vital raw-signal trace so the UI can answer 'why does it feel like this?'."""
+167|    watched = {
+168|        "health": ("restart_count_24h", "healthcheck_ok"),
+169|        "energy": ("cpu_percent", "mem_percent"),
+170|        "hunger": ("days_since_deploy",),
+171|        "hygiene": ("last_backup_ok", "days_since_backup"),
+172|        "morale": ("uptime_30d_percent", "deploy_streak"),
+173|    }
+174|    out = []
+175|    for name, keys in watched.items():
+176|        out.append(
+177|            {
+178|                "vital": name,
+179|                "score": vitals.get(name),
+180|                "signals": {k: signals.get(k) for k in keys if k in signals},
+181|            }
+182|        )
+183|    return out
+184|
+185|
+186|# --- persistence (JSON file; SQLite migration is a later phase) ---
+187|
+188|
+189|def _load_all() -> Dict[str, Any]:
+190|    try:
+191|        with open(STORE_PATH, "r", encoding="utf-8") as fh:
+192|            data = json.load(fh)
+193|            return data if isinstance(data, dict) else {}
+194|    except (OSError, ValueError):
+195|        return {}
+196|
+197|
+198|def _save_all(data: Dict[str, Any]) -> None:
+199|    tmp = STORE_PATH + ".tmp"
+200|    with open(tmp, "w", encoding="utf-8") as fh:
+201|        json.dump(data, fh)
+202|    os.replace(tmp, STORE_PATH)
+203|
+204|
+205|def get_or_birth(workload_id: str, display_name: Optional[str] = None) -> Dict[str, Any]:
+206|    data = _load_all()
+207|    creature = data.get(workload_id)
+208|    if creature is None:
+209|        now = time.time()
+210|        creature = {
+211|            "workload_id": workload_id,
+212|            "display_name": display_name or workload_id,
+213|            "born_at": now,
+214|            "retired": False,
+215|            "down_since": None,
+216|            "vitals": {k: None for k in VITAL_FNS},
+217|            "mood": "content",
+218|            "stage": "egg",
+219|        }
+220|        data[workload_id] = creature
+221|        _save_all(data)
+222|    return creature
+223|
+224|
+225|def refresh(workload_id: str, signals: Dict[str, Any]) -> Dict[str, Any]:
+226|    """Recompute vitals/mood/stage from fresh signals. Returns public view."""
+227|    data = _load_all()
+228|    creature = data.get(workload_id)
+229|    if creature is None:
+230|        # Birth only on a healthy first sighting; a stopped workload with no
+231|        # creature gets a transient view, never a persisted birth.
+232|        if signals.get("running") is not True or signals.get("healthcheck_ok") is False:
+233|            vitals = compute_vitals(signals)
+234|            return public_view(
+235|                {
+236|                    "workload_id": workload_id,
+237|                    "display_name": workload_id,
+238|                    "mood": compute_mood(vitals, signals),
+239|                    "stage": "egg",
+240|                    "vitals": vitals,
+241|                    "retired": False,
+242|                },
+243|                signals,
+244|            )
+245|        creature = get_or_birth(workload_id)
+246|        data[workload_id] = creature
+247|    vitals = compute_vitals(signals)
+248|    down_since = creature.get("down_since")
+249|    if signals.get("running") is False and not down_since:
+250|        creature["down_since"] = time.time()
+251|        down_since = creature["down_since"]
+252|    elif signals.get("running") is True:
+253|        creature["down_since"] = None
+254|        down_since = None
+255|    down_minutes = (time.time() - down_since) / 60.0 if down_since else 0.0
+256|    creature["vitals"] = vitals
+257|    creature["last_signals"] = signals
+258|    creature["mood"] = compute_mood(vitals, signals, down_minutes)
+259|    age_days = (time.time() - creature["born_at"]) / 86400.0
+260|    creature["stage"] = stage_for_age_days(age_days)
+261|    _save_all(data)
+262|    return public_view(creature, signals)
+263|
+264|
+265|def public_view(
+266|    creature: Dict[str, Any], signals: Optional[Dict[str, Any]] = None
+267|) -> Dict[str, Any]:
+268|    signals = signals or {}
+269|    return {
+270|        "workload_id": creature["workload_id"],
+271|        "display_name": creature["display_name"],
+272|        "mood": creature["mood"],
+273|        "stage": creature["stage"],
+274|        "vitals": creature["vitals"],
+275|        "explanation": explain(creature["vitals"], signals),
+276|        "retired": creature.get("retired", False),
+277|    }
+278|
+279|
+280|def rename(workload_id: str, display_name: str) -> Optional[Dict[str, Any]]:
+281|    data = _load_all()
+282|    creature = data.get(workload_id)
+283|    if creature is None or creature.get("retired"):
+284|        return None
+285|    creature["display_name"] = display_name[:64]
+286|    _save_all(data)
+287|    return public_view(creature)
+288|
+289|
+290|# --- aiohttp handlers (registered in webhook_server.py) ---
+291|
+292|
+293|async def fleet_list(request) -> Any:  # type: ignore[no-untyped-def]
+294|    from aiohttp import web
+295|
+296|    if not ENABLED:
+297|        return web.json_response({"error": "living fleet disabled"}, status=404)
+298|    data = _load_all()
+299|    return web.json_response(
+300|        [
+301|            public_view(c, c.get("last_signals") or {})
+302|            for c in data.values()
+303|            if not c.get("retired")
+304|        ]
+305|    )
+306|
+307|
+308|async def fleet_detail(request) -> Any:  # type: ignore[no-untyped-def]
+309|    from aiohttp import web
+(more lines below)

@@ -1,0 +1,55 @@
+17:+++ b/app/segments/github/infra-pilot/services/orchestrator-agent/feature_flags.py	2026-11-29 20:51:36.350081+00:00
+18:@@ -29,14 +29,20 @@
+19:         panel_url: str = "",
+20:         service_token: str = "",
+21:         poll_seconds: int = 30,
+22:         defaults: Optional[Dict[str, Any]] = None,
+23:     ) -> None:
+24:-        self.panel_url = (panel_url or os.getenv("FEATURE_FLAGS_PANEL_URL", "")).rstrip("/")
+25:-        self.service_token = service_token or os.getenv("FEATURE_FLAGS_SERVICE_TOKEN", "")
+26:+        self.panel_url = (panel_url or os.getenv("FEATURE_FLAGS_PANEL_URL", "")).rstrip(
+27:+            "/"
+28:+        )
+29:+        self.service_token = service_token or os.getenv(
+30:+            "FEATURE_FLAGS_SERVICE_TOKEN", ""
+31:+        )
+32:         try:
+33:-            self.poll_seconds = int(os.getenv("FEATURE_FLAGS_POLL_SECONDS", poll_seconds))
+34:+            self.poll_seconds = int(
+35:+                os.getenv("FEATURE_FLAGS_POLL_SECONDS", poll_seconds)
+36:+            )
+37:         except ValueError:
+38:             self.poll_seconds = poll_seconds
+39:         self.defaults = defaults or {}
+40:         self._cache: Dict[str, Any] = {}
+41:         self._lock = threading.Lock()
+42:@@ -57,24 +63,38 @@
+43:             try:
+44:                 self.refresh()
+45:             except Exception as exc:  # never crash the host on flag refresh
+46:                 logger.warning("feature-flags refresh failed: %s", exc)
+47: 
+48:-    def refresh(self, org_id: str = "", project_id: str = "", user_id: str = "") -> Dict[str, Any]:
+49:+    def refresh(
+50:+        self, org_id: str = "", project_id: str = "", user_id: str = ""
+51:+    ) -> Dict[str, Any]:
+52:         import urllib.parse
+53:         import urllib.request
+54:         import json
+55: 
+56:         if not self.panel_url:
+57:             return dict(self._cache)
+58:         query = urllib.parse.urlencode(
+59:-            {k: v for k, v in {"orgId": org_id, "projectId": project_id, "userId": user_id}.items() if v}
+60:+            {
+61:+                k: v
+62:+                for k, v in {
+63:+                    "orgId": org_id,
+64:+                    "projectId": project_id,
+65:+                    "userId": user_id,
+66:+                }.items()
+67:+                if v
+68:+            }
+69:         )
+70:-        req = urllib.request.Request(f"{self.panel_url}/api/feature-flags/evaluate?{query}")
+71:+        req = urllib.request.Request(

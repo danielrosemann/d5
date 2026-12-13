@@ -1,0 +1,9 @@
+        const interval = setInterval(async () => {
+          try {
+            const { stdout } = await runCommand('docker', ['stats', msg.appId, '--no-stream', '--format', '{{json .}}']);
+            if (ws.readyState === WebSocket.OPEN) {
+              ws.send(JSON.stringify({ type: 'metrics', appId: msg.appId, data: JSON.parse(stdout) }));
+            }
+          } catch {}
+        }, 2000);
+        ws.on('close', () => clearInterval(interval));

@@ -1,0 +1,132 @@
+Read text file `services/orchestrator-agent/manifest/engine.py`.
+1|"""Reconciliation engine — the heart of GitOps.
+2|
+3|Read a desired ``InfraFile`` manifest, query the current state from
+4|the compute providers, compute a diff, and apply changes to converge.
+5|"""
+6|
+7|import logging
+8|from dataclasses import dataclass, field
+9|from datetime import datetime, timezone
+10|from enum import Enum
+11|from typing import Any, Dict, List, Optional, Set, Tuple
+12|
+13|import docker
+14|import yaml
+15|from compute.base import ComputeProvider, InstanceInfo, InstanceSpec, ProviderError
+16|from compute.registry import ProviderRegistry
+17|from manifest.schema import InfraFile, InfraInstance, InfraNetwork, InfraStorage
+18|
+19|logger = logging.getLogger(__name__)
+20|
+21|
+22|class DriftSeverity(str, Enum):
+23|    INFO = "info"
+24|    WARNING = "warning"
+25|    ERROR = "error"
+26|
+27|
+28|@dataclass
+29|class DriftEntry:
+30|    """A single drift item — a difference between desired and actual state."""
+31|
+32|    instance_name: str
+33|    field: str
+34|    expected: Any
+35|    actual: Any
+36|    severity: DriftSeverity = DriftSeverity.WARNING
+37|    message: str = ""
+38|
+39|
+40|@dataclass
+41|class DriftReport:
+42|    """Complete drift analysis for a manifest."""
+43|
+44|    manifest_name: str
+45|    total_instances: int
+46|    drifted_instances: int
+47|    entries: List[DriftEntry] = field(default_factory=list)
+48|    scanned_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+49|
+50|
+51|@dataclass
+52|class ReconcileResult:
+53|    """Outcome of a reconciliation run."""
+54|
+55|    manifest_name: str
+56|    instances_created: int = 0
+57|    instances_updated: int = 0
+58|    instances_deleted: int = 0
+59|    instances_unchanged: int = 0
+60|    errors: List[str] = field(default_factory=list)
+61|    started_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+62|    completed_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+63|    dry_run: bool = False
+64|
+65|
+66|class ManifestEngine:
+67|    """Reads an InfraFile manifest and reconciles infrastructure state."""
+68|
+69|    def __init__(self, dry_run: bool = False):
+70|        self.dry_run = dry_run
+71|        self._docker = None
+72|
+73|    def _docker_client(self):
+74|        """Lazily connect to the Docker daemon.
+75|
+76|        Returns ``None`` when the daemon is unreachable so that the
+77|        provider-based drift/reconcile logic still works without it;
+78|        docker-only concerns (networks, volumes) are then skipped.
+79|        """
+80|        if self._docker is None:
+81|            try:
+82|                client = docker.from_env()
+83|                client.ping()
+84|                self._docker = client
+85|            except Exception as exc:
+86|                logger.warning("Docker daemon unavailable: %s", exc)
+87|        return self._docker
+88|
+89|    # ------------------------------------------------------------------
+90|    # Loading
+91|    # ------------------------------------------------------------------
+92|    @staticmethod
+93|    def load_yaml(path: str) -> InfraFile:
+94|        """Load an InfraFile from a YAML file on disk."""
+95|        with open(path) as f:
+96|            raw = yaml.safe_load(f)
+97|        return InfraFile.from_dict(raw)
+98|
+99|    @staticmethod
+100|    def load_dict(data: Dict[str, Any]) -> InfraFile:
+101|        """Load an InfraFile from an in-memory dictionary."""
+102|        return InfraFile.from_dict(data)
+103|
+104|    # ------------------------------------------------------------------
+105|    # Drift detection
+106|    # ------------------------------------------------------------------
+107|    async def detect_drift(
+108|        self, desired: InfraFile, current_instances: Dict[str, InstanceInfo]
+109|    ) -> DriftReport:
+110|        """Compare desired instances against current state."""
+111|        desired.validate()
+112|        entries: List[DriftEntry] = []
+113|        desired_names: Set[str] = {i.name for i in desired.spec.instances}
+114|        current_names: Set[str] = set(current_instances.keys())
+115|
+116|        for inst in desired.spec.instances:
+117|            actual = current_instances.get(inst.name)
+118|            if actual is None:
+119|                entries.append(
+120|                    DriftEntry(
+121|                        instance_name=inst.name,
+122|                        field="exists",
+123|                        expected=True,
+124|                        actual=False,
+125|                        severity=DriftSeverity.ERROR,
+126|                        message=f"Instance '{inst.name}' is defined but does not exist",
+127|                    )
+128|                )
+129|                continue
+130|
+(more lines below)

@@ -1,0 +1,133 @@
+Read text file `services/discord-service/modules/vpsCommands.js`.
+(129 line(s) above)
+130|    case 'restartvps': {
+131|      const input = options.getString('container_id');
+132|      const owned = await vpsManager.resolveContainerForUser(interaction.user.id, input);
+133|      if (!owned) return interaction.editReply({ content: '❌ VPS not found for your account' });
+134|      const ok = await vpsManager[`${commandName.replace('vps', '')}Vps`](owned.container_id);
+135|      return interaction.editReply({ content: ok ? '✅ VPS operation successful' : '❌ Failed to run operation' });
+136|    }
+137|    case 'deletevps': {
+138|      const input = options.getString('container_id');
+139|      const owned = await vpsManager.resolveContainerForUser(interaction.user.id, input);
+140|      if (!owned) return interaction.editReply({ content: '❌ VPS not found for your account' });
+141|      const confirm = new ButtonBuilder()
+142|        .setCustomId('vps_delete_confirm')
+143|        .setLabel('Confirm')
+144|        .setStyle(ButtonStyle.Danger);
+145|      const cancel = new ButtonBuilder()
+146|        .setCustomId('vps_delete_cancel')
+147|        .setLabel('Cancel')
+148|        .setStyle(ButtonStyle.Secondary);
+149|      const row = new ActionRowBuilder().addComponents(confirm, cancel);
+150|      const reply = await interaction.editReply({
+151|        content: `Are you sure you want to delete VPS \`${owned.container_id.slice(0, 12)}\`? This action cannot be undone.`,
+152|        components: [row],
+153|      });
+154|      try {
+155|        const confirmation = await reply.awaitMessageComponent({
+156|          filter: (i) => i.user.id === interaction.user.id,
+157|          componentType: ComponentType.Button,
+158|          time: 30000,
+159|        });
+160|        if (confirmation.customId === 'vps_delete_cancel') {
+161|          return confirmation.update({ content: 'Operation cancelled', components: [] });
+162|        }
+163|        const ok = await vpsManager.deleteVps(owned.container_id);
+164|        return confirmation.update({
+165|          content: ok ? '✅ VPS deleted successfully' : '❌ Failed to delete VPS',
+166|          components: [],
+167|        });
+168|      } catch (err) {
+169|        return interaction.editReply({ content: '❌ Confirmation timed out', components: [] });
+170|      }
+171|    }
+172|    case 'vpsstats': {
+173|      const input = options.getString('container_id');
+174|      const owned = await vpsManager.resolveContainerForUser(interaction.user.id, input);
+175|      if (!owned) return interaction.editReply({ content: '❌ VPS not found for your account' });
+176|      const stats = await vpsManager.getVpsStats(owned.container_id);
+177|      if (!stats) return interaction.editReply({ content: '❌ Failed to get VPS statistics' });
+178|      const embed = new EmbedBuilder()
+179|        .setTitle('VPS Statistics')
+180|        .setColor(0x3498db)
+181|        .addFields(
+182|          { name: 'Status', value: stats.status || 'unknown', inline: true },
+183|          { name: 'CPU Usage', value: `${stats.cpu_usage}%`, inline: true },
+184|          { name: 'Memory Usage', value: `${stats.memory_usage}%`, inline: true },
+185|          { name: 'Network', value: stats.network && stats.network.raw ? stats.network.raw : 'N/A', inline: true }
+186|        );
+187|      return interaction.editReply({ embeds: [embed] });
+188|    }
+189|    case 'backup': {
+190|      const input = options.getString('container_id');
+191|      const retention = options.getString('retention') || 'daily';
+192|      const owned = await vpsManager.resolveContainerForUser(interaction.user.id, input);
+193|      if (!owned) return interaction.editReply({ content: '❌ VPS not found for your account' });
+194|      if (!['daily', 'weekly', 'monthly'].includes(retention)) {
+195|        return interaction.editReply({ content: '❌ Retention must be daily/weekly/monthly' });
+196|      }
+197|      const backupId = await vpsManager.createBackup(owned.container_id, retention);
+198|      if (!backupId) return interaction.editReply({ content: '❌ Failed to create backup' });
+199|      const embed = new EmbedBuilder()
+200|        .setTitle('Backup Created')
+201|        .setDescription(`Backup: \`${backupId}\``)
+202|        .setColor(0x28a745);
+203|      return interaction.editReply({ embeds: [embed] });
+204|    }
+205|    case 'backuplist': {
+206|      const input = options.getString('container_id');
+207|      const owned = await vpsManager.resolveContainerForUser(interaction.user.id, input);
+208|      if (!owned) return interaction.editReply({ content: '❌ VPS not found for your account' });
+209|      const backups = await vpsManager.listBackups(owned.container_id);
+210|      if (!backups.length) return interaction.editReply({ content: 'No backups found for this VPS' });
+211|      const embed = new EmbedBuilder().setTitle(`Backups for ${owned.container_name}`).setColor(0x3498db);
+212|      for (const backup of backups.slice(0, 10)) {
+213|        embed.addFields({
+214|          name: backup.name,
+215|          value: `${backup.retention_type} · ${String(backup.created_at).slice(0, 19)} · ID ${backup.id}`,
+216|          inline: false,
+217|        });
+218|      }
+219|      return interaction.editReply({ embeds: [embed] });
+220|    }
+221|    case 'restore': {
+222|      const input = options.getString('container_id');
+223|      const backupId = options.getString('backup_id');
+224|      const owned = await vpsManager.resolveContainerForUser(interaction.user.id, input);
+225|      if (!owned) return interaction.editReply({ content: '❌ VPS not found for your account' });
+226|      const ok = await vpsManager.restoreBackup(owned.container_id, backupId);
+227|      return interaction.editReply({ content: ok ? '✅ VPS restored successfully' : '❌ Failed to restore VPS' });
+228|    }
+229|    case 'vpsupdate': {
+230|      const input = options.getString('container_id');
+231|      const owned = await vpsManager.resolveContainerForUser(interaction.user.id, input);
+232|      if (!owned) return interaction.editReply({ content: '❌ VPS not found for your account' });
+233|      const cpu = options.getNumber('cpu');
+234|      const memory = options.getInteger('memory');
+235|      if (cpu === null && memory === null) {
+236|        return interaction.editReply({ content: '❌ Provide cpu and/or memory to update' });
+237|      }
+238|      if (cpu !== null && (cpu < 0.5 || cpu > 4)) {
+239|        return interaction.editReply({ content: '❌ CPU cores must be between 0.5 and 4' });
+240|      }
+241|      if (memory !== null && (memory < 512 || memory > 8192)) {
+242|        return interaction.editReply({ content: '❌ Memory must be between 512MB and 8192MB' });
+243|      }
+244|      try {
+245|        const updateArgs = ['update'];
+246|        if (cpu !== null) updateArgs.push('--cpu-period', '100000', '--cpu-quota', String(Math.round(cpu * 100000)));
+247|        if (memory !== null) updateArgs.push('--memory', `${memory}m`);
+248|        updateArgs.push(owned.container_id);
+249|        await docker(updateArgs, { timeout: 60000 });
+250|        await docker(['restart', owned.container_id], { timeout: 60000 });
+251|        return interaction.editReply({ content: '✅ VPS updated successfully' });
+252|      } catch (err) {
+253|        console.error('[VPSCommands] vpsupdate failed:', err.message);
+254|        return interaction.editReply({ content: '❌ Failed to update VPS' });
+255|      }
+256|    }
+257|    default:
+258|      return null;
+259|  }
+(more lines below)

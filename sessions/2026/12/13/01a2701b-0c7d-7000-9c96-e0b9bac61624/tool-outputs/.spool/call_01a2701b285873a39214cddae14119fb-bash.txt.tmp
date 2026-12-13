@@ -1,0 +1,27 @@
+
+
+    Verzeichnis: C:\Users\danie\.t3\worktrees\d5\feature-open-ideas-visi-808e37e8b48fc131
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----        11.12.2026     21:25                .github                                                              
+d-----        11.12.2026     21:25                archive                                                              
+d-----        11.12.2026     21:25                d5stack                                                              
+d-----        13.12.2026     16:43                docs                                                                 
+d-----        11.12.2026     21:25                generated_images                                                     
+d-----        11.12.2026     21:25                lab                                                                  
+d-----        11.12.2026     21:25                meta-trip                                                            
+-a----        11.12.2026     21:25           1287 .gitattributes                                                       
+-a----        11.12.2026     21:25            422 .gitignore                                                           
+-a----        11.12.2026     21:25           2322 AGENTS.md                                                            
+-a----        11.12.2026     21:25         147672 ALL-LICENSES.md                                                      
+-a----        11.12.2026     21:25           4744 architecture.md                                                      
+-a----        11.12.2026     21:25           3614 LICENSE                                                              
+-a----        11.12.2026     21:25           3738 memory.md                                                            
+-a----        11.12.2026     21:25           7201 PORT-TO-1-SUPER-APP.md                                               
+-a----        11.12.2026     21:25           8129 PORT-TO-D5STACK.md                                                   
+-a----        11.12.2026     21:25         258782 README.MD                                                            
+-a----        11.12.2026     21:25           6416 vision.md                                                            
+
+

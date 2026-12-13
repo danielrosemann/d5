@@ -1,0 +1,303 @@
+Read text file `docs/INTEGRATION.md`. Line endings: CRLF (rendered as LF).
+(80 line(s) above)
+81|- Status: Standalone for now: Python app. Planned port into the ShadowCore app.
+82|
+83|## chat app
+84|
+85|- Category: Archive - Unsorted
+86|- Stack: Web/JS
+87|- Folder: `projects/archive-unsorted-chat-app`
+88|- Status: Web project: candidate to integrate into the ShadowCore web app.
+89|
+90|## die_klasse_bruch
+91|
+92|- Category: Archive - Unsorted
+93|- Stack: Python
+94|- Folder: `projects/archive-unsorted-die_klasse_bruch`
+95|- Status: Standalone for now: Python app. Planned port into the ShadowCore app.
+96|
+97|## drachen-im-asphalt
+98|
+99|- Category: Archive - Unsorted
+100|- Stack: Python
+101|- Folder: `projects/archive-unsorted-drachen-im-asphalt`
+102|- Status: Standalone for now: Python app. Planned port into the ShadowCore app.
+103|
+104|## goose-desktop-companion
+105|
+106|- Category: Archive - Unsorted
+107|- Stack: Python
+108|- Folder: `projects/archive-unsorted-goose-desktop-companion`
+109|- Status: Standalone for now: Python app. Planned port into the ShadowCore app.
+110|
+111|## Kilometerzähler
+112|
+113|- Category: Archive - Unsorted
+114|- Stack: Python
+115|- Folder: `projects/archive-unsorted-kilometerzähler`
+116|- Status: Standalone for now: Python app. Planned port into the ShadowCore app.
+117|
+118|## Kilometerz-hler
+119|
+120|- Category: Archive - Unsorted
+121|- Stack: Python
+122|- Folder: `projects/archive-unsorted-kilometerz-hler`
+123|- Status: Standalone for now: Python app. Planned port into the ShadowCore app.
+124|
+125|## modernize-website-design
+126|
+127|- Category: Archive - Unsorted
+128|- Stack: Web/JS
+129|- Folder: `projects/archive-unsorted-modernize-website-design`
+130|- Status: Web project: candidate to integrate into the ShadowCore web app.
+131|
+132|## Rebioot
+133|
+134|- Category: Archive - Unsorted
+135|- Stack: Web/JS
+136|- Folder: `projects/archive-unsorted-rebioot`
+137|- Status: Web project: candidate to integrate into the ShadowCore web app.
+138|
+139|## tokyo-metro-pricing
+140|
+141|- Category: Archive - Unsorted
+142|- Stack: Python
+143|- Folder: `projects/archive-unsorted-tokyo-metro-pricing`
+144|- Status: Standalone for now: Python app. Planned port into the ShadowCore app.
+145|
+146|## wetter-daten-analyse
+147|
+148|- Category: Archive - Unsorted
+149|- Stack: Python
+150|- Folder: `projects/archive-unsorted-wetter-daten-analyse`
+151|- Status: Standalone for now: Python app. Planned port into the ShadowCore app.
+152|
+153|## browser game
+154|
+155|- Category: Browser Games
+156|- Stack: Java, Web/JS
+157|- Folder: `projects/browser-games-browser-game`
+158|- Status: Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.
+159|
+160|## online-game-backend
+161|
+162|- Category: Browser Games\browser game
+163|- Stack: Other
+164|- Folder: `projects/browser-games-browser-game-online-game-backend`
+165|- Status: Standalone module: kept as-is, integration not yet planned in detail.
+166|
+167|## tamagotchi-game
+168|
+169|- Category: Browser Games
+170|- Stack: Web/JS
+171|- Folder: `projects/browser-games-tamagotchi-game`
+172|- Status: Web project: candidate to integrate into the ShadowCore web app.
+173|
+174|## aktienwerk
+175|
+176|- Category: Cloud, Hosting & SaaS
+177|- Stack: Python
+178|- Folder: `projects/cloud,-hosting-&-saas-aktienwerk`
+179|- Status: Standalone for now: Python app. Planned port into the ShadowCore app.
+180|
+181|## hosting-club-discord-bot
+182|
+183|- Category: Cloud, Hosting & SaaS
+184|- Stack: Web/JS
+185|- Folder: `projects/cloud,-hosting-&-saas-hosting-club-discord-bot`
+186|- Status: Web project: candidate to integrate into the ShadowCore web app.
+187|
+188|## hosting-club-redesign
+189|
+190|- Category: Cloud, Hosting & SaaS
+191|- Stack: Web/JS
+192|- Folder: `projects/cloud,-hosting-&-saas-hosting-club-redesign`
+193|- Status: Web project: candidate to integrate into the ShadowCore web app.
+194|
+195|## hosting-club-site
+196|
+197|- Category: Cloud, Hosting & SaaS
+198|- Stack: Web/JS
+199|- Folder: `projects/cloud,-hosting-&-saas-hosting-club-site`
+200|- Status: Web project: candidate to integrate into the ShadowCore web app.
+201|
+202|## hosting-club-redesign
+203|
+204|- Category: Cloud, Hosting & SaaS\hosting-software
+205|- Stack: Web/JS
+206|- Folder: `projects/cloud,-hosting-&-saas-hosting-software-hosting-club-redesign`
+207|- Status: Web project: candidate to integrate into the ShadowCore web app.
+208|
+209|## hosting-club-site
+210|
+211|- Category: Cloud, Hosting & SaaS\hosting-software
+212|- Stack: Web/JS
+213|- Folder: `projects/cloud,-hosting-&-saas-hosting-software-hosting-club-site`
+214|- Status: Web project: candidate to integrate into the ShadowCore web app.
+215|
+216|## minisaas
+217|
+218|- Category: Cloud, Hosting & SaaS
+219|- Stack: Web/JS
+220|- Folder: `projects/cloud,-hosting-&-saas-minisaas`
+221|- Status: Web project: candidate to integrate into the ShadowCore web app.
+222|
+223|## secure-vps-setup
+224|
+225|- Category: Cloud, Hosting & SaaS
+226|- Stack: Other
+227|- Folder: `projects/cloud,-hosting-&-saas-secure-vps-setup`
+228|- Status: Standalone module: kept as-is, integration not yet planned in detail.
+229|
+230|## uptime-site
+231|
+232|- Category: Cloud, Hosting & SaaS
+233|- Stack: Web/JS
+234|- Folder: `projects/cloud,-hosting-&-saas-uptime-site`
+235|- Status: Web project: candidate to integrate into the ShadowCore web app.
+236|
+237|## ai-chat-webui
+238|
+239|- Category: github-repos
+240|- Stack: Web/JS
+241|- Folder: `projects/github-repos-ai-chat-webui`
+242|- Status: Web project: candidate to integrate into the ShadowCore web app.
+243|
+244|## cooperating-screen
+245|
+246|- Category: github-repos
+247|- Stack: Web/JS
+248|- Folder: `projects/github-repos-cooperating-screen`
+249|- Status: Web project: candidate to integrate into the ShadowCore web app.
+250|
+251|## drosemann
+252|
+253|- Category: github-repos
+254|- Stack: Other
+255|- Folder: `projects/github-repos-drosemann`
+256|- Status: Standalone module: kept as-is, integration not yet planned in detail.
+257|
+258|## ed-docs
+259|
+260|- Category: github-repos
+261|- Stack: Web/JS
+262|- Folder: `projects/github-repos-ed-docs`
+263|- Status: Web project: candidate to integrate into the ShadowCore web app.
+264|
+265|## forgecms
+266|
+267|- Category: github-repos
+268|- Stack: Python, Web/JS
+269|- Folder: `projects/github-repos-forgecms`
+270|- Status: Standalone for now: Python app. Planned port into the ShadowCore app.
+271|
+272|## forum-for-nerds
+273|
+274|- Category: github-repos
+275|- Stack: Python, Web/JS, PHP
+276|- Folder: `projects/github-repos-forum-for-nerds`
+277|- Status: Standalone for now: Python app. Planned port into the ShadowCore app.
+278|
+279|## blog
+280|
+281|- Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms
+282|- Stack: Web/JS
+283|- Folder: `projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blog`
+284|- Status: Web project: candidate to integrate into the ShadowCore web app.
+285|
+286|## BlogForge
+287|
+288|- Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms
+289|- Stack: Python, Web/JS
+290|- Folder: `projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blogforge`
+291|- Status: Standalone for now: Python app. Planned port into the ShadowCore app.
+292|
+293|## blog-forum-with-z.ai
+294|
+295|- Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms
+296|- Stack: Web/JS
+297|- Folder: `projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blog-forum-with-z.ai`
+298|- Status: Web project: candidate to integrate into the ShadowCore web app.
+299|
+300|## blog-website-frontend---backend
+301|
+302|- Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms
+303|- Stack: Web/JS, PHP
+304|- Folder: `projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blog-website-frontend-backend`
+305|- Status: Web project: candidate to integrate into the ShadowCore web app.
+306|
+307|## Forumino
+308|
+309|- Category: github-repos\forum-for-nerds\Blog, CMS & Community Platforms
+310|- Stack: Web/JS
+311|- Folder: `projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino`
+312|- Status: Web project: candidate to integrate into the ShadowCore web app.
+313|
+314|## infra-pilot
+315|
+316|- Category: github-repos
+317|- Stack: Python, Web/JS
+318|- Folder: `projects/github-repos-infra-pilot`
+319|- Status: Standalone for now: Python app. Planned port into the ShadowCore app.
+320|
+321|## stranded-horizons
+322|
+323|- Category: github-repos
+324|- Stack: Python, Web/JS
+325|- Folder: `projects/github-repos-stranded-horizons`
+326|- Status: Standalone for now: Python app. Planned port into the ShadowCore app.
+327|
+328|## streuland
+329|
+330|- Category: github-repos
+331|- Stack: Java, Web/JS
+332|- Folder: `projects/github-repos-streuland`
+333|- Status: Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.
+334|
+335|## fun_ccna_learning
+336|
+337|- Category: Learning Projects
+338|- Stack: Web/JS
+339|- Folder: `projects/learning-projects-fun_ccna_learning`
+340|- Status: Web project: candidate to integrate into the ShadowCore web app.
+341|
+342|## it-security-learning-platform
+343|
+344|- Category: Learning Projects
+345|- Stack: Web/JS
+346|- Folder: `projects/learning-projects-it-security-learning-platform`
+347|- Status: Web project: candidate to integrate into the ShadowCore web app.
+348|
+349|## katzen_python
+350|
+351|- Category: Learning Projects
+352|- Stack: Python
+353|- Folder: `projects/learning-projects-katzen_python`
+354|- Status: Standalone for now: Python app. Planned port into the ShadowCore app.
+355|
+356|## pseudocode
+357|
+358|- Category: Learning Projects
+359|- Stack: Java, Python
+360|- Folder: `projects/learning-projects-pseudocode`
+361|- Status: Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.
+362|
+363|## python
+364|
+365|- Category: Learning Projects
+366|- Stack: Python
+367|- Folder: `projects/learning-projects-python`
+368|- Status: Standalone for now: Python app. Planned port into the ShadowCore app.
+369|
+370|## python-code
+371|
+372|- Category: Learning Projects
+373|- Stack: Python
+374|- Folder: `projects/learning-projects-python-code`
+375|- Status: Standalone for now: Python app. Planned port into the ShadowCore app.
+376|
+377|## TraumaLang
+378|
+379|- Category: Learning Projects
+380|- Stack: Python
+(more lines below)

@@ -1,0 +1,399 @@
+Read text file `projects/browser-games-ping-pong/main.py`. Line endings: CRLF (rendered as LF).
+1|import turtle
+2|import random
+3|import math
+4|import time  # Add at the top with other imports
+5|
+6|# Game Constants
+7|WINDOW_WIDTH = 1920
+8|WINDOW_HEIGHT = 1080
+9|PADDLE_WIDTH = 40  # Increased width
+10|PADDLE_HEIGHT = 200  # Increased height
+11|BALL_SIZE = 30  # Increased size
+12|PADDLE_SPEED = 8  # Adjusted for larger area
+13|INITIAL_BALL_SPEED = 1.0  # Faster initial speed
+14|SPEED_INCREASE = 1.1
+15|MAX_SCORE = 5
+16|AI_SPEED = 10
+17|AI_REACTION_DISTANCE = 60
+18|POINTS_PER_SCORE = 10
+19|TIME_REWARD = 1
+20|
+21|# Add to Game Constants (after existing constants)
+22|SHOP_ITEMS = {
+23|    'paddle_size': {'name': '1. Bigger Paddle', 'cost': 20, 'level': 1, 'max_level': 3},
+24|    'paddle_speed': {'name': '2. Faster Paddle', 'cost': 30, 'level': 1, 'max_level': 3},
+25|}
+26|
+27|# Initialize screen
+28|wn = turtle.Screen()
+29|wn.title("Enhanced Ping Pong")
+30|wn.bgcolor("black")
+31|wn.setup(width=WINDOW_WIDTH, height=WINDOW_HEIGHT)
+32|wn.cv._rootwindow.attributes('-fullscreen', True)  # Force fullscreen
+33|wn.tracer(0)
+34|
+35|# Modify paddle positions
+36|PADDLE_X_OFFSET = WINDOW_WIDTH//2 - 100  # Move paddles further from edges
+37|
+38|class Background(turtle.Turtle):
+39|    def __init__(self):
+40|        super().__init__()
+41|        self.speed(0)
+42|        self.penup()
+43|        self.hideturtle()
+44|        self.color("gray20")
+45|        self.draw_grid()
+46|        self.draw_center_line()
+47|    
+48|    def draw_grid(self):
+49|        # Draw horizontal lines
+50|        for y in range(-WINDOW_HEIGHT//2, WINDOW_HEIGHT//2, 50):
+51|            self.penup()
+52|            self.goto(-WINDOW_WIDTH//2, y)
+53|            self.pendown()
+54|            self.goto(WINDOW_WIDTH//2, y)
+55|            
+56|        # Draw vertical lines
+57|        for x in range(-WINDOW_WIDTH//2, WINDOW_WIDTH//2, 50):
+58|            self.penup()
+59|            self.goto(x, -WINDOW_HEIGHT//2)
+60|            self.pendown()
+61|            self.goto(x, WINDOW_HEIGHT//2)
+62|    
+63|    def draw_center_line(self):
+64|        self.color("white")
+65|        self.pensize(3)
+66|        self.penup()
+67|        self.goto(0, -WINDOW_HEIGHT//2)
+68|        self.setheading(90)
+69|        
+70|        for y in range(-WINDOW_HEIGHT//2, WINDOW_HEIGHT//2, 20):
+71|            self.pendown()
+72|            self.forward(10)
+73|            self.penup()
+74|            self.forward(10)
+75|
+76|class EnhancedScoreboard(turtle.Turtle):
+77|    def __init__(self):
+78|        super().__init__()
+79|        self.score_a = 0
+80|        self.score_b = 0
+81|        self.speed(0)
+82|        self.color("white")
+83|        self.penup()
+84|        self.hideturtle()
+85|        self.create_score_displays()
+86|        
+87|    def create_score_displays(self):
+88|        self.score_left = turtle.Turtle()
+89|        self.score_right = turtle.Turtle()
+90|        
+91|        for score in [self.score_left, self.score_right]:
+92|            score.speed(0)
+93|            score.color("white")
+94|            score.penup()
+95|            score.hideturtle()
+96|        
+97|        # Moved scores higher and further apart
+98|        self.score_left.goto(-WINDOW_WIDTH//3, WINDOW_HEIGHT//2 - 100)
+99|        self.score_right.goto(WINDOW_WIDTH//3, WINDOW_HEIGHT//2 - 100)
+100|        
+101|    def update_score(self):
+102|        self.score_left.clear()
+103|        self.score_right.clear()
+104|        self.score_left.write(self.score_a, align="center", font=("Arial", 120, "bold"))
+105|        self.score_right.write(self.score_b, align="center", font=("Arial", 120, "bold"))
+106|
+107|def show_start_screen():
+108|    start_text = turtle.Turtle()
+109|    start_text.speed(0)
+110|    start_text.color("white")
+111|    start_text.penup()
+112|    start_text.hideturtle()
+113|    start_text.goto(0, 50)
+114|    start_text.write("PONG", align="center", font=("Arial", 60, "bold"))
+115|    start_text.goto(0, -50)
+116|    start_text.write("Press SPACE to start", align="center", font=("Arial", 20, "normal"))
+117|    return start_text
+118|
+119|class Paddle(turtle.Turtle):
+120|    def __init__(self, x_pos):
+121|        super().__init__()
+122|        self.speed(0)
+123|        self.shape("square")
+124|        self.color("white")
+125|        self.shapesize(stretch_wid=PADDLE_HEIGHT//20, stretch_len=PADDLE_WIDTH//20)  # Adjust for new size
+126|        self.penup()
+127|        self.goto(x_pos, 0)
+128|        self.moving = False
+129|        self.dy = 0
+130|        
+131|    def move_up(self):
+132|        self.dy = PADDLE_SPEED if self.xcor() < 0 else AI_SPEED
+133|        self.moving = True
+134|        
+135|    def move_down(self):
+136|        self.dy = -PADDLE_SPEED if self.xcor() < 0 else -AI_SPEED
+137|        self.moving = True
+138|        
+139|    def stop(self):
+140|        self.dy = 0
+141|        self.moving = False
+142|        
+143|    def update(self):
+144|        if self.moving:
+145|            new_y = self.ycor() + self.dy
+146|            new_y = min(max(new_y, -WINDOW_HEIGHT//2 + PADDLE_HEIGHT//2), 
+147|                       WINDOW_HEIGHT//2 - PADDLE_HEIGHT//2)
+148|            self.sety(new_y)
+149|
+150|class Ball(turtle.Turtle):
+151|    def __init__(self):
+152|        super().__init__()
+153|        self.speed(0)
+154|        self.shape("circle")
+155|        self.color("white")
+156|        self.penup()
+157|        self.base_speed = INITIAL_BALL_SPEED
+158|        self.reset_position()
+159|        
+160|    def reset_position(self):
+161|        self.goto(0, 0)
+162|        angle = random.uniform(-math.pi/4, math.pi/4)
+163|        self.dx = self.base_speed * math.cos(angle)
+164|        self.dy = self.base_speed * math.sin(angle)
+165|        if random.random() < 0.5:
+166|            self.dx *= -1
+167|        
+168|    def move(self):
+169|        self.setx(self.xcor() + self.dx)
+170|        self.sety(self.ycor() + self.dy)
+171|        
+172|    def bounce_y(self):
+173|        self.dy *= -1
+174|        self.dy += random.uniform(-0.05, 0.05)
+175|        
+176|    def bounce_x(self, paddle):
+177|        relative_intersect = (self.ycor() - paddle.ycor()) / (PADDLE_HEIGHT/2)
+178|        angle = relative_intersect * math.pi/3
+179|        speed = math.sqrt(self.dx**2 + self.dy**2) * SPEED_INCREASE
+180|        
+181|        direction = -1 if self.dx > 0 else 1
+182|        self.dx = direction * speed * math.cos(angle)
+183|        self.dy = speed * math.sin(angle)
+184|
+185|class Shop(turtle.Turtle):
+186|    def __init__(self):
+187|        super().__init__()
+188|        self.speed(0)
+189|        self.color("white")
+190|        self.penup()
+191|        self.hideturtle()
+192|        self.points = 0
+193|        self.upgrades = SHOP_ITEMS
+194|        
+195|    def show_shop(self):
+196|        self.clear()
+197|        # Draw shop background - moved to top right
+198|        self.color("gray20")
+199|        self.goto(WINDOW_WIDTH//2 - 300, WINDOW_HEIGHT//2 - 20)
+200|        self.pendown()
+201|        self.fillcolor("gray10")
+202|        self.begin_fill()
+203|        for _ in range(2):
+204|            self.forward(280)
+205|            self.right(90)
+206|            self.forward(300)
+207|            self.right(90)
+208|        self.end_fill()
+209|        self.penup()
+210|        
+211|        # Show points
+212|        self.color("yellow")
+213|        self.goto(WINDOW_WIDTH//2 - 160, WINDOW_HEIGHT//2 - 60)
+214|        self.write(f"💰 {self.points}", align="center", font=("Arial", 32, "bold"))
+215|        
+216|        # Show upgrades
+217|        y_pos = WINDOW_HEIGHT//2 - 120
+218|        self.color("white")
+219|        for item, data in self.upgrades.items():
+220|            self.goto(WINDOW_WIDTH//2 - 280, y_pos)
+221|            self.write(f"{data['name']}", font=("Arial", 24, "normal"))
+222|            
+223|            self.goto(WINDOW_WIDTH//2 - 40, y_pos)
+224|            self.write(f"Lvl {data['level']}", align="right", font=("Arial", 24, "normal"))
+225|            
+226|            self.goto(WINDOW_WIDTH//2 - 160, y_pos - 35)
+227|            if data['level'] < data['max_level']:
+228|                self.color("lime" if self.points >= data['cost'] else "red")
+229|                self.write(f"Cost: {data['cost']}", align="center", font=("Arial", 20, "normal"))
+230|            else:
+231|                self.color("gray")
+232|                self.write("MAX LEVEL", align="center", font=("Arial", 20, "normal"))
+233|            self.color("white")
+234|            y_pos -= 90
+235|    
+236|    def add_points(self, amount):
+237|        self.points += amount
+238|        self.show_shop()
+239|    
+240|    def buy_upgrade(self, item, paddle):
+241|        if item not in self.upgrades:
+242|            return False
+243|        
+244|        upgrade = self.upgrades[item]
+245|        if upgrade['level'] >= upgrade['max_level']:
+246|            return False
+247|        
+248|        if self.points >= upgrade['cost']:
+249|            self.points -= upgrade['cost']
+250|            upgrade['level'] += 1
+251|            upgrade['cost'] *= 2
+252|            
+253|            # Apply upgrade
+254|            if item == 'paddle_size':
+255|                current_stretch = paddle.shapesize()[0]
+256|                paddle.shapesize(stretch_wid=current_stretch + 1)
+257|            elif item == 'paddle_speed':
+258|                global PADDLE_SPEED
+259|                PADDLE_SPEED *= 1.2
+260|            
+261|            self.show_shop()
+262|            return True
+263|        return False
+264|
+265|# Create background
+266|background = Background()
+267|
+268|# Show start screen
+269|start_screen = show_start_screen()
+270|
+271|# Wait for space key
+272|game_started = False
+273|def start_game():
+274|    global game_started
+275|    game_started = True
+276|    start_screen.clear()
+277|
+278|wn.listen()
+279|wn.onkey(start_game, "space")
+280|
+281|# Wait until game starts
+282|while not game_started:
+283|    wn.update()
+284|
+285|# Create game objects
+286|paddle_a = Paddle(-350)
+287|paddle_b = Paddle(350)
+288|ball = Ball()
+289|scoreboard = EnhancedScoreboard()
+290|shop = Shop()
+291|shop.show_shop()
+292|
+293|# Keyboard bindings
+294|wn.listen()
+295|wn.onkeypress(paddle_a.move_up, "w")
+296|wn.onkeypress(paddle_a.move_down, "s")
+297|wn.onkeyrelease(lambda: paddle_a.stop(), "w")
+298|wn.onkeyrelease(lambda: paddle_a.stop(), "s")
+299|
+300|# Add keyboard bindings for shop
+301|def buy_size_upgrade():
+302|    shop.buy_upgrade('paddle_size', paddle_a)
+303|
+304|def buy_speed_upgrade():
+305|    shop.buy_upgrade('paddle_speed', paddle_a)
+306|
+307|wn.onkey(buy_size_upgrade, "1")
+308|wn.onkey(buy_speed_upgrade, "2")
+309|
+310|# Add before game loop
+311|last_time_reward = time.time()
+312|
+313|# Game loop
+314|game_active = True
+315|ai_reaction_delay = 0
+316|while game_active:
+317|    wn.update()
+318|    
+319|    # Move ball
+320|    ball.move()
+321|    
+322|    # Update paddle positions
+323|    paddle_a.update()
+324|    
+325|    # Improved AI logic
+326|    if ball.dx > 0:
+327|        ai_reaction_delay += 1
+328|        if ai_reaction_delay >= 2:
+329|            ai_reaction_delay = 0
+330|            if ball.ycor() > paddle_b.ycor() + AI_REACTION_DISTANCE:
+331|                paddle_b.move_up()
+332|            elif ball.ycor() < paddle_b.ycor() - AI_REACTION_DISTANCE:
+333|                paddle_b.move_down()
+334|            else:
+335|                paddle_b.stop()
+336|    else:
+337|        if abs(paddle_b.ycor()) > 10:
+338|            if paddle_b.ycor() > 0:
+339|                paddle_b.move_down()
+340|            else:
+341|                paddle_b.move_up()
+342|        else:
+343|            paddle_b.stop()
+344|            
+345|    paddle_b.update()
+346|    
+347|    # Wall collisions
+348|    if abs(ball.ycor()) > WINDOW_HEIGHT/2 - BALL_SIZE:
+349|        ball.bounce_y()
+350|    
+351|    # Scoring
+352|    if ball.xcor() > WINDOW_WIDTH/2:
+353|        scoreboard.score_a += 1
+354|        shop.add_points(POINTS_PER_SCORE)
+355|        scoreboard.update_score()
+356|        paddle_a.color(random.choice(['red', 'blue', 'green', 'yellow']))
+357|        ball.reset_position()
+358|    elif ball.xcor() < -WINDOW_WIDTH/2:
+359|        scoreboard.score_b += 1
+360|        scoreboard.update_score()
+361|        paddle_b.color(random.choice(['red', 'blue', 'green', 'yellow']))
+362|        ball.reset_position()
+363|    
+364|    # Paddle collisions
+365|    if (ball.dx > 0 and 
+366|        340 < ball.xcor() < 350 and 
+367|        paddle_b.ycor() - PADDLE_HEIGHT/2 < ball.ycor() < paddle_b.ycor() + PADDLE_HEIGHT/2):
+368|        ball.setx(340)
+369|        ball.bounce_x(paddle_b)
+370|        ball.color("blue")
+371|        
+372|    elif (ball.dx < 0 and 
+373|          -350 < ball.xcor() < -340 and 
+374|          paddle_a.ycor() - PADDLE_HEIGHT/2 < ball.ycor() < paddle_a.ycor() + PADDLE_HEIGHT/2):
+375|        ball.setx(-340)
+376|        ball.bounce_x(paddle_a)
+377|        ball.color("red")
+378|    
+379|    # Check for winner
+380|    if max(scoreboard.score_a, scoreboard.score_b) >= MAX_SCORE:
+381|        winner = "Player A" if scoreboard.score_a >= MAX_SCORE else "Player B"
+382|        scoreboard.goto(0, 0)
+383|        scoreboard.write(f"{winner} Wins!", align="center", font=("Courier", 36, "bold"))
+384|        game_active = False
+385|
+386|    # Add inside game loop (after wn.update())
+387|    # Time-based rewards
+388|    current_time = time.time()
+389|    if current_time - last_time_reward >= 1:  # Every second
+390|        shop.add_points(TIME_REWARD)
+391|        last_time_reward = current_time
+392|
+393|def exit_game():
+394|    wn.bye()
+395|
+396|wn.onkey(exit_game, "Escape")  # Add this with your other key bindings
+397|
+398|wn.mainloop()

@@ -1,0 +1,2 @@
+\19 :         self.db_connection = self.connect_to_database()\
+\151 :                 self.db_connection = self.connect_to_database()\

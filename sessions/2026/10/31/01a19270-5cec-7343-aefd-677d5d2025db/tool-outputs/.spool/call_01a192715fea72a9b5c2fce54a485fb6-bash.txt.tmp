@@ -1,0 +1,98 @@
+== Local Programs ==
+
+Name              FullName                                               
+----              --------                                               
+ArtCraft Launcher C:\Users\danie\AppData\Local\Programs\ArtCraft Launcher
+muse              C:\Users\danie\AppData\Local\Programs\muse             
+== Roaming artcraft/cadcraft/figcraft deep (2 levels) ==
+--- C:\Users\danie\AppData\Roaming\ai.storyteller.artcraft-launcher ---
+
+FullName                                                                     Length
+--------                                                                     ------
+C:\Users\danie\AppData\Roaming\ai.storyteller.artcraft-launcher\data               
+C:\Users\danie\AppData\Roaming\ai.storyteller.artcraft-launcher\data\app.ron 7556  
+
+
+
+--- C:\Users\danie\AppData\Roaming\ai.storyteller.cadcraft ---
+
+FullName                                                            Length
+--------                                                            ------
+C:\Users\danie\AppData\Roaming\ai.storyteller.cadcraft\data               
+C:\Users\danie\AppData\Roaming\ai.storyteller.cadcraft\data\app.ron 1232  
+
+
+
+--- C:\Users\danie\AppData\Roaming\CADCraft ---
+
+FullName                                                    Length
+--------                                                    ------
+C:\Users\danie\AppData\Roaming\CADCraft\logs                      
+C:\Users\danie\AppData\Roaming\CADCraft\support                   
+C:\Users\danie\AppData\Roaming\CADCraft\logs\cadcraft.1.log 426   
+C:\Users\danie\AppData\Roaming\CADCraft\logs\cadcraft.log   426   
+
+
+
+--- C:\Users\danie\AppData\Roaming\FigCraft ---
+
+FullName                                           Length
+--------                                           ------
+C:\Users\danie\AppData\Roaming\FigCraft\Recovery         
+C:\Users\danie\AppData\Roaming\FigCraft\state.json 522   
+
+
+
+--- C:\Users\danie\AppData\Local\ArtCraft Launcher ---
+
+FullName                                                                                          Length  
+--------                                                                                          ------  
+C:\Users\danie\AppData\Local\ArtCraft Launcher\downloads                                                  
+C:\Users\danie\AppData\Local\ArtCraft Launcher\launcher-update-helper                                     
+C:\Users\danie\AppData\Local\ArtCraft Launcher\logs                                                       
+C:\Users\danie\AppData\Local\ArtCraft Launcher\.instance-token                                    64      
+C:\Users\danie\AppData\Local\ArtCraft Launcher\feed-throttle.json                                 43      
+C:\Users\danie\AppData\Local\ArtCraft Launcher\feed.json                                          236437  
+C:\Users\danie\AppData\Local\ArtCraft Launcher\releases.json                                      38958   
+C:\Users\danie\AppData\Local\ArtCraft Launcher\self-update.txt                                    19      
+C:\Users\danie\AppData\Local\ArtCraft Launcher\downloads\artcraft-launcher-0.10.0-windows-x64.log 208410  
+C:\Users\danie\AppData\Local\ArtCraft Launcher\downloads\artcraft-launcher-0.8.1-windows-x64.log  202182  
+C:\Users\danie\AppData\Local\ArtCraft Launcher\downloads\artcraft-launcher-0.9.0-windows-x64.log  205362  
+C:\Users\danie\AppData\Local\ArtCraft Launcher\downloads\cadcraft-0.12.0-windows-x64.log          104972  
+C:\Users\danie\AppData\Local\ArtCraft Launcher\downloads\cadcraft-0.13.0-windows-x64.log          192954  
+C:\Users\danie\AppData\Local\ArtCraft Launcher\downloads\cadcraft-0.14.0-windows-x64.log          230652  
+C:\Users\danie\AppData\Local\ArtCraft Launcher\downloads\figcraft-0.11.2-windows-x64.log          203610  
+C:\Users\danie\AppData\Local\ArtCraft Launcher\downloads\figcraft-0.12.1-windows-x64.log          269874  
+C:\Users\danie\AppData\Local\ArtCraft Launcher\launcher-update-helper\artcraft-launcher.exe       25006472
+C:\Users\danie\AppData\Local\ArtCraft Launcher\logs\artcraft-launcher.1.log                       15516   
+C:\Users\danie\AppData\Local\ArtCraft Launcher\logs\artcraft-launcher.2.log                       1693    
+C:\Users\danie\AppData\Local\ArtCraft Launcher\logs\artcraft-launcher.log                         34580   
+
+
+
+== MSI Product / InstallLocation search ==
+
+
+
+
+DisplayName     : ArtCraft Launcher
+DisplayVersion  : 0.10.0
+Publisher       : Learning Machines LLC
+InstallLocation : 
+UninstallString : MsiExec.exe /X{560D8ADB-5F7D-4820-9FF2-067A80575CD4}
+
+DisplayName     : CADCraft
+DisplayVersion  : 0.14.0
+Publisher       : Learning Machines LLC
+InstallLocation : 
+UninstallString : MsiExec.exe /X{C54DC3ED-D352-46E1-A885-8DD61648CB65}
+
+DisplayName     : FigCraft
+DisplayVersion  : 0.12.1
+Publisher       : Learning Machines LLC
+InstallLocation : 
+UninstallString : MsiExec.exe /X{FFEABD32-AD33-4B74-93C5-8761FC6084CE}
+
+
+
+== Running processes ==

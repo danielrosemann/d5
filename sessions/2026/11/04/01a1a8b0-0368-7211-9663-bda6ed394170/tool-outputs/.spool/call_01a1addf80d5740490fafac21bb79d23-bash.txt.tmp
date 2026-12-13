@@ -1,0 +1,49 @@
+
+Filename      LineNumber Line                                                                                        
+--------      ---------- ----                                                                                        
+main.py               62     typer.echo(f"ipilot v{__version__}")                                                    
+main.py               83         typer.echo(f"Completion installed for {resolved}")                                  
+main.py               85         typer.echo(                                                                         
+main.py              106         typer.echo(f"Error loading batch file: {exc}", err=True)                            
+main.py              110         typer.echo(f"No operations found in {file}", err=True)                              
+main.py              116         typer.echo(f"Running: ipilot {cmd} {args}")                                         
+main.py              132     typer.echo(result.output)                                                               
+main.py              153     typer.echo(result.output)                                                               
+main.py              175     console.print("[bold cyan]Infra Pilot CLI[/bold cyan] - Interactive mode")              
+main.py              176     console.print("Type commands directly, or 'exit' to quit.\n")                           
+main.py              188                 console.print(result.output)                                                
+main.py              213     typer.echo(f"Docs generated: {output_path}")                                            
+fun_wave1.py          16     typer.echo(_w(freitag, fehlerquote, incidents))                                         
+fun_wave1.py          27     typer.echo(_h(app_name)["text"])                                                        
+fun_wave1.py          39     typer.echo(r["haiku"])                                                                  
+fun_wave1.py          40     typer.echo(f"Ursache: {r['cause']}")                                                    
+fun_wave2.py          17     typer.echo(f"{r['klartext']}: {r['morse']}")                                            
+fun_wave2.py          30         typer.echo(f"{f['name']}: {f['fisch']}")                                            
+fun_wave2.py          41     typer.echo(_w({"deploys_total": deploys, "longest_uptime_app": treuester}))             
+fun_wave3.py          18     typer.echo(f"Tatort-Akte: {akte['anzahl']} Ereignisse")                                 
+fun_wave3.py          20         typer.echo(f"  {e['ts']} [{e['typ']}] {e['text']}")                                 
+fun_wave3.py          32         typer.echo(f"{'~' * hop['tiefe']} {hop['station']}")                                
+fun_wave3.py          44     typer.echo(f"Flaschenpost {r['id']} hinterlegt (trigger: {r['trigger']})")              
+fun_wave4.py          18         typer.echo(f"[{r['umgebung']}] Karte: {r['karte']} (Abbruch: {r['abbruch_knopf']})")
+fun_wave4.py          20         typer.echo(f"Verweigert: {exc}", err=True)                                          
+fun_wave4.py          37     typer.echo(" -> ".join(r["kaskade"]))                                                   
+fun_wave4.py          39         typer.echo("Pflicht-Bestaetigung noetig (>3 Betroffene).")                          
+fun_wave5.py          17     typer.echo(r["titel"])                                                                  
+fun_wave5.py          18     typer.echo(r["kapitel"])                                                                
+fun_wave5.py          29     typer.echo(_t(app_name, restarts)["eintrag"])                                           
+fun_wave5.py          40     typer.echo(_n({"apps_up": apps_up}, technisch)["text"])                                 
+fun_wave5.py          51     typer.echo(_a(app_name, uptime_tage, letztes_log)["testament"])                         
+formatters.py        111     """Format data as an ASCII-art table.                                                   
+formatters.py        138     """Build an ASCII table from a list of dictionaries.                                    
+styling.py            40         _console.print(f"[{STYLE_WARNING}](no data)[/{STYLE_WARNING}]")                     
+styling.py            48     _console.print(table)                                                                   
+styling.py            51 def print_panel(text: str, title: Optional[str] = None, style: str = "green"):              
+styling.py            59     _console.print(Panel(text, title=title, border_style=style))                            
+styling.py            69         _console.print_json(json.dumps(data, default=str))                                  
+styling.py            72         _console.print(f"[{STYLE_ERROR}]Error serialising JSON: {exc}[/{STYLE_ERROR}]")     
+styling.py            81     _console.print(f"[{STYLE_ERROR}]Error:[/{STYLE_ERROR}] {message}")                      
+styling.py            90     _console.print(f"[{STYLE_SUCCESS}]{message}[/{STYLE_SUCCESS}]")                         
+styling.py            99     _console.print(f"[{STYLE_INFO}]{message}[/{STYLE_INFO}]")                               
+
+
+

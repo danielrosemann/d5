@@ -1,0 +1,12 @@
+On branch feature/25-more-open-ideas
+Your branch is up to date with 'main/feature/25-more-open-ideas'.
+
+nothing to commit, working tree clean
+---
+feature/25-more-open-ideas
+---
+ce2ce99b Expand all 25 ideas with full specs and deep dives
+18c61b65 Add 25 more open ideas nobody else can build
+92f086ed Merge pull request #22 from danielrosemann/feature/dice-roller
+ebec1d01 docs(screenshots): refresh panel captures [skip ci]
+d40b5d49 Fix failing main checks (#21)

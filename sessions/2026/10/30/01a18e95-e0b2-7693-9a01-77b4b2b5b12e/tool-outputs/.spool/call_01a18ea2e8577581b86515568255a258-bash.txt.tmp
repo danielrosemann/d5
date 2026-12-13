@@ -1,0 +1,11 @@
+---
+Updating f7e48c1..25bddca
+Fast-forward
+ docs/screenshots/01-dashboard.png  | Bin 325634 -> 325639 bytes
+ docs/screenshots/02-monitoring.png | Bin 313128 -> 313567 bytes
+ docs/screenshots/04-backups.png    | Bin 275012 -> 274966 bytes
+ docs/screenshots/tour.gif          | Bin 516805 -> 516480 bytes
+ 4 files changed, 0 insertions(+), 0 deletions(-)
+25bddca docs(screenshots): refresh panel captures [skip ci]
+f7e48c1 fun(welle-4): Chaos und Simulation mit Prod-Guard (10 Features, neue Dateien only)
+f27167c Port traumalang-wild to Go (stdlib only, PowerShell port script) (#467)

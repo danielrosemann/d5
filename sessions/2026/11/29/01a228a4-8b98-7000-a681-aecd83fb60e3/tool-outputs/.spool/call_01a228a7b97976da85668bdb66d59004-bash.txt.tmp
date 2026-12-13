@@ -1,0 +1,11 @@
+git : To https://github.com/danielrosemann/d5.git
+In Zeile:1 Zeichen:38
++ ... ot-labels"; git push main --delete 'dependabot/npm_and_yarn/projects/ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (To https://gith...rosemann/d5.git:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ - [deleted]           
+dependabot/npm_and_yarn/projects/github-repos-infra-pilot/services/management-panel/prod-patch-minor-b910b79284
+---VERIFY---
+(empty above = deleted)

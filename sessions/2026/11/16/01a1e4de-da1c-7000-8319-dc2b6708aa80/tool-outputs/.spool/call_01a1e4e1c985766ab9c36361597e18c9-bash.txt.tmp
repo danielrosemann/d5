@@ -1,0 +1,127 @@
+
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:77:[](#cb3-1)goose build hello.goose && 
+./hello
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:80:`goose -o hello.c hello.goose` writes 
+the C for you to build yourself, and `goose build --dry-run hello.goose` prints the commands. 
+[command\_line.md](command_line.html) describes the rest of `goose build` and the other commands, and 
+[packages.md](packages.html) how a program uses libraries from other repositories.
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:85:[](#cb4-1)goose hello.goose
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:91:[](#cb5-1)fn main() {
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:92:[](#cb5-2)    print("hello, goose");
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:99:[](#cb6-1)print("answer=", 42, " 
+ratio=", 0.75, " yes=", 3 > 2);
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:198:[](#cb15-5)print(limit(250), " ", 
+limit(-5, -10));   // 100 -5
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:214:[](#cb16-1)print(-7 % 3, " ", 7 % 
+-3);       // 2 1
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:242:[](#cb17-4)    print("round ", 
+round, ": ", scratch.len, " bytes of scratch");
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:257:[](#cb18-7)print(items.len, " items, 
+first is ", items[0]);
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:315:[](#cb21-15)print(small.len, " of ", 
+small.cap);
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:350:[](#cb23-2)s.append("hello");
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:353:[](#cb23-5)print(s, " [", s.len, " 
+bytes]");
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:357:hello, world! 42 [16 bytes]
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:363:[](#cb25-1)print("""
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:388:[](#cb28-4)print("'", 
+trim(body[..eq]), "' -> '", trim(body[eq + 1..]), "'");
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:399:[](#cb30-2)print(parts.len, " parts: 
+", parts);      // 3 parts: ["alice", "30", "paris"]
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:406:[](#cb31-2)print(cmd.len, " words: 
+", cmd);          // 2 words: ["go", "north"]
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:423:[](#cb32-12)print(people);
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:434:[](#cb34-2)print(who);               
+              // grace
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:457:[](#cb36-3)print(view[0]);           
+        // 99
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:472:[](#cb37-4)print(w);
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:484:[](#cb38-4)print(counts.count, " 
+distinct words");
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:487:That is all of word-frequency 
+counting, with nothing copied. The file is read once into one buffer, and every key, every table row and every line of 
+the final report points into that buffer ([`15_word_freq`](../samples/15_word_freq.goose.html) does this over a book).
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:525:[](#cb40-21)    print(o.customer, " 
+owes ", t, " cents over ", o.items.len, " items");
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:550:[](#cb42-1)for o in book { print(o); 
+}     // fine
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:551:[](#cb42-2)print(book[0]);           
+      // error: arrays of variable-size elements
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:640:[](#cb48-5)for s in shapes { 
+print(s, " area ", area(s)); }
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:745:[](#cb53-11)fn main() {
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:746:[](#cb53-12)    
+mark_at.push(marks.push(Mark.Label { text: "hello, goose" }));
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:753:[](#cb53-19)            Circle c => 
+print(i, ": circle ", c.r),
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:754:[](#cb53-20)            Rect r => 
+print(i, ": rect ", r.w, " by ", r.h),
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:755:[](#cb53-21)            Label l => 
+print(i, ": label \"", l.text, "\""),
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:756:[](#cb53-22)            Dot => 
+print(i, ": dot"),
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:764:0: label "hello, goose"
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:772:Look at what `marks` holds. A 
+`Label` consists of its tag, a one-byte length and its text, all inside the element: with `hello, goose` it is 14 
+bytes, and the next mark starts where the text ends. The five marks, including their strings, take 44 bytes in one 
+block, with no pointers and no allocations. An enum in Rust or C++ has one fixed size, so a string variant holds a 
+fixed-size string object, which stores any text that does not fit in it somewhere else, and every element is as large 
+as the largest variant. Here each value is exactly as long as its contents, and the index can still reach any of them 
+at 4 bytes per element.
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:774:The array that an `in` offset is 
+measured from has to be a global. An array local to a function can be indexed the same way with plain references, 
+`(Mark..&)[>..]`, at 8 bytes per entry. [`05_shapes`](../samples/05_shapes.goose.html) ends with this example.
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:812:**`reusable` and `reusable[]` are 
+deprecated** in favor of these library types. They remain available for existing code; removal is a later step. 
+[`26_file_tree`](../samples/26_file_tree.goose.html) combines both library pool types with compact links naming their 
+global `items` components. Copying a whole pool into a worker still requires the deprecated builtins; worker-local 
+library pools are supported.
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:856:So on the success path the only cost 
+is one flag check per frame on the way out. That is why the parsers in the samples use this for *every* syntax error 
+rather than reserving it for catastrophes ([`17_calc`](../samples/17_calc.goose.html), 
+[`18_json`](../samples/18_json.goose.html): a bad token, a missing bracket and a bad escape take one line each).
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4e1-b291-72
+d1-83ac-9ebeb80a5dad\call_01a1e4e1b658724b96c954e5ce0e1e85-web_fetch-page.txt:892:[](#cb61-5)print(describe(7), "; ", 
+2.5.describe(), "; ", xs.describe(), "; ", describe(xs[2..]));
+
+

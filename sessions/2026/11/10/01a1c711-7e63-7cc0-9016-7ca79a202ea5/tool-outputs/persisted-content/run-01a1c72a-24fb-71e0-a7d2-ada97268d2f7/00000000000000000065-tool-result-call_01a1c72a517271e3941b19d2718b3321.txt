@@ -1,0 +1,66 @@
+Read text file `projects/archive-unsorted-guestbook-html-css-javascript/php/save_entry.php`. Line endings: CRLF (rendered as LF).
+1|<?php
+2|header('Content-Type: application/json');
+3|require_once 'config.php';
+4|
+5|// Add at the start of the file
+6|session_start();
+7|
+8|// Basic rate limiting
+9|if (isset($_SESSION['last_post_time'])) {
+10|    $timeSinceLastPost = time() - $_SESSION['last_post_time'];
+11|    if ($timeSinceLastPost < 60) { // 1 minute cooldown
+12|        echo json_encode(['success' => false, 'error' => 'Please wait before posting again']);
+13|        exit;
+14|    }
+15|}
+16|$_SESSION['last_post_time'] = time();
+17|
+18|if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+19|    $data = json_decode(file_get_contents('php://input'), true);
+20|    
+21|    $stmt = $pdo->prepare("INSERT INTO entries (name, email, message) VALUES (?, ?, ?)");
+22|    
+23|    try {
+24|        $stmt->execute([$data['name'], $data['email'], $data['message']]);
+25|        echo json_encode(['success' => true, 'id' => $pdo->lastInsertId()]);
+26|    } catch(PDOException $e) {
+27|        echo json_encode(['success' => false, 'error' => $e->getMessage()]);
+28|    }
+29|
+30|    // Add file handling
+31|    if (isset($_FILES['attachment'])) {
+32|        $uploadDir = 'uploads/';
+33|        $uploadFile = $uploadDir . basename($_FILES['attachment']['name']);
+34|        move_uploaded_file($_FILES['attachment']['tmp_name'], $uploadFile);
+35|        // Save file path to database
+36|    }
+37|
+38|    // Add scheduled posting
+39|    if (isset($data['schedule_time'])) {
+40|        $stmt = $pdo->prepare("INSERT INTO scheduled_entries (message, publish_at) VALUES (?, ?)");
+41|        $stmt->execute([$data['message'], $data['schedule_time']]);
+42|    }
+43|
+44|    // Messages that become visible after a certain date
+45|    if (isset($data['reveal_date'])) {
+46|        $stmt = $pdo->prepare("INSERT INTO time_capsule_entries (message, reveal_date) VALUES (?, ?)");
+47|        $stmt->execute([$data['message'], $data['reveal_date']]);
+48|    }
+49|
+50|    // Add category support
+51|    if (isset($data['tags'])) {
+52|        $stmt = $pdo->prepare("INSERT INTO entry_tags (entry_id, tag) VALUES (?, ?)");
+53|        foreach ($data['tags'] as $tag) {
+54|            $stmt->execute([$entry_id, $tag]);
+55|        }
+56|    }
+57|
+58|    // Add auto-expiring messages
+59|    if (isset($data['expire_after'])) {
+60|        $expire_date = date('Y-m-d H:i:s', strtotime("+{$data['expire_after']} hours"));
+61|        $stmt = $pdo->prepare("INSERT INTO entries (message, expire_at) VALUES (?, ?)");
+62|        $stmt->execute([$data['message'], $expire_date]);
+63|    }
+64|}
+65|?> 

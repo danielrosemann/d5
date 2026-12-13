@@ -1,0 +1,20 @@
+DISCORD_TOKEN=dein_discord_bot_token
+OLLAMA_API=http://localhost:11434/v1
+---
+
+Name         
+----         
+css          
+html         
+js           
+php          
+README.md    
+--- todo dir ---
+venv         
+main.py      
+main.py.goose
+main.py.zimbu
+tasks.pkl    
+ToDo.iml     
+
+

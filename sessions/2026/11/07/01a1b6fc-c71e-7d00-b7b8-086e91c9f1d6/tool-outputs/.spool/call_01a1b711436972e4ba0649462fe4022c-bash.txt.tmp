@@ -1,0 +1,46 @@
+Get-ChildItem : Es wurde kein Parameter gefunden, der dem Parameternamen "la" entspricht.
+In Zeile:1 Zeichen:4
++ ls -la python.exe; dir cli/ipilot/commands | Select-Object Name
++    ~~~
+    + CategoryInfo          : InvalidArgument: (:) [Get-ChildItem], ParameterBindingException
+    + FullyQualifiedErrorId : NamedParameterNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 
+
+Name          
+----          
+apikeys       
+doctor        
+feature_flags 
+gitops        
+incidents     
+infrastructure
+inventory     
+plugins       
+rollback      
+secrets       
+ssh           
+templates     
+tui           
+webhooks      
+apikeys.tl    
+doctor.tl     
+fun_wave1.py  
+fun_wave2.py  
+fun_wave3.py  
+fun_wave4.py  
+fun_wave5.py  
+gitops.tl     
+inventory.tl  
+pet.py        
+pet.tl        
+plugins.tl    
+rollback.tl   
+secrets.tl    
+ssh.tl        
+templates.tl  
+tui.tl        
+webhooks.tl   
+__init__.py   
+__init__.tl   
+
+

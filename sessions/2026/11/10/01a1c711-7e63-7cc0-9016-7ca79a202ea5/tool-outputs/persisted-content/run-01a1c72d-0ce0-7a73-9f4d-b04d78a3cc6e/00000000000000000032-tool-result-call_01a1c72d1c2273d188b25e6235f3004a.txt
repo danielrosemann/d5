@@ -1,0 +1,117 @@
+Read text file `projects/productivity-&-sharing-apps-link-shortener/public/index.php`. Line endings: CRLF (rendered as LF).
+1|<?php
+2|require_once __DIR__ . '/../vendor/autoload.php';
+3|
+4|$config = require __DIR__ . '/../config/database.php';
+5|
+6|try {
+7|    $dsn = "mysql:host={$config['host']};dbname={$config['database']};charset={$config['charset']}";
+8|    $pdo = new PDO($dsn, $config['username'], $config['password']);
+9|    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+10|} catch (PDOException $e) {
+11|    die("Connection failed: " . $e->getMessage());
+12|}
+13|
+14|$shortener = new Shortify\URLShortener($pdo);
+15|
+16|// Handle requests
+17|if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+18|    $url = $_POST['url'] ?? '';
+19|    if (filter_var($url, FILTER_VALIDATE_URL)) {
+20|        $code = $shortener->shorten($url);
+21|        $shortUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/' . $code;
+22|        header('Content-Type: application/json');
+23|        echo json_encode(['short_url' => $shortUrl]);
+24|        exit;
+25|    }
+26|    http_response_code(400);
+27|    echo json_encode(['error' => 'Invalid URL']);
+28|    exit;
+29|}
+30|
+31|// Handle redirects for short URLs
+32|$path = trim($_SERVER['REQUEST_URI'], '/');
+33|if (!empty($path) && !str_contains($path, '.')) {
+34|    $originalUrl = $shortener->getOriginalUrl($path);
+35|    if ($originalUrl) {
+36|        header("Location: $originalUrl", true, 301);
+37|        exit;
+38|    }
+39|}
+40|
+41|// Display the main form
+42|?>
+43|<!DOCTYPE html>
+44|<html lang="en">
+45|<head>
+46|    <meta charset="UTF-8">
+47|    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+48|    <title>Shortify - URL Shortener</title>
+49|    <style>
+50|        body {
+51|            font-family: Arial, sans-serif;
+52|            max-width: 800px;
+53|            margin: 40px auto;
+54|            padding: 0 20px;
+55|        }
+56|        .form-container {
+57|            text-align: center;
+58|            margin-top: 50px;
+59|        }
+60|        input[type="url"] {
+61|            width: 80%;
+62|            padding: 10px;
+63|            margin: 10px 0;
+64|        }
+65|        button {
+66|            padding: 10px 20px;
+67|            background-color: #007bff;
+68|            color: white;
+69|            border: none;
+70|            cursor: pointer;
+71|        }
+72|        #result {
+73|            margin-top: 20px;
+74|            padding: 10px;
+75|            display: none;
+76|        }
+77|    </style>
+78|</head>
+79|<body>
+80|    <div class="form-container">
+81|        <h1>Shortify</h1>
+82|        <p>Enter a URL to shorten:</p>
+83|        <form id="shortenForm">
+84|            <input type="url" name="url" required placeholder="https://example.com">
+85|            <button type="submit">Shorten</button>
+86|        </form>
+87|        <div id="result"></div>
+88|    </div>
+89|    <script>
+90|        document.getElementById('shortenForm').addEventListener('submit', async (e) => {
+91|            e.preventDefault();
+92|            const form = e.target;
+93|            const result = document.getElementById('result');
+94|            
+95|            try {
+96|                const response = await fetch('/', {
+97|                    method: 'POST',
+98|                    body: new FormData(form)
+99|                });
+100|                const data = await response.json();
+101|                
+102|                if (response.ok) {
+103|                    result.style.display = 'block';
+104|                    result.innerHTML = `Short URL: <a href="${data.short_url}" target="_blank">${data.short_url}</a>`;
+105|                } else {
+106|                    result.style.display = 'block';
+107|                    result.innerHTML = `Error: ${data.error}`;
+108|                }
+109|            } catch (err) {
+110|                result.style.display = 'block';
+111|                result.innerHTML = 'An error occurred. Please try again.';
+112|            }
+113|        });
+114|    </script>
+115|</body>
+116|</html>

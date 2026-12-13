@@ -1,0 +1,103 @@
+Read text file `services/discord-service/index.js`.
+(248 line(s) above)
+249|              await interaction.editReply({ content: ERROR_TEXT });
+250|            } else {
+251|              await interaction.reply({ content: ERROR_TEXT, ephemeral: true });
+252|            }
+253|          } catch (replyError) {
+254|            console.error(`[${entry.name}] error reply failed:`, replyError);
+255|          }
+256|          return null;
+257|        });
+258|      }
+259|    }
+260|    ticketCommands.handleCommand(interaction);
+261|    statsCommands.handleCommand(interaction);
+262|    serverStatus.handleCommand(interaction);
+263|    return;
+264|  }
+265|  if (interaction.isButton()) {
+266|    if (interaction.customId.startsWith('servertype_')) {
+267|      const serverType = interaction.customId.split('_')[1];
+268|      userRegistrationState.set(interaction.user.id, { step: 'email', data: { serverType }, messageId: null });
+269|      const embed = new EmbedBuilder().setTitle('Server-Erstellung').setDescription(`Du hast ${SERVER_TYPES[serverType].name} ausgewählt.\n\nBitte gib deine E-Mail-Adresse ein:`).setColor('#007bff').setFooter({ text: 'Schritt 1 von 3: E-Mail' });
+270|      return interaction.update({ embeds: [embed], components: [] });
+271|    }
+272|    ticketSystem.handleTicketCreate(interaction);
+273|    ticketSystem.handleTicketClose(interaction);
+274|    serverStatus.handleButton(interaction);
+275|    return;
+276|  }
+277|  if (interaction.isModalSubmit()) {
+278|    return;
+279|  }
+280|  if (interaction.isStringSelectMenu()) {
+281|    return;
+282|  }
+283|  if (interaction.isUserSelect()) {
+284|    return;
+285|  }
+286|});
+287|
+288|client.on('messageReactionAdd', async (reaction, user) => {
+289|  try {
+290|    roleManager.handleReaction(reaction, user, true);
+291|  } catch (error) {
+292|    console.error('[Discord] Error in messageReactionAdd handler:', error);
+293|  }
+294|});
+295|
+296|client.on('messageReactionRemove', async (reaction, user) => {
+297|  try {
+298|    roleManager.handleReaction(reaction, user, false);
+299|  } catch (error) {
+300|    console.error('[Discord] Error in messageReactionRemove handler:', error);
+301|  }
+302|});
+303|
+304|client.on('messageCreate', async (message) => {
+305|  if (message.author.bot) return;
+306|  try {
+307|    const userState = userRegistrationState.get(message.author.id);
+308|    if (userState) {
+309|      if (message.channelId !== SERVER_CREATION_CHANNEL_ID) return;
+310|      try { await message.delete(); } catch (error) { console.error('[Discord] Error deleting message:', error); }
+311|      switch (userState.step) {
+312|        case 'email': {
+313|          const result = await handleEmailInput(message, userState);
+314|          if (!result.ok) return;
+315|          break;
+316|        }
+317|        case 'username': {
+318|          const result = await handleUsernameInput(message, userState);
+319|          if (!result.ok) return;
+320|          break;
+321|        }
+322|        case 'password': {
+323|          const result = await handlePasswordInput(message, userState);
+324|          if (!result.ok) return;
+325|          await processServerCreation(message, userState, result.processingMsg);
+326|          break;
+327|        }
+328|      }
+329|    }
+330|  } catch (error) {
+331|    console.error('[Discord] Error in messageCreate handler:', error);
+332|  }
+333|});
+334|
+335|const WEBHOOK_PORT = parseInt(process.env.CODE_REVIEW_WEBHOOK_PORT, 10) || 3000;
+336|const webhookServer = http.createServer(async (req, res) => {
+337|  try {
+338|    if (req.method === 'GET' && req.url === '/health') {
+339|      res.writeHead(200, { 'Content-Type': 'application/json' });
+340|      res.end(JSON.stringify({ status: 'ok', service: 'discord-service', discord: DISCORD_SERVICE_DISABLED || !DISCORD_TOKEN ? 'disabled' : 'enabled' }));
+341|    } else {
+342|      res.writeHead(404);
+343|      res.end();
+344|    }
+345|  } catch (error) {
+346|    console.error('[Webhook] Server error:', error);
+347|    res.writeHead(500);
+348|    res.end();
+(more lines below)

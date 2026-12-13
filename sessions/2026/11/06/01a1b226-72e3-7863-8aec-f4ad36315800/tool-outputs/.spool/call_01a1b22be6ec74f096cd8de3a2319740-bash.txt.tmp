@@ -1,0 +1,197 @@
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\wiki
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a---l        10.10.2026     17:51           2503 01-Installation.md                                                   
+-a---l        10.10.2026     17:51            951 02-First-Deployment.md                                               
+-a---l        01.11.2026     00:53           3456 03-Configuration.md                                                  
+-a---l        01.11.2026     00:54           6745 04-Usage-Examples.md                                                 
+-a---l        01.11.2026     00:54           6790 05-CLI-Reference.md                                                  
+-a---l        10.10.2026     17:51           4121 06-Architecture.md                                                   
+-a---l        10.10.2026     17:51            998 07-Contributing.md                                                   
+-a---l        10.10.2026     17:51           3605 08-Security.md                                                       
+-a---l        06.11.2026     19:36           1012 09-FAQ.md                                                            
+-a---l        10.10.2026     17:51           1874 10-Troubleshooting.md                                                
+-a---l        01.11.2026     00:53           4900 11-Auth-Matrix.md                                                    
+-a---l        01.11.2026     00:53           7552 12-Backup-Restore.md                                                 
+-a---l        10.10.2026     17:51           3220 13-Update-Flow.md                                                    
+-a---l        10.10.2026     17:51           4162 14-Two-Factor-Auth.md                                                
+-a---l        06.11.2026     19:36           2341 Home.md                                                              
+-a---l        10.10.2026     17:51             83 _Footer.md                                                           
+-a---l        06.11.2026     19:36           1342 _Sidebar.md                                                          
+---
+
+IgnoreCase : True
+LineNumber : 3
+Line       : ## Usage
+Filename   : 05-CLI-Reference.md
+Path       : C:\Users\danie\OneDrive\github-repos\infra-pilot\wiki\05-CLI-Reference.md
+Pattern    : ^## |^### 
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 11
+Line       : ## Core Commands
+Filename   : 05-CLI-Reference.md
+Path       : C:\Users\danie\OneDrive\github-repos\infra-pilot\wiki\05-CLI-Reference.md
+Pattern    : ^## |^### 
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 22
+Line       : ## Server Management
+Filename   : 05-CLI-Reference.md
+Path       : C:\Users\danie\OneDrive\github-repos\infra-pilot\wiki\05-CLI-Reference.md
+Pattern    : ^## |^### 
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 34
+Line       : ## Backup & Snapshots
+Filename   : 05-CLI-Reference.md
+Path       : C:\Users\danie\OneDrive\github-repos\infra-pilot\wiki\05-CLI-Reference.md
+Pattern    : ^## |^### 
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 45
+Line       : ## Deployment
+Filename   : 05-CLI-Reference.md
+Path       : C:\Users\danie\OneDrive\github-repos\infra-pilot\wiki\05-CLI-Reference.md
+Pattern    : ^## |^### 
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 54
+Line       : ## Logs
+Filename   : 05-CLI-Reference.md
+Path       : C:\Users\danie\OneDrive\github-repos\infra-pilot\wiki\05-CLI-Reference.md
+Pattern    : ^## |^### 
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 60
+Line       : ## GitOps (Infrastructure as Code)
+Filename   : 05-CLI-Reference.md
+Path       : C:\Users\danie\OneDrive\github-repos\infra-pilot\wiki\05-CLI-Reference.md
+Pattern    : ^## |^### 
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 72
+Line       : ## SSH Session Management
+Filename   : 05-CLI-Reference.md
+Path       : C:\Users\danie\OneDrive\github-repos\infra-pilot\wiki\05-CLI-Reference.md
+Pattern    : ^## |^### 
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 83
+Line       : ## Server Inventory
+Filename   : 05-CLI-Reference.md
+Path       : C:\Users\danie\OneDrive\github-repos\infra-pilot\wiki\05-CLI-Reference.md
+Pattern    : ^## |^### 
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 92
+Line       : ## Secret Management
+Filename   : 05-CLI-Reference.md
+Path       : C:\Users\danie\OneDrive\github-repos\infra-pilot\wiki\05-CLI-Reference.md
+Pattern    : ^## |^### 
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 104
+Line       : ## Deployment Templates
+Filename   : 05-CLI-Reference.md
+Path       : C:\Users\danie\OneDrive\github-repos\infra-pilot\wiki\05-CLI-Reference.md
+Pattern    : ^## |^### 
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 113
+Line       : ## Plugin System
+Filename   : 05-CLI-Reference.md
+Path       : C:\Users\danie\OneDrive\github-repos\infra-pilot\wiki\05-CLI-Reference.md
+Pattern    : ^## |^### 
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 125
+Line       : ## Webhooks
+Filename   : 05-CLI-Reference.md
+Path       : C:\Users\danie\OneDrive\github-repos\infra-pilot\wiki\05-CLI-Reference.md
+Pattern    : ^## |^### 
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 135
+Line       : ## API Keys
+Filename   : 05-CLI-Reference.md
+Path       : C:\Users\danie\OneDrive\github-repos\infra-pilot\wiki\05-CLI-Reference.md
+Pattern    : ^## |^### 
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 143
+Line       : ## Undo / Rollback
+Filename   : 05-CLI-Reference.md
+Path       : C:\Users\danie\OneDrive\github-repos\infra-pilot\wiki\05-CLI-Reference.md
+Pattern    : ^## |^### 
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 152
+Line       : ## TUI (Terminal UI)
+Filename   : 05-CLI-Reference.md
+Path       : C:\Users\danie\OneDrive\github-repos\infra-pilot\wiki\05-CLI-Reference.md
+Pattern    : ^## |^### 
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 160
+Line       : ## Developer Tools
+Filename   : 05-CLI-Reference.md
+Path       : C:\Users\danie\OneDrive\github-repos\infra-pilot\wiki\05-CLI-Reference.md
+Pattern    : ^## |^### 
+Context    : 
+Matches    : {0}
+
+
+

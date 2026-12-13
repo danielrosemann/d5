@@ -1,0 +1,431 @@
+How to Install Muse Code CLI (2026 Setup Guide)
+
+[Codersera](https://codersera.com)
+
+[About](https://codersera.com/about-us) [Services](https://codersera.com/our-services) [Contact](https://codersera.com/contact-us) [Blog](https://codersera.com/blog) [Tools](https://codersera.com/tools) [Guides](https://codersera.com/guides) 
+
+[Apply as a Freelancer](https://codersera.com/apply) [Hire Developers](https://codersera.com/hire) 
+
+[Hire](https://codersera.com/hire) 
+
+[About us](https://codersera.com/about-us) [Services](https://codersera.com/our-services) [Contact](https://codersera.com/contact-us) [Blog](https://codersera.com/blog) [Tools](https://codersera.com/tools) [Guides](https://codersera.com/guides) 
+
+[Apply as a Freelancer](https://codersera.com/apply) [Hire Developers](https://codersera.com/hire) 
+
+ Search articles, topics, and guides Search 
+
+[AI](/blog/tag/ai/) 
+
+# How to Install and Use Muse Code CLI (2026 Setup Guide)
+
+A verified setup guide for Meta's Muse Code: install, device-code auth, AGENTS.md, MCP, sandbox flags, CI runs and the errors people hit in the first 48 hours.
+
+ Published 07 Aug 2026 • Updated 13 Aug 2026 • 9 min read 
+
+**Quick answer.** Install Muse Code with `curl -fsSL https://dev.meta.ai/install.sh | bash` on macOS or Linux, then run `muse login` to authenticate via a device code. It needs only curl and bash — no Node.js or Python. Run `muse` inside a project to start a session, or `muse exec` for headless and CI runs.
+
+Meta released [Muse Code](https://codersera.com/blog/muse-code-complete-guide-2026/) in beta on August 5, 2026. This is the practical setup guide: install, authenticate, configure, run it safely, and wire it into CI.
+
+Every command below was verified against Meta's published documentation and the shipped `0.1.0-R708.1` binary. Where something is not documented, this guide says so rather than inventing it — which matters more than usual here, because several early guides published commands and file paths that do not exist.
+
+## What do you need before installing?
+
+Very little. The installer hard-checks exactly two commands — `curl` and `mktemp` — and runs under bash.
+
+*   **No Node.js, Python or Homebrew.** The binary is statically linked.
+*   **git** is not needed to install, but is required at runtime for the worktree features.
+*   **Platforms:** macOS and Linux, on x86\_64 or arm64.
+
+Native Windows is not supported. The installer hard-fails with `unsupported platform`. Windows users should install inside WSL2.
+
+## How do you install Muse Code?
+
+The one-liner:
+
+```
+curl -fsSL https://dev.meta.ai/install.sh | bash
+```
+
+**Check the domain.** Several published guides print `dev.ai/install.sh`. That is a different site and does not serve the installer. The correct host is `dev.meta.ai`.
+
+If your team does not pipe remote scripts into a shell — a reasonable policy — download and read it first:
+
+```
+curl -fsSL https://dev.meta.ai/install.sh -o install.sh
+less install.sh
+bash install.sh
+```
+
+The installer places a self-updating launcher at `~/.local/bin/muse` and downloads the real binary alongside it as `~/.local/bin/muse-bin-<version>`. It appends this line to your shell profile:
+
+```
+export PATH="$HOME/.local/bin:$PATH" # added by muse installer
+```
+
+Restart your shell, then confirm:
+
+```
+muse --version
+# Muse Code 0.1.0 (0.1.0-R708.1)
+```
+
+### Installer options
+
+Four environment variables control the install:
+
+| Variable              | Effect                                                               |
+| --------------------- | -------------------------------------------------------------------- |
+| `MUSE_INSTALL_DIR`    | Override the install directory (default `$HOME/.local/bin`)          |
+| `MUSE_NO_MODIFY_PATH` | Any non-empty value stops the installer touching your shell rc files |
+| `MUSE_LAUNCHER_URL`   | Override the launcher source                                         |
+| `MUSE_NO_AUTO_UPDATE` | Set to `1` to pin the current version and stop hourly self-updates   |
+
+A tidy install that leaves your dotfiles alone:
+
+```
+MUSE_NO_MODIFY_PATH=1 MUSE_INSTALL_DIR="$HOME/bin" bash install.sh
+```
+
+Note that Muse Code **auto-updates hourly by default**. On a build machine or anywhere you need reproducibility, set `MUSE_NO_AUTO_UPDATE=1`.
+
+## How do you authenticate?
+
+Run:
+
+```
+muse login
+```
+
+This is an OAuth 2.0 device-code flow — it prints a code and a verification URL that you approve in a browser. Because it is device-code rather than a localhost callback, **it works fine over SSH**, contrary to launch coverage implying a desktop-only browser flow.
+
+The credential is stored at `~/.config/muse/auth.json` (or `$XDG_CONFIG_HOME/muse/auth.json`). It is *not* `~/.muse/` — several guides get this wrong.
+
+To sign out:
+
+```
+muse logout
+```
+
+That clears the stored browser session and any stored key, but does not unset a `META_API_KEY` you exported — remove that separately.
+
+### API keys for scripts and CI
+
+Two supported routes. The environment variable is the CI path:
+
+```
+export META_API_KEY="your-key-here"
+```
+
+`META_API_KEY` always takes priority over an account login. If an environment key is hiding a browser session, Muse Code tells you at startup.
+
+To store a key on disk without it ever appearing in your shell history or process list:
+
+```
+printf '%s' "$META_API_KEY" | muse auth set --api-key-stdin
+```
+
+The binary refuses secrets passed as flag values outright, which is a good design choice. Meta Managed Account users cannot use browser sign-in at all and must use an API key.
+
+## You need a payment method before it will run
+
+Worth knowing before you start, because it stops people at the first step: installing and authenticating is not enough. The download is around 97 MB, and on first run the agent **refuses to work until a payment method is attached to your account**. There is no free tier and, as of this launch, no starter credit — the $20 credit offered at the earlier Muse Spark 1.1 launch is gone. Without a card you hit a 402 paywall.
+
+Muse Code is genuinely low-cost. It is not free. Add a payment method at the Meta developer billing page before you plan a first session, and note that only team admins can do this on a team account.
+
+One caveat on the contributor tier: **Meta has never published a country list for it.** Muse Code and Muse Spark 1.2 themselves are available broadly, and Meta described the 1.2 launch as bringing "expanded global access" — but developers in Canada and Australia have reported the contributor model id failing for them, and Meta has not responded to those reports or documented any restriction either way. Treat contributor availability as undocumented rather than guaranteed, and confirm you can actually call it before you build a budget around $0.10 per million tokens.
+
+## How do you start your first session?
+
+```
+cd /path/to/your/project
+muse
+```
+
+On first entry Muse Code asks whether to **trust the workspace**. Trusting it loads that project's skills, rules and hooks, and the choice is remembered per workspace root.
+
+You can also pass a prompt directly:
+
+```
+muse "fix the failing test in src/parse.ts"
+```
+
+### Seed your project rules
+
+```
+muse init            # writes AGENTS.md
+muse init --dry-run  # show what it would write, write nothing
+muse init --force    # overwrite an existing AGENTS.md
+```
+
+This writes a single `AGENTS.md` and nothing else. On a real repository, the in-session `/init` command inspects up to a dozen files — manifests, READMEs, representative source and tests — and fills in the project layout and common commands from actual evidence.
+
+There is **no `MUSE.md`**. Meta adopted the cross-vendor `AGENTS.md` convention and falls back to reading `CLAUDE.md`, so existing project rules largely carry over.
+
+### Bring your existing skills across
+
+```
+muse skills import --from claude
+muse skills import --from codex
+```
+
+These look in `~/.claude/skills` and `~/.codex/skills`. Muse Code also scans repo-local `.claude/skills` and `.codex/skills` directories automatically.
+
+## What are the essential commands?
+
+The top-level subcommands:
+
+| Command                          | What it does                                     |
+| -------------------------------- | ------------------------------------------------ |
+| `muse`                           | Start an interactive session                     |
+| `muse exec`                      | Run one prompt non-interactively (headless / CI) |
+| `muse resume`                    | Resume a session (`--last` or a session UUID)    |
+| `muse init`                      | Scaffold `AGENTS.md`                             |
+| `muse skills`                    | List, inspect, enable, disable, import skills    |
+| `muse export`                    | Export a session transcript                      |
+| `muse trace`                     | Inspect a recorded session or run trace          |
+| `muse sandbox`                   | Check or set up the OS sandbox                   |
+| `muse login` / `logout` / `auth` | Credential management                            |
+
+Inside a session, the slash commands you will reach for most:
+
+*   `/help` and `/keymap` — full command list and shortcuts
+*   `/effort` — set reasoning effort: `none`, `minimal`, `low`, `medium`, `high` (default), `xhigh`, `ultra`
+*   `/usage` — session usage and cost. Check this early and often
+*   `/compact` — summarise history to reclaim context room
+*   `/subagents` and `/tasks` — view running children and background tasks
+*   `/stop` — stop all background tasks
+*   `/goal` — start or manage continuous work toward an objective (`pause`, `resume`, `clear`)
+*   `/fork` — branch a new session from the current one
+*   `/side` — a short parallel conversation that leaves the main thread untouched
+*   `/rules` — show which markdown files govern this session
+
+While a turn is running you are not locked out: Enter injects a steer into the turn in progress, Alt+Enter queues text for the next turn, and Esc interrupts. Note that Esc stops the *turn* only — background terminals and subagents keep going until `/stop`.
+
+### A correction on the built-in skills
+
+Launch coverage widely described `/plan` and `/grill` as slash commands. They are not — they are *skills*, invoked as `/skill plan` or `/skill grill`. `/goal` is a genuine slash command. The real built-in skill ids are `create-skill`, `doctor`, `git`, `grill`, `grill-and-record`, `import`, `manage-settings`, `plan`, `read-session` and `taste`.
+
+## How do you configure Muse Code?
+
+User settings live at `~/.config/muse/settings.json`. One rule dominates: the file **must** contain `"schema_version": 1`. Omit it and every command fails at startup with `malformed settings file`.
+
+The file holds model defaults, terminal UI preferences, tool and MCP server configuration, a `hooks` block, a `runtime_capabilities` map, and telemetry options. A missing file is fine — Muse Code applies defaults — so only create one when you actually have something to set.
+
+Other paths worth knowing:
+
+*   `~/.config/muse/auth.json` — credentials
+*   `~/.config/muse/trust.json` — workspace trust decisions
+*   `~/.local/share/muse/` — session logs
+*   `.muse/` in your repo — the append-only event log and retained worktrees
+
+### Turn down the token burn
+
+Muse Code runs four background observer agents — memory recall, skill recall, goal tracking and verification. The first three are on by default and **each makes its own model calls**, adding token usage on top of your main session. If your bill looks higher than expected, toggle them in the `runtime_capabilities` block of your settings file.
+
+There is **no `.museignore`**. The only ignore file Muse Code respects is `.gitignore`. To scope the agent to a subdirectory, use `--workspace <PATH>`.
+
+## Stop it uploading your CLAUDE.md on the first run
+
+Worth doing before your first real session. Muse Code loads your **machine-wide** instruction files — `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` — from outside the workspace, and includes their full contents in the first request it sends. Meta's configuration docs confirm it: your machine-wide user rules always load. There is no consent prompt.
+
+If those files hold internal architecture notes, client names or unreleased product context, that goes to Meta on request one. On the contributor tier it also falls under the training-rights terms. The opt-out:
+
+```
+muse exec --no-foreign-personal-context --prompt-file ./task.md
+```
+
+Audit what is actually in your machine-wide instruction files, and make that flag your default on any tier where you have not read the data terms closely.
+
+## How do you run it safely?
+
+Approval and sandboxing are on by default — a genuinely good posture that you should mostly leave alone.
+
+Approval modes, set with `--approval-mode`:
+
+*   `on-request` (default) — commands run unless they match the dangerous set: `rm -f`, `rm -rf`, or `sudo` in front of either
+*   `untrusted` — anything without a matching allow rule stops for review
+*   `never` — nothing stops; the sandbox alone contains what runs
+
+For a genuinely paranoid first run on an unfamiliar repo, a read-only audit mode:
+
+```
+muse --approval-mode untrusted --disable-write --disable-shell
+```
+
+The sandbox uses Seatbelt on macOS and a bundled bubblewrap helper on Linux. Your workspace and a temp directory are writable; everything else is read-only, and `.git`, `.muse` and `.agents` stay read-only even inside the workspace. Network defaults to `proxy-only`, adjustable with `--sandbox-network restricted|enabled|proxy-only`. The sandbox fails closed — if it cannot enforce the boundary, it will not run.
+
+`muse --yolo` disables approval and the sandbox together and trusts the workspace for that run. Use it only in a disposable, already-isolated environment such as a CI container. It is not a convenience flag for your laptop.
+
+## How do you run Muse Code in CI?
+
+`muse exec` runs one prompt to completion with no UI. A working recipe:
+
+```
+export META_API_KEY="$MUSE_KEY"
+
+muse exec --json --yolo \
+  --max-model-steps 40 \
+  --reasoning-effort medium \
+  --prompt-file ./task.md
+```
+
+The flags that matter in a pipeline:
+
+*   `--json` — machine-readable JSONL events on stdout
+*   `--max-model-steps <N>` — hard cap on model steps. **Your main cost control**, since there is no spend cap
+*   `--max-tool-output-bytes <N>` — cap tool output fed back to the model
+*   `--prompt-file <PATH>` — read the prompt from a file (cannot be combined with an inline prompt)
+*   `--disable-web-tools` — no web access for the run
+*   `--session-id <UUID>` — pin a session id for later inspection
+
+For parallel work, `-w create` puts the session in its own git worktree based on `HEAD`. Subagent concurrency scales to your core count minus two, clamped between 2 and 16.
+
+## Common problems in the first 48 hours
+
+### "unsupported platform"
+
+You are on native Windows, or an unsupported architecture. Use WSL2.
+
+### "malformed settings file"
+
+Your `~/.config/muse/settings.json` is missing `"schema_version": 1`. Add it. An unrecognised value fails differently, with `unsupported settings schema version`.
+
+### `muse: command not found`
+
+The installer appended `~/.local/bin` to your shell profile but your current shell has not reloaded. Restart it or source your rc file. If you used `MUSE_NO_MODIFY_PATH=1`, add the directory yourself.
+
+### The sandbox refuses to start
+
+It fails closed by design. Run `muse sandbox` to check the setup. On Linux this usually means the bundled bubblewrap helper cannot get the permissions it needs — common in containers without the right capabilities.
+
+### Flag validation errors
+
+The worktree flags are strict and interdependent: `--worktree-base` requires `--worktree create`, `--worktree-existing` requires `--worktree existing`, and `--worktree` requires session logging, so it cannot be combined with `--no-session-log`.
+
+### There is no `muse doctor`
+
+Diagnostics live in a skill, not a subcommand. Run `/skill doctor` inside a session.
+
+## Watch your bill before you scale up
+
+Muse Code has **no subscription and no spend cap**. Usage billing accrues and charges at a payment threshold or on the first of the month.
+
+The standard tier is $1.25 per million input tokens and $4.25 output. The contributor tier is $0.10 and $0.20 — but Meta trains on your inputs and outputs, and throttles you to 100 requests per minute against standard's 3,000. Do not point the contributor tier at proprietary code, and do not let the tier be chosen by whoever is trying to reduce the AI bill. See [what the contributor tier actually costs you](https://codersera.com/blog/muse-code-contributor-tier-privacy-2026/).
+
+Use `/usage` during sessions and `--max-model-steps` in automation. Those are your only real guardrails.
+
+## FAQ
+
+### How do I install Muse Code?
+
+Run `curl -fsSL https://dev.meta.ai/install.sh | bash` on macOS or Linux, restart your shell, then confirm with `muse --version`. The domain is `dev.meta.ai` — guides printing `dev.ai` are wrong.
+
+### Does Muse Code need Node.js or Python?
+
+No. The binary is statically linked. The installer needs only `curl`, `mktemp` and `bash`. git is required at runtime for worktree features.
+
+### Where does Muse Code store its credentials?
+
+At `~/.config/muse/auth.json`, or `$XDG_CONFIG_HOME/muse/auth.json` if set. Not `~/.muse/`.
+
+### Can I install Muse Code on Windows?
+
+Not natively — the installer hard-fails. Use WSL2.
+
+### How do I use Muse Code in CI?
+
+Set `META_API_KEY` from your secret store and run `muse exec --json --prompt-file ./task.md`. Add `--max-model-steps` to cap cost, and only use `--yolo` inside a disposable container.
+
+### How do I stop Muse Code auto-updating?
+
+Set `MUSE_NO_AUTO_UPDATE=1`. It otherwise checks hourly, which you probably do not want on a build machine.
+
+### Is there a .museignore file?
+
+No. Muse Code respects `.gitignore` only. Use `--workspace <PATH>` to scope it to a subdirectory.
+
+### Why is my token usage higher than expected?
+
+Three of the four background observer agents run by default and each makes its own model calls on top of your session. Toggle them in the `runtime_capabilities` block of `~/.config/muse/settings.json`.
+
+### How do I migrate my Claude Code setup?
+
+Run `muse skills import --from claude`. Muse Code reads `AGENTS.md`, falls back to `CLAUDE.md`, and scans repo-local `.claude/skills` automatically.
+
+Hire top talent
+
+#### Try Codersera Free for 7 Days
+
+Connect with vetted remote developers instantly. No commitment, no risk.
+
+✓ 7-day free trial ✓ No credit card required ✓ Cancel anytime 
+
+[Start Free Trial](https://codersera.com/hire) 
+
+Work with us
+
+#### Partner with Codersera
+
+Co-marketing, guest posts, featured listings and more. We reply within 24 hours.
+
+[Explore partnerships →](https://codersera.com/partner-with-codersera#partner-form) 
+
+## Sign up for more like this.
+
+[Enter your email
+
+Subscribe](#/portal) 
+
+[### Best AI Agents for Work in 2027](/blog/best-ai-agents-for-work/)
+
+Seven AI agents for work compared on context, control, reach and cost: ChatGPT, Claude, Vibe Dot, Microsoft Copilot, the Gemini agent, Zapier and Lindy.
+
+04 Nov 2026 · 11 min read 
+
+[### Muse Wonder and Wonder Full: Pricing, Benchmarks, API Access and Data Modes](/blog/muse-wonder-complete-guide-2026/)
+
+Meta's Muse Wonder (muse-wonder-1.0, Preview) launched Oct 12, 2026 at $4/$0.20/$20 per 1M tokens, flat across 1M context, 3,000 RPM / 4M TPM. Wonder Full has no API: Muse Code Power ($50) or Maximum ($200) only. AA Index: Wonder 52, Full 56, Opus 5.5 58.
+
+26 Oct 2026 · 13 min read 
+
+[### MiniMax M3.1 Flash: Specs, $0.15/$0.60 Pricing, Open Weights and API Guide](/blog/minimax-m3-1-flash-complete-guide-2026/)
+
+MiniMax M3.1 Flash went GA on 19 Oct 2026 at a flat $0.15/$0.60 per 1M tokens, half of M3's price. A 428B/23B MoE with 1M context and always-on reasoning, it scores 43 on Artificial Analysis vs M3's 29. Covers license terms, vLLM/SGLang serving and M Plan tiers.
+
+26 Oct 2026 · 15 min read 
+
+[Codersera](https://codersera.com)
+
+4.9/5 
+
+Based on 1095 Ratings
+
+[Hire a Developer](https://codersera.com/hire) [Apply as a developer](https://codersera.com/apply) 
+
+### Company
+
+[About](https://codersera.com/about-us) [Why Us](https://codersera.com/why-us) [FAQs](https://codersera.com/faqs) [Contact Us](https://codersera.com/contact-us) [Partner with Us](https://codersera.com/partner-with-codersera) [Blog](https://codersera.com/blog) 
+
+### Hire
+
+[Hire Node.JS Developer](https://codersera.com/hire/hire-node-js-developer) [Hire React Developer](https://codersera.com/hire/hire-react-developer) [Hire React Native Developer](https://codersera.com/hire/hire-react-native-developer) [Hire Express.JS Developer](https://codersera.com/hire/hire-express-js-developer) [Hire Javascript Developer](https://codersera.com/hire/hire-javascript-developer) [Hire Angular Developer](https://codersera.com/hire/hire-angular-developer) [Hire Typescript Developer](https://codersera.com/hire/hire-typescript-developer) 
+
+### Looking for Job
+
+[Java Developers](https://codersera.com/apply) [React Developers](https://codersera.com/apply) [Node Developers](https://codersera.com/apply) [IOS Developers](https://codersera.com/apply) [Python Developers](https://codersera.com/apply) [Angular Developers](https://codersera.com/apply) [React-native Developers](https://codersera.com/apply) 
+
+### Support
+
+[Terms of Services](https://codersera.com/terms-of-services) [Risk-Free Trial Policy](https://codersera.com/our-7-day-risk-free-trial-policy) [Privacy Policy](https://codersera.com/privacy-policy) 
+
+### Tools
+
+[Free Invoice Generator](https://codersera.com/tools/invoice-generator) [Task Tracker: Kanban + List + Matrix](https://codersera.com/tools/todo-tracker) [Impact-Effort Matrix](https://codersera.com/tools/impact-effort-matrix) [AI Agent Task Manager](https://codersera.com/tools/ai-agent-task-board) [Startup Directory Submission List](https://codersera.com/tools/directory-submission-list) [Free Domain Rating Checker](https://codersera.com/tools/domain-rating-checker) [Free IP Lookup](https://codersera.com/tools/ip-lookup) [Local AI Model Picker](https://codersera.com/tools/local-ai-model-picker) [Focus Timer: task list + timer](https://codersera.com/tools/focus-timer) [InterviewLab: AI mock interviewer](https://codersera.com/tools/interviewlab) [Wingman: AI interview copilot](https://codersera.com/tools/wingman) [Clipy: screen recorder](https://clipy.online) [Clipy Chrome Extension](https://chromewebstore.google.com/detail/clipy-%E2%80%94-screen-recorder-a/kpoeghpnpjdaglohmnemgkljahinendl) [Browser Note Taker](https://codersera.com/tools/note-taker) [Markdown Viewer](https://codersera.com/tools/markdown-viewer) [AI Resume Builder](https://risecv.com) 
+
+### Guides
+
+[All Developer Guides](https://codersera.com/guides) [DeepSeek V4 Complete Guide](https://codersera.com/blog/deepseek-v4-complete-guide-2026/) [Claude Opus Complete Guide](https://codersera.com/blog/claude-opus-4-7-complete-guide-2026/) [GPT-5.5 Complete Guide](https://codersera.com/blog/gpt-5-5-complete-guide-2026/) [Llama 4 Complete Guide](https://codersera.com/blog/llama-4-complete-guide-2026/) [Qwen 3.5 Complete Guide](https://codersera.com/blog/qwen-3-5-complete-guide-2026/) [Gemma 4 Complete Guide](https://codersera.com/blog/gemma-4-complete-guide-2026/) [Kimi K2.6 Complete Guide](https://codersera.com/blog/kimi-k2-6-complete-guide-2026/) [Gemini 3.5 Complete Guide](https://codersera.com/blog/gemini-3-5-complete-guide-2026/) [Open-Source LLMs Landscape](https://codersera.com/blog/open-source-llms-landscape-2026/) [AI Coding Agents Guide](https://codersera.com/blog/ai-coding-agents-complete-guide-2026/) [AGENTS.md Complete Guide](https://codersera.com/blog/agents-md-complete-guide-2026/) [Cursor IDE Complete Guide](https://codersera.com/blog/cursor-ide-complete-guide-2026/) [Self-Hosting LLMs Guide](https://codersera.com/blog/self-hosting-llms-complete-guide-2026/) [Apple Silicon LLMs Guide](https://codersera.com/blog/apple-silicon-llms-complete-guide-2026/) [Fine-Tuning LLMs Guide](https://codersera.com/blog/fine-tuning-llms-complete-guide-2026/) [Train a Small LLM Guide](https://codersera.com/blog/self-training-small-llm-complete-guide-2026/) [Android Emulators Guide](https://codersera.com/blog/android-emulators-complete-guide-2026/) [iOS Simulators Guide](https://codersera.com/blog/ios-simulators-complete-guide-2026/) [Mobile App Testing Guide](https://codersera.com/blog/mobile-app-testing-complete-guide-2026/) [Software Testing Guide](https://codersera.com/blog/software-testing-complete-guide-2026/) 
+
+© 2026 Codersera. All rights reserved.
+
+[](https://www.linkedin.com/company/codersera/) [](https://twitter.com/codersera11) [](https://www.youtube.com/@codersera4205) [](https://www.facebook.com/codersera11/)

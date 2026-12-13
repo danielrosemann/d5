@@ -1,0 +1,60 @@
+Read text file `projects/productivity-sharing-apps-splitwise/app/routes/expenses.py`.
+1|from flask import Blueprint, request, jsonify
+2|from app import db
+3|from app.models.expense import Expense, ExpenseSplit
+4|from app.models.user import User
+5|from marshmallow import Schema, fields
+6|
+7|expenses_bp = Blueprint('expenses', __name__)
+8|
+9|class ExpenseSchema(Schema):
+10|    description = fields.Str(required=True)
+11|    amount = fields.Float(required=True)
+12|    user_id = fields.Int(required=True)
+13|    group_id = fields.Int(required=False, allow_none=True)
+14|    splits = fields.List(fields.Dict(), required=False)
+15|
+16|expense_schema = ExpenseSchema()
+17|
+18|@expenses_bp.route('/create', methods=['POST'])
+19|def create_expense():
+20|    try:
+21|        # Validate input
+22|        data = expense_schema.load(request.json)
+23|        
+24|        # Create expense
+25|        new_expense = Expense(
+26|            description=data['description'],
+27|            amount=data['amount'],
+28|            user_id=data['user_id'],
+29|            group_id=data.get('group_id')
+30|        )
+31|        
+32|        db.session.add(new_expense)
+33|        db.session.flush()  # To get the new expense ID
+34|        
+35|        # Handle splits
+36|        if 'splits' in data:
+37|            for split in data['splits']:
+38|                expense_split = ExpenseSplit(
+39|                    expense_id=new_expense.id,
+40|                    user_id=split['user_id'],
+41|                    amount=split['amount']
+42|                )
+43|                db.session.add(expense_split)
+44|        
+45|        db.session.commit()
+46|        
+47|        return jsonify(new_expense.to_dict()), 201
+48|    
+49|    except Exception as e:
+50|        db.session.rollback()
+51|        return jsonify({'error': str(e)}), 500
+52|
+53|@expenses_bp.route('/user/<int:user_id>', methods=['GET'])
+54|def get_user_expenses(user_id):
+55|    try:
+56|        expenses = Expense.query.filter_by(user_id=user_id).all()
+57|        return jsonify([expense.to_dict() for expense in expenses]), 200
+58|    except Exception as e:
+59|        return jsonify({'error': str(e)}), 500

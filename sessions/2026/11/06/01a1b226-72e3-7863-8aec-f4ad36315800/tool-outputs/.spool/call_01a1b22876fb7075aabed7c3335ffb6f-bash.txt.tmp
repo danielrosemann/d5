@@ -1,0 +1,66 @@
+
+> cli\ipilot\client.py:52:    def _request(
+  cli\ipilot\client.py:53:        self,
+  cli\ipilot\client.py:54:        method: str,
+  cli\ipilot\client.py:55:        path: str,
+  cli\ipilot\client.py:56:        data: Optional[Dict[str, Any]] = None,
+  cli\ipilot\client.py:57:    ) -> Any:
+  cli\ipilot\client.py:58:        """Send an HTTP request to the API.
+> cli\ipilot\client.py:105:    def _get(self, path: str) -> Any:
+  cli\ipilot\client.py:106:        """Send a GET request.
+  cli\ipilot\client.py:107:
+  cli\ipilot\client.py:108:        Args:
+  cli\ipilot\client.py:109:            path: API endpoint path.
+  cli\ipilot\client.py:110:
+  cli\ipilot\client.py:111:        Returns:
+> cli\ipilot\client.py:116:    def _post(self, path: str, data: Optional[Dict[str, Any]] = None) -> Any:
+  cli\ipilot\client.py:117:        """Send a POST request.
+  cli\ipilot\client.py:118:
+  cli\ipilot\client.py:119:        Args:
+  cli\ipilot\client.py:120:            path: API endpoint path.
+  cli\ipilot\client.py:121:            data: Optional JSON payload.
+  cli\ipilot\client.py:122:
+===OPENAPI===
+
+Name : openapi.yaml
+
+===README-HEADS===
+README.md:1:# Infra Pilot
+README.md:20:## Table of contents
+README.md:44:## What you get
+README.md:72:## Screenshots
+README.md:99:## Architecture
+README.md:129:## Quickstart
+README.md:131:### Prerequisites
+README.md:139:### Full local stack (recommended)
+README.md:162:### Optional profiles
+README.md:165:# Metrics and dashboards
+README.md:168:# Discord and Pterodactyl integration
+README.md:171:# Load-test scenarios (smoke, soak, spike)
+README.md:175:### CLI only
+README.md:186:### Update and stop
+README.md:201:## Configuration
+README.md:224:## Usage
+README.md:226:### Panel workflow
+README.md:235:### CLI workflow
+README.md:251:### GitOps webhook
+README.md:271:## API reference
+README.md:292:## Deployment
+README.md:294:### Docker Compose
+README.md:301:### Helm
+README.md:312:### Terraform
+README.md:319:## Observability
+README.md:332:## Backup and restore
+README.md:353:## Security
+README.md:370:## Testing and quality gates
+README.md:385:## Project structure
+README.md:410:## TraumaLang port
+README.md:420:## Documentation map
+README.md:432:## Contributing
+README.md:448:## Support
+README.md:458:## Roadmap
+README.md:468:## License
+README.md:475:### License history
+README.md:490:### Historical contributor records
+
+

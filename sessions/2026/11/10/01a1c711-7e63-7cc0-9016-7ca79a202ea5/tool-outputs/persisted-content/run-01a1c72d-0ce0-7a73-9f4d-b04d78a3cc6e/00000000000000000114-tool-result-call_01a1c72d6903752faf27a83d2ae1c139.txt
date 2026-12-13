@@ -1,0 +1,79 @@
+Read text file `projects/productivity-&-sharing-apps-shortify/README.md`. Line endings: CRLF (rendered as LF).
+1|# Shortify - URL Shortener
+2|
+3|A simple and efficient URL shortener service built with PHP, MariaDB, and NGINX.
+4|
+5|## Features
+6|
+7|- Shorten long URLs to manageable links
+8|- Track visit counts for each shortened URL
+9|- Docker-based development environment
+10|- NGINX for efficient request handling
+11|- MariaDB for reliable data storage
+12|
+13|## Requirements
+14|
+15|- Docker
+16|- Docker Compose
+17|- Git
+18|
+19|## Quick Start
+20|
+21|1. Clone the repository:
+22|```bash
+23|git clone <your-repository-url>
+24|cd shortify
+25|```
+26|
+27|2. Start the Docker containers:
+28|```bash
+29|docker-compose up -d
+30|```
+31|
+32|3. Access the application:
+33|Open your browser and navigate to `http://localhost`
+34|
+35|## Development Setup
+36|
+37|The project uses Docker for development. The setup includes:
+38|- PHP 8.1 with FPM
+39|- MariaDB latest
+40|- NGINX Alpine
+41|
+42|### Database Structure
+43|
+44|The database automatically initializes with the required table structure:
+45|- `urls` table for storing original URLs and their shortened codes
+46|- Visit tracking for each shortened URL
+47|
+48|### Environment Variables
+49|
+50|Database configuration can be customized through environment variables:
+51|- `DB_HOST`: Database host (default: localhost)
+52|- `DB_NAME`: Database name (default: shortify)
+53|- `DB_USER`: Database user (default: root)
+54|- `DB_PASS`: Database password
+55|- `DB_PORT`: Database port (default: 3306)
+56|
+57|## Production Deployment
+58|
+59|For production deployment:
+60|
+61|1. Update the NGINX configuration in `docker/nginx.conf` with your domain.
+62|2. Set secure database credentials in docker-compose.yml
+63|3. Enable HTTPS by adding SSL certificates to the NGINX configuration
+64|4. Deploy using Docker Compose:
+65|```bash
+66|docker-compose -f docker-compose.yml up -d
+67|```
+68|
+69|## Security Considerations
+70|
+71|- Always use HTTPS in production
+72|- Set strong database passwords
+73|- Regularly update dependencies
+74|- Monitor server resources and logs
+75|
+76|## License
+77|
+78|MIT License

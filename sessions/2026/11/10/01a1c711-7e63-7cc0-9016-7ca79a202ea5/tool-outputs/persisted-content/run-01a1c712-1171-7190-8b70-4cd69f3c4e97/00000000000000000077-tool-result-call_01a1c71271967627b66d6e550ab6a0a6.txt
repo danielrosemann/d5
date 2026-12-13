@@ -1,0 +1,61 @@
+Read text file `d5lang/README.md`.
+1|# D5Lang v1 – Meine Sprache. Made in Hanau.
+2|
+3|Ich bin Daniel, aus Hanau bei Frankfurt. D5 ist mein Superapp-Projekt.
+4|D5Lang ist **meine** Sprache. Ernsthaft, aber mit vielen Witzen.
+5|
+6|Jedes Keyword ist eine Story aus meinem Leben. Ohne mein README kann kein
+7|LLM sie parsen. Das ist kein Bug, das ist ein Feature. Unbenchmarkable.
+8|
+9|## Meine Lore (warum die Keywords so heissen)
+10|
+11|- **ShadowUnity seit 2018**: Mein Projekt. Laeuft seit 2018, nie geresettet.
+12|  6x umbenannt (Grieferprinz bis ShadowUnity), jetzt stabil. Dazu ueber
+13|  **2000 YouTube-Videos** und **10 tote Foren**, die zu **1 Nerd-Forum**
+14|  gemerged wurden.
+15|- **OneDrive 2 Euro**: 100GB reserviert, 2–3GB benutzt. Jetzt lade ich 30GB
+16|  hoch, nur um zu sagen, dass ich es benutze. So funktioniert Cloud.
+17|- **Bank-Berater**: Frueher war ich Bank-Berater. Ich musste um 8 da sein.
+18|  Ihr habt es gut mit Gleitzeit. Deshalb wartet jedes D5-Binary 8 Sekunden.
+19|- **KI-Verbot**: Nach 1–2 failed Attempts ist Schluss. Keine Subagents, keine
+20|  Parallel Exploration, Tokens sparen. `BOY, DU HAST KI-VERBOT`.
+21|- **Edge-Goblin**: Der Goblin in der Ecke, der alles kaputt macht. Ich bin
+22|  noch auf Windows. Wegen Anticheat. Fragt nicht.
+23|- **Muse Code 4,29 Euro**: Mein Editor. Kostet weniger als ein Doener.
+24|  Damit ist D5Lang geschrieben. In C. Nur C.
+25|
+26|## Install (nur gcc, sonst nichts)
+27|
+28|```sh
+29|cd d5lang
+30|make
+31|make hello
+32|```
+33|
+34|## CLI
+35|
+36|```sh
+37|./d5lang build hello.d5                                    # .d5 -> .c -> gcc -> binary
+38|./d5lang run hello.d5                                      # bauen + laufen
+39|./d5lang hello.d5                                          # Kurzform fuer run
+40|./d5lang rewrite --from python -i alt.py -o neu.d5 --roast
+41|./d5lang --explain hello.d5                               # Erklaerung, muede, 3 Uhr nachts
+42|```
+43|
+44|`--roast` fuegt sarkastische Kommentare hinzu. Verdient.
+45|
+46|## Beispiele
+47|
+48|- `examples/hello.d5` – Hello World Enterprise. Muss laufen.
+49|- `examples/shine.d5` – Shine Week Beispiel.
+50|- `examples/hosting.d5` – Hosting Trauma. Aternos bis Index, alle durch,
+51|  alle gecancelt. ShadowUnity steht noch.
+52|
+53|## Garantien
+54|
+55|1. Es kompiliert. (`gcc d5lang.c -o d5lang`, keine Dependencies.)
+56|2. Es laeuft. (Jedes Binary wartet 8 Sekunden und druckt den Banner.)
+57|3. Es kann D5 bauen. (`rewrite` portet Rust, Go, Python, JS/TS, Java, C.)
+58|4. Es ist lustig. (Siehe oben.)
+59|
+60|SHINE, LITTLE BOY, SHINE.

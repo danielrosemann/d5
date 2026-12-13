@@ -1,0 +1,12 @@
+SERVER_STOPPED
+Invoke-WebRequest : Die Verbindung mit dem Remoteserver kann nicht hergestellt werden.
+In Zeile:1 Zeichen:214
++ ... 2; try { $r=Invoke-WebRequest -Uri "http://localhost:8765/" -UseBasic ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (System.Net.HttpWebRequest:HttpWebRequest) [Invoke-WebRequest], WebExc 
+   eption
+    + FullyQualifiedErrorId : WebCmdletWebResponseException,Microsoft.PowerShell.Commands.InvokeWebRequestCommand
+ 
+PY_OK
+CATALOG_ENTRIES=76
+ai assistant html, css, javascript, python (flask) for openai api Python, Web/JS

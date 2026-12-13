@@ -1,0 +1,69 @@
+Read text file `services/orchestrator-agent/alembic/env.py`.
+1|"""Alembic migration environment for the Orchestrator Agent.
+2|
+3|Reads the same environment variables as config.py (DB_HOST, DB_PORT,
+4|DB_USER, DB_PASSWORD, DB_NAME), or a full DATABASE_URL when set.
+5|"""
+6|
+7|import os
+8|from logging.config import fileConfig
+9|
+10|from alembic import context
+11|from sqlalchemy import engine_from_config, pool
+12|
+13|config = context.config
+14|
+15|if config.config_file_name is not None:
+16|    fileConfig(config.config_file_name)
+17|
+18|
+19|def build_database_url() -> str:
+20|    """Build a SQLAlchemy URL from DATABASE_URL or the DB_* variables."""
+21|    database_url = os.getenv("DATABASE_URL", "")
+22|    if database_url:
+23|        return database_url.replace("postgres://", "postgresql://")
+24|    return "postgresql://{user}:{password}@{host}:{port}/{name}".format(
+25|        user=os.getenv("DB_USER", "infra_pilot"),
+26|        password=os.getenv("DB_PASSWORD", "CHANGE_ME"),
+27|        host=os.getenv("DB_HOST", "localhost"),
+28|        port=os.getenv("DB_PORT", "5432"),
+29|        name=os.getenv("DB_NAME", "infra_pilot"),
+30|    )
+31|
+32|
+33|config.set_main_option("sqlalchemy.url", build_database_url())
+34|
+35|target_metadata = None
+36|
+37|
+38|def run_migrations_offline() -> None:
+39|    """Run migrations in 'offline' mode (emit SQL without a database)."""
+40|    url = config.get_main_option("sqlalchemy.url")
+41|    context.configure(
+42|        url=url,
+43|        target_metadata=target_metadata,
+44|        literal_binds=True,
+45|        dialect_opts={"paramstyle": "named"},
+46|    )
+47|    with context.begin_transaction():
+48|        context.run_migrations()
+49|
+50|
+51|def run_migrations_online() -> None:
+52|    """Run migrations in 'online' mode against a real connection."""
+53|    connectable = engine_from_config(
+54|        config.get_section(config.config_ini_section, {}),
+55|        prefix="sqlalchemy.",
+56|        poolclass=pool.NullPool,
+57|    )
+58|    with connectable.connect() as connection:
+59|        context.configure(connection=connection, target_metadata=target_metadata)
+60|        with context.begin_transaction():
+61|            context.run_migrations()
+62|    connectable.dispose()
+63|
+64|
+65|if context.is_offline_mode():
+66|    run_migrations_offline()
+67|else:
+68|    run_migrations_online()

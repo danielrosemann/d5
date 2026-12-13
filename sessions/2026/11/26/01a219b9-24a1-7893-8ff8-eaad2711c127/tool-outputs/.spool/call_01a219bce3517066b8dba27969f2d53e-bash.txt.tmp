@@ -1,0 +1,16 @@
+Add-Type : Der Typ kann nicht hinzugefÅgt werden. Die Definition neuer Typen wird in diesem Sprachmodus nicht 
+unterstÅtzt.
+In Zeile:1 Zeichen:1
++ Add-Type -AssemblyName System.Drawing; $b = [System.Drawing.Bitmap]:: ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (:) [Add-Type], PSNotSupportedException
+    + FullyQualifiedErrorId : CannotDefineNewType,Microsoft.PowerShell.Commands.AddTypeCommand
+ 
+Der Typ [System.Drawing.Bitmap] wurde nicht gefunden.
+In Zeile:1 Zeichen:45
++ ... pe -AssemblyName System.Drawing; $b = [System.Drawing.Bitmap]::FromFi ...
++                                           ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (System.Drawing.Bitmap:TypeName) [], RuntimeException
+    + FullyQualifiedErrorId : TypeNotFound
+ 
+ x 

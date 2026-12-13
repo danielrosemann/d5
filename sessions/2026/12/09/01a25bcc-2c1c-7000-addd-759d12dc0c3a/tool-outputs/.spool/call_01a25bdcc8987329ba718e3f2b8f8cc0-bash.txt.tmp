@@ -1,0 +1,15 @@
+resolve-infra-pilot-port-todos
+ M d5stack/segments/github/infra-pilot/IDEEN-UND-TO-DOS.md
+?? d5stack/segments/github/infra-pilot/services/management-panel/src/components/BrandButton.tl
+?? d5stack/segments/github/infra-pilot/services/management-panel/src/components/BrandCard.tl
+?? d5stack/segments/github/infra-pilot/services/management-panel/src/components/BrandInput.tl
+?? d5stack/segments/github/infra-pilot/services/management-panel/src/components/NavBar.tl
+?? d5stack/segments/github/infra-pilot/services/management-panel/src/components/PageHeader.tl
+?? d5stack/segments/github/infra-pilot/services/management-panel/src/components/Tooltip.tl
+?? d5stack/segments/github/infra-pilot/services/management-panel/src/components/accessibility/SkipLink.tl
+?? d5stack/segments/github/infra-pilot/services/management-panel/src/i18n/index.tl
+?? d5stack/segments/github/infra-pilot/services/management-panel/src/i18n/rtl-support.tl
+?? d5stack/segments/github/infra-pilot/services/management-panel/src/lib/utils.tl
+?? d5stack/segments/github/infra-pilot/services/management-panel/src/pages/AccessLogs.tl
+?? d5stack/segments/github/infra-pilot/services/management-panel/src/pages/Deployments.tl
+?? d5stack/segments/github/infra-pilot/services/management-panel/src/vite-env.d.tl

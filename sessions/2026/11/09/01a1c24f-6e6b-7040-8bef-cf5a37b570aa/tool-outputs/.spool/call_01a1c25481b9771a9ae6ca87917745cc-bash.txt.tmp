@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/index.css" />
+
+    <title>Chef</title>
+
+    <meta property="og:image" content="/og-preview.jpg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+---TAMA FRONT---
+
+Name       Length
+----       ------
+css              
+js               
+index.html 0     
+---STRANDED GAME.HTML HEAD---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stranded Horizons - Play</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #090b16; color: #f8f9fa; overflow: hidden; }
+        .game-container { position: relative; width: 100vw; height: 100vh; }
+        #gameCanvas { width: 100%; height: 100%; display: block; }
+
+        .hud {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: rgba(8, 10, 20, 0.66);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 14px;
+            min-width: 250px;
+            backdrop-filter: blur(4px);
+        }
+
+        .hud .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; }
+        .hud .status { margin-top: 8px; color: #74c0fc; font-weight: 500; }
+
+        .panel {
+            position: absolute;
+
+

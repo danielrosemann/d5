@@ -1,0 +1,5 @@
+warning: in the working copy of 'docs/PERFORMANCE.md', LF will be replaced by CRLF the next time Git touches it
+[perf/ws-metrics-sampler 1a6ea1c] perf(server): share one docker-stats sampler across metric subscribers
+ 3 files changed, 60 insertions(+), 9 deletions(-)
+ create mode 100644 docs/PERFORMANCE.md
+1a6ea1c perf(server): share one docker-stats sampler across metric subscribers

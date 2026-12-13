@@ -1,0 +1,205 @@
+Read text file `services/discord-service/modules/ticketCommands.js`.
+1|/**
+2| * @file Ticket command handlers for the Discord bot.
+3| */
+4|
+5|const { SlashCommandBuilder } = require('@discordjs/builders');
+6|const { PermissionFlagsBits } = require('discord.js');
+7|
+8|/** @constant {string} */
+9|const TICKET_CHANNEL_PREFIX = 'ticket-';
+10|
+11|class TicketCommands {
+12|    /**
+13|     * @param {import('./ticketSystem')} ticketSystem - Ticket system instance
+14|     */
+15|    constructor(ticketSystem) {
+16|        this.ticketSystem = ticketSystem;
+17|        this.commands = this.createCommands();
+18|    }
+19|
+20|    /**
+21|     * Build slash command definitions.
+22|     * @returns {Array<Object>} Array of command JSON objects
+23|     */
+24|    createCommands() {
+25|        return [
+26|            new SlashCommandBuilder()
+27|                .setName('setuptickets')
+28|                .setDescription('Set up the ticket system in the current channel')
+29|                .setDefaultMemberPermissions(PermissionFlagsBits.Administrator),
+30|
+31|            new SlashCommandBuilder()
+32|                .setName('addstaff')
+33|                .setDescription('Add a staff member to the current ticket')
+34|                .addUserOption(option =>
+35|                    option.setName('user')
+36|                        .setDescription('The staff member to add')
+37|                        .setRequired(true)
+38|                )
+39|                .setDefaultMemberPermissions(PermissionFlagsBits.ManageChannels),
+40|
+41|            new SlashCommandBuilder()
+42|                .setName('removestaff')
+43|                .setDescription('Remove a staff member from the current ticket')
+44|                .addUserOption(option =>
+45|                    option.setName('user')
+46|                        .setDescription('The staff member to remove')
+47|                        .setRequired(true)
+48|                )
+49|                .setDefaultMemberPermissions(PermissionFlagsBits.ManageChannels),
+50|
+51|            new SlashCommandBuilder()
+52|                .setName('ticketstats')
+53|                .setDescription('View ticket statistics')
+54|                .setDefaultMemberPermissions(PermissionFlagsBits.ManageChannels)
+55|        ].map(command => command.toJSON());
+56|    }
+57|
+58|    /**
+59|     * Route an interaction to the appropriate handler.
+60|     * @param {import('discord.js').CommandInteraction} interaction
+61|     * @returns {Promise<void>}
+62|     */
+63|    async handleCommand(interaction) {
+64|        if (!interaction.isCommand()) return;
+65|
+66|        const handlers = {
+67|            setuptickets: this.handleSetupCommand.bind(this),
+68|            addstaff: this.handleAddStaffCommand.bind(this),
+69|            removestaff: this.handleRemoveStaffCommand.bind(this),
+70|            ticketstats: this.handleStatsCommand.bind(this),
+71|        };
+72|
+73|        const handler = handlers[interaction.commandName];
+74|        if (handler) {
+75|            await handler(interaction);
+76|        }
+77|    }
+78|
+79|    /**
+80|     * Handle the /setuptickets command.
+81|     * @param {import('discord.js').CommandInteraction} interaction
+82|     * @returns {Promise<void>}
+83|     */
+84|    async handleSetupCommand(interaction) {
+85|        await interaction.deferReply({ ephemeral: true });
+86|
+87|        try {
+88|            await this.ticketSystem.createTicketPanel(interaction.channel, {
+89|                title: '🎫 Support Tickets',
+90|                description: 'Need help? Click the button below to create a support ticket!\n\nOur staff team will assist you as soon as possible.',
+91|                buttonLabel: 'Open Ticket'
+92|            });
+93|
+94|            await interaction.editReply({
+95|                content: '✅ Ticket system has been set up successfully!',
+96|                ephemeral: true
+97|            });
+98|        } catch (error) {
+99|            console.error('[TicketCommands] Error setting up ticket system:', error);
+100|            await interaction.editReply({
+101|                content: '❌ Failed to set up the ticket system. Please check the bot permissions and try again.',
+102|                ephemeral: true
+103|            });
+104|        }
+105|    }
+106|
+107|    /**
+108|     * Handle the /addstaff command.
+109|     * @param {import('discord.js').CommandInteraction} interaction
+110|     * @returns {Promise<void>}
+111|     */
+112|    async handleAddStaffCommand(interaction) {
+113|        if (!interaction.channel.name.startsWith(TICKET_CHANNEL_PREFIX)) {
+114|            await interaction.reply({
+115|                content: '❌ This command can only be used in ticket channels!',
+116|                ephemeral: true
+117|            });
+118|            return;
+119|        }
+120|
+121|        const staffMember = interaction.options.getUser('user');
+122|        if (!staffMember) return;
+123|
+124|        try {
+125|            await this.ticketSystem.addStaffToTicket(interaction.channel, staffMember);
+126|            await interaction.reply({
+127|                content: `✅ Added ${staffMember} to the ticket.`,
+128|                ephemeral: true
+129|            });
+130|        } catch (error) {
+131|            console.error('[TicketCommands] Error adding staff to ticket:', error);
+132|            await interaction.reply({
+133|                content: '❌ Failed to add staff member to the ticket.',
+134|                ephemeral: true
+135|            });
+136|        }
+137|    }
+138|
+139|    /**
+140|     * Handle the /removestaff command.
+141|     * @param {import('discord.js').CommandInteraction} interaction
+142|     * @returns {Promise<void>}
+143|     */
+144|    async handleRemoveStaffCommand(interaction) {
+145|        if (!interaction.channel.name.startsWith(TICKET_CHANNEL_PREFIX)) {
+146|            await interaction.reply({
+147|                content: '❌ This command can only be used in ticket channels!',
+148|                ephemeral: true
+149|            });
+150|            return;
+151|        }
+152|
+153|        const staffMember = interaction.options.getUser('user');
+154|        if (!staffMember) return;
+155|
+156|        try {
+157|            await this.ticketSystem.removeStaffFromTicket(interaction.channel, staffMember);
+158|            await interaction.reply({
+159|                content: `✅ Removed ${staffMember} from the ticket.`,
+160|                ephemeral: true
+161|            });
+162|        } catch (error) {
+163|            console.error('[TicketCommands] Error removing staff from ticket:', error);
+164|            await interaction.reply({
+165|                content: '❌ Failed to remove staff member from the ticket.',
+166|                ephemeral: true
+167|            });
+168|        }
+169|    }
+170|
+171|    /**
+172|     * Handle the /ticketstats command.
+173|     * @param {import('discord.js').CommandInteraction} interaction
+174|     * @returns {Promise<void>}
+175|     */
+176|    async handleStatsCommand(interaction) {
+177|        await interaction.deferReply();
+178|
+179|        const tickets = Array.from(this.ticketSystem.tickets.values());
+180|        const openCount = tickets.filter(t => t.status === 'open').length;
+181|        const stats = {
+182|            total: this.ticketSystem.ticketCounter,
+183|            open: openCount,
+184|            closed: this.ticketSystem.ticketCounter - openCount
+185|        };
+186|
+187|        const fields = [
+188|            { name: 'Total Tickets', value: stats.total.toString(), inline: true },
+189|            { name: 'Open Tickets', value: stats.open.toString(), inline: true },
+190|            { name: 'Closed Tickets', value: stats.closed.toString(), inline: true }
+191|        ];
+192|
+193|        await interaction.editReply({
+194|            embeds: [{
+195|                title: '📊 Ticket Statistics',
+196|                fields,
+197|                color: 0x00ff00,
+198|                timestamp: new Date()
+199|            }]
+200|        });
+201|    }
+202|}
+203|
+204|module.exports = TicketCommands;

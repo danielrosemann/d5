@@ -1,0 +1,13 @@
+| `gitops plan [-f file.yaml] [--blame]` | Show diff, optionally annotated with git authorship and risk |
+| `gitops blame [-f file.yaml] [--stale-days N]` | Show git author, commit, age, and risk per server resource |
+===
+ipilot gitops plan -f production.yaml --blame
+ipilot gitops blame -f production.yaml --stale-days 90
+===
+## Git blame
+Blame-aware GitOps page at `/git-blame` (sidebar: Git Blame). Shows who last
+| `GET` | `/api/gitops/blame?path=<file>&staleDays=<n>` | Blame annotations per server resource. |
+`path` must be a repo-relative `.yaml`/`.yml` file inside `GITOPS_REPO_DIR`
+counterpart is `ipilot gitops blame` / `gitops plan --blame`.
+===
+- `cli/ipilot/commands/gitops/blame.tl` / `tests/cli/test_gitops_blame.tl` (neu): blame-aware GitOps (`run_git_blame`, `parse_blame_porcelain`, `resource_spans`, `annotate` mit uncommitted/stale/many-hands/unknown-Risiken, `blame`-Command, `plan --blame`). Fehlt: echte git-Subprocess-Semantik (nur Huellen + `TALK TO THE HAND`). Panel-Dateien (`server/git-blame.ts`, `src/pages/GitBlame.tsx`, Tests) haben keine `.tl`-Zwillinge (`services/management-panel/` komplett offen, siehe 2f).

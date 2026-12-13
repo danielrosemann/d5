@@ -1,0 +1,133 @@
+Read text file `services/orchestrator-agent/webhook_server.py`.
+(129 line(s) above)
+130|        or not isinstance(owner_user_id, str)
+131|        or not owner_user_id
+132|    ):
+133|        return web.json_response(
+134|            {"error": "name and owner_user_id are required"}, status=400
+135|        )
+136|    org = Organization(
+137|        id=str(body.get("id") or f"org-{uuid.uuid4().hex[:12]}"),
+138|        name=name,
+139|        owner_user_id=owner_user_id,
+140|    )
+141|    created = rbac_engine.create_org(org)
+142|    await rbac_store.persist_org(created)
+143|    owner_membership = next(
+144|        (m for m in rbac_engine.list_members(org.id) if m.user_id == owner_user_id),
+145|        None,
+146|    )
+147|    if owner_membership:
+148|        await rbac_store.persist_membership(owner_membership)
+149|    return web.json_response(_serialize_rbac(created), status=201)
+150|
+151|
+152|async def rbac_orgs_for_user(request: web.Request) -> web.Response:
+153|    """List organizations the given user is a member of (?user_id=...)."""
+154|    user_id = request.query.get("user_id", "")
+155|    if not user_id:
+156|        return web.json_response(
+157|            {"error": "user_id query parameter is required"}, status=400
+158|        )
+159|    orgs = rbac_engine.list_orgs_for_user(user_id)
+160|    return web.json_response({"orgs": [_serialize_rbac(o) for o in orgs]})
+161|
+162|
+163|async def rbac_role_assign(request: web.Request) -> web.Response:
+164|    """Assign a role to a user within an organization (optionally scoped to a project)."""
+165|    try:
+166|        body = await request.json()
+167|    except Exception:
+168|        return web.json_response({"error": "invalid JSON body"}, status=400)
+169|    user_id = body.get("user_id")
+170|    org_id = body.get("org_id")
+171|    role_name = body.get("role_name")
+172|    if not all(isinstance(v, str) and v for v in (user_id, org_id, role_name)):
+173|        return web.json_response(
+174|            {"error": "user_id, org_id and role_name are required"}, status=400
+175|        )
+176|    if rbac_engine.get_role(role_name) is None:
+177|        return web.json_response({"error": f"unknown role: {role_name}"}, status=400)
+178|    if rbac_engine.get_org(org_id) is None:
+179|        return web.json_response({"error": f"unknown org: {org_id}"}, status=404)
+180|    membership = rbac_engine.assign_role(
+181|        user_id=user_id,
+182|        org_id=org_id,
+183|        role_name=role_name,
+184|        project_id=str(body.get("project_id", "")),
+185|        granted_by=str(body.get("granted_by", "api")),
+186|    )
+187|    await rbac_store.persist_membership(membership)
+188|    return web.json_response(_serialize_rbac(membership), status=201)
+189|
+190|
+191|async def rbac_org_permissions(request: web.Request) -> web.Response:
+192|    """Return the resolved permission list for a user within an org (?user_id=...)."""
+193|    user_id = request.query.get("user_id", "")
+194|    org_id = request.match_info["org_id"]
+195|    if not user_id:
+196|        return web.json_response(
+197|            {"error": "user_id query parameter is required"}, status=400
+198|        )
+199|    if rbac_engine.get_org(org_id) is None:
+200|        return web.json_response({"error": f"unknown org: {org_id}"}, status=404)
+201|    resolved = [
+202|        p for p in Permission if rbac_engine.has_permission(user_id, p, org_id=org_id)
+203|    ]
+204|    return web.json_response(
+205|        {
+206|            "user_id": user_id,
+207|            "org_id": org_id,
+208|            "permissions": sorted(p.value for p in resolved),
+209|        }
+210|    )
+211|
+212|
+213|async def rbac_org_members(request: web.Request) -> web.Response:
+214|    """List memberships of an organization (optionally ?project_id=...)."""
+215|    org_id = request.match_info["org_id"]
+216|    if rbac_engine.get_org(org_id) is None:
+217|        return web.json_response({"error": f"unknown org: {org_id}"}, status=404)
+218|    members = rbac_engine.list_members(org_id, request.query.get("project_id", ""))
+219|    return web.json_response({"members": [_serialize_rbac(m) for m in members]})
+220|
+221|
+222|_SAFE_ID_PATTERN = re.compile(r"^[a-zA-Z0-9._-]{1,128}$")
+223|
+224|
+225|def _require_actor_permission(
+226|    request: web.Request, org_id: str, permission: Permission
+227|) -> Optional[web.Response]:
+228|    """Check actor_user_id has permission; return error response or None if allowed.
+229|
+230|    Trust model: every ``/api/`` route already requires the shared
+231|    ``FEDERATION_API_TOKEN`` bearer (see ``verify_federation_token``), so the
+232|    federation token holder is platform admin by design. ``actor_user_id`` is
+233|    asserted by that trusted caller (query ``?actor_user_id=...`` or header
+234|    ``X-Actor-User-Id``) for per-user scoping and audit – it is NOT an
+235|    independent authentication proof. Do not expose ``/api/`` without the
+236|    federation token and expect per-user isolation.
+237|    """
+238|    # Actor can be supplied via query or header. (Membership revocation also
+239|    # accepts it in the JSON body – handled by that caller, not here, because
+240|    # request.json() may only be consumed once.)
+241|    actor_user_id = (
+242|        request.query.get("actor_user_id")
+243|        or request.headers.get("X-Actor-User-Id")
+244|        or request.headers.get("X-User-Id")
+245|    )
+246|    if not actor_user_id:
+247|        return web.json_response(
+248|            {
+249|                "error": "actor_user_id required (query ?actor_user_id=... or header X-Actor-User-Id)"
+250|            },
+251|            status=401,
+252|        )
+253|    if not _SAFE_ID_PATTERN.fullmatch(actor_user_id):
+254|        return web.json_response({"error": "invalid actor_user_id format"}, status=400)
+255|    if not rbac_engine.has_permission(actor_user_id, permission, org_id=org_id):
+256|        logger.warning(
+257|            "RBAC deny: actor %s lacks %s in org %s",
+258|            actor_user_id,
+259|            permission.value,
+(more lines below)

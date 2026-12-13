@@ -1,0 +1,98 @@
+UU .github/workflows/ci.yml
+DU app/package.json
+M  d5stack/segments/github/infra-pilot/cli/ipilot/client.py
+M  d5stack/segments/github/infra-pilot/cli/ipilot/commands/__init__.py
+M  d5stack/segments/github/infra-pilot/cli/ipilot/commands/feature_flags/__init__.py
+UD d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave1.py
+UD d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave2.py
+UD d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave3.py
+UD d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave4.py
+UD d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave5.py
+M  d5stack/segments/github/infra-pilot/cli/ipilot/commands/incidents/__init__.py
+M  d5stack/segments/github/infra-pilot/cli/ipilot/commands/infrastructure/backup.py
+M  d5stack/segments/github/infra-pilot/cli/ipilot/commands/infrastructure/server.py
+M  d5stack/segments/github/infra-pilot/cli/ipilot/core/cli.py
+M  d5stack/segments/github/infra-pilot/cli/ipilot/main.py
+M  d5stack/segments/github/infra-pilot/cli/ipilot/output/formatters.py
+M  d5stack/segments/github/infra-pilot/cli/ipilot/output/styling.py
+M  d5stack/segments/github/infra-pilot/docs/screenshots/01-dashboard.png
+M  d5stack/segments/github/infra-pilot/docs/screenshots/02-monitoring.png
+M  d5stack/segments/github/infra-pilot/docs/screenshots/03-applications.png
+M  d5stack/segments/github/infra-pilot/docs/screenshots/04-backups.png
+M  d5stack/segments/github/infra-pilot/docs/screenshots/05-cli-gitops.png
+M  d5stack/segments/github/infra-pilot/docs/screenshots/06-deployments.png
+M  d5stack/segments/github/infra-pilot/docs/screenshots/tour.gif
+M  d5stack/segments/github/infra-pilot/requirements.txt
+M  d5stack/segments/github/infra-pilot/scripts/flag-hygiene.py
+UU d5stack/segments/github/infra-pilot/services/discord-service/package-lock.json
+UU d5stack/segments/github/infra-pilot/services/discord-service/package.json
+UU d5stack/segments/github/infra-pilot/services/management-panel/package-lock.json
+UU d5stack/segments/github/infra-pilot/services/management-panel/package.json
+M  d5stack/segments/github/infra-pilot/services/management-panel/server/deploy-freeze.ts
+M  d5stack/segments/github/infra-pilot/services/management-panel/server/feature-flags.ts
+M  d5stack/segments/github/infra-pilot/services/management-panel/server/index.ts
+M  d5stack/segments/github/infra-pilot/services/management-panel/src/components/DatabaseManager.tsx
+M  d5stack/segments/github/infra-pilot/services/management-panel/src/pages/DeployFreeze.tsx
+M  d5stack/segments/github/infra-pilot/services/management-panel/src/pages/Setup.tsx
+M  d5stack/segments/github/infra-pilot/services/management-panel/tests/helpers/supabase-mock.ts
+M  d5stack/segments/github/infra-pilot/services/orchestrator-agent/alembic/env.py
+M  d5stack/segments/github/infra-pilot/services/orchestrator-agent/api_docs/openapi.yaml
+M  d5stack/segments/github/infra-pilot/services/orchestrator-agent/config.py
+M  d5stack/segments/github/infra-pilot/services/orchestrator-agent/deploy_freeze.py
+M  d5stack/segments/github/infra-pilot/services/orchestrator-agent/feature_flags.py
+M  d5stack/segments/github/infra-pilot/services/orchestrator-agent/fleet_collect.py
+M  d5stack/segments/github/infra-pilot/services/orchestrator-agent/fun_wave1.py
+M  d5stack/segments/github/infra-pilot/services/orchestrator-agent/fun_wave2.py
+M  d5stack/segments/github/infra-pilot/services/orchestrator-agent/fun_wave3.py
+M  d5stack/segments/github/infra-pilot/services/orchestrator-agent/fun_wave4.py
+M  d5stack/segments/github/infra-pilot/services/orchestrator-agent/fun_wave5.py
+M  d5stack/segments/github/infra-pilot/services/orchestrator-agent/incidents.py
+M  d5stack/segments/github/infra-pilot/services/orchestrator-agent/living_fleet.py
+M  d5stack/segments/github/infra-pilot/services/orchestrator-agent/rbac/models.py
+M  d5stack/segments/github/infra-pilot/services/orchestrator-agent/requirements-dev.txt
+UU d5stack/segments/github/infra-pilot/services/orchestrator-agent/requirements.txt
+M  d5stack/segments/github/infra-pilot/services/orchestrator-agent/tests/unit/test_auth_observability.py
+M  d5stack/segments/github/infra-pilot/services/orchestrator-agent/tests/unit/test_living_fleet.py
+M  d5stack/segments/github/infra-pilot/services/orchestrator-agent/tests/unit/test_vps_manager.py
+M  d5stack/segments/github/infra-pilot/services/orchestrator-agent/vps_instance_persistence.py
+M  d5stack/segments/github/infra-pilot/services/orchestrator-agent/vps_manager.py
+M  d5stack/segments/github/infra-pilot/services/orchestrator-agent/webhook_server.py
+M  d5stack/segments/github/infra-pilot/tests/cli/test_client.py
+M  d5stack/segments/github/infra-pilot/tests/cli/test_feature_flags.py
+UA d5stack/segments/github/infra-pilot/tests/cli/test_incidents_commands.py
+A  docs/25-more-open-ideas.md
+===UNMERGED===
+.github/workflows/ci.yml
+app/package.json
+d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave1.py
+d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave2.py
+d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave3.py
+d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave4.py
+d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave5.py
+d5stack/segments/github/infra-pilot/services/discord-service/package-lock.json
+d5stack/segments/github/infra-pilot/services/discord-service/package.json
+d5stack/segments/github/infra-pilot/services/management-panel/package-lock.json
+d5stack/segments/github/infra-pilot/services/management-panel/package.json
+d5stack/segments/github/infra-pilot/services/orchestrator-agent/requirements.txt
+d5stack/segments/github/infra-pilot/tests/cli/test_incidents_commands.py
+===VISION-DIFF-CHECK===
+diff --git a/vision.md b/vision.md
+index 0f941cb4..c1dfa626 100644
+--- a/vision.md
++++ b/vision.md
+@@ -8,19 +8,49 @@ Years of experiments, tools, games, dashboards, bots, plugins, and sites — eac
+ 
+ ## Principles
+ 
+-1. **One app, many surfaces.** The SolidJS shell in `app/src/` is the app; `app/segments/` supplies its surfaces — embedded web segments, native features under `#/tools`, and source-view surfaces for the rest. The catalog is the registry that ties them into one ecosystem, not a directory of links.
+-2. **Everything somewhat connected.** Native features already share state through `localStorage` keys under the `d5:` prefix (`app/src/App.jsx` and `app/src/store.js` `storeGet`/`storeSet`). The direction is toward real shared layers — profiles, feed, graph, sharing — on top of that current single-device glue.
++1. **One app, many surfaces.** The vanilla-JS shell in `d5stack/src/` is the app; `d5stack/segments/` supplies its surfaces — embedded web segments, native features under `#/tools`, and source-view surfaces for the rest. The catalog is the registry that ties them into one ecosystem, not a directory of links.
++2. **Everything somewhat connected.** Native features already share state through `localStorage` keys under the `d5:` prefix (`d5stack/src/App.js` and `d5stack/src/store.js` `storeGet`/`storeSet`). The direction is toward real shared layers — profiles, feed, graph, sharing — on top of that current single-device glue.
+ 3. **Preserve everything.** Nothing is deleted to make room for the new. Original commits, authors, and dates stay in `git log`; side branches live on under `refs/projects/<project>/`. Porting adds a new runnable form; it never deletes the original.
+ 4. **Honest status.** `docs/INTEGRATION.md` says per project what runs, what was ported, and what is still standalone (planned rewrites: Java plugins → browser game, Python apps → the app, websites → the app). “Integrated” means verified, not assumed.
+-5. **Dogfood the language.** `app/d5lang/` exists because porting kept hitting the same pain. The early D5 port of the app is preserved under `archive/d5lang-port/` — the language and the super-app grow together.
++5. **Dogfood the language.** `d5stack/d5lang/` exists because porting kept hitting the same pain. The early D5 port of the app is preserved under `archive/d5lang-port/` — the language and the super-app grow together.
+ 
+ ## Where it is going
+ 
+ - Finish the per-project rewrites listed in `docs/INTEGRATION.md` so the “standalone for now” backlog keeps shrinking and more surfaces become first-class features.

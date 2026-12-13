@@ -1,0 +1,118 @@
+Read text file `services/discord-service/modules/dbManager.js`.
+(114 line(s) above)
+115|    const info = await inspect(containerName);
+116|    const port = info.NetworkSettings && info.NetworkSettings.Ports
+117|      && info.NetworkSettings.Ports['3306/tcp']
+118|      && info.NetworkSettings.Ports['3306/tcp'][0]
+119|      ? info.NetworkSettings.Ports['3306/tcp'][0].HostPort
+120|      : '3306';
+121|    const host = process.env.HOST_IP || '127.0.0.1';
+122|    const dbId = `db_${Date.now().toString(36)}`;
+123|    const status = ready ? 'running' : 'not_ready';
+124|    const record = {
+125|      id: dbId,
+126|      name: dbName,
+127|      container_name: containerName,
+128|      container_id: info.Id,
+129|      host,
+130|      port: parseInt(port, 10),
+131|      username: dbName,
+132|      password: dbPassword,
+133|      connection_string: `mysql://${dbName}:${dbPassword}@${host}:${port}/${dbName}`,
+134|      user_id: userId,
+135|      app_id: appId,
+136|      status,
+137|    };
+138|    await query(
+139|      `INSERT INTO managed_databases
+140|       (id, name, container_name, container_id, host, port, username, password, connection_string, user_id, app_id, status)
+141|       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
+142|      [dbId, dbName, containerName, info.Id, host, record.port, dbName, dbPassword, record.connection_string, userId, appId, status]
+143|    );
+144|    return record;
+145|  } catch (err) {
+146|    return { error: err.message };
+147|  }
+148|}
+149|
+150|async function deleteDatabase(dbId, userId) {
+151|  const result = await query(
+152|    'SELECT * FROM managed_databases WHERE id = $1 AND user_id = $2',
+153|    [dbId, userId]
+154|  ).catch(() => ({ rows: [] }));
+155|  if (!result.rows.length) return false;
+156|  const db = result.rows[0];
+157|  await docker(['rm', '-f', db.container_id], { timeout: 60000 });
+158|  await query('DELETE FROM managed_databases WHERE id = $1', [dbId]);
+159|  return true;
+160|}
+161|
+162|async function getDatabasesForUser(userId) {
+163|  const result = await query(
+164|    'SELECT id, name, port, status FROM managed_databases WHERE user_id = $1 ORDER BY created_at',
+165|    [userId]
+166|  ).catch(() => ({ rows: [] }));
+167|  return result.rows;
+168|}
+169|
+170|async function getDatabase(dbId, userId) {
+171|  const result = await query(
+172|    'SELECT * FROM managed_databases WHERE id = $1 AND user_id = $2',
+173|    [dbId, userId]
+174|  ).catch(() => ({ rows: [] }));
+175|  return result.rows[0] || null;
+176|}
+177|
+178|async function handle(interaction) {
+179|  await interaction.deferReply({ ephemeral: true });
+180|  try {
+181|    await ensureTable();
+182|  } catch (err) {
+183|    console.error('[DbManager] table setup failed:', err.message);
+184|  }
+185|  const sub = interaction.options.getSubcommand();
+186|  if (sub === 'create') {
+187|    const name = interaction.options.getString('name');
+188|    const appId = interaction.options.getString('app_id');
+189|    const result = await createDatabase(name, interaction.user.id, appId);
+190|    if (result.error) return interaction.editReply({ content: `❌ Failed to create database: ${result.error}` });
+191|    await interaction.user.send(
+192|      `**✅ Database Created: ${name}**\n\n` +
+193|      '```\n' +
+194|      `Host: ${result.host}\nPort: ${result.port}\nDatabase: ${result.name}\nUsername: ${result.username}\nPassword: ${result.password}\nConnection String: ${result.connection_string}\n` +
+195|      '```\n⚠️ Save these credentials securely!'
+196|    ).catch(() => {});
+197|    return interaction.editReply({ content: `✅ Database **${name}** created! Check your DMs for credentials.` });
+198|  }
+199|  if (sub === 'list') {
+200|    const databases = await getDatabasesForUser(interaction.user.id);
+201|    if (!databases.length) return interaction.editReply({ content: 'No databases created yet.' });
+202|    const embed = new EmbedBuilder()
+203|      .setTitle('Your Databases')
+204|      .setColor(0x28a745)
+205|      .addFields(databases.map((db) => ({
+206|        name: db.name,
+207|        value: `Port: ${db.port} — Status: ${db.status} — ID: \`${db.id}\``,
+208|        inline: false,
+209|      })));
+210|    return interaction.editReply({ embeds: [embed] });
+211|  }
+212|  if (sub === 'delete') {
+213|    const dbId = interaction.options.getString('db_id');
+214|    try {
+215|      const ok = await deleteDatabase(dbId, interaction.user.id);
+216|      return interaction.editReply({ content: ok ? '🗑️ Database deleted successfully.' : '❌ Database not found or access denied.' });
+217|    } catch (err) {
+218|      console.error('[DbManager] delete failed:', err.message);
+219|      return interaction.editReply({ content: `❌ Failed to delete database: ${err.message}` });
+220|    }
+221|  }
+222|  if (sub === 'info') {
+223|    const dbId = interaction.options.getString('db_id');
+224|    const db = await getDatabase(dbId, interaction.user.id);
+225|    if (!db) return interaction.editReply({ content: '❌ Database not found or access denied.' });
+226|    await interaction.user.send(
+227|      `**Database: ${db.name}**\n\n` +
+228|      '```\n' +
+229|      `Host: ${db.host}\nPort: ${db.port}\nDatabase: ${db.name}\nUsername: ${db.username}\nPassword: ${db.password}\n` +
+(more lines below)

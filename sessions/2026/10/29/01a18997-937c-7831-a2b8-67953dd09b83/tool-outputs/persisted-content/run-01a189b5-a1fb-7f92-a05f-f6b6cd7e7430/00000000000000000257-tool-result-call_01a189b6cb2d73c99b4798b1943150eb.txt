@@ -1,0 +1,113 @@
+Read text file `cli/ipilot/commands/tui/__init__.py`.
+1|"""TUI mode - Textual-based interactive terminal UI."""
+2|
+3|import typer
+4|
+5|from ...output.formatters import print_output
+6|
+7|app = typer.Typer(help="Text-based terminal UI mode")
+8|
+9|
+10|@app.command()
+11|# A terminal interface: the graphical interface's slightly more honest cousin.
+12|def dashboard(
+13|    ctx: typer.Context,
+14|):
+15|    """Open the interactive TUI dashboard."""
+16|    try:
+17|        import asyncio
+18|
+19|        from textual.app import App, ComposeResult
+20|        from textual.containers import Horizontal, Vertical
+21|        from textual.screen import Screen
+22|        from textual.widgets import DataTable, Footer, Header, RichLog, Static
+23|
+24|        class DashboardApp(App):
+25|            TITLE = "Infra Pilot TUI"
+26|
+27|            def compose(self) -> ComposeResult:
+28|                yield Header()
+29|                yield Horizontal(
+30|                    Vertical(
+31|                        Static("[bold]Servers[/bold]", id="server-title"),
+32|                        DataTable(id="servers"),
+33|                        Static("[bold]Recent Activity[/bold]", id="activity-title"),
+34|                        RichLog(id="activity"),
+35|                    ),
+36|                    Vertical(
+37|                        Static("[bold]System Status[/bold]", id="health-title"),
+38|                        DataTable(id="health"),
+39|                        Static("[bold]Alerts[/bold]", id="alerts-title"),
+40|                        DataTable(id="alerts"),
+41|                    ),
+42|                )
+43|                yield Footer()
+44|
+45|            def on_mount(self) -> None:
+46|                server_table = self.query_one("#servers", DataTable)
+47|                server_table.add_columns("Name", "Status", "Type", "Region")
+48|                server_table.add_row("Loading...", "", "", "")
+49|                self.set_interval(30, self.refresh_data)
+50|
+51|                health_table = self.query_one("#health", DataTable)
+52|                health_table.add_columns("Check", "Status")
+53|                health_table.add_row("API", "checking...")
+54|                health_table.add_row("Docker", "checking...")
+55|
+56|                alerts_table = self.query_one("#alerts", DataTable)
+57|                alerts_table.add_columns("Severity", "Message", "Time")
+58|                alerts_table.add_row("No alerts", "", "")
+59|
+60|                activity_log = self.query_one("#activity", RichLog)
+61|                activity_log.write("Infra Pilot TUI started")
+62|                activity_log.write("Use Ctrl+C to exit")
+63|
+64|            async def refresh_data(self) -> None:
+65|                pass
+66|
+67|        app = DashboardApp()
+68|        app.run()
+69|
+70|    except ImportError:
+71|        print_output(
+72|            {"error": "Textual is not installed. Install with: pip install textual"},
+73|            "plain",
+74|        )
+75|
+76|
+77|@app.command()
+78|def monitor(
+79|    ctx: typer.Context,
+80|    server: str = typer.Argument(None, help="Server to monitor"),
+81|):
+82|    """Open a real-time monitoring TUI."""
+83|    return dashboard(ctx)
+84|
+85|
+86|@app.command()
+87|def logs(
+88|    ctx: typer.Context,
+89|    server: str = typer.Argument(None, help="Server to view logs from"),
+90|):
+91|    """Open a log viewer TUI."""
+92|    try:
+93|        from textual.app import App, ComposeResult
+94|        from textual.widgets import Footer, Header, RichLog
+95|
+96|        class LogViewer(App):
+97|            TITLE = "Infra Pilot Log Viewer"
+98|
+99|            def compose(self) -> ComposeResult:
+100|                yield Header()
+101|                yield RichLog(id="logs", highlight=True)
+102|                yield Footer()
+103|
+104|            def on_mount(self) -> None:
+105|                log = self.query_one("#logs", RichLog)
+106|                log.write("Connected to log stream...")
+107|                log.write("Waiting for log entries...")
+108|
+109|        app = LogViewer()
+110|        app.run()
+111|    except ImportError:
+112|        print_output({"error": "Textual is not installed"}, "plain")

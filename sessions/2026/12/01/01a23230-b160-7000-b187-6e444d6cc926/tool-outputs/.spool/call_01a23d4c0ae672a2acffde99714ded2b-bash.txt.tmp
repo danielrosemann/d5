@@ -1,0 +1,22 @@
+.github/workflows/ci.yml d5stack_count=99
+.github/workflows/screenshots.yml d5stack_count=14
+.github/workflows/pr-vote-merge.yml d5stack_count=1
+.github/dependabot.yml d5stack_count=5
+--- ci superapp filter + job ---
+
+.github\workflows\ci.yml:56:              - 'd5stack/src/**'
+.github\workflows\ci.yml:57:              - 'd5stack/public/**'
+.github\workflows\ci.yml:58:              - 'd5stack/index.html'
+.github\workflows\ci.yml:59:              - 'd5stack/server.py'
+.github\workflows\ci.yml:60:              - 'd5stack/d5lang/**'
+.github\workflows\ci.yml:61:              - 'd5stack/tools/**'
+.github\workflows\ci.yml:62:              - 'd5stack/Dockerfile'
+.github\workflows\ci.yml:104:        working-directory: d5stack
+.github\workflows\ci.yml:111:          curl --fail --silent http://localhost:3000/src/App.js > /dev/null
+.github\workflows\ci.yml:112:          curl --fail --silent http://localhost:3000/catalog.json > /dev/null
+.github\workflows\ci.yml:123:        working-directory: d5stack
+.github\workflows\ci.yml:137:        working-directory: d5stack
+.github\workflows\ci.yml:165:        working-directory: d5stack/segments/github/infra-pilot/services/discord-service
+.github\workflows\ci.yml:168:        working-directory: d5stack/segments/github/infra-pilot/services/management-panel
+
+

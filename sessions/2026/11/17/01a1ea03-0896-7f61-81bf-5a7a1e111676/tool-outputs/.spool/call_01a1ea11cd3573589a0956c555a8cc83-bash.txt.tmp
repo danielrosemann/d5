@@ -1,0 +1,20 @@
+58: private static boolean debugDisplayNames = false;
+60: /** Configured sorter preference for the inventory sorter (from config). */
+61: private static String sorterMode = "default";
+72: configureDisplayNameDebug();
+73: configureStats();
+74: configureInventorySorter();
+104: private void configureDisplayNameDebug() {
+105: debugDisplayNames = cfg.getBoolean("Config.DebugDisplayNames", false);
+106: if (debugDisplayNames) {
+112: private void configureStats() {
+124: private void configureInventorySorter() {
+125: sorterMode = cfg.getString("Config.InventorySorterMode", "default").toLowerCase();
+126: if (!sorterMode.equals("default") && !sorterMode.equals("strict") && !sorterMode.equals("off")) {
+127: getLogger().warning("Unbekannter InventorySorterMode '" + sorterMode + "' - nutze 'default'.");
+128: sorterMode = "default";
+137: public static void debugDisplayName(Player player) {
+138: if (!debugDisplayNames || player == null) {
+148: public static String getSorterMode() {
+149: return sorterMode;
+

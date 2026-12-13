@@ -1,0 +1,16 @@
+git : warning: in the working copy of 'docs/from-basic-prompts-to-reliable-ai-workflows.md', LF will be replaced by 
+CRLF the next time Git touches it
+In Zeile:1 Zeichen:406
++ ... t -First 1; git -C C:\Users\danie\OneDrive\Documents\d5 commit --only ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[feature/ai-workflows-article 9a82c3ee] Rewrite AI workflows article with personal experience
+ 2 files changed, 306 insertions(+)
+ create mode 100644 docs/from-basic-prompts-to-reliable-ai-workflows.md
+---SHOW---
+9a82c3ee Rewrite AI workflows article with personal experience
+ .gitattributes                                     | Bin 416 -> 589 bytes
+ .../from-basic-prompts-to-reliable-ai-workflows.md | 306 +++++++++++++++++++++
+ 2 files changed, 306 insertions(+)

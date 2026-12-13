@@ -1,0 +1,51 @@
+git : Switched to a new branch 'feature/blame-aware-gitops'
+In Zeile:1 Zeichen:1
++ git checkout -b feature/blame-aware-gitops 2>&1; git add TRAUMALANG-G ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Switched to a n...e-aware-gitops':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+git : warning: in the working copy of 'services/management-panel/server/openapi.ts', LF will be replaced by CRLF the 
+next time Git touches it
+In Zeile:1 Zeichen:50
++ ... itops 2>&1; git add TRAUMALANG-GAPS.md cli/ipilot/commands/gitops.tl  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+warning: in the working copy of 'services/management-panel/src/App.tsx', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'cli/ipilot/commands/gitops/blame.py', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'cli/ipilot/commands/gitops/blame.tl', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'services/management-panel/server/git-blame.ts', LF will be replaced by CRLF the next 
+time Git touches it
+warning: in the working copy of 'services/management-panel/src/pages/GitBlame.tsx', LF will be replaced by CRLF the 
+next time Git touches it
+warning: in the working copy of 'services/management-panel/tests/integration/git-blame.test.ts', LF will be replaced 
+by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/tests/unit/git-blame.test.ts', LF will be replaced by CRLF 
+the next time Git touches it
+warning: in the working copy of 'tests/cli/test_gitops_blame.py', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'tests/cli/test_gitops_blame.tl', LF will be replaced by CRLF the next time Git 
+touches it
+M  TRAUMALANG-GAPS.md
+M  cli/ipilot/commands/gitops.tl
+M  cli/ipilot/commands/gitops/__init__.py
+A  cli/ipilot/commands/gitops/blame.py
+A  cli/ipilot/commands/gitops/blame.tl
+M  services/management-panel/README.md
+A  services/management-panel/server/git-blame.ts
+M  services/management-panel/server/index.ts
+M  services/management-panel/server/openapi.ts
+M  services/management-panel/src/App.tsx
+M  services/management-panel/src/components/Sidebar.tsx
+A  services/management-panel/src/pages/GitBlame.tsx
+A  services/management-panel/tests/integration/git-blame.test.ts
+A  services/management-panel/tests/unit/git-blame.test.ts
+A  tests/cli/test_gitops_blame.py
+A  tests/cli/test_gitops_blame.tl
+M  wiki/04-Usage-Examples.md
+M  wiki/05-CLI-Reference.md

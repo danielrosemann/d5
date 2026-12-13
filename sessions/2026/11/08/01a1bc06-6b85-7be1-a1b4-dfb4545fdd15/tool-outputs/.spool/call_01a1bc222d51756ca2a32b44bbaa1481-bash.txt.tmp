@@ -1,0 +1,36 @@
+Initialized empty Git repository in C:/Users/danie/OneDrive/Documents/ShadowCore/.git/
+fatal: detected dubious ownership in repository at 'C:/Users/danie/OneDrive/Documents/ShadowCore'
+'C:/Users/danie/OneDrive/Documents/ShadowCore' is owned by:
+	DESKTOP-EQSTMGS/danie (S-1-5-21-3847753050-59663446-417543816-1001)
+but the current user is:
+	DESKTOP-EQSTMGS/muse-sbx-r1 (S-1-5-21-3847753050-59663446-417543816-1003)
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory C:/Users/danie/OneDrive/Documents/ShadowCore
+fatal: detected dubious ownership in repository at 'C:/Users/danie/OneDrive/Documents/ShadowCore'
+'C:/Users/danie/OneDrive/Documents/ShadowCore' is owned by:
+	DESKTOP-EQSTMGS/danie (S-1-5-21-3847753050-59663446-417543816-1001)
+but the current user is:
+	DESKTOP-EQSTMGS/muse-sbx-r1 (S-1-5-21-3847753050-59663446-417543816-1003)
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory C:/Users/danie/OneDrive/Documents/ShadowCore
+git : fatal: detected dubious ownership in repository at 'C:/Users/danie/OneDrive/Documents/ShadowCore'
+In Zeile:1 Zeichen:102
++ ...  -First 10; git commit -m "ShadowCore: initial mega-repo root" -m "Co ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: detected...nts/ShadowCore':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+'C:/Users/danie/OneDrive/Documents/ShadowCore' is owned by:
+	DESKTOP-EQSTMGS/danie (S-1-5-21-3847753050-59663446-417543816-1001)
+but the current user is:
+	DESKTOP-EQSTMGS/muse-sbx-r1 (S-1-5-21-3847753050-59663446-417543816-1003)
+fatal: detected dubious ownership in repository at 'C:/Users/danie/OneDrive/Documents/ShadowCore'
+'C:/Users/danie/OneDrive/Documents/ShadowCore' is owned by:
+	DESKTOP-EQSTMGS/danie (S-1-5-21-3847753050-59663446-417543816-1001)
+but the current user is:
+	DESKTOP-EQSTMGS/muse-sbx-r1 (S-1-5-21-3847753050-59663446-417543816-1003)
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory C:/Users/danie/OneDrive/Documents/ShadowCore

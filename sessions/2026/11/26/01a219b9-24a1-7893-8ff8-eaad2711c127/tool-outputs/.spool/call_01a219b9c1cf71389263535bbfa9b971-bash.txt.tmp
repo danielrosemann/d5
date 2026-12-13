@@ -1,0 +1,491 @@
+
+Path                                
+----                                
+C:\Users\danie\OneDrive\Documents\d5
+
+PSPath            : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5\.agents
+PSParentPath      : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5
+PSChildName       : .agents
+PSDrive           : C
+PSProvider        : Microsoft.PowerShell.Core\FileSystem
+PSIsContainer     : True
+Name              : .agents
+FullName          : C:\Users\danie\OneDrive\Documents\d5\.agents
+Parent            : d5
+Exists            : True
+Root              : C:\
+Extension         : .agents
+CreationTime      : 08.11.2026 17:43:13
+CreationTimeUtc   : 08.11.2026 16:43:13
+LastAccessTime    : 26.11.2026 22:18:50
+LastAccessTimeUtc : 26.11.2026 21:18:50
+LastWriteTime     : 08.11.2026 17:43:16
+LastWriteTimeUtc  : 08.11.2026 16:43:16
+Attributes        : ReadOnly, Directory, Archive, ReparsePoint
+Mode              : dar--l
+BaseName          : .agents
+Target            : {}
+LinkType          : 
+
+
+PSPath            : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5\.eden
+PSParentPath      : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5
+PSChildName       : .eden
+PSDrive           : C
+PSProvider        : Microsoft.PowerShell.Core\FileSystem
+PSIsContainer     : True
+Name              : .eden
+FullName          : C:\Users\danie\OneDrive\Documents\d5\.eden
+Parent            : d5
+Exists            : True
+Root              : C:\
+Extension         : .eden
+CreationTime      : 08.11.2026 17:43:13
+CreationTimeUtc   : 08.11.2026 16:43:13
+LastAccessTime    : 26.11.2026 22:18:50
+LastAccessTimeUtc : 26.11.2026 21:18:50
+LastWriteTime     : 08.11.2026 17:43:16
+LastWriteTimeUtc  : 08.11.2026 16:43:16
+Attributes        : ReadOnly, Directory, Archive, ReparsePoint
+Mode              : dar--l
+BaseName          : .eden
+Target            : {}
+LinkType          : 
+
+
+PSPath            : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5\.github
+PSParentPath      : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5
+PSChildName       : .github
+PSDrive           : C
+PSProvider        : Microsoft.PowerShell.Core\FileSystem
+PSIsContainer     : True
+Name              : .github
+FullName          : C:\Users\danie\OneDrive\Documents\d5\.github
+Parent            : d5
+Exists            : True
+Root              : C:\
+Extension         : .github
+CreationTime      : 19.11.2026 21:35:05
+CreationTimeUtc   : 19.11.2026 20:35:05
+LastAccessTime    : 26.11.2026 22:13:05
+LastAccessTimeUtc : 26.11.2026 21:13:05
+LastWriteTime     : 19.11.2026 23:30:13
+LastWriteTimeUtc  : 19.11.2026 22:30:13
+Attributes        : ReadOnly, Directory, Archive, ReparsePoint
+Mode              : dar--l
+BaseName          : .github
+Target            : {}
+LinkType          : 
+
+
+PSPath            : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5\.hg
+PSParentPath      : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5
+PSChildName       : .hg
+PSDrive           : C
+PSProvider        : Microsoft.PowerShell.Core\FileSystem
+PSIsContainer     : True
+Name              : .hg
+FullName          : C:\Users\danie\OneDrive\Documents\d5\.hg
+Parent            : d5
+Exists            : True
+Root              : C:\
+Extension         : .hg
+CreationTime      : 08.11.2026 17:43:13
+CreationTimeUtc   : 08.11.2026 16:43:13
+LastAccessTime    : 26.11.2026 22:18:50
+LastAccessTimeUtc : 26.11.2026 21:18:50
+LastWriteTime     : 08.11.2026 17:43:16
+LastWriteTimeUtc  : 08.11.2026 16:43:16
+Attributes        : ReadOnly, Directory, Archive, ReparsePoint
+Mode              : dar--l
+BaseName          : .hg
+Target            : {}
+LinkType          : 
+
+
+PSPath            : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5\.muse
+PSParentPath      : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5
+PSChildName       : .muse
+PSDrive           : C
+PSProvider        : Microsoft.PowerShell.Core\FileSystem
+PSIsContainer     : True
+Name              : .muse
+FullName          : C:\Users\danie\OneDrive\Documents\d5\.muse
+Parent            : d5
+Exists            : True
+Root              : C:\
+Extension         : .muse
+CreationTime      : 08.11.2026 17:43:13
+CreationTimeUtc   : 08.11.2026 16:43:13
+LastAccessTime    : 26.11.2026 22:18:50
+LastAccessTimeUtc : 26.11.2026 21:18:50
+LastWriteTime     : 08.11.2026 17:43:16
+LastWriteTimeUtc  : 08.11.2026 16:43:16
+Attributes        : ReadOnly, Directory, Archive, ReparsePoint
+Mode              : dar--l
+BaseName          : .muse
+Target            : {}
+LinkType          : 
+
+
+PSPath            : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5\.sl
+PSParentPath      : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5
+PSChildName       : .sl
+PSDrive           : C
+PSProvider        : Microsoft.PowerShell.Core\FileSystem
+PSIsContainer     : True
+Name              : .sl
+FullName          : C:\Users\danie\OneDrive\Documents\d5\.sl
+Parent            : d5
+Exists            : True
+Root              : C:\
+Extension         : .sl
+CreationTime      : 08.11.2026 17:43:13
+CreationTimeUtc   : 08.11.2026 16:43:13
+LastAccessTime    : 26.11.2026 22:18:50
+LastAccessTimeUtc : 26.11.2026 21:18:50
+LastWriteTime     : 08.11.2026 17:43:16
+LastWriteTimeUtc  : 08.11.2026 16:43:16
+Attributes        : ReadOnly, Directory, Archive, ReparsePoint
+Mode              : dar--l
+BaseName          : .sl
+Target            : {}
+LinkType          : 
+
+
+PSPath            : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5\app
+PSParentPath      : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5
+PSChildName       : app
+PSDrive           : C
+PSProvider        : Microsoft.PowerShell.Core\FileSystem
+PSIsContainer     : True
+Name              : app
+FullName          : C:\Users\danie\OneDrive\Documents\d5\app
+Parent            : d5
+Exists            : True
+Root              : C:\
+Extension         : 
+CreationTime      : 08.11.2026 18:15:14
+CreationTimeUtc   : 08.11.2026 17:15:14
+LastAccessTime    : 26.11.2026 22:13:05
+LastAccessTimeUtc : 26.11.2026 21:13:05
+LastWriteTime     : 24.11.2026 23:05:07
+LastWriteTimeUtc  : 24.11.2026 22:05:07
+Attributes        : ReadOnly, Directory, Archive, ReparsePoint
+Mode              : dar--l
+BaseName          : app
+Target            : {}
+LinkType          : 
+
+
+PSPath            : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5\app-solid
+PSParentPath      : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5
+PSChildName       : app-solid
+PSDrive           : C
+PSProvider        : Microsoft.PowerShell.Core\FileSystem
+PSIsContainer     : True
+Name              : app-solid
+FullName          : C:\Users\danie\OneDrive\Documents\d5\app-solid
+Parent            : d5
+Exists            : True
+Root              : C:\
+Extension         : 
+CreationTime      : 19.11.2026 20:39:00
+CreationTimeUtc   : 19.11.2026 19:39:00
+LastAccessTime    : 26.11.2026 22:13:05
+LastAccessTimeUtc : 26.11.2026 21:13:05
+LastWriteTime     : 19.11.2026 20:42:11
+LastWriteTimeUtc  : 19.11.2026 19:42:11
+Attributes        : ReadOnly, Directory, Archive, ReparsePoint
+Mode              : dar--l
+BaseName          : app-solid
+Target            : {}
+LinkType          : 
+
+
+PSPath            : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5\d5lang
+PSParentPath      : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5
+PSChildName       : d5lang
+PSDrive           : C
+PSProvider        : Microsoft.PowerShell.Core\FileSystem
+PSIsContainer     : True
+Name              : d5lang
+FullName          : C:\Users\danie\OneDrive\Documents\d5\d5lang
+Parent            : d5
+Exists            : True
+Root              : C:\
+Extension         : 
+CreationTime      : 09.11.2026 23:40:08
+CreationTimeUtc   : 09.11.2026 22:40:08
+LastAccessTime    : 26.11.2026 22:13:05
+LastAccessTimeUtc : 26.11.2026 21:13:05
+LastWriteTime     : 16.11.2026 16:06:11
+LastWriteTimeUtc  : 16.11.2026 15:06:11
+Attributes        : ReadOnly, Directory, Archive, ReparsePoint
+Mode              : dar--l
+BaseName          : d5lang
+Target            : {}
+LinkType          : 
+
+
+PSPath            : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5\d5lang-port
+PSParentPath      : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5
+PSChildName       : d5lang-port
+PSDrive           : C
+PSProvider        : Microsoft.PowerShell.Core\FileSystem
+PSIsContainer     : True
+Name              : d5lang-port
+FullName          : C:\Users\danie\OneDrive\Documents\d5\d5lang-port
+Parent            : d5
+Exists            : True
+Root              : C:\
+Extension         : 
+CreationTime      : 10.11.2026 21:14:00
+CreationTimeUtc   : 10.11.2026 20:14:00
+LastAccessTime    : 26.11.2026 22:13:05
+LastAccessTimeUtc : 26.11.2026 21:13:05
+LastWriteTime     : 10.11.2026 21:28:57
+LastWriteTimeUtc  : 10.11.2026 20:28:57
+Attributes        : ReadOnly, Directory, Archive, ReparsePoint
+Mode              : dar--l
+BaseName          : d5lang-port
+Target            : {}
+LinkType          : 
+
+
+PSPath            : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5\docs
+PSParentPath      : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5
+PSChildName       : docs
+PSDrive           : C
+PSProvider        : Microsoft.PowerShell.Core\FileSystem
+PSIsContainer     : True
+Name              : docs
+FullName          : C:\Users\danie\OneDrive\Documents\d5\docs
+Parent            : d5
+Exists            : True
+Root              : C:\
+Extension         : 
+CreationTime      : 08.11.2026 18:17:39
+CreationTimeUtc   : 08.11.2026 17:17:39
+LastAccessTime    : 26.11.2026 22:13:05
+LastAccessTimeUtc : 26.11.2026 21:13:05
+LastWriteTime     : 16.11.2026 16:10:00
+LastWriteTimeUtc  : 16.11.2026 15:10:00
+Attributes        : ReadOnly, Directory, Archive, ReparsePoint
+Mode              : dar--l
+BaseName          : docs
+Target            : {}
+LinkType          : 
+
+
+PSPath            : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5\generated_images
+PSParentPath      : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5
+PSChildName       : generated_images
+PSDrive           : C
+PSProvider        : Microsoft.PowerShell.Core\FileSystem
+PSIsContainer     : True
+Name              : generated_images
+FullName          : C:\Users\danie\OneDrive\Documents\d5\generated_images
+Parent            : d5
+Exists            : True
+Root              : C:\
+Extension         : 
+CreationTime      : 15.11.2026 13:17:16
+CreationTimeUtc   : 15.11.2026 12:17:16
+LastAccessTime    : 26.11.2026 22:15:02
+LastAccessTimeUtc : 26.11.2026 21:15:02
+LastWriteTime     : 26.11.2026 22:15:02
+LastWriteTimeUtc  : 26.11.2026 21:15:02
+Attributes        : ReadOnly, Directory, Archive, ReparsePoint
+Mode              : dar--l
+BaseName          : generated_images
+Target            : {}
+LinkType          : 
+
+
+PSPath            : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5\meta-trip
+PSParentPath      : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5
+PSChildName       : meta-trip
+PSDrive           : C
+PSProvider        : Microsoft.PowerShell.Core\FileSystem
+PSIsContainer     : True
+Name              : meta-trip
+FullName          : C:\Users\danie\OneDrive\Documents\d5\meta-trip
+Parent            : d5
+Exists            : True
+Root              : C:\
+Extension         : 
+CreationTime      : 15.11.2026 13:08:10
+CreationTimeUtc   : 15.11.2026 12:08:10
+LastAccessTime    : 26.11.2026 22:15:50
+LastAccessTimeUtc : 26.11.2026 21:15:50
+LastWriteTime     : 26.11.2026 22:15:50
+LastWriteTimeUtc  : 26.11.2026 21:15:50
+Attributes        : ReadOnly, Directory, Archive, ReparsePoint
+Mode              : dar--l
+BaseName          : meta-trip
+Target            : {}
+LinkType          : 
+
+
+PSPath            : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5\muse-code
+PSParentPath      : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5
+PSChildName       : muse-code
+PSDrive           : C
+PSProvider        : Microsoft.PowerShell.Core\FileSystem
+PSIsContainer     : True
+Name              : muse-code
+FullName          : C:\Users\danie\OneDrive\Documents\d5\muse-code
+Parent            : d5
+Exists            : True
+Root              : C:\
+Extension         : 
+CreationTime      : 15.11.2026 17:06:14
+CreationTimeUtc   : 15.11.2026 16:06:14
+LastAccessTime    : 26.11.2026 22:14:34
+LastAccessTimeUtc : 26.11.2026 21:14:34
+LastWriteTime     : 15.11.2026 17:06:22
+LastWriteTimeUtc  : 15.11.2026 16:06:22
+Attributes        : ReadOnly, Directory, Archive, ReparsePoint
+Mode              : dar--l
+BaseName          : muse-code
+Target            : {}
+LinkType          : 
+
+
+PSPath            : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5\projects
+PSParentPath      : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5
+PSChildName       : projects
+PSDrive           : C
+PSProvider        : Microsoft.PowerShell.Core\FileSystem
+PSIsContainer     : True
+Name              : projects
+FullName          : C:\Users\danie\OneDrive\Documents\d5\projects
+Parent            : d5
+Exists            : True
+Root              : C:\
+Extension         : 
+CreationTime      : 08.11.2026 18:09:40
+CreationTimeUtc   : 08.11.2026 17:09:40
+LastAccessTime    : 26.11.2026 22:13:05
+LastAccessTimeUtc : 26.11.2026 21:13:05
+LastWriteTime     : 14.11.2026 16:55:57
+LastWriteTimeUtc  : 14.11.2026 15:55:57
+Attributes        : ReadOnly, Directory, Archive, ReparsePoint
+Mode              : dar--l
+BaseName          : projects
+Target            : {}
+LinkType          : 
+
+
+PSPath            : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5\services
+PSParentPath      : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5
+PSChildName       : services
+PSDrive           : C
+PSProvider        : Microsoft.PowerShell.Core\FileSystem
+PSIsContainer     : True
+Name              : services
+FullName          : C:\Users\danie\OneDrive\Documents\d5\services
+Parent            : d5
+Exists            : True
+Root              : C:\
+Extension         : 
+CreationTime      : 15.11.2026 16:22:11
+CreationTimeUtc   : 15.11.2026 15:22:11
+LastAccessTime    : 26.11.2026 22:13:05
+LastAccessTimeUtc : 26.11.2026 21:13:05
+LastWriteTime     : 15.11.2026 16:22:22
+LastWriteTimeUtc  : 15.11.2026 15:22:22
+Attributes        : ReadOnly, Directory, Archive, ReparsePoint
+Mode              : dar--l
+BaseName          : services
+Target            : {}
+LinkType          : 
+
+
+PSPath            : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5\tools
+PSParentPath      : Microsoft.PowerShell.Core\FileSystem::C:\Users\danie\OneDrive\Documents\d5
+PSChildName       : tools
+PSDrive           : C
+PSProvider        : Microsoft.PowerShell.Core\FileSystem
+PSIsContainer     : True
+Name              : tools
+FullName          : C:\Users\danie\OneDrive\Documents\d5\tools
+Parent            : d5
+Exists            : True
+Root              : C:\
+Extension         : 
+CreationTime      : 08.11.2026 18:18:10
+CreationTimeUtc   : 08.11.2026 17:18:10
+LastAccessTime    : 26.11.2026 22:13:05
+LastAccessTimeUtc : 26.11.2026 21:13:05
+LastWriteTime     : 16.11.2026 16:06:42
+LastWriteTimeUtc  : 16.11.2026 15:06:42
+Attributes        : ReadOnly, Directory, Archive, ReparsePoint
+Mode              : dar--l
+BaseName          : tools
+Target            : {}
+LinkType          : 
+
+
+LastWriteTime : 19.11.2026 23:17:39
+Length        : 401
+Name          : .gitattributes
+
+
+LastWriteTime : 19.11.2026 22:10:28
+Length        : 307
+Name          : .gitignore
+
+
+LastWriteTime : 16.11.2026 16:06:57
+Length        : 154697
+Name          : ALL-LICENSES.md
+
+
+LastWriteTime : 19.11.2026 21:37:49
+Length        : 4056
+Name          : architecture.md
+
+
+LastWriteTime : 19.11.2026 23:39:42
+Length        : 378
+Name          : Dockerfile
+
+
+LastWriteTime : 19.11.2026 21:48:28
+Length        : 3556
+Name          : LICENSE
+
+
+LastWriteTime : 19.11.2026 21:37:57
+Length        : 3584
+Name          : memory.md
+
+
+LastWriteTime : 19.11.2026 21:37:39
+Length        : 850
+Name          : package.json
+
+
+LastWriteTime : 16.11.2026 16:06:57
+Length        : 6881
+Name          : PORT-TO-1-SUPER-APP.md
+
+
+LastWriteTime : 21.11.2026 20:34:26
+Length        : 277447
+Name          : README.MD
+
+
+LastWriteTime : 15.11.2026 16:19:57
+Length        : 35067149
+Name          : trajectory-2026-11-15-151954.json
+
+
+LastWriteTime : 19.11.2026 21:48:49
+Length        : 2907
+Name          : vision.md
+
+
+

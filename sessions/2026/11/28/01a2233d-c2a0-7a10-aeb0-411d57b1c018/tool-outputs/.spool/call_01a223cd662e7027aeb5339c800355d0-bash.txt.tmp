@@ -1,0 +1,19 @@
+47
+47
+32
+73
+110
+45
+98
+114
+projects/learning-projects-python-programming/chat.json filter=lfs diff=lfs merge=lfs -text
+projects/learning-projects-python-programming/teil1.json filter=lfs diff=lfs merge=lfs -text
+projects/learning-projects-python-programming/teil2.json filter=lfs diff=lfs merge=lfs -text
+* !text -filter -merge -diff
+projects/learning-projects-python-programming/*.json filter=lfs diff=lfs merge=lfs -text
+app/apps.js: diff: unset
+app/apps.js: merge: unset
+app/apps.js: filter: unset
+app/trip.js: diff: unset
+app/trip.js: merge: unset
+app/trip.js: filter: unset

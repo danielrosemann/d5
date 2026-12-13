@@ -1,0 +1,24 @@
+
+LineNumber Line                                                                                                        
+---------- ----                                                                                                        
+       202         <a class="btn" href={"#/tool/" + t.id}>Open</a>                                                     
+       226               <a href={PORTED[e.slug] ? "#/tool/" + PORTED[e.slug] : "#/project/" + encodeURIComponent(e....
+       272             <a href={PORTED[e.slug] ? "#/tool/" + PORTED[e.slug] : "#/project/" + encodeURIComponent(e.sl...
+       300         <a class="btn" href={"#/tool/" + PORTED[e.slug]}>Open the working port</a>                          
+       354     if (h.startsWith("#/tool/")) {                                                                          
+
+
+--- vanilla route ---
+
+LineNumber Line                                                                                                        
+---------- ----                                                                                                        
+       118     {who:'BedWars (web)',handle:'@minecraft',badge:'native',body:'Native rewrite of the Java BedWars plug...
+       148   if(p.tool){ acts.innerHTML+='<a href="#/tool/'+esc(p.tool)+'">Open </a>';}                               
+       210       c.appendChild(el('a','Open ',{href:'#/tool/'+t.id,'class':'btn small'}));                            
+       217       c.appendChild(el('a',PORTED[e.slug]?'Open native port':'Details',{href:PORTED[e.slug]?'#/tool/'+POR...
+       231   row.appendChild(el('a','Open',{href:'#/tool/'+t.id,'class':'btn'}));                                      
+       275       c.appendChild(el('a',PORTED[e.slug]?'Open native port':'Details',{href:PORTED[e.slug]?'#/tool/'+POR...
+       291     view.appendChild(el('a','Open the working port',{href:'#/tool/'+PORTED[e.slug],'class':'btn'}));        
+       400   else if(h.indexOf('#/tool/')===0){var rest=h.slice(7).split('/'); viewTool(rest[0],rest[1]&&decodeURICo...
+
+

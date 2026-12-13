@@ -1,0 +1,60 @@
+Read text file `tests/scripts/test_backup_scripts.py`.
+(329 line(s) above)
+330|    env["BACKUP_BORG_REPO"] = "/mnt/backup/borg"
+331|    proc = run(
+332|        BACKUP,
+333|        "--out",
+334|        str(tmp_path / "backups"),
+335|        "--skip-redis",
+336|        "--skip-grafana",
+337|        env=env,
+338|    )
+339|    assert proc.returncode == 0, proc.stderr
+340|    log = Path(env["TOOL_LOG"]).read_text()
+341|    assert "borg create" in log
+342|
+343|
+344|def test_writes_sha256_sidecar_and_success_prom(tmp_path, backup_tools):
+345|    """Verify backup writes a sha256 sidecar and last_success.prom metric."""
+346|    out = tmp_path / "backups"
+347|    proc = run(
+348|        BACKUP, "--out", str(out), "--skip-redis", "--skip-grafana", env=backup_tools
+349|    )
+350|    assert proc.returncode == 0, proc.stderr
+351|    dumps = list(out.glob("infra-pilot_*.dump"))
+352|    assert len(dumps) == 1
+353|    sidecar = dumps[0].parent / (dumps[0].name + ".sha256")
+354|    assert sidecar.exists()
+355|    check = subprocess.run(
+356|        [shutil.which("sha256sum"), "-c", sidecar.name],
+357|        capture_output=True,
+358|        text=True,
+359|        timeout=30,
+360|        cwd=out,
+361|    )
+362|    assert check.returncode == 0, check.stderr
+363|    prom = out / "last_success.prom"
+364|    assert prom.exists()
+365|    assert "backup_last_success_timestamp" in prom.read_text()
+366|
+367|
+368|def test_prune_removes_checksum_sidecar(tmp_path, backup_tools):
+369|    """Verify retention pruning also drops the detached sha256 sidecar."""
+370|    out = tmp_path / "backups"
+371|    out.mkdir()
+372|    old = out / "infra-pilot_20000101_000000.dump"
+373|    old.write_text("old")
+374|    (out / (old.name + ".sha256")).write_text("old-sidecar")
+375|    proc = run(
+376|        BACKUP,
+377|        "--out",
+378|        str(out),
+379|        "--skip-redis",
+380|        "--skip-grafana",
+381|        "--keep",
+382|        "1",
+383|        env=backup_tools,
+384|    )
+385|    assert proc.returncode == 0, proc.stderr
+386|    assert not old.exists()
+387|    assert not (out / (old.name + ".sha256")).exists()

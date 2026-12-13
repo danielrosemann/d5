@@ -1,0 +1,47 @@
+Invoke-Expression : In Zeile:1 Zeichen:1214
++ ... getLogger().warning(`"Inventar-Speichern fehlgeschlagen ("` + uuid +  ...
++                                                                  ~
+Sie mÅssen nach dem Operator "+" einen Wertausdruck bereitstellen.
+In Zeile:1 Zeichen:1215
++ ... gger().warning(`"Inventar-Speichern fehlgeschlagen ("` + uuid + `"):  ...
++                                                              ~~~~
+Unerwartetes Token "uuid" in Ausdruck oder Anweisung.
+In Zeile:1 Zeichen:1224
++ ... .warning(`"Inventar-Speichern fehlgeschlagen ("` + uuid + `"): `" + e ...
++                                                                 ~
+Unerwartetes Token ")" in Ausdruck oder Anweisung.
+In Zeile:1 Zeichen:1245
++ ... Speichern fehlgeschlagen ("` + uuid + `"): `" + e.getMessage());`n`t` ...
++                                                                  ~
+Nach "(" wurde ein Ausdruck erwartet.
+In Zeile:1 Zeichen:1246
++ ... eichern fehlgeschlagen ("` + uuid + `"): `" + e.getMessage());`n`t`t` ...
++                                                                 ~
+Unerwartetes Token ")" in Ausdruck oder Anweisung.
+In Zeile:1 Zeichen:1262
++ ... hlagen ("` + uuid + `"): `" + e.getMessage());`n`t`t`t`t`t`t}`n`t`t`t ...
++                                                                 ~
+Unerwartetes Token "}" in Ausdruck oder Anweisung.
+In Zeile:1 Zeichen:1294
++ ... .getMessage());`n`t`t`t`t`t`t}`n`t`t`t`t`t`e.printStackTrace();`n`t`t ...
++                                                                  ~
+Nach "(" wurde ein Ausdruck erwartet.
+In Zeile:1 Zeichen:1308
++ ... `n`t`t`t`t`t`t}`n`t`t`t`t`t`e.printStackTrace();`n`t`t`t`t`t}`n`t`t`t ...
++                                                                 ~
+Unerwartetes Token "}" in Ausdruck oder Anweisung.
+In Zeile:1 Zeichen:1319
++ ... t`t}`n`t`t`t`t`t`e.printStackTrace();`n`t`t`t`t`t}`n`t`t`t`t}`n`t`t`t ...
++                                                                 ~
+Unerwartetes Token "}" in Ausdruck oder Anweisung.
+In Zeile:1 Zeichen:1538
++ ... atch (IOException e) {`n`t`t`t`t`t`t`Bukkit.getConsoleSender().sendMe ...
++                                                                  ~
+Nach "(" wurde ein Ausdruck erwartet.
+Es wurden nicht alle Analysefehler berichtet. Korrigieren Sie die berichteten Fehler, und versuchen Sie es erneut.
+In Zeile:1 Zeichen:492
++ ... tCode=$LASTEXITCODE';Invoke-Expression $__tbhProxyOnlyCommand;if($nul ...
++                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ParserError: (:) [Invoke-Expression], ParseException
+    + FullyQualifiedErrorId : ExpectedValueExpression,Microsoft.PowerShell.Commands.InvokeExpressionCommand
+ 

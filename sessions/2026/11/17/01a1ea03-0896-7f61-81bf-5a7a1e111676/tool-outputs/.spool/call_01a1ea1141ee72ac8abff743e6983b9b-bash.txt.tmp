@@ -1,0 +1,6 @@
+package com.hearthrift.rewards;
+
+import com.hearthrift.Hearthrift;
+import org.bukkit.*;
+import org.bukkit.block.Chest;
+

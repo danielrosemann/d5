@@ -1,0 +1,13 @@
+[feature/dice-roller b0fb032e] Add Dice roller tool to Play
+ 4 files changed, 2 insertions(+), 2 deletions(-)
+commit b0fb032eecae693578122efd62ea01568d917e64
+Author: Daniel Rosemann <daniel.rosemann10@gmail.com>
+Date:   Sun Nov 29 21:52:58 2026 +0100
+
+    Add Dice roller tool to Play
+
+ app/src/App.jsx         | Bin 34106 -> 34224 bytes
+ app/src/logic.js        | Bin 5674 -> 6139 bytes
+ app/src/tools/Games.jsx | Bin 52396 -> 53879 bytes
+ docs/SHELL.md           |   4 ++--
+ 4 files changed, 2 insertions(+), 2 deletions(-)

@@ -1,0 +1,137 @@
+diff --git a/d5stack/segments/github/infra-pilot/services/discord-service/package.json b/d5stack/segments/github/infra-pilot/services/discord-service/package.json
+index c9b44837..47424c83 100644
+--- a/d5stack/segments/github/infra-pilot/services/discord-service/package.json
++++ b/d5stack/segments/github/infra-pilot/services/discord-service/package.json
+@@ -12,13 +12,13 @@
+     "type-check": "node --check index.js"
+   },
+   "dependencies": {
+-    "@discordjs/builders": "^1.7.0",
+-    "axios": "^1.21.0",
+-    "discord.js": "^14.14.1",
+-    "dotenv": "^18.0.9",
++    "@discordjs/builders": "^1.15.0",
++    "axios": "^1.21.1",
++    "discord.js": "^14.28.1",
++    "dotenv": "^18.0.10",
+     "node-cron": "^4.2.1",
+     "pg": "^8.23.1",
+     "quickchart-js": "^4.0.0",
+-    "systeminformation": "^5.33.19"
++    "systeminformation": "^5.33.26"
+   }
+ }
+diff --git a/d5stack/segments/github/infra-pilot/services/management-panel/package.json b/d5stack/segments/github/infra-pilot/services/management-panel/package.json
+index afa1970e..86187125 100644
+--- a/d5stack/segments/github/infra-pilot/services/management-panel/package.json
++++ b/d5stack/segments/github/infra-pilot/services/management-panel/package.json
+@@ -35,49 +35,49 @@
+     "desktop:doctor": "zero-native doctor --manifest app.zon --strict"
+   },
+   "dependencies": {
+-    "@supabase/supabase-js": "^2.118.0",
+-    "@tauri-apps/api": "^2.12.4",
++    "@supabase/supabase-js": "^2.119.2",
++    "@tauri-apps/api": "^2.12.5",
+     "@tauri-apps/plugin-fs": "^2.7.1",
+-    "@tauri-apps/plugin-notification": "^2.8.0",
++    "@tauri-apps/plugin-notification": "^2.8.1",
+     "@tauri-apps/plugin-updater": "^2.14.1",
+-    "axios": "^1.21.0",
++    "axios": "^1.21.1",
+     "clsx": "^2.1.1",
+     "cors": "^2.8.5",
+-    "effect": "^4.1.0",
++    "effect": "^4.1.6",
+     "express": "^5.3.0",
+-    "express-rate-limit": "^8.7.2",
++    "express-rate-limit": "^8.7.5",
+     "jdenticon": "^3.3.0",
+-    "lucide-react": "^1.65.0",
++    "lucide-react": "^1.81.0",
+     "pg": "^8.23.1",
+     "react": "^19.3.1",
+     "react-dom": "^19.3.1",
+-    "react-intl": "^12.1.6",
+-    "react-router": "^8.5.1",
++    "react-intl": "^12.2.2",
++    "react-router": "^8.5.3",
+     "sonner": "^2.0.8",
+-    "tailwind-merge": "^3.7.0",
+-    "ws": "^8.22.0"
++    "tailwind-merge": "^3.7.1",
++    "ws": "^8.23.0"
+   },
+   "devDependencies": {
+     "@eslint/js": "^10.0.1",
+-    "@playwright/test": "^1.64.1",
+-    "@tailwindcss/postcss": "^4.3.3",
+-    "@tauri-apps/cli": "^2.12.4",
++    "@playwright/test": "^1.65.1",
++    "@tailwindcss/postcss": "^4.3.5",
++    "@tauri-apps/cli": "^2.12.6",
+     "@types/express": "^5.0.6",
+-    "@types/node": "^26.6.6",
+-    "@types/react": "^19.3.0",
++    "@types/node": "^26.6.11",
++    "@types/react": "^19.3.3",
+     "@types/react-dom": "^19.3.0",
+-    "@vitejs/plugin-react": "^6.1.2",
++    "@vitejs/plugin-react": "^6.3.0",
+     "autoprefixer": "~10",
+-    "dotenv": "^18.0.9",
+-    "eslint": "^10.13.0",
++    "dotenv": "^18.0.10",
++    "eslint": "^10.15.0",
+     "eslint-plugin-react-hooks": "^7.1.1",
+-    "eslint-plugin-react-refresh": "^0.5.7",
+-    "globals": "^17.13.0",
++    "eslint-plugin-react-refresh": "^0.5.8",
++    "globals": "^17.14.0",
+     "playwright": "^1.62.1",
+     "postcss": "~8",
+     "tailwindcss": "^4.3.3",
+-    "typescript": "~7.0.2",
+-    "typescript-eslint": "^8.72.1",
+-    "vite": "^8.3.5"
++    "typescript": "~5.9.3",
++    "typescript-eslint": "^8.74.0",
++    "vite": "^8.4.0"
+   }
+ }
+diff --git a/d5stack/segments/github/infra-pilot/services/orchestrator-agent/requirements.txt b/d5stack/segments/github/infra-pilot/services/orchestrator-agent/requirements.txt
+index a54e132a..abf700a1 100644
+--- a/d5stack/segments/github/infra-pilot/services/orchestrator-agent/requirements.txt
++++ b/d5stack/segments/github/infra-pilot/services/orchestrator-agent/requirements.txt
+@@ -7,4 +7,4 @@ requests==2.34.2
+ aiofiles==25.1.0
+ alembic==1.20.1
+ hvac==2.4.0
+-pyyaml==6.0.3
++pyyaml==6.0.4
+===TESTFILE===
+"""Unit tests for the `ipilot incident` command group."""
+
+import importlib
+from types import SimpleNamespace
+from unittest.mock import MagicMock
+
+import pytest
+from typer.testing import CliRunner
+
+
+@pytest.fixture
+def client():
+    return MagicMock()
+
+
+@pytest.fixture
+def runner(client, monkeypatch, tmp_path):
+    module = importlib.import_module("cli.ipilot.commands.incidents")
+    monkeypatch.setattr(module, "_get_client", lambda ctx: client)
+    config_dir = tmp_path / ".ipilot"
+    monkeypatch.setattr("cli.ipilot.config.CONFIG_DIR", str(config_dir))
+    monkeypatch.setattr(
+        "cli.ipilot.config.CONFIG_FILE", str(config_dir / "config.json")
+    )
+    return CliRunner()

@@ -1,0 +1,83 @@
+Read text file `tests/scripts/test_backup_scripts.py`.
+(249 line(s) above)
+250|    )
+251|    assert proc.returncode == 0, proc.stderr
+252|    log = Path(backup_tools["TOOL_LOG"]).read_text()
+253|    assert "docker volume inspect infra-pilot_grafana_data" in log
+254|    assert "docker run" not in log
+255|    assert "Grafana volume not found" in proc.stdout
+256|
+257|
+258|@pytest.mark.parametrize("relative", [True, False])
+259|def test_grafana_mount_uses_absolute_output_path(tmp_path, backup_tools, relative):
+260|    """Verify Grafana archiving resolves relative and absolute output paths."""
+261|    output_dir = tmp_path / "backup files"
+262|    proc = run(
+263|        BACKUP,
+264|        "--out",
+265|        "backup files" if relative else str(output_dir),
+266|        "--skip-redis",
+267|        env=backup_tools,
+268|        cwd=tmp_path,
+269|    )
+270|    assert proc.returncode == 0, proc.stderr
+271|    log = Path(backup_tools["TOOL_LOG"]).read_text()
+272|    assert log.index("docker volume inspect") < log.index("docker run")
+273|    assert f"-v {output_dir}:/out" in log
+274|
+275|
+276|@pytest.fixture
+277|def selfhosted_tools(tmp_path, backup_tools):
+278|    """Extend backup_tools with borg and rclone stubs for self-hosted tests."""
+279|    tool_dir = Path(backup_tools["PATH"])
+280|    env = dict(backup_tools)
+281|
+282|    def stub(name, body):
+283|        """Write an executable Bash stub with the supplied name and body."""
+284|        path = tool_dir / name
+285|        path.write_text(f"#!{BASH}\nset -eu\n" + body)
+286|        path.chmod(0o755)
+287|
+288|    stub(
+289|        "borg",
+290|        r"""printf 'borg %s\n' "$*" >> "$TOOL_LOG"
+291|exit 0
+292|""",
+293|    )
+294|    stub(
+295|        "rclone",
+296|        r"""printf 'rclone %s\n' "$*" >> "$TOOL_LOG"
+297|[[ "$1" == "copyto" && -f "$2" ]]
+298|""",
+299|    )
+300|    return env
+301|
+302|
+303|def test_borg_and_rclone_called_for_selfhosted_offsite(tmp_path, selfhosted_tools):
+304|    """Verify backup invokes Borg create/prune and rclone for offsite storage."""
+305|    proc = run(
+306|        BACKUP,
+307|        "--out",
+308|        str(tmp_path / "backups"),
+309|        "--skip-redis",
+310|        "--skip-grafana",
+311|        "--borg-repo",
+312|        "/mnt/backup/borg",
+313|        "--rclone-remote",
+314|        "myremote:infra-pilot",
+315|        env=selfhosted_tools,
+316|    )
+317|    assert proc.returncode == 0, proc.stderr
+318|    log = Path(selfhosted_tools["TOOL_LOG"]).read_text()
+319|    assert "borg create" in log
+320|    assert "borg prune" in log
+321|    assert "infra-pilot-" in log
+322|    assert "rclone copyto" in log
+323|    assert "myremote:infra-pilot" in log
+324|    assert "Borg archive created" in proc.stdout
+325|
+326|
+327|def test_borg_repo_env_fallback(tmp_path, selfhosted_tools):
+328|    """Verify BACKUP_BORG_REPO enables Borg archiving without a CLI option."""
+329|    env = dict(selfhosted_tools)
+(more lines below)

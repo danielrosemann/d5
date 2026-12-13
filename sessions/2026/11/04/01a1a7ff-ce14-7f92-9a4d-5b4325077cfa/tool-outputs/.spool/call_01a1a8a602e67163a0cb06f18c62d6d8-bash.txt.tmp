@@ -1,0 +1,24 @@
+dirs=176 withMeta=175
+failed=2
+alamoana
+assets
+Get-ChildItem : Der Pfad "C:\Users\danie\OneDrive\Documents\apple-store-collection\alamoana\images" kann nicht 
+gefunden werden, da er nicht vorhanden ist.
+In Zeile:1 Zeichen:613
++ ... orEach-Object { Get-ChildItem ($_.FullName + '\images') -File } | Mea ...
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\danie\...alamoana\images:String) [Get-ChildItem], ItemNotFound 
+   Exception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 
+Get-ChildItem : Der Pfad "C:\Users\danie\OneDrive\Documents\apple-store-collection\assets\images" kann nicht gefunden 
+werden, da er nicht vorhanden ist.
+In Zeile:1 Zeichen:613
++ ... orEach-Object { Get-ChildItem ($_.FullName + '\images') -File } | Mea ...
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\danie\...n\assets\images:String) [Get-ChildItem], ItemNotFound 
+   Exception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 
+imageFiles=11080
+4,6 GB

@@ -1,0 +1,78 @@
+334: "node_modules/chownr": {
+561: "node_modules/follow-redirects": {
+On branch feature/open-ideas-vision
+Your branch is up to date with 'main/feature/open-ideas-vision'.
+
+All conflicts fixed but you are still merging.
+  (use "git commit" to conclude merge)
+
+Changes to be committed:
+	modified:   .github/workflows/ci.yml
+	modified:   d5stack/segments/github/infra-pilot/cli/ipilot/client.py
+	modified:   d5stack/segments/github/infra-pilot/cli/ipilot/commands/__init__.py
+	modified:   d5stack/segments/github/infra-pilot/cli/ipilot/commands/feature_flags/__init__.py
+	deleted:    d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave1.py
+	deleted:    d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave2.py
+	deleted:    d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave3.py
+	deleted:    d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave4.py
+	deleted:    d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave5.py
+	modified:   d5stack/segments/github/infra-pilot/cli/ipilot/commands/incidents/__init__.py
+	modified:   d5stack/segments/github/infra-pilot/cli/ipilot/commands/infrastructure/backup.py
+	modified:   d5stack/segments/github/infra-pilot/cli/ipilot/commands/infrastructure/server.py
+	modified:   d5stack/segments/github/infra-pilot/cli/ipilot/core/cli.py
+	modified:   d5stack/segments/github/infra-pilot/cli/ipilot/main.py
+	modified:   d5stack/segments/github/infra-pilot/cli/ipilot/output/formatters.py
+	modified:   d5stack/segments/github/infra-pilot/cli/ipilot/output/styling.py
+	modified:   d5stack/segments/github/infra-pilot/docs/screenshots/01-dashboard.png
+	modified:   d5stack/segments/github/infra-pilot/docs/screenshots/02-monitoring.png
+	modified:   d5stack/segments/github/infra-pilot/docs/screenshots/03-applications.png
+	modified:   d5stack/segments/github/infra-pilot/docs/screenshots/04-backups.png
+	modified:   d5stack/segments/github/infra-pilot/docs/screenshots/05-cli-gitops.png
+	modified:   d5stack/segments/github/infra-pilot/docs/screenshots/06-deployments.png
+	modified:   d5stack/segments/github/infra-pilot/docs/screenshots/tour.gif
+	modified:   d5stack/segments/github/infra-pilot/requirements.txt
+	modified:   d5stack/segments/github/infra-pilot/scripts/flag-hygiene.py
+	modified:   d5stack/segments/github/infra-pilot/services/discord-service/package-lock.json
+	modified:   d5stack/segments/github/infra-pilot/services/discord-service/package.json
+	modified:   d5stack/segments/github/infra-pilot/services/management-panel/package-lock.json
+	modified:   d5stack/segments/github/infra-pilot/services/management-panel/package.json
+	modified:   d5stack/segments/github/infra-pilot/services/management-panel/server/deploy-freeze.ts
+	modified:   d5stack/segments/github/infra-pilot/services/management-panel/server/feature-flags.ts
+	modified:   d5stack/segments/github/infra-pilot/services/management-panel/server/index.ts
+	modified:   d5stack/segments/github/infra-pilot/services/management-panel/src/components/DatabaseManager.tsx
+	modified:   d5stack/segments/github/infra-pilot/services/management-panel/src/pages/DeployFreeze.tsx
+	modified:   d5stack/segments/github/infra-pilot/services/management-panel/src/pages/Setup.tsx
+	modified:   d5stack/segments/github/infra-pilot/services/management-panel/tests/helpers/supabase-mock.ts
+	modified:   d5stack/segments/github/infra-pilot/services/orchestrator-agent/alembic/env.py
+	modified:   d5stack/segments/github/infra-pilot/services/orchestrator-agent/api_docs/openapi.yaml
+	modified:   d5stack/segments/github/infra-pilot/services/orchestrator-agent/config.py
+	modified:   d5stack/segments/github/infra-pilot/services/orchestrator-agent/deploy_freeze.py
+	modified:   d5stack/segments/github/infra-pilot/services/orchestrator-agent/feature_flags.py
+	modified:   d5stack/segments/github/infra-pilot/services/orchestrator-agent/fleet_collect.py
+	modified:   d5stack/segments/github/infra-pilot/services/orchestrator-agent/fun_wave1.py
+	modified:   d5stack/segments/github/infra-pilot/services/orchestrator-agent/fun_wave2.py
+	modified:   d5stack/segments/github/infra-pilot/services/orchestrator-agent/fun_wave3.py
+	modified:   d5stack/segments/github/infra-pilot/services/orchestrator-agent/fun_wave4.py
+	modified:   d5stack/segments/github/infra-pilot/services/orchestrator-agent/fun_wave5.py
+	modified:   d5stack/segments/github/infra-pilot/services/orchestrator-agent/incidents.py
+	modified:   d5stack/segments/github/infra-pilot/services/orchestrator-agent/living_fleet.py
+	modified:   d5stack/segments/github/infra-pilot/services/orchestrator-agent/rbac/models.py
+	modified:   d5stack/segments/github/infra-pilot/services/orchestrator-agent/requirements-dev.txt
+	modified:   d5stack/segments/github/infra-pilot/services/orchestrator-agent/requirements.txt
+	modified:   d5stack/segments/github/infra-pilot/services/orchestrator-agent/tests/unit/test_auth_observability.py
+	modified:   d5stack/segments/github/infra-pilot/services/orchestrator-agent/tests/unit/test_living_fleet.py
+	modified:   d5stack/segments/github/infra-pilot/services/orchestrator-agent/tests/unit/test_vps_manager.py
+	modified:   d5stack/segments/github/infra-pilot/services/orchestrator-agent/vps_instance_persistence.py
+	modified:   d5stack/segments/github/infra-pilot/services/orchestrator-agent/vps_manager.py
+	modified:   d5stack/segments/github/infra-pilot/services/orchestrator-agent/webhook_server.py
+	modified:   d5stack/segments/github/infra-pilot/tests/cli/test_client.py
+	modified:   d5stack/segments/github/infra-pilot/tests/cli/test_feature_flags.py
+	new file:   d5stack/segments/github/infra-pilot/tests/cli/test_incidents_commands.py
+	new file:   docs/25-more-open-ideas.md
+
+===DIFF-CHECK===
+ .../github/infra-pilot/tests/cli/test_client.py    | Bin 17048 -> 18647 bytes
+ .../infra-pilot/tests/cli/test_feature_flags.py    | Bin 4048 -> 4626 bytes
+ .../tests/cli/test_incidents_commands.py           | Bin 0 -> 4470 bytes
+ docs/25-more-open-ideas.md                         | 324 +++++++++++++++++++++
+ 62 files changed, 324 insertions(+)

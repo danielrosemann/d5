@@ -1,0 +1,116 @@
+Read text file `scripts/verify.sh`.
+1|#!/usr/bin/env bash
+2|set -euo pipefail
+3|
+4|SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+5|ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+6|
+7|GREEN='\033[0;32m'
+8|BLUE='\033[0;34m'
+9|RED='\033[0;31m'
+10|YELLOW='\033[1;33m'
+11|NC='\033[0m'
+12|
+13|info()    { echo -e "${BLUE}${1}${NC}"; }
+14|success() { echo -e "${GREEN}${1}${NC}"; }
+15|warn()    { echo -e "${YELLOW}${1}${NC}" >&2; }
+16|error()   { echo -e "${RED}${1}${NC}" >&2; }
+17|
+18|usage() {
+19|  cat <<EOF
+20|Run verification stages across the Infra Pilot project.
+21|
+22|Usage: $(basename "$0") [OPTIONS]
+23|
+24|Options:
+25|  --offline           Skip network-dependent checks
+26|  --json              Output results as JSON
+27|  --stages STAGES     Comma-separated list of stages (default: health,setup,test,lint,integration)
+28|  --help              Show this help message
+29|EOF
+30|  exit 0
+31|}
+32|
+33|OFFLINE=false
+34|JSON_OUTPUT=false
+35|STAGES="health,setup,test,lint,integration"
+36|
+37|while [[ $# -gt 0 ]]; do
+38|  case "$1" in
+39|    --offline) OFFLINE=true; shift ;;
+40|    --json) JSON_OUTPUT=true; shift ;;
+41|    --stages) STAGES="$2"; shift 2 ;;
+42|    --help) usage ;;
+43|    *) echo "Unknown option: $1" >&2; usage ;;
+44|  esac
+45|done
+46|
+47|IFS=',' read -r -a stage_list <<< "$STAGES"
+48|
+49|run_stage() {
+50|  local name="$1"
+51|  shift
+52|  info "Stage: $name"
+53|  if "$@"; then
+54|    success "Stage succeeded: $name"
+55|    return 0
+56|  fi
+57|  error "Stage failed: $name"
+58|  return 1
+59|}
+60|
+61|FAILED=0
+62|STAGE_JSON=""
+63|
+64|for stage in "${stage_list[@]}"; do
+65|  case "$stage" in
+66|    health)
+67|      cmd=("bash" "$ROOT_DIR/scripts/healthcheck.sh") ;;
+68|    setup)
+69|      cmd=("bash" "$ROOT_DIR/scripts/setup.sh")
+70|      [ "$OFFLINE" = true ] && cmd+=("--offline") ;;
+71|    test)
+72|      cmd=("bash" "$ROOT_DIR/scripts/test.sh")
+73|      [ "$OFFLINE" = true ] && cmd+=("--offline") ;;
+74|    lint)
+75|      if [ -f "$ROOT_DIR/tools/lint-all.sh" ]; then
+76|        cmd=("bash" "$ROOT_DIR/tools/lint-all.sh")
+77|        [ "$OFFLINE" = true ] && cmd+=("--offline")
+78|      else
+79|        warn "tools/lint-all.sh not found - skipping lint stage"
+80|        continue
+81|      fi ;;
+82|    integration)
+83|      if [ -f "$ROOT_DIR/tools/run-all-tests.sh" ]; then
+84|        cmd=("bash" "$ROOT_DIR/tools/run-all-tests.sh")
+85|        [ "$OFFLINE" = true ] && cmd+=("--offline")
+86|      else
+87|        warn "tools/run-all-tests.sh not found - skipping integration stage"
+88|        continue
+89|      fi ;;
+90|    "")
+91|      continue ;;
+92|    *)
+93|      echo "Unknown stage '$stage'" >&2
+94|      FAILED=$((FAILED + 1))
+95|      continue ;;
+96|  esac
+97|
+98|  if run_stage "$stage" "${cmd[@]}"; then
+99|    status="passed"
+100|  else
+101|    status="failed"
+102|    FAILED=$((FAILED + 1))
+103|  fi
+104|
+105|  if [ "$JSON_OUTPUT" = true ]; then
+106|    [ -n "$STAGE_JSON" ] && STAGE_JSON+=" ,"
+107|    STAGE_JSON+="{\"stage\":\"$stage\",\"status\":\"$status\"}"
+108|  fi
+109|done
+110|
+111|if [ "$JSON_OUTPUT" = true ]; then
+112|  printf '{"script":"verify","offline":%s,"failed":%s,"stages":[%s]}\n' "$OFFLINE" "$FAILED" "$STAGE_JSON"
+113|fi
+114|
+115|[ "$FAILED" -eq 0 ]

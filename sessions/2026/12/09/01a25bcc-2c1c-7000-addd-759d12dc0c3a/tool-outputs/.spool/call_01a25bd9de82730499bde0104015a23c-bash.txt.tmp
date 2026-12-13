@@ -1,0 +1,19 @@
+
+Lines Path                                                                                                   
+----- ----                                                                                                   
+    4 d5stack\segments\github\infra-pilot\services\management-panel\src\vite-env.d.ts                        
+    6 d5stack\segments\github\infra-pilot\services\management-panel\src\lib\utils.ts                         
+   13 d5stack\segments\github\infra-pilot\services\management-panel\src\i18n\rtl-support.tsx                 
+   15 d5stack\segments\github\infra-pilot\services\management-panel\src\components\accessibility\SkipLink.tsx
+   16 d5stack\segments\github\infra-pilot\services\management-panel\src\components\BrandInput.tsx            
+   16 d5stack\segments\github\infra-pilot\services\management-panel\src\i18n\index.ts                        
+   17 d5stack\segments\github\infra-pilot\services\management-panel\src\components\Tooltip.tsx               
+   17 d5stack\segments\github\infra-pilot\services\management-panel\src\components\BrandCard.tsx             
+   18 d5stack\segments\github\infra-pilot\services\management-panel\src\components\BrandButton.tsx           
+   19 d5stack\segments\github\infra-pilot\services\management-panel\src\pages\AccessLogs.tsx                 
+   20 d5stack\segments\github\infra-pilot\services\management-panel\src\components\NavBar.tsx                
+   20 d5stack\segments\github\infra-pilot\services\management-panel\src\pages\Deployments.tsx                
+   20 d5stack\segments\github\infra-pilot\services\management-panel\src\components\PageHeader.tsx            
+
+
+

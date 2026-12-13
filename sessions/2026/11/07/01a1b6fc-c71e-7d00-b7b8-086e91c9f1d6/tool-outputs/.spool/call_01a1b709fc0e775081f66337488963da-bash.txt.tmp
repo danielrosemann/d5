@@ -1,0 +1,5 @@
+warning: in the working copy of 'docs/PERFORMANCE.md', LF will be replaced by CRLF the next time Git touches it
+[perf/rate-limiter 0d34733] perf(agent): drop hot-path asserts, deque-backed sliding window
+ 3 files changed, 55 insertions(+), 37 deletions(-)
+ create mode 100644 docs/PERFORMANCE.md
+0d34733 perf(agent): drop hot-path asserts, deque-backed sliding window

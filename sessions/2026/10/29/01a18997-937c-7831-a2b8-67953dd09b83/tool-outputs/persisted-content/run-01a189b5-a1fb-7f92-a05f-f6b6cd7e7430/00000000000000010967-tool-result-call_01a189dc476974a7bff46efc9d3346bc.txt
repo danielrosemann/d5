@@ -1,0 +1,77 @@
+Read text file `tests/cli/test_output.py`.
+1|import pytest
+2|import json
+3|
+4|
+5|class TestFormatOutput:
+6|    def test_format_output_json(self):
+7|        from cli.ipilot.output import format_output
+8|
+9|        data = {"key": "value", "num": 42}
+10|        result = format_output(data, "json")
+11|        parsed = json.loads(result)
+12|        assert parsed == data
+13|
+14|    def test_format_output_table_dict(self):
+15|        from cli.ipilot.output import format_output
+16|
+17|        data = {"name": "test", "status": "ok"}
+18|        result = format_output(data, "table")
+19|        assert "name" in result
+20|        assert "test" in result
+21|        assert "status" in result
+22|        assert "ok" in result
+23|
+24|    def test_format_output_table_list(self):
+25|        from cli.ipilot.output import format_output
+26|
+27|        data = [{"id": 1, "name": "A"}, {"id": 2, "name": "B"}]
+28|        result = format_output(data, "table")
+29|        assert result.splitlines() == [
+30|            "id | name",
+31|            "---+-----",
+32|            "1  | A   ",
+33|            "2  | B   ",
+34|        ]
+35|
+36|    def test_format_output_unknown_format_falls_back(self):
+37|        from cli.ipilot.output import format_output
+38|
+39|        data = {"key": "val"}
+40|        result = format_output(data, "invalid_format")
+41|        assert result == "key : val"
+42|
+43|
+44|class TestFormatJson:
+45|    def test_format_json_dict(self):
+46|        from cli.ipilot.output import format_json
+47|
+48|        result = format_json({"a": 1, "b": 2})
+49|        assert json.loads(result) == {"a": 1, "b": 2}
+50|
+51|    def test_format_json_list(self):
+52|        from cli.ipilot.output import format_json
+53|
+54|        result = format_json([1, 2, 3])
+55|        assert json.loads(result) == [1, 2, 3]
+56|
+57|    def test_format_json_with_non_serializable(self):
+58|        from cli.ipilot.output import format_json
+59|
+60|        class Custom:
+61|            def __str__(self):
+62|                return "custom_str"
+63|
+64|        result = format_json({"obj": Custom()})
+65|        parsed = json.loads(result)
+66|        assert parsed["obj"] == "custom_str"
+67|
+68|
+69|class TestFormatTable:
+70|    def test_format_table_list_of_dicts(self):
+71|        from cli.ipilot.output import format_table
+72|
+73|        data = [{"a": 1, "b": 2}, {"a": 3, "b": 4}]
+74|        result = format_table(data)
+75|        assert "a" in result
+(more lines below)

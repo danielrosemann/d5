@@ -1,0 +1,117 @@
+Read text file `services/discord-service/modules/statsCommands.js`.
+1|/**
+2| * @file Minecraft server statistics commands for the Discord bot.
+3| */
+4|
+5|const { SlashCommandBuilder } = require('@discordjs/builders');
+6|const { EmbedBuilder } = require('discord.js');
+7|const { Pool } = require('pg');
+8|require('dotenv').config();
+9|
+10|/** @constant {number} */
+11|const LEADERBOARD_LIMIT = 10;
+12|/** @constant {Array<string>} */
+13|const BYTE_UNITS = ['B', 'KB', 'MB', 'GB', 'TB'];
+14|
+15|class StatsCommands {
+16|    /**
+17|     * @param {import('discord.js').Client} client - Discord client
+18|     */
+19|    constructor(client) {
+20|        this.client = client;
+21|        /** @type {import('pg').Pool|null} */
+22|        this.db = null;
+23|        this.initializeDatabase();
+24|    }
+25|
+26|    /**
+27|     * Initialize the PostgreSQL connection pool.
+28|     * @returns {Promise<void>}
+29|     */
+30|    async initializeDatabase() {
+31|        try {
+32|            this.db = new Pool({
+33|                host: process.env.DB_HOST,
+34|                port: parseInt(process.env.DB_PORT, 10) || 5432,
+35|                user: process.env.DB_USER,
+36|                password: process.env.DB_PASSWORD,
+37|                database: process.env.DB_NAME,
+38|                max: 2,
+39|                connectionTimeoutMillis: 10000,
+40|            });
+41|            this.db.on('error', (error) => {
+42|                console.error('[StatsCommands] idle client error:', error.message);
+43|            });
+44|        } catch (error) {
+45|            console.error('[StatsCommands] Database connection failed:', error.message);
+46|        }
+47|    }
+48|
+49|    /**
+50|     * Build slash command definitions.
+51|     * @returns {Array<Object>}
+52|     */
+53|    registerCommands() {
+54|        return [
+55|            new SlashCommandBuilder()
+56|                .setName('serverstats')
+57|                .setDescription('View your Minecraft server statistics')
+58|                .addUserOption(option =>
+59|                    option.setName('player')
+60|                        .setDescription('Player to check stats for (staff only)')
+61|                        .setRequired(false)),
+62|
+63|            new SlashCommandBuilder()
+64|                .setName('leaderboard')
+65|                .setDescription('View server statistics leaderboard')
+66|                .addStringOption(option =>
+67|                    option.setName('category')
+68|                        .setDescription('Leaderboard category')
+69|                        .setRequired(true)
+70|                        .addChoices(
+71|                            { name: 'Players', value: 'players' },
+72|                            { name: 'Uptime', value: 'uptime' },
+73|                            { name: 'Playtime', value: 'playtime' }
+74|                        ))
+75|        ];
+76|    }
+77|
+78|    /**
+79|     * Handle the /serverstats command.
+80|     * @param {import('discord.js').CommandInteraction} interaction
+81|     * @returns {Promise<void>}
+82|     */
+83|    async handleServerStats(interaction) {
+84|        await interaction.deferReply();
+85|
+86|        const targetUser = interaction.options.getUser('player');
+87|        const isStaff = interaction.member.roles.cache.some(role =>
+88|            role.name.toLowerCase().includes('staff') || role.name.toLowerCase().includes('admin')
+89|        );
+90|
+91|        if (targetUser && !isStaff) {
+92|            return interaction.editReply({
+93|                content: '❌ Only staff members can view other players\' statistics.',
+94|                ephemeral: true
+95|            });
+96|        }
+97|
+98|        const userId = targetUser ? targetUser.id : interaction.user.id;
+99|
+100|        try {
+101|            if (!this.db) {
+102|                return interaction.editReply({ content: '❌ Database not available.', ephemeral: true });
+103|            }
+104|
+105|            const result = await this.db.query(
+106|                'SELECT * FROM player_statistics WHERE uuid = $1',
+107|                [userId]
+108|            );
+109|
+110|            if (result.rows.length === 0) {
+111|                return interaction.editReply({
+112|                    content: targetUser ?
+113|                        `❌ No server statistics found for ${targetUser.username}` :
+114|                        '❌ You don\'t have any server statistics yet.',
+115|                    ephemeral: true
+(more lines below)

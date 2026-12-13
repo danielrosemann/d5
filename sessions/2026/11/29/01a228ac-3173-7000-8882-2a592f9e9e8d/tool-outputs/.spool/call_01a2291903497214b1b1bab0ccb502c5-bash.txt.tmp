@@ -1,0 +1,16 @@
+hunk-at-log-line=431
+2026-11-29T20:51:36.3673231Z          self._cache: Dict[str, Any] = {}
+2026-11-29T20:51:36.3673774Z          self._lock = threading.Lock()
+2026-11-29T20:51:36.3674271Z @@ -57,24 +63,38 @@
+2026-11-29T20:51:36.3674713Z              try:
+2026-11-29T20:51:36.3675127Z                  self.refresh()
+2026-11-29T20:51:36.3675710Z              except Exception as exc:  # never crash the host on flag refresh
+2026-11-29T20:51:36.3676477Z                  logger.warning("feature-flags refresh failed: %s", exc)
+2026-11-29T20:51:36.3677060Z  
+2026-11-29T20:51:36.3677638Z -    def refresh(self, org_id: str = "", project_id: str = "", user_id: str = "") -> Dict[str, Any]:
+2026-11-29T20:51:36.3678567Z +    def refresh(
+2026-11-29T20:51:36.3679073Z +        self, org_id: str = "", project_id: str = "", user_id: str = ""
+2026-11-29T20:51:36.3679682Z +    ) -> Dict[str, Any]:
+2026-11-29T20:51:36.3680178Z          import urllib.parse
+2026-11-29T20:51:36.3680675Z          import urllib.request
+2026-11-29T20:51:36.3681147Z          import json

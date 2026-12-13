@@ -1,0 +1,12 @@
+main	https://github.com/danielrosemann/d5.git (fetch)
+main	https://github.com/danielrosemann/d5.git (push)
+  main/HEAD -> main/main
+  main/dependabot/npm_and_yarn/app-solid/solid-js-2.0.3
+  main/dependabot/npm_and_yarn/app-solid/vite-8.3.8
+  main/dependabot/npm_and_yarn/app/segments/github/infra-pilot/services/discord-service/patch-and-minor-18f266d546
+  main/dependabot/npm_and_yarn/app/segments/github/infra-pilot/services/discord-service/patch-and-minor-b0a649c381
+  main/dependabot/npm_and_yarn/app/segments/github/infra-pilot/services/management-panel/dev-dependencies-267846169b
+  main/dependabot/npm_and_yarn/app/segments/github/infra-pilot/services/management-panel/dev-dependencies-65b83459ac
+  main/dependabot/npm_and_yarn/app/segments/github/infra-pilot/services/management-panel/dev-dependencies-9925947b5d
+  main/dependabot/npm_and_yarn/app/segments/github/infra-pilot/services/management-panel/prod-patch-minor-01857da831
+  main/dependabot/npm_and_yarn/app/segments/github/infra-pilot/services/management-panel/prod-patch-minor-3a3d0ab7b4

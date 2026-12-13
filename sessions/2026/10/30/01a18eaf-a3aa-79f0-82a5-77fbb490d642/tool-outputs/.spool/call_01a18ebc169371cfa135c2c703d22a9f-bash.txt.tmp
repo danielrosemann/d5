@@ -1,0 +1,1 @@
+app.get('/api/gitops/blame', verifyAuth, async (req: Request, res: Response) => {

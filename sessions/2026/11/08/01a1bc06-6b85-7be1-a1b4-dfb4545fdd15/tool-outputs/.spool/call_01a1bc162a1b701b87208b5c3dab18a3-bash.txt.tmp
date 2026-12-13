@@ -1,0 +1,63 @@
+
+!Coding-Enviroment\Minecraft Plugins & Server Systems\Minecraft-Casino-Plugin = True
+!Coding-Enviroment\Minecraft Plugins & Server Systems\replayplugin = True
+!Coding-Enviroment\Minecraft Plugins & Server Systems\ReplayPlugin_scr = True
+!Coding-Enviroment\Minecraft Plugins & Server Systems\SlowAsyncWorldedit = True
+!Coding-Enviroment\Personal & Client Websites\dmh-site = True
+!Coding-Enviroment\Personal & Client Websites\freeclaw-web = True
+!Coding-Enviroment\Personal & Client Websites\site-dmh = True
+!Coding-Enviroment\Utilities & Desktop Tools\PterodactylEggFixer = True
+!Coding-Enviroment\Utilities & Desktop Tools\PterodactylEggFixer\VPS-Egg = True
+DELETED: !Coding-Enviroment\github-repos\forum-for-nerds\Blog, CMS & Community Platforms\blog\nextjs-blog
+DELETED: !Coding-Enviroment\github-repos\forum-for-nerds\Blog, CMS & Community Platforms\nextjs-blog
+DELETED: !Coding-Enviroment\Minecraft Plugins & Server Systems\lobby system minecraft\SpooklyLobby
+DELETED: !Coding-Enviroment\Minecraft Game Concepts\minecraft-server forge 1.12.2 template
+DELETED: !Coding-Enviroment\AI & LLM Projects\ai chat website\deep-research\deep-research
+DELETED: !Coding-Enviroment\Cloud, Hosting & SaaS\hosting-software\hosting-club-software
+DELETED: !Coding-Enviroment\Minecraft Plugins & Server Systems\minecraft replay systemn
+DELETED: !Coding-Enviroment\Minecraft Plugins & Server Systems\Minecraft-Casino-Plugin
+DELETED: !Coding-Enviroment\Utilities & Desktop Tools\PterodactylEggFixer\VPS-Egg
+DELETED: !Coding-Enviroment\Minecraft Plugins & Server Systems\SlowAsyncWorldedit
+DELETED: !Coding-Enviroment\Minecraft Plugins & Server Systems\ReplayPlugin_scr
+DELETED: !Coding-Enviroment\Minecraft Plugins & Server Systems\BungeeTeamChat
+DELETED: !Coding-Enviroment\Minecraft Plugins & Server Systems\casino-plugin
+DELETED: !Coding-Enviroment\Minecraft Plugins & Server Systems\replayplugin
+DELETED: !Coding-Enviroment\Minecraft Plugins & Server Systems\lobby-system
+DELETED: !Coding-Enviroment\AI & LLM Projects\llama coder\ollama-autocoder
+DELETED: !Coding-Enviroment\Utilities & Desktop Tools\PterodactylEggFixer
+DELETED: !Coding-Enviroment\Archive - Unsorted\vibe-expressing-frontend
+DELETED: !Coding-Enviroment\Minecraft Plugins & Server Systems\BuildFFA
+DELETED: !Coding-Enviroment\Personal & Client Websites\freeclaw-web
+DELETED: !Coding-Enviroment\Personal & Client Websites\site-dmh
+DELETED: !Coding-Enviroment\Personal & Client Websites\dmh-site
+DELETED: !Coding-Enviroment\Cloud, Hosting & SaaS\vps-code
+VERIFY_DELETE_GONE:
+!Coding-Enviroment\AI & LLM Projects\ai chat website\deep-research\deep-research = False
+!Coding-Enviroment\AI & LLM Projects\llama coder\ollama-autocoder = False
+!Coding-Enviroment\Archive - Unsorted\vibe-expressing-frontend = False
+!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-software\hosting-club-software = False
+!Coding-Enviroment\Cloud, Hosting & SaaS\vps-code = False
+!Coding-Enviroment\github-repos\forum-for-nerds\Blog, CMS & Community Platforms\blog\nextjs-blog = False
+!Coding-Enviroment\github-repos\forum-for-nerds\Blog, CMS & Community Platforms\nextjs-blog = False
+!Coding-Enviroment\Minecraft Game Concepts\minecraft-server forge 1.12.2 template = False
+!Coding-Enviroment\Minecraft Plugins & Server Systems\BuildFFA = False
+!Coding-Enviroment\Minecraft Plugins & Server Systems\BungeeTeamChat = False
+!Coding-Enviroment\Minecraft Plugins & Server Systems\casino-plugin = False
+!Coding-Enviroment\Minecraft Plugins & Server Systems\lobby system minecraft\SpooklyLobby = False
+!Coding-Enviroment\Minecraft Plugins & Server Systems\lobby-system = False
+!Coding-Enviroment\Minecraft Plugins & Server Systems\minecraft replay systemn = False
+!Coding-Enviroment\Minecraft Plugins & Server Systems\Minecraft-Casino-Plugin = False
+!Coding-Enviroment\Minecraft Plugins & Server Systems\replayplugin = False
+!Coding-Enviroment\Minecraft Plugins & Server Systems\ReplayPlugin_scr = False
+!Coding-Enviroment\Minecraft Plugins & Server Systems\SlowAsyncWorldedit = False
+!Coding-Enviroment\Personal & Client Websites\dmh-site = False
+!Coding-Enviroment\Personal & Client Websites\freeclaw-web = False
+!Coding-Enviroment\Personal & Client Websites\site-dmh = False
+!Coding-Enviroment\Utilities & Desktop Tools\PterodactylEggFixer = False
+!Coding-Enviroment\Utilities & Desktop Tools\PterodactylEggFixer\VPS-Egg = False
+VERIFY_KEEP_EXIST:
+!Coding-Enviroment\Archive - Unsorted\drachen-im-asphalt = True
+!Coding-Enviroment\github-repos\ed-docs = True
+!Coding-Enviroment\github-repos\infra-pilot = True
+
+

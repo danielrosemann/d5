@@ -1,0 +1,335 @@
+Read text file `cli/ipilot/commands/doctor/__init__.py`.
+1|"""Developer experience - doctor, benchmark, diagnose, health checking."""
+2|
+3|import os
+4|import shutil
+5|import subprocess
+6|import sys
+7|from typing import Any, Dict, List, Optional
+8|
+9|import typer
+10|
+11|from ... import __version__
+12|from ...client import ApiClient
+13|from ...config import DEFAULT_API_URL, load_config
+14|from ...output.formatters import print_output
+15|
+16|app = typer.Typer(help="System diagnostics and health checks")
+17|
+18|
+19|# The doctor is here to diagnose the machine, not negotiate with it.
+20|def _get_client(ctx: typer.Context) -> ApiClient:
+21|    config = load_config(profile=ctx.obj.get("profile"))
+22|    return ApiClient(config.get("api_url", DEFAULT_API_URL), config.get("token"))
+23|
+24|
+25|def _memory_usage() -> Dict[str, Any]:
+26|    """Return real memory usage without external dependencies."""
+27|    try:
+28|        with open("/proc/meminfo", "r") as f:
+29|            meminfo = {}
+30|            for line in f:
+31|                parts = line.split(":")
+32|                if len(parts) == 2:
+33|                    meminfo[parts[0].strip()] = int(parts[1].strip().split()[0])
+34|        total_kb = meminfo.get("MemTotal", 0)
+35|        available_kb = meminfo.get("MemAvailable", meminfo.get("MemFree", 0))
+36|        if total_kb > 0:
+37|            used_pct = (1 - available_kb / total_kb) * 100
+38|            return {
+39|                "total_gb": round(total_kb / 1024 / 1024, 2),
+40|                "available_gb": round(available_kb / 1024 / 1024, 2),
+41|                "used_pct": round(used_pct, 1),
+42|            }
+43|    except (OSError, IOError):
+44|        pass
+45|    if sys.platform == "win32":
+46|        import ctypes
+47|
+48|        class MemoryStatusEx(ctypes.Structure):
+49|            _fields_ = [
+50|                ("dwLength", ctypes.c_ulong),
+51|                ("dwMemoryLoad", ctypes.c_ulong),
+52|                ("ullTotalPhys", ctypes.c_ulonglong),
+53|                ("ullAvailPhys", ctypes.c_ulonglong),
+54|                ("ullTotalPageFile", ctypes.c_ulonglong),
+55|                ("ullAvailPageFile", ctypes.c_ulonglong),
+56|                ("ullTotalVirtual", ctypes.c_ulonglong),
+57|                ("ullAvailVirtual", ctypes.c_ulonglong),
+58|                ("ullAvailExtendedVirtual", ctypes.c_ulonglong),
+59|            ]
+60|
+61|        status = MemoryStatusEx()
+62|        status.dwLength = ctypes.sizeof(MemoryStatusEx)
+63|        if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)):
+64|            return {
+65|                "total_gb": round(status.ullTotalPhys / 1024 / 1024 / 1024, 2),
+66|                "available_gb": round(status.ullAvailPhys / 1024 / 1024 / 1024, 2),
+67|                "used_pct": round(status.dwMemoryLoad, 1),
+68|            }
+69|    return {"total_gb": 0, "available_gb": 0, "used_pct": 0}
+70|
+71|
+72|def _disk_usage(path: str = "/") -> Dict[str, Any]:
+73|    """Return real disk usage for the given path."""
+74|    usage = shutil.disk_usage(path)
+75|    used_pct = (usage.used / usage.total) * 100 if usage.total else 0
+76|    return {
+77|        "path": path,
+78|        "total_gb": round(usage.total / 1024 / 1024 / 1024, 2),
+79|        "used_gb": round(usage.used / 1024 / 1024 / 1024, 2),
+80|        "free_gb": round(usage.free / 1024 / 1024 / 1024, 2),
+81|        "used_pct": round(used_pct, 1),
+82|    }
+83|
+84|
+85|def _load_average() -> Optional[Dict[str, float]]:
+86|    """Real load average, or None on platforms without os.getloadavg."""
+87|    if hasattr(os, "getloadavg"):
+88|        try:
+89|            load = os.getloadavg()
+90|            return {
+91|                "1m": round(load[0], 2),
+92|                "5m": round(load[1], 2),
+93|                "15m": round(load[2], 2),
+94|            }
+95|        except OSError:
+96|            return None
+97|    return None
+98|
+99|
+100|@app.command()
+101|def doctor(
+102|    ctx: typer.Context,
+103|    fix: bool = typer.Option(False, "--fix", help="Attempt to auto-fix issues"),
+104|    verbose: bool = typer.Option(False, "--verbose", "-v", help="Show detailed output"),
+105|):
+106|    """Run comprehensive system diagnostics."""
+107|    checks: List[Dict[str, Any]] = []
+108|
+109|    checks.append(
+110|        {
+111|            "check": "Python Version",
+112|            "status": "ok" if sys.version_info >= (3, 10) else "warn",
+113|            "detail": sys.version,
+114|        }
+115|    )
+116|
+117|    ipilot_path = shutil.which("ipilot")
+118|    checks.append(
+119|        {
+120|            "check": "ipilot CLI",
+121|            "status": "ok" if ipilot_path else "fail",
+122|            "detail": ipilot_path or "not found in PATH",
+123|        }
+124|    )
+125|
+126|    docker_path = shutil.which("docker")
+127|    checks.append(
+128|        {
+129|            "check": "Docker",
+130|            "status": "ok" if docker_path else "warn",
+131|            "detail": docker_path or "not found (optional)",
+132|        }
+133|    )
+134|
+135|    git_path = shutil.which("git")
+136|    checks.append(
+137|        {
+138|            "check": "Git",
+139|            "status": "ok" if git_path else "warn",
+140|            "detail": git_path or "not found (optional)",
+141|        }
+142|    )
+143|
+144|    ssh_path = shutil.which("ssh")
+145|    checks.append(
+146|        {
+147|            "check": "SSH",
+148|            "status": "ok" if ssh_path else "warn",
+149|            "detail": ssh_path or "not found (optional)",
+150|        }
+151|    )
+152|
+153|    mem = _memory_usage()
+154|    if mem.get("total_gb"):
+155|        mem_status = "warn" if mem["used_pct"] > 80 else "ok"
+156|        checks.append(
+157|            {
+158|                "check": "Memory",
+159|                "status": mem_status,
+160|                "detail": f"{mem['used_pct']}% used ({mem['available_gb']} GB free of {mem['total_gb']} GB)",
+161|            }
+162|        )
+163|    else:
+164|        checks.append(
+165|            {
+166|                "check": "Memory",
+167|                "status": "warn",
+168|                "detail": "could not read memory info",
+169|            }
+170|        )
+171|
+172|    disk = _disk_usage("/")
+173|    checks.append(
+174|        {
+175|            "check": "Disk",
+176|            "status": "warn" if disk["used_pct"] > 85 else "ok",
+177|            "detail": f"{disk['used_pct']}% used ({disk['free_gb']} GB free of {disk['total_gb']} GB on {disk['path']})",
+178|        }
+179|    )
+180|
+181|    load = _load_average()
+182|    if load:
+183|        checks.append(
+184|            {
+185|                "check": "Load Average",
+186|                "status": "warn" if load["1m"] > (os.cpu_count() or 0) else "ok",
+187|                "detail": f"1m={load['1m']} 5m={load['5m']} 15m={load['15m']}",
+188|            }
+189|        )
+190|    else:
+191|        checks.append(
+192|            {
+193|                "check": "Load Average",
+194|                "status": "warn",
+195|                "detail": "not available on this platform",
+196|            }
+197|        )
+198|
+199|    config = load_config()
+200|    if config:
+201|        checks.append(
+202|            {
+203|                "check": "Config",
+204|                "status": "ok",
+205|                "detail": f"profile: {config.get('profile', 'default')}",
+206|            }
+207|        )
+208|    else:
+209|        checks.append(
+210|            {
+211|                "check": "Config",
+212|                "status": "warn",
+213|                "detail": "no config found, run 'ipilot login'",
+214|            }
+215|        )
+216|
+217|    api_url = config.get("api_url", DEFAULT_API_URL) if config else DEFAULT_API_URL
+218|    token = config.get("token") if config else None
+219|    if token:
+220|        try:
+221|            client = ApiClient(api_url, token)
+222|            health = client.health_check()
+223|            if isinstance(health, dict) and health.get("status") == "ok":
+224|                checks.append(
+225|                    {"check": "API Connection", "status": "ok", "detail": api_url}
+226|                )
+227|            else:
+228|                checks.append(
+229|                    {
+230|                        "check": "API Connection",
+231|                        "status": "warn",
+232|                        "detail": f"{api_url} - unhealthy",
+233|                    }
+234|                )
+235|        except Exception as e:
+236|            checks.append(
+237|                {
+238|                    "check": "API Connection",
+239|                    "status": "fail",
+240|                    "detail": f"{api_url} - {e}",
+241|                }
+242|            )
+243|    else:
+244|        checks.append(
+245|            {
+246|                "check": "API Connection",
+247|                "status": "warn",
+248|                "detail": "not authenticated, run 'ipilot login'",
+249|            }
+250|        )
+251|
+252|    if os.path.exists(os.path.expanduser("~/.ssh")):
+253|        key_count = len(
+254|            [f for f in os.listdir(os.path.expanduser("~/.ssh")) if f.endswith(".pub")]
+255|        )
+256|        checks.append(
+257|            {
+258|                "check": "SSH Keys",
+259|                "status": "ok" if key_count > 0 else "warn",
+260|                "detail": f"{key_count} public key(s) found",
+261|            }
+262|        )
+263|    else:
+264|        checks.append(
+265|            {"check": "SSH Keys", "status": "warn", "detail": "~/.ssh not found"}
+266|        )
+267|
+268|    print_output(checks, ctx.obj.get("output", "table"))
+269|
+270|    failed = [c for c in checks if c["status"] == "fail"]
+271|    warnings = [c for c in checks if c["status"] == "warn"]
+272|
+273|    if failed:
+274|        typer.echo(f"\n{'!'*40}")
+275|        typer.echo(f"Found {len(failed)} issue(s) that need attention:")
+276|        for f in failed:
+277|            typer.echo(f"  - {f['check']}: {f['detail']}")
+278|        if fix:
+279|            typer.echo("\nAttempting fixes...")
+280|            for f in failed:
+281|                if f["check"] == "ipilot CLI":
+282|                    typer.echo("  Reinstall ipilot: pip install -e .")
+283|                elif f["check"] == "API Connection":
+284|                    typer.echo("  Ensure the API server is running and reachable")
+285|        typer.echo(f"{'!'*40}")
+286|    elif warnings:
+287|        typer.echo(f"\n{'*'*40}")
+288|        typer.echo(f"{len(warnings)} warning(s) found (non-critical)")
+289|        for w in warnings:
+290|            typer.echo(f"  - {w['check']}: {w['detail']}")
+291|        typer.echo(f"{'*'*40}")
+292|    else:
+293|        typer.echo("\nAll checks passed!")
+294|
+295|
+296|@app.command()
+297|def benchmark(
+298|    ctx: typer.Context,
+299|    server: Optional[str] = typer.Option(
+300|        None, "--server", "-s", help="Server to benchmark"
+301|    ),
+302|    duration: int = typer.Option(
+303|        10, "--duration", "-d", help="Benchmark duration in seconds"
+304|    ),
+305|):
+306|    """Run performance benchmarks."""
+307|    client = _get_client(ctx)
+308|    if server:
+309|        result = client.benchmark_server(server, duration=duration)
+310|    else:
+311|        result = client.benchmark_system(duration=duration)
+312|    print_output(result, ctx.obj.get("output", "table"))
+313|
+314|
+315|@app.command()
+316|def diagnose(
+317|    ctx: typer.Context,
+318|    server: Optional[str] = typer.Option(
+319|        None, "--server", "-s", help="Server to diagnose"
+320|    ),
+321|    issue: Optional[str] = typer.Option(
+322|        None,
+323|        "--issue",
+324|        "-i",
+325|        help="Specific issue to diagnose (connectivity, performance, disk)",
+326|    ),
+327|):
+328|    """Diagnose infrastructure issues."""
+329|    client = _get_client(ctx)
+330|    if server:
+331|        result = client.diagnose_server(server, issue=issue)
+332|    else:
+333|        result = client.diagnose_system(issue=issue)
+334|    print_output(result, ctx.obj.get("output", "table"))

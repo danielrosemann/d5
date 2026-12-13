@@ -1,0 +1,150 @@
+== C:\Users\danie\AppData\Roaming\ai.storyteller.artcraft-launcher ==
+
+Mode   Length LastWriteTime       Name
+----   ------ -------------       ----
+d-----        24.10.2026 00:31:58 data
+
+
+
+== C:\Users\danie\AppData\Local\ArtCraft Launcher ==
+
+Mode   Length LastWriteTime       Name                  
+----   ------ -------------       ----                  
+d-----        30.10.2026 23:35:08 downloads             
+d-----        29.10.2026 21:15:41 launcher-update-helper
+d-----        30.10.2026 19:34:24 logs                  
+-a---- 64     24.10.2026 00:32:03 .instance-token       
+-a---- 43     28.10.2026 01:01:28 feed-throttle.json    
+-a---- 236437 31.10.2026 02:06:19 feed.json             
+-a---- 38958  31.10.2026 02:06:19 releases.json         
+-a---- 19     29.10.2026 21:15:41 self-update.txt       
+
+
+
+== C:\Users\danie\AppData\Local ==
+
+Mode   Length LastWriteTime       Name                     
+----   ------ -------------       ----                     
+d-----        31.10.2026 02:06:19 ArtCraft Launcher        
+d-----        12.09.2026 01:37:27 Backup                   
+d-----        12.09.2026 13:53:45 BattlEye                 
+da----        23.09.2026 13:25:12 bitwarden-updater        
+d-----        05.10.2026 15:10:03 cache                    
+d-----        11.09.2026 23:58:16 Comms                    
+d-----        11.09.2026 23:54:06 ConnectedDevicesPlatform 
+d-----        30.10.2026 22:12:11 copilot                  
+d-----        27.10.2026 01:00:26 CrashDumps               
+da----        29.10.2026 21:46:17 D3DSCache                
+d-----        31.10.2026 15:48:10 Discord                  
+d-----        05.10.2026 15:09:59 EADesktop                
+d-----        06.10.2026 14:15:35 EALaunchHelper           
+d-----        05.10.2026 15:09:48 Electronic Arts          
+d-----        12.09.2026 00:01:15 Google                   
+d-----        20.09.2026 14:12:35 IO Interactive           
+d-----        13.09.2026 13:53:42 Lenovo                   
+d-----        16.10.2026 18:41:58 Microsoft                
+d-----        12.09.2026 00:15:24 MinecraftInstaller       
+d-----        12.09.2026 00:03:29 Mozilla                  
+d-----        07.10.2026 13:03:24 NVIDIA                   
+d-----        21.10.2026 16:29:45 NVIDIA Corporation       
+d-----        05.10.2026 15:10:02 Origin                   
+d-----        22.10.2026 23:00:18 PackageManagement        
+d-----        31.10.2026 15:48:05 Packages                 
+d-----        17.10.2026 16:44:00 PlaceholderTileLogoFolder
+d-----        24.10.2026 00:31:31 Programs                 
+d-----        11.09.2026 23:55:21 Publishers               
+d-----        21.10.2026 20:09:16 Roblox                   
+d-----        12.09.2026 13:54:15 Rockstar Games           
+d-----        12.09.2026 01:45:09 speech                   
+d-----        31.10.2026 15:49:43 Spotify                  
+d-----        12.09.2026 00:22:53 SquirrelTemp             
+d-----        28.10.2026 00:37:16 Steam                    
+da----        31.10.2026 15:51:03 Temp                     
+d-----        30.10.2026 18:55:52 Ubisoft Game Launcher    
+d-----        11.09.2026 23:54:07 VirtualStore             
+
+
+
+== C:\Users\danie\AppData\Roaming ==
+
+Mode   Length LastWriteTime       Name                            
+----   ------ -------------       ----                            
+d-----        31.10.2026 15:51:00 .minecraft                      
+d-----        11.09.2026 23:54:07 Adobe                           
+d-----        24.10.2026 00:31:49 ai.storyteller.artcraft-launcher
+d-----        24.10.2026 19:07:35 ai.storyteller.cadcraft         
+d-----        31.10.2026 15:48:39 Bitwarden                       
+d-----        24.10.2026 19:07:36 CADCraft                        
+d-----        30.10.2026 22:23:04 Code                            
+d-----        31.10.2026 15:48:11 discord                         
+d-----        20.09.2026 13:21:27 EasyAntiCheat                   
+d-----        24.10.2026 00:56:51 FigCraft                        
+d---s-        29.10.2026 21:15:58 Microsoft                       
+d-----        12.09.2026 02:03:46 Minecraft Bedrock               
+d-----        12.09.2026 00:03:29 Mozilla                         
+d-----        12.09.2026 00:23:00 NVIDIA                          
+d-----        31.10.2026 15:48:18 Spotify                         
+
+
+
+== C:\ProgramData ==
+
+Mode   Length LastWriteTime       Name                                        
+----   ------ -------------       ----                                        
+d-----        30.09.2026 19:41:27 Datadog Tracer                              
+d-----        05.10.2026 15:55:10 EA Desktop                                  
+d-----        05.10.2026 15:10:12 Electronic Arts                             
+d-----        13.09.2026 14:34:23 Intel                                       
+d-----        13.09.2026 13:54:47 Lenovo                                      
+d---s-        16.10.2026 18:41:59 Microsoft                                   
+d-----        11.09.2026 23:55:32 Microsoft OneDrive                          
+da----        30.10.2026 23:19:09 Mozilla-1de4eec8-1241-4177-a864-e594e8d1fb38
+d-----        22.10.2026 21:38:40 muse                                        
+d-----        31.10.2026 15:47:30 NVIDIA                                      
+d-----        06.10.2026 16:18:00 NVIDIA Corporation                          
+d-----        05.10.2026 15:11:06 Origin                                      
+d-----        05.10.2026 15:05:02 Package Cache                               
+d-----        31.10.2026 15:48:04 Packages                                    
+d-----        31.10.2026 15:47:33 regid.1991-06.com.microsoft                 
+d-----        12.09.2026 01:40:24 RivetNetworks                               
+d-----        12.09.2026 13:51:36 Rockstar Games                              
+d-----        01.04.2024 09:26:06 SoftwareDistribution                        
+d-----        01.04.2024 18:35:20 ssh                                         
+d-----        20.09.2026 13:20:15 Ubisoft                                     
+d-----        29.10.2026 19:28:34 USOPrivate                                  
+d-----        01.04.2024 09:26:06 USOShared                                   
+d-----        12.09.2026 00:23:47 Whesvc                                      
+-a---- 10875  04.10.2026 14:33:58 DisplaySessionContainer1.log                
+-a---- 6585   03.10.2026 22:52:14 DisplaySessionContainer1.log_backup1        
+-a---- 6568   12.09.2026 01:35:43 DisplaySessionContainer2.log                
+-a---- 13765  04.10.2026 14:33:58 NVDisplay.ContainerLocalSystem.log          
+-a---- 13760  03.10.2026 22:52:18 NVDisplay.ContainerLocalSystem.log_backup1  
+-a---- 15252  04.10.2026 14:33:58 NVDisplayContainerWatchdog.log              
+-a---- 17552  03.10.2026 22:52:18 NVDisplayContainerWatchdog.log_backup1      
+
+
+
+== C:\Users\danie\Documents ==
+
+Mode   Length LastWriteTime       Name             
+----   ------ -------------       ----             
+d-----        22.10.2026 23:00:19 WindowsPowerShell
+
+
+
+== C:\Users\danie\Downloads ==
+
+== Registry Uninstall ==
+
+
+DisplayName     : ArtCraft Launcher
+DisplayVersion  : 0.10.0
+Publisher       : Learning Machines LLC
+InstallLocation : 
+UninstallString : MsiExec.exe /X{560D8ADB-5F7D-4820-9FF2-067A80575CD4}
+InstallDate     : 20261029
+
+
+
+== StartMenu ==
+

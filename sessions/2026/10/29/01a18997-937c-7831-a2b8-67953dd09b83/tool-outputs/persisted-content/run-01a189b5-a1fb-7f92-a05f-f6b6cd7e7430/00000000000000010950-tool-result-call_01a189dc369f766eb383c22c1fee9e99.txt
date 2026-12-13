@@ -1,0 +1,142 @@
+Read text file `tests/cli/test_gitops_commands.py`.
+1|"""Unit tests for the gitops command group."""
+2|
+3|from unittest.mock import MagicMock
+4|
+5|import pytest
+6|from typer.testing import CliRunner
+7|
+8|
+9|@pytest.fixture
+10|def client():
+11|    return MagicMock()
+12|
+13|
+14|@pytest.fixture
+15|def runner(client, monkeypatch, tmp_path):
+16|    from cli.ipilot.commands import gitops
+17|
+18|    monkeypatch.setattr(gitops, "_get_client", lambda ctx: client)
+19|    config_dir = tmp_path / ".ipilot"
+20|    monkeypatch.setattr("cli.ipilot.config.CONFIG_DIR", str(config_dir))
+21|    monkeypatch.setattr("cli.ipilot.config.CONFIG_FILE", str(config_dir / "config.json"))
+22|    return CliRunner()
+23|
+24|
+25|@pytest.fixture
+26|def invoke(runner):
+27|    from cli.ipilot.main import app as main_app
+28|
+29|    return lambda args, **kwargs: runner.invoke(main_app, args, **kwargs)
+30|
+31|
+32|def test_export_writes_yaml_file(client, invoke, tmp_path):
+33|    client.list_servers.return_value = [{"id": "srv-1", "name": "web"}]
+34|    client.list_backups.return_value = []
+35|    client.dns_zones.return_value = []
+36|    target = tmp_path / "config.yaml"
+37|    result = invoke(["gitops", "export", "--output", str(target)])
+38|    assert result.exit_code == 0
+39|    assert target.exists()
+40|    content = target.read_text(encoding="utf-8")
+41|    assert "apiVersion: ipilot.io/v1" in content
+42|    assert "srv-1" in content
+43|
+44|
+45|def test_export_filters_by_server(client, invoke, tmp_path):
+46|    client.list_servers.return_value = [
+47|        {"id": "srv-1", "name": "web"},
+48|        {"id": "srv-2", "name": "db"},
+49|    ]
+50|    client.list_backups.return_value = []
+51|    client.dns_zones.return_value = []
+52|    target = tmp_path / "config.yaml"
+53|    result = invoke(["gitops", "export", "--output", str(target), "--server", "web"])
+54|    assert result.exit_code == 0
+55|    content = target.read_text(encoding="utf-8")
+56|    assert "srv-1" in content
+57|    assert "srv-2" not in content
+58|
+59|
+60|def test_export_includes_dns_records(client, invoke, tmp_path):
+61|    client.list_servers.return_value = []
+62|    client.list_backups.return_value = []
+63|    client.dns_zones.return_value = [{"id": "zone-1", "name": "example.com"}]
+64|    client.dns_records.return_value = {"records": [{"name": "www"}]}
+65|    target = tmp_path / "config.yaml"
+66|    result = invoke(["gitops", "export", "--output", str(target)])
+67|    assert result.exit_code == 0
+68|    assert "www" in target.read_text(encoding="utf-8")
+69|
+70|
+71|def test_plan_detects_create_update_delete(client, invoke, tmp_path):
+72|    client.list_servers.return_value = [
+73|        {"name": "existing", "type": "old-type"},
+74|        {"name": "to-remove"},
+75|    ]
+76|    config_file = tmp_path / "plan.yaml"
+77|    config_file.write_text(
+78|        "spec:\n  servers:\n    - name: existing\n      type: new-type\n"
+79|        "    - name: brand-new\n      type: standard\n",
+80|        encoding="utf-8",
+81|    )
+82|    result = invoke(["gitops", "plan", "--file", str(config_file)])
+83|    assert result.exit_code == 0
+84|    out = result.output
+85|    assert "create" in out and "brand-new" in out
+86|    assert "update" in out and "existing" in out
+87|    assert "delete" in out and "to-remove" in out
+88|
+89|
+90|def test_plan_no_changes(client, invoke, tmp_path):
+91|    client.list_servers.return_value = [{"name": "web", "type": "standard"}]
+92|    config_file = tmp_path / "plan.yaml"
+93|    config_file.write_text("spec:\n  servers:\n    - name: web\n      type: standard\n")
+94|    result = invoke(["gitops", "plan", "--file", str(config_file)])
+95|    assert result.exit_code == 0
+96|    assert "No changes detected" in result.output
+97|
+98|
+99|def test_plan_missing_file_exits_1(client, invoke, tmp_path):
+100|    result = invoke(["gitops", "plan", "--file", str(tmp_path / "nope.yaml")])
+101|    assert result.exit_code == 1
+102|
+103|
+104|def test_apply_dry_run(client, invoke, tmp_path):
+105|    config_file = tmp_path / "apply.yaml"
+106|    config_file.write_text("spec:\n  servers:\n    - name: web\n      type: standard\n")
+107|    result = invoke(["gitops", "apply", "--file", str(config_file), "--dry-run"])
+108|    assert result.exit_code == 0
+109|    assert "would_create" in result.output
+110|    client.create_server.assert_not_called()
+111|
+112|
+113|def test_apply_auto_approve(client, invoke, tmp_path):
+114|    config_file = tmp_path / "apply.yaml"
+115|    config_file.write_text("spec:\n  servers:\n    - name: web\n      type: standard\n")
+116|    client.create_server.return_value = {"id": "srv-1"}
+117|    client.drift_scan.return_value = {}
+118|    result = invoke(["gitops", "apply", "--file", str(config_file), "--auto-approve"])
+119|    assert result.exit_code == 0
+120|    client.create_server.assert_called_once()
+121|
+122|
+123|def test_apply_cancelled_on_negative_confirm(client, invoke, tmp_path):
+124|    config_file = tmp_path / "apply.yaml"
+125|    config_file.write_text("spec:\n  servers:\n    - name: web\n")
+126|    result = invoke(["gitops", "apply", "--file", str(config_file)], input="n\n")
+127|    assert result.exit_code == 0
+128|    assert "cancelled" in result.output
+129|    client.create_server.assert_not_called()
+130|
+131|
+132|def test_drift_scan(client, invoke):
+133|    client.drift_scan.return_value = {"drift": []}
+134|    result = invoke(["gitops", "drift", "--scan"])
+135|    assert result.exit_code == 0
+136|
+137|
+138|def test_drift_list(client, invoke):
+139|    client.drift_list.return_value = {"drift": []}
+140|    result = invoke(["gitops", "drift"])
+141|    assert result.exit_code == 0

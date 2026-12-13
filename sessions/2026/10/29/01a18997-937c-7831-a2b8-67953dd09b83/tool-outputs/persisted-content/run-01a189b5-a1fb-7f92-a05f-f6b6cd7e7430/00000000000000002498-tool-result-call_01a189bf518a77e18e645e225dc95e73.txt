@@ -1,0 +1,133 @@
+Read text file `services/orchestrator-agent/webhook_server.py`.
+(516 line(s) above)
+517|WEBHOOK_REPLAY_WINDOW_SECONDS = int(os.getenv("WEBHOOK_REPLAY_WINDOW_SECONDS", "300"))
+518|
+519|# Identities seen within the replay window, used to reject replayed
+520|# requests. Bounded by evicting entries older than the window.
+521|_seen_deliveries: set[str] = set()
+522|_seen_signatures: set[str] = set()
+523|_last_prune = time.monotonic()
+524|
+525|
+526|def _is_recently_seen(seen: set[str], identity: str) -> bool:
+527|    """Return True if the identity has not been seen recently."""
+528|    global _last_prune
+529|    now = time.monotonic()
+530|    if now - _last_prune > WEBHOOK_REPLAY_WINDOW_SECONDS:
+531|        seen.clear()
+532|        _last_prune = now
+533|    if identity in seen:
+534|        return False
+535|    seen.add(identity)
+536|    return True
+537|
+538|
+539|def _delivery_is_fresh(delivery_id: str) -> bool:
+540|    """Return True if the delivery ID has not been seen recently."""
+541|    return _is_recently_seen(_seen_deliveries, delivery_id)
+542|
+543|
+544|def _timestamp_is_fresh(timestamp: str) -> bool:
+545|    """Check an epoch-seconds header against the replay window.
+546|
+547|    Rejects malformed or out-of-window values so replayed requests
+548|    carrying an old timestamp fail closed.
+549|    """
+550|    try:
+551|        sent = int(timestamp)
+552|    except (TypeError, ValueError):
+553|        return False
+554|    now = time.time()
+555|    return abs(now - sent) <= WEBHOOK_REPLAY_WINDOW_SECONDS
+556|
+557|
+558|async def verify_github_signature(
+559|    request: web.Request, handler: Callable[[web.Request], object]
+560|) -> web.Response:
+561|    """Verify GitHub webhook HMAC-SHA256 signature (X-Hub-Signature-256).
+562|
+563|    Fails closed: without a configured GITHUB_WEBHOOK_SECRET the route
+564|    refuses all traffic instead of accepting unsigned requests. Each
+565|    X-GitHub-Delivery ID is accepted only once, which blocks replay of
+566|    a captured signed request.
+567|    """
+568|    secret = os.getenv("GITHUB_WEBHOOK_SECRET", "").strip()
+569|    if not secret:
+570|        _count_auth_failure("webhook_503")
+571|        return web.json_response({"error": "webhook auth not configured"}, status=503)
+572|    delivery_id = request.headers.get("X-GitHub-Delivery", "")
+573|    if not delivery_id or not _delivery_is_fresh(delivery_id):
+574|        logger.warning(
+575|            "Rejected webhook with missing or replayed delivery ID from %s",
+576|            request.remote,
+577|        )
+578|        _count_auth_failure("webhook_401")
+579|        return web.json_response({"error": "invalid webhook delivery"}, status=401)
+580|    body = await request.read()
+581|    signature = request.headers.get("X-Hub-Signature-256", "")
+582|    expected = "sha256=" + hmac.new(secret.encode(), body, hashlib.sha256).hexdigest()
+583|    if not hmac.compare_digest(signature, expected):
+584|        logger.warning(
+585|            "Rejected webhook with invalid signature from %s", request.remote
+586|        )
+587|        _count_auth_failure("webhook_401")
+588|        return web.json_response({"error": "invalid webhook signature"}, status=401)
+589|    return await handler(request)
+590|
+591|
+592|async def verify_gitops_token(
+593|    request: web.Request, handler: Callable[[web.Request], object]
+594|) -> web.Response:
+595|    """Verify GitOps webhook signature.
+596|
+597|    Fails closed: without a configured GITOPS_WEBHOOK_TOKEN the route
+598|    refuses all traffic instead of accepting unauthenticated requests.
+599|    The ``X-Signature-256`` header must carry
+600|    ``sha256=<hex HMAC-SHA256(GITOPS_WEBHOOK_TOKEN, "{X-Timestamp}\\n{body}")>``
+601|    so the signature covers both the timestamp and the exact manifest
+602|    content. ``X-Timestamp`` must be within the replay window and each
+603|    signature is accepted only once, which blocks replay of a captured
+604|    request inside that window.
+605|    """
+606|    token = os.getenv("GITOPS_WEBHOOK_TOKEN", "").strip()
+607|    if not token:
+608|        _count_auth_failure("webhook_503")
+609|        return web.json_response({"error": "webhook auth not configured"}, status=503)
+610|    timestamp = request.headers.get("X-Timestamp", "")
+611|    if not _timestamp_is_fresh(timestamp):
+612|        logger.warning(
+613|            "Rejected webhook with missing or stale timestamp from %s",
+614|            request.remote,
+615|        )
+616|        _count_auth_failure("webhook_401")
+617|        return web.json_response({"error": "stale webhook"}, status=401)
+618|    signature = request.headers.get("X-Signature-256", "")
+619|    if not signature.startswith("sha256="):
+620|        logger.warning(
+621|            "Rejected webhook with missing signature from %s", request.remote
+622|        )
+623|        _count_auth_failure("webhook_401")
+624|        return web.json_response({"error": "invalid webhook signature"}, status=401)
+625|    body = await request.read()
+626|    if len(body) > MAX_BODY_BYTES:
+627|        logger.warning(
+628|            "Rejected oversized webhook body (%d bytes) from %s",
+629|            len(body),
+630|            request.remote,
+631|        )
+632|        return web.json_response({"error": "body too large"}, status=413)
+633|    expected = hmac.new(
+634|        token.encode(), f"{timestamp}\n".encode() + body, hashlib.sha256
+635|    ).hexdigest()
+636|    if not hmac.compare_digest(signature[7:], expected):
+637|        logger.warning(
+638|            "Rejected webhook with invalid signature from %s", request.remote
+639|        )
+640|        _count_auth_failure("webhook_401")
+641|        return web.json_response({"error": "invalid webhook signature"}, status=401)
+642|    if not _is_recently_seen(_seen_signatures, signature):
+643|        logger.warning("Rejected replayed webhook signature from %s", request.remote)
+644|        _count_auth_failure("webhook_401")
+645|        return web.json_response({"error": "replayed webhook"}, status=401)
+646|    return await handler(request)
+(more lines below)

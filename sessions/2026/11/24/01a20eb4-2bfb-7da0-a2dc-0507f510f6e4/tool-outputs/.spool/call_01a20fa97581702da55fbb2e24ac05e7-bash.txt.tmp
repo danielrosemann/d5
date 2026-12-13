@@ -1,0 +1,94 @@
+4 (2/1): window.d5Stream = (function () {
+21 (3/2): return String(s).replace(/[&<>"']/g, function (c) {
+23 (0/1): });
+42 (5/4): return String(html).split(/(<[^>]*>)/g).map(function (part, i) {
+44 (3/2): Object.keys(EMOTES).forEach(function (code) {
+46 (0/1): });
+48 (1/2): }).join('');
+98 (2/1): folBtn.addEventListener('click', function () {
+107 (0/1): });
+108 (2/1): setInterval(function () {
+116 (0/1): }, 60000);
+192 (2/1): camBtn.addEventListener('click', function () {
+197 (3/2): navigator.mediaDevices.getUserMedia(onlyAudio ? { audio: true } : { video: true, audio: true }).then(function (s) {
+202 (2/3): }).catch(function () { out.textContent = 'Kamera/Mikrofon verweigert oder nicht verf«¨gbar.'; });
+203 (0/1): });
+204 (2/1): liveBtn.addEventListener('click', function () {
+237 (3/2): navigator.mediaDevices.getUserMedia(onlyAudio ? { audio: true } : { video: true, audio: true }).then(function (s) {
+242 (2/3): }).catch(function () { out.textContent = 'Kamera/Mikrofon verweigert oder nicht verf«¨gbar.'; });
+243 (0/1): });
+244 (2/1): clipBtn.addEventListener('click', function () {
+258 (0/1): });
+259 (2/1): titleIn.addEventListener('change', function () {
+262 (0/1): });
+263 (2/1): catIn.addEventListener('change', function () {
+266 (0/1): });
+285 (3/2): Object.keys(EMOTES).forEach(function (code) {
+289 (0/1): });
+394 (1/0): botSay(live.on
+396 (0/1): : 'Gerade offline. N«œchster Stream: siehe Planung.');
+457 (2/4): botSay('–Y"© Vorhersage: ' + pm[1] + ' É?" 1) ' + pm[2] + '  2) ' + pm[3] + ' É?" !bet <1|2> <Punkte> (' + mins + ' Min)');
+489 (2/1): names.forEach(function (u) {
+491 (0/1): });
+492 (2/1): names.forEach(function (u) {
+497 (0/1): });
+543 (3/2): chatBox.innerHTML = c.slice(-60).map(function (m) {
+547 (1/2): }).join('') || '<p class="meta">Noch keine Nachrichten. Schreib die erste!</p>';
+548 (3/2): chatBox.querySelectorAll('[data-ucc]').forEach(function (b) {
+550 (0/1): });
+605 (2/1): vodBox.innerHTML = vods.map(function (v) {
+606 (3/2): var chaps = (v.markers || []).map(function (m, i) {
+608 (1/2): }).join(' ');
+616 (1/2): }).join('') || '<p class="meta">Noch keine Videos. Beende einen Stream oder nimm einen Clip auf.</p>';
+617 (3/2): vodBox.querySelectorAll('[data-voddel]').forEach(function (b) {
+618 (2/1): b.addEventListener('click', function () {
+621 (0/1): });
+622 (0/1): });
+623 (3/2): vodBox.querySelectorAll('[data-vodjump]').forEach(function (b) {
+624 (2/1): b.addEventListener('click', function () {
+628 (0/1): });
+629 (0/1): });
+630 (3/2): vodBox.querySelectorAll('[data-voddl]').forEach(function (b) {
+631 (2/1): b.addEventListener('click', function () {
+640 (0/1): });
+641 (0/1): });
+658 (2/1): schedAdd.addEventListener('click', function () {
+670 (0/1): });
+673 (2/1): schedBox.innerHTML = all.map(function (s) {
+678 (1/2): }).join('') || '<p class="meta">Nichts geplant.</p>';
+679 (3/2): schedBox.querySelectorAll('[data-schedrm]').forEach(function (b) {
+680 (2/1): b.addEventListener('click', function () {
+683 (0/1): });
+684 (0/1): });
+685 (3/2): schedBox.querySelectorAll('[data-schedgo]').forEach(function (b) {
+686 (2/1): b.addEventListener('click', function () {
+696 (0/1): });
+697 (0/1): });
+753 (2/1): p.opts.map(function (o, i) {
+754 (2/3): return '<p>' + (i + 1) + ') ' + esc(o.t) + ' É?" Pool ' + o.pool + '</p>';
+755 (1/2): }).join('') + '<p class="meta">Tippen: !bet &lt;1|2&gt; &lt;Punkte&gt;</p></div>';
+766 (2/1): po.opts.map(function (o, i) {
+771 (1/2): }).join('') + '</div>';
+772 (3/2): pollBox.querySelectorAll('[data-pvote]').forEach(function (b) {
+773 (2/1): b.addEventListener('click', function () {
+784 (0/1): });
+785 (0/1): });
+793 (2/1): termAdd.addEventListener('click', function () {
+802 (0/1): });
+803 (2/1): folOnlyBtn.addEventListener('click', function () {
+808 (0/1): });
+815 (3/1): (holds.map(function (h) {
+819 (1/3): }).join('') || '<p class="meta">Freigabe-Queue leer.</p>');
+820 (3/2): holdBox.querySelectorAll('[data-hok]').forEach(function (b) {
+821 (2/1): b.addEventListener('click', function () {
+827 (0/1): });
+828 (0/1): });
+829 (3/2): holdBox.querySelectorAll('[data-hno]').forEach(function (b) {
+830 (2/1): b.addEventListener('click', function () {
+833 (0/1): });
+834 (0/1): });
+876 (3/2): cardBox.querySelectorAll('[data-cact]').forEach(function (b) {
+877 (2/1): b.addEventListener('click', function () {
+906 (0/1): });
+907 (0/1): });
+913 (1/2): })();

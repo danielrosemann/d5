@@ -1,0 +1,7 @@
+warning: in the working copy of 'README.MD', LF will be replaced by CRLF the next time Git touches it
+[main 31e2e1e3] ShadowCore: merged README with all project READMEs and contributors
+ 1 file changed, 9126 insertions(+), 1 deletion(-)
+31e2e1e3 ShadowCore: merged README with all project READMEs and contributors
+7b16bb8c ShadowCore: merged README, licenses, integration docs, launcher app
+673cd8bc Import snapshot of utilities-&-desktop-tools-clearcall (no readable git history in source)
+# ShadowCore

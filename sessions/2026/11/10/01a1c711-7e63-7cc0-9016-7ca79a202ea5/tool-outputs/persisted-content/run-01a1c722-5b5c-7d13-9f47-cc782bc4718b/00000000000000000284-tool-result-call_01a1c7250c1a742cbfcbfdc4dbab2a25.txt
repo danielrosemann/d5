@@ -1,0 +1,66 @@
+edited
+changed lines: lines 345-346
+--- original
++++ updated
+@@
+-    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/productivity-&-sharing-apps-shortify`
+-    PACK-ES-IN-JIRA ORIGINAL: - Status: Standalone module: kept as-is, integration not yet planned in detail.
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/productivity-&-sharing-apps-shortify`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Standalone module: kept as-is, integration not yet planned in detail.
++    PACK-ES-IN-JIRA ORIGINAL: ## OLD-party-planner
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Startup & Business Concepts
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/startup-&-business-concepts-old-party-planner`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Web project: candidate to integrate into the ShadowCore web app.
++    PACK-ES-IN-JIRA ORIGINAL: ## online-game-backend
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Startup & Business Concepts
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Other
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/startup-&-business-concepts-online-game-backend`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Standalone module: kept as-is, integration not yet planned in detail.
++    PACK-ES-IN-JIRA ORIGINAL: ## online-game-frontend
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Startup & Business Concepts
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/startup-&-business-concepts-online-game-frontend`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Web project: candidate to integrate into the ShadowCore web app.
++    PACK-ES-IN-JIRA ORIGINAL: ## Party Planner
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Startup & Business Concepts
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/startup-&-business-concepts-party-planner`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Web project: candidate to integrate into the ShadowCore web app.
++    PACK-ES-IN-JIRA ORIGINAL: ## party-planner
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Startup & Business Concepts\Party Planner
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/startup-&-business-concepts-party-planner-party-planner`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Web project: candidate to integrate into the ShadowCore web app.
++    PACK-ES-IN-JIRA ORIGINAL: ## scalable-ArnoldC-ecommerce
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Startup & Business Concepts
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/startup-&-business-concepts-scalable-arnoldc-ecommerce`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Web project: candidate to integrate into the ShadowCore web app.
++    PACK-ES-IN-JIRA ORIGINAL: ## audio_visualizer
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Utilities & Desktop Tools
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/utilities-&-desktop-tools-audio_visualizer`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Web project: candidate to integrate into the ShadowCore web app.
++    PACK-ES-IN-JIRA ORIGINAL: ## ClearCall
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Utilities & Desktop Tools
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/utilities-&-desktop-tools-clearcall`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Web project: candidate to integrate into the ShadowCore web app.
++    PACK-ES-IN-JIRA ORIGINAL: ## data-optimization
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Utilities & Desktop Tools
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Other
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/utilities-&-desktop-tools-data-optimization`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Standalone module: kept as-is, integration not yet planned in detail.
++    PACK-ES-IN-JIRA ORIGINAL: ## ui-optimization
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Utilities & Desktop Tools
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/utilities-&-desktop-tools-ui-optimization`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Web project: candidate to integrate into the ShadowCore web app.
++    PACK-ES-IN-JIRA ORIGINAL: ## youtube-downloader
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Utilities & Desktop Tools
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Python
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/utilities-&-desktop-tools-youtube-downloader`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Standalone for now: Python app. Planned port into the ShadowCore app.
++  DAS HÄTTE EINE EMAIL SEIN KÖNNEN
++BOY, DU HAST KI-VERBOT

@@ -1,0 +1,74 @@
+Read text file `scripts/db-backup.sh`.
+(258 line(s) above)
+259|# --- Grafana data volume (dashboards provisioned from repo; archive covers
+260|# user edits, sessions and plugin state) ---
+261|if [[ "$WITH_GRAFANA" == true ]]; then
+262|  grafana_file="$OUT_DIR/grafana_${stamp}.tgz"
+263|  info "Archiving Grafana volume: $grafana_file"
+264|  if docker volume inspect infra-pilot_grafana_data > /dev/null 2>&1 \
+265|    && docker run --rm \
+266|    -v infra-pilot_grafana_data:/data:ro \
+267|    -v "$OUT_DIR:/out" \
+268|    alpine tar czf "/out/$(basename "$grafana_file")" -C /data . > /dev/null 2>&1; then
+269|    ARTIFACTS+=("$grafana_file")
+270|    success "Grafana archive created: $grafana_file"
+271|    maybe_encrypt_and_upload "$grafana_file"
+272|  else
+273|    warn "Grafana volume not found (monitoring profile never started?); skipping."
+274|    rm -f "$grafana_file"
+275|  fi
+276|  prune "grafana_*.tgz" "$KEEP"
+277|  prune "grafana_*.tgz.gpg" "$KEEP"
+278|  prune "grafana_*.tgz.sha256" "$KEEP"
+279|  prune "grafana_*.tgz.gpg.sha256" "$KEEP"
+280|fi
+281|
+282|# --- Borg self-hosted deduplicated archive (optional) ---
+283|if [[ -n "$BORG_REPO" ]]; then
+284|  info "Archiving ${#ARTIFACTS[@]} artifact(s) to borg repo $BORG_REPO ..."
+285|  if [[ -z "${BORG_PASSPHRASE:-}" ]]; then
+286|    warn "BORG_PASSPHRASE is unset; borg init/create may prompt or fail for encrypted repos."
+287|  fi
+288|  if ! borg info "$BORG_REPO" > /dev/null 2>&1; then
+289|    info "Borg repo not found, initialising $BORG_REPO ..."
+290|    borg init --encryption=repokey-blake2 "$BORG_REPO"
+291|  fi
+292|  # shellcheck disable=SC2068
+293|  borg create --stats --compression lz4 \
+294|    "$BORG_REPO::infra-pilot-${stamp}" ${ARTIFACTS[@]}
+295|  borg prune --list --keep-daily="$KEEP_DAILY" --keep-weekly="$KEEP_WEEKLY" \
+296|    --keep-monthly="$KEEP_MONTHLY" "$BORG_REPO"
+297|  success "Borg archive created: infra-pilot-${stamp}"
+298|fi
+299|
+300|if command -v sha256sum &> /dev/null; then
+301|  info "Verifying ${#ARTIFACTS[@]} artifact checksum(s) ..."
+302|  for a in "${ARTIFACTS[@]}"; do
+303|    [[ "$a" == *.sha256 ]] && continue
+304|    if [[ -f "$a.sha256" ]]; then
+305|      (cd "$(dirname "$a")" && sha256sum -c "$(basename "$a.sha256")") || {
+306|        error "Checksum mismatch: $a"
+307|        exit 1
+308|      }
+309|    fi
+310|  done
+311|  success "All checksums verified."
+312|fi
+313|
+314|echo "backup_last_success_timestamp $(date +%s)" > "$OUT_DIR/last_success.prom"
+315|success "Done. Artifacts:"
+316|for a in "${ARTIFACTS[@]}"; do
+317|  info "  - $a"
+318|done
+319|
+320|# Optional Prometheus textfile for backup_last_success_timestamp.
+321|# Set BACKUP_METRIC_FILE (e.g. a node-exporter textfile path) to enable;
+322|# secrets such as BORG_PASSPHRASE stay env-side and are never written.
+323|if [[ -n "${BACKUP_METRIC_FILE:-}" ]]; then
+324|  now="$(date +%s)"
+325|  {
+326|    echo "# HELP backup_last_success_timestamp Unix time of last successful backup."
+327|    echo "# TYPE backup_last_success_timestamp gauge"
+328|    echo "backup_last_success_timestamp $now"
+329|  } > "$BACKUP_METRIC_FILE.tmp" && mv "$BACKUP_METRIC_FILE.tmp" "$BACKUP_METRIC_FILE"
+330|fi

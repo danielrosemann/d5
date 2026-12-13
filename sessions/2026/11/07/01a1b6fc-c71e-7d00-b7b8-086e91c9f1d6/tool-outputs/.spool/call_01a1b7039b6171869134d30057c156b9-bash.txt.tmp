@@ -1,0 +1,7 @@
+[perf/server-subprocess 7d8b4e8] perf(server): non-blocking CLI bridge and O(n) subprocess capture
+ 6 files changed, 98 insertions(+), 32 deletions(-)
+ create mode 100644 docs/PERFORMANCE.md
+ create mode 100644 services/management-panel/tests/unit/cli-bridge.test.ts
+7d8b4e8 perf(server): non-blocking CLI bridge and O(n) subprocess capture
+?? local
+?? remote

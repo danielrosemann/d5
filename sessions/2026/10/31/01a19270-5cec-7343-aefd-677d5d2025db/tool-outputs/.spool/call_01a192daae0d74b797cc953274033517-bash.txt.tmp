@@ -1,0 +1,58 @@
+
+FullName                                                                                                               
+--------                                                                                                               
+C:\Users\danie\.local\share\muse\memory\personal\.muse-memory.lock                                                     
+C:\Users\danie\.local\share\muse\memory\personal\figcraft.md                                                           
+C:\Users\danie\.local\share\muse\memory\personal\MEMORY.md                                                             
+C:\Users\danie\.local\share\muse\memory\projects\C--Users-danie-OneDrive-github-repos-infra-pilot-e9b7553ce5bd0a54\....
+C:\Users\danie\.local\share\muse\memory\projects\C--Users-danie-OneDrive-github-repos-infra-pilot-e9b7553ce5bd0a54\p...
+---grep artcraft/figcraft/cadcraft (case-insens)---
+
+
+
+
+Path       : C:\Users\danie\.local\share\muse\memory\personal\figcraft.md
+LineNumber : 2
+Line       : description: FigCraft (ArtCraft) nutzen: MCP + JSON-Channel, Pfade, Stolperfallen
+
+Path       : C:\Users\danie\.local\share\muse\memory\personal\figcraft.md
+LineNumber : 5
+Line       : # FigCraft (ArtCraft) - Nutzung
+
+Path       : C:\Users\danie\.local\share\muse\memory\personal\figcraft.md
+LineNumber : 7
+Line       : - Installiert: `C:\Program Files\FigCraft\figcraft.exe` (GUI) + `figcraft-cli.exe` (headless), v0.10.0, 
+             verifiziert 2026-10-24.
+
+Path       : C:\Users\danie\.local\share\muse\memory\personal\figcraft.md
+LineNumber : 8
+Line       : - MCP (stdio, JSON-RPC 2024-11-05): `figcraft-cli.exe mcp` = headless Session; an offene GUI andocken: 
+             GUI mit `figcraft.exe --control PORT` starten, dann `figcraft-cli.exe mcp --attach PORT`. 18 Tools: 
+             list_commands, run_command, batch, create_node, set_properties, inspect_document, get_node, select, 
+             export, screenshot, open_file, save_file, undo, redo, pointer, key, type_text, inspect_ui. Resources: 
+             figcraft://document, figcraft://node/{id}, figcraft://command/{id}.
+
+Path       : C:\Users\danie\.local\share\muse\memory\personal\figcraft.md
+LineNumber : 9
+Line       : - Projekt-Config liegt in infra-pilot als `.mcp.json` (Server `figcraft`). NICHT die globale 
+             `~/.config/muse/settings.json` anfassen - wurde am 2026-10-24 einmal Åberschrieben (User musste sie 
+             lîschen), nie wieder schreiben. Sandbox-`Test-Path` auf diese Datei ist unzuverlÑssig.
+
+Path       : C:\Users\danie\.local\share\muse\memory\personal\figcraft.md
+LineNumber : 10
+Line       : - JSON-Channel ohne MCP: `figcraft-cli run script.json [--in file] [--out file]` - JSON-Array/JSONL aus 
+             `{"command": id, "params": {...}}`, pro Schritt eine JSON-Ergebniszeile. Alle 569 Command-IDs: 
+             `figcraft-cli commands --json [--filter TEXT]`. Dazu `info|export|convert|render <file>`.
+
+Path       : C:\Users\danie\.local\share\muse\memory\personal\figcraft.md
+LineNumber : 13
+Line       : - Infra-Pilot System-Starter (2026-10-24): `docs/design/infra-pilot-starter.figcraft` + Preview 
+             `infra-pilot-starter.png`, rebuild-Skripte `starter-stage1.json` (Frames, IDs: 2=Tokens, 3=Dashboard, 
+             4=Components) + `starter-stage2-{tokens,dash,comp}.json` (Kinder mit parent-Id). Syntax: `node.create` 
+             mit `props: {fills: "#RRGGBB"}` (String, 8-stellig mit Alpha ok); `frame.create` gibt `{id}` zurÅck. 
+             Staging nîtig (Kinder brauchen Parent-IDs aus Output). CLI-Output nie per `Select-Object -First` kÅrzen 
+             (killt den Prozess, Rollback) - in Datei umleiten. Render: `render <file> -o <png> --no-system-fonts`. 
+             Frame-Namen stabil halten (`01 Tokens` etc.).
+
+
+

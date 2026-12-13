@@ -1,0 +1,111 @@
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\server
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a---l        10.10.2026     17:51           5477 assistant.ts                                                         
+-a---l        10.10.2026     17:51           1978 audit-sanitize.ts                                                    
+-a---l        10.10.2026     17:51           4764 benchmark.ts                                                         
+-a---l        10.10.2026     17:51           2341 cli-bridge-middleware.ts                                             
+-a---l        10.10.2026     17:51           3663 cli-bridge.ts                                                        
+-a---l        10.10.2026     17:51          58491 config-advice-engine.ts                                              
+-a---l        10.10.2026     17:51           4777 doctor.ts                                                            
+-a---l        30.10.2026     20:57           3929 feature-flags.ts                                                     
+-a---l        10.10.2026     17:51           7260 graphql.ts                                                           
+-a---l        30.10.2026     20:57         196842 index.ts                                                             
+-a---l        30.10.2026     20:57          24192 openapi.ts                                                           
+-a---l        10.10.2026     17:51           2509 presets.ts                                                           
+-a---l        10.10.2026     17:51           5673 reports.ts                                                           
+===
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\src\pages
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a---l        10.10.2026     17:51           1976 AccessLogs.tsx                                                       
+-a---l        10.10.2026     17:51          14199 AppDetail.tsx                                                        
+-a---l        10.10.2026     17:51          21279 AppForm.tsx                                                          
+-a---l        10.10.2026     17:51           6724 AuditLog.tsx                                                         
+-a---l        10.10.2026     17:51            663 Backups.tsx                                                          
+-a---l        10.10.2026     17:51           8398 Customers.tsx                                                        
+-a---l        23.10.2026     00:31          10819 Dashboard.tsx                                                        
+-a---l        12.10.2026     00:49            636 Deployments.tsx                                                      
+-a---l        30.10.2026     20:57           3966 FeatureFlags.tsx                                                     
+-a---l        10.10.2026     17:51           6044 KnowledgeBase.tsx                                                    
+-a---l        10.10.2026     17:51           7712 Monitoring.tsx                                                       
+-a---l        10.10.2026     17:51           8054 Reports.tsx                                                          
+-a---l        10.10.2026     17:51           3681 Settings.tsx                                                         
+-a---l        10.10.2026     17:51          26961 Setup.tsx                                                            
+===
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\tests
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+dar--l        10.10.2026     17:52                a11y                                                                 
+dar--l        30.10.2026     20:57                helpers                                                              
+dar--l        30.10.2026     20:57                integration                                                          
+dar--l        10.10.2026     17:52                playwright                                                           
+dar--l        30.10.2026     20:57                unit                                                                 
+===
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\tests\cli
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a---l        30.10.2026     20:57          17542 test_client.py                                                       
+-a---l        30.10.2026     20:57           1222 test_client.tl                                                       
+-a---l        10.10.2026     17:51           3149 test_command_registry.py                                             
+-a---l        30.10.2026     20:57            912 test_command_registry.tl                                             
+-a---l        10.10.2026     17:51           5415 test_config.py                                                       
+-a---l        30.10.2026     20:57            727 test_config.tl                                                       
+-a---l        10.10.2026     17:51           7744 test_config_profiles.py                                              
+-a---l        30.10.2026     20:57           1060 test_config_profiles.tl                                              
+-a---l        10.10.2026     17:51           4601 test_core_cli.py                                                     
+-a---l        30.10.2026     20:57            650 test_core_cli.tl                                                     
+-a---l        10.10.2026     17:51          17366 test_doctor_tui.py                                                   
+-a---l        30.10.2026     20:57           1721 test_doctor_tui.tl                                                   
+-a---l        30.10.2026     20:57           4162 test_feature_flags.py                                                
+-a---l        10.10.2026     17:51           5277 test_gitops_commands.py                                              
+-a---l        30.10.2026     20:57            717 test_gitops_commands.tl                                              
+-a---l        10.10.2026     17:51           3266 test_inventory_commands.py                                           
+-a---l        30.10.2026     20:57            594 test_inventory_commands.tl                                           
+-a---l        10.10.2026     17:51           7409 test_main.py                                                         
+-a---l        30.10.2026     20:57           1329 test_main.tl                                                         
+-a---l        10.10.2026     17:51           3387 test_main_extra.py                                                   
+-a---l        30.10.2026     20:57            721 test_main_extra.tl                                                   
+-a---l        10.10.2026     17:51           6109 test_output.py                                                       
+-a---l        30.10.2026     20:57            920 test_output.tl                                                       
+-a---l        10.10.2026     17:51          17121 test_secrets_ssh_plugins_webhooks_apikeys.py                         
+-a---l        30.10.2026     20:57           1098 test_secrets_ssh_plugins_webhooks_apikeys.tl                         
+-a---l        10.10.2026     17:51           3849 test_styling.py                                                      
+-a---l        30.10.2026     20:57            861 test_styling.tl                                                      
+-a---l        30.10.2026     20:57          33519 test_templates_rollback_infra_gitops.py                              
+-a---l        30.10.2026     20:57           1542 test_templates_rollback_infra_gitops.tl                              
+===
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\tests
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+dar--l        30.10.2026     20:57                cli                                                                  
+dar--l        30.10.2026     20:57                discord                                                              
+dar--l        30.10.2026     20:57                fixtures                                                             
+dar--l        30.10.2026     20:57                infrastructure                                                       
+dar--l        10.10.2026     17:52                load                                                                 
+dar--l        30.10.2026     20:57                orchestrator                                                         
+dar--l        30.10.2026     20:57                scripts                                                              
+-a---l        10.10.2026     17:51           1096 conftest.py                                                          
+-a---l        30.10.2026     20:57           1072 conftest.tl                                                          
+
+

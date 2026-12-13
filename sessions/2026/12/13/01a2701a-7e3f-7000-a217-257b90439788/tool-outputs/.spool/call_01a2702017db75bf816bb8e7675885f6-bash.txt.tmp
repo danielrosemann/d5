@@ -1,0 +1,4 @@
+long=0 trailing=0 multiblank=0 headingblank=0
+---COMMENT LINE---
+L325 len=41: <!-- markdownlint-disable MD024 MD025 -->
+prev blank: True, next blank: True

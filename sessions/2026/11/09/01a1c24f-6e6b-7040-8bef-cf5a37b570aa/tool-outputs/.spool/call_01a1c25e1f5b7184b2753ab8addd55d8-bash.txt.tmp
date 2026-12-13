@@ -1,0 +1,43 @@
+---TAIL CHECKS---
+  return {
+    viewSnake: viewSnake, viewTictactoe: viewTictactoe, viewPong: viewPong
+  };
+})();
+  }
+
+  return {
+    viewGuestbook: viewGuestbook, viewSignin: viewSignin,
+    viewShortener: viewShortener, viewGo: viewGo
+  };
+})();
+  return {
+    viewSplitwise: viewSplitwise, viewSpeedtest: viewSpeedtest,
+    viewSorting: viewSorting, viewTodo: viewTodo,
+    viewNotes: viewNotes, viewDataopt: viewDataopt
+  };
+})();
+<script src="catalog.js"></script>
+<script src="tools.js"></script>
+<script src="games.js"></script>
+<script src="apps.js"></script>
+<script src="apps2.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+---VIEWS PRESENT---
+
+app\games.js:18:  function viewSnake(root) {
+app\games.js:77:  function viewTictactoe(root) {
+app\games.js:125:  function viewPong(root) {
+app\apps.js:45:  function viewGuestbook(root) {
+app\apps.js:108:  function viewSignin(root) {
+app\apps.js:146:  function viewShortener(root) {
+app\apps.js:183:  function viewGo(root, code) {
+app\apps2.js:31:  function viewSplitwise(root) {
+app\apps2.js:122:  function viewSpeedtest(root) {
+app\apps2.js:187:  function viewSorting(root) {
+app\apps2.js:239:  function viewTodo(root) {
+app\apps2.js:278:  function viewNotes(root) {
+app\apps2.js:352:  function viewDataopt(root) {
+
+

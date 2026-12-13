@@ -1,0 +1,95 @@
+Read text file `cli/ipilot/main.py`.
+(120 line(s) above)
+121|    ctx: typer.Context,
+122|    server: str = typer.Option(None, "--server", "-s", help="Server to benchmark"),
+123|):
+124|    """Run performance benchmarks (alias for 'ipilot doctor benchmark')."""
+125|    from typer.testing import CliRunner
+126|
+127|    runner = CliRunner()
+128|    args = ["doctor", "benchmark"]
+129|    if server:
+130|        args.extend(["--server", server])
+131|    result = runner.invoke(app, args)
+132|    typer.echo(result.output)
+133|
+134|
+135|@app.command()
+136|def diagnose(
+137|    ctx: typer.Context,
+138|    server: str = typer.Option(None, "--server", "-s", help="Server to diagnose"),
+139|    issue: str = typer.Option(
+140|        None, "--issue", "-i", help="Issue type (connectivity, performance, disk)"
+141|    ),
+142|):
+143|    """Diagnose infrastructure issues (alias for 'ipilot doctor diagnose')."""
+144|    from typer.testing import CliRunner
+145|
+146|    runner = CliRunner()
+147|    args = ["doctor", "diagnose"]
+148|    if server:
+149|        args.extend(["--server", server])
+150|    if issue:
+151|        args.extend(["--issue", issue])
+152|    result = runner.invoke(app, args)
+153|    typer.echo(result.output)
+154|
+155|
+156|@app.command()
+157|def docs(
+158|    output: str = typer.Option(
+159|        "docs/cli-reference.md",
+160|        "--output",
+161|        "-o",
+162|        help="Output file path for generated docs",
+163|    ),
+164|):
+165|    """Generate CLI reference documentation."""
+166|    _generate_docs(output)
+167|
+168|
+169|def _run_interactive():
+170|    """Run the CLI in interactive mode using Rich prompts."""
+171|    from rich.console import Console
+172|    from rich.prompt import Prompt
+173|
+174|    console = Console()
+175|    console.print("[bold cyan]Infra Pilot CLI[/bold cyan] - Interactive mode")
+176|    console.print("Type commands directly, or 'exit' to quit.\n")
+177|
+178|    while True:
+179|        try:
+180|            cmd = Prompt.ask("[bold]ipilot[/bold]")
+181|            if cmd in ("exit", "quit", "q"):
+182|                break
+183|            if cmd.strip():
+184|                from typer.testing import CliRunner
+185|
+186|                runner = CliRunner()
+187|                result = runner.invoke(app, cmd.split())
+188|                console.print(result.output)
+189|        except (KeyboardInterrupt, EOFError):
+190|            break
+191|
+192|
+193|def _generate_docs(output_path: str):
+194|    """Generate CLI reference documentation from the Typer app.
+195|
+196|    Args:
+197|        output_path: Path to write the generated docs to.
+198|    """
+199|    from typer.testing import CliRunner
+200|
+201|    lines = [
+202|        "# CLI Reference\n",
+203|        "Auto-generated from `ipilot --help`.\n",
+204|        "## Global Options\n",
+205|    ]
+206|    runner = CliRunner()
+207|    result = runner.invoke(app, ["--help"])
+208|    lines.append("```\n" + result.output + "```\n")
+209|
+210|    os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
+211|    with open(output_path, "w", encoding="utf-8") as f:
+212|        f.write("\n".join(lines))
+213|    typer.echo(f"Docs generated: {output_path}")

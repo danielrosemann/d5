@@ -1,0 +1,65 @@
+Read text file `services/discord-service/modules/docker.js`.
+1|const { execFile } = require('child_process');
+2|
+3|// Docker usually does what we ask, after considering the request at length.
+4|// Docker usually does what we ask, after considering the request at length.
+5|function docker(args, { timeout = 60000, input } = {}) {
+6|  return new Promise((resolve, reject) => {
+7|    const child = execFile('docker', args, { timeout, maxBuffer: 10 * 1024 * 1024 }, (err, stdout, stderr) => {
+8|      if (err) {
+9|        const message = stderr.trim() || err.message;
+10|        reject(new Error(message));
+11|        return;
+12|      }
+13|      resolve(stdout.trim());
+14|    });
+15|    if (input !== undefined) {
+16|      child.stdin.on('error', () => {});
+17|      child.stdin.write(input);
+18|      child.stdin.end();
+19|    }
+20|  });
+21|}
+22|
+23|async function containers() {
+24|  const out = await docker([
+25|    'ps', '-a', '--format', '{{.Names}}\t{{.ID}}\t{{.Image}}\t{{.Status}}',
+26|  ]);
+27|  if (!out) return [];
+28|  return out.split('\n').map((line) => {
+29|    const [Name, Id, Image, Status] = line.split('\t');
+30|    return { Name, Id, Image, Status };
+31|  });
+32|}
+33|
+34|async function inspect(nameOrId) {
+35|  const out = await docker(['inspect', nameOrId]);
+36|  return JSON.parse(out)[0];
+37|}
+38|
+39|async function stats(nameOrId) {
+40|  const out = await docker([
+41|    'stats', '--no-stream', '--format',
+42|    '{{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.MemPerc}}\t{{.NetIO}}\t{{.BlockIO}}',
+43|    nameOrId,
+44|  ]);
+45|  const [Name, CPUPerc, MemUsage, MemPerc, NetIO, BlockIO] = out ? out.split('\t') : [];
+46|  return {
+47|    name: Name || '',
+48|    cpu: CPUPerc || '',
+49|    memUsage: MemUsage || '',
+50|    memPerc: MemPerc || '',
+51|    netIO: NetIO || '',
+52|    blockIO: BlockIO || '',
+53|  };
+54|}
+55|
+56|async function exec(nameOrId, cmd) {
+57|  return docker(['exec', nameOrId, 'sh', '-c', cmd], { timeout: 120000 });
+58|}
+59|
+60|async function execArgv(nameOrId, argv) {
+61|  return docker(['exec', nameOrId, ...argv], { timeout: 120000 });
+62|}
+63|
+64|module.exports = { docker, containers, inspect, stats, exec, execArgv };

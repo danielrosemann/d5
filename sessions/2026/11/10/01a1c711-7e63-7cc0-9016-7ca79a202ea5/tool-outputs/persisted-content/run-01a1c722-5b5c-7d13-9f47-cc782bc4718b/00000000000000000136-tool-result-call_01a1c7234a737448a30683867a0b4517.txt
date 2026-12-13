@@ -1,0 +1,166 @@
+Read text file `docs/D5-PORT-REPORT.md`.
+1|# d5 Super-App Port — Full Report
+2|
+3|Goal: merge everything under `!Coding-Enviroment` into the single `d5` web
+4|app without deleting any feature or app. Status at write time: implementation
+5|complete, statically verified, **not yet browser-tested** (see Blockers).
+6|
+7|## 1. Scope inventory (what was found)
+8|
+9|- **76 git repos** under `!Coding-Enviroment` (already merged into `projects/`
+10|  in an earlier session, histories preserved via subtree).
+11|- **73 additional non-git project folders** (plain folders, no `.git`):
+12|  games (2048, snake, ping pong, …), websites, PHP apps, learning exercises,
+13|  Minecraft plugins, Python tools. These were **not** in `projects/` yet.
+14|- Total: **149 projects**. `!Coding-Enviroment` itself was never modified —
+15|  folders were copied, not moved.
+16|
+17|## 2. Changes made (this session)
+18|
+19|### 2.1 Merge — 73 folders copied into `projects/`
+20|
+21|`Copy-Item` of every non-git leaf project to `projects/<slug>/`, slug =
+22|lowercased, sanitized folder path (same convention as the existing 76).
+23|`projects/` went from 76 → **149 folders**. One temp file used during the
+24|merge (`tools/new-entries.txt`) was deleted afterwards.
+25|
+26|### 2.2 Catalog — 73 entries appended
+27|
+28|`app/catalog.json` and `app/catalog.js` (same data, JS file assigns
+29|`window.D5_CATALOG`): 76 → **149 entries**. Fields per entry: slug, name,
+30|category (top folder), stack (detected from file extensions), status,
+31|path, hasReadme, hasLicense. One correction: `archive-unsorted-helloworld`
+32|is labeled a plain Java sample, not Minecraft code. JSON validity verified
+33|by parsing (`ConvertFrom-Json`, 149 entries, no errors).
+34|
+35|### 2.3 Web app shell (`app/`)
+36|
+37|| File | Change |
+38||---|---|
+39|| `app/index.html` | Rebranded ShadowCore → **d5**, top nav (Home / Catalog / Tools), loads `catalog.js`, `tools.js`, `games.js`, `apps.js`, `apps2.js`, `app.js` |
+40|| `app/styles.css` | Restyled for the new views (nav, tool forms, game/tool cards, data tables, iframe frames) |
+41|| `app/app.js` | Hash router (`#/`, `#/catalog`, `#/project/<slug>`, `#/tools`, `#/tool/<id>`, `#/go/<code>`); `RUNNABLE` entry-file map; `PORTED` slug→tool map; per-project source-viewer with README fetch + file browser + `SOURCE_WHY` reasons; mount-stale guards not needed here (views are sync) |
+42|| `app/tools.js` | Unchanged from prior session: 6 Python-CLI ports (Calculator, BMI, Bruch, Tokyo fares, Verbrauch, Wetter parser) |
+43|| `app/games.js` | **New.** Snake, Tic-Tac-Toe, Ping Pong (canvas). Includes `__mount` token so stale loops/listeners retire on navigation |
+44|| `app/apps.js` | **New.** Guestbook, Login demo, Link Shortener + `#/go` resolver |
+45|| `app/apps2.js` | **New.** Splitwise, Speedtest, Sortier-Planer, ToDo, encrypted notes, edge-payload decoder |
+46|| `docs/INTEGRATION.md` | Header rewritten: runtime layout (30/21/98), what runs vs what doesn't and why |
+47|| `docs/D5-PORT-REPORT.md` | This file |
+48|
+49|### 2.4 Bug fixes found by review (before any user report)
+50|
+51|- `RUNNABLE` previously contained 7 Vite/React **stub** `index.html` files
+52|  (talkativecloud, d5niel, portfolio, PhotoShare, ShareBox, Forumino,
+53|  it-security-learning-platform) that render blank — removed.
+54|- `RUNNABLE` previously pointed some projects at folder roots whose real
+55|  entry lives deeper (Stranded Horizons → `game.html`, uptime-site →
+56|  `public/index.html`, ClearCall → `client/index.html`, etc.) — mapped.
+57|- Guestbook was both embedded (broken PHP backend) and ported — embed
+58|  removed so the working native port wins.
+59|- Game loops/intervals kept running after navigating away — stale-mount
+60|  guards added in `games.js`.
+61|
+62|## 3. What runs where (149 projects)
+63|
+64|### 3.1 Runs embedded in d5 — 30 projects (iframe, standalone link included)
+65|
+66|super-fast-ai-chat, gpt-5-mini-game, 10billionvaluation, CascadeProjects
+67|(`windsurf-project/index.html`), landing-page-revamp, 2048, browser game,
+68|color cascade (`color-cascade/index.html`), guess the number, Hangmen,
+69|shooter, tank shooter, hosting-club-site (×2 copies), uptime-site
+70|(`public/index.html`), netip.cloud, ai-chat-webui, stranded-horizons
+71|(`game.html`), CSSundHTML, fun_ccna_learning, Internetwebsite,
+72|MinecraftSeite, personal-website, ShadowUnity Website, Website,
+73|SecureStream VPN (`client/index.html`), zapfile (`indexs.html`),
+74|online-game-frontend, audio_visualizer, ClearCall (`client/index.html`).
+75|Every entry file was read and confirmed: no build stubs, no server
+76|templates.
+77|
+78|### 3.2 Ported to native in-app tools — 21 projects → 18 tool pages
+79|
+80|| Tool (`#/tool/<id>`) | Source project(s) | Notes |
+81||---|---|---|
+82|| calculator | archive-unsorted-calculator | 25 ops; original ops 22/23 were dead code, implemented in port |
+83|| bmi | archive-unsorted-bodymassindex | Thresholds verbatim incl. the 24.9–25 gap falling through to Adipositas (original behavior) |
+84|| bruch | archive-unsorted-die_klasse_bruch | gcd reduce instead of trial division |
+85|| tokyo | archive-unsorted-tokyo-metro-pricing | Adult/child fares |
+86|| verbrauch | archive-unsorted-kilometerz-hler | Also covers the duplicate `Kilometerzähler` folder (same 1-file tool) |
+87|| wetter | archive-unsorted-wetter-daten-analyse | Parser + sort only; scratch-file text-diff helper not ported |
+88|| snake | browser-games-snake | Working German `main()`; broken first draft in file ignored |
+89|| tictactoe | browser-games-tic-tac-toe (both files) | Human X vs random bot + score tally (superset of both files) |
+90|| pong | browser-games-ping-pong | Start screen, W/S vs AI, angled bounces ×1.1, first to 5, points shop (keys 1/2) |
+91|| guestbook | archive-unsorted-guestbook-html-css-javascript | Validation + BBCode + stats; localStorage replaces PHP/MySQL; weather key, voice, maps, dead WebSocket dropped (placeholders) |
+92|| signin | archive-unsorted-php-signin | Local demo auth (original PHP was a non-functional stub) |
+93|| shortener | link shortener **and** Shortify (same feature) | base62 6-char codes, visit counter, in-app resolve |
+94|| splitwise | productivity-sharing-apps-splitwise | Equal splits, balances (paid − share), settle-up; localStorage replaces SQLite |
+95|| speedtest | speedtest **and** speedsnap (same feature) | Live ping + download; upload reported honestly when static host rejects POST |
+96|| sorting | sorting-script | Same extension map; file picker + grouped plan + downloadable `.ps1`/`.sh` move scripts (browser cannot move user files) |
+97|| todo | react-todo **and** ToDo Django (same feature) | Add/edit/delete/done; localStorage |
+98|| notes | productivity-&-sharing-apps-notenest | AES-GCM notes, password-derived key (replaces SECRET_KEY server model) |
+99|| dataopt | utilities-&-desktop-tools-data-optimization | Decodes the documented compact JSON schema |
+100|
+101|### 3.3 Source-only with in-app source view — 98 projects
+102|
+103|Each `#/project/<slug>` page states the reason, shows the README if present,
+104|and embeds the project folder for file browsing. Groups:
+105|
+106|- **Java/Minecraft (33):** all Paper/Spigot plugins, server systems, game
+107|  concepts (ApocalypseUnleashed, Challenges_Source, Hearthrift), streuland,
+108|  bedrock/python `pillars-of-fortune` (.jar only), `HelloWorld` sample,
+109|  SessionLock. Reason: no browser Java runtime.
+110|- **Python server/desktop/pygame (29):** Flask AI chats, forum-for-nerds
+111|  stack, aktienwerk, drachen-im-asphalt, goose, infra-pilot,
+112|  old-python-openworldminigame, WebScrapeMaster, ToDo Django (feature runs
+113|  as the ToDo tool), spammer (pyautogui OS keys — impossible + unwanted in
+114|  browser), katzen_python (file itself is corrupted/mojibake), TraumaLang C
+115|  sources, 122 MB chat-log data bundle. Reason per project in `SOURCE_WHY`.
+116|- **Web/JS needing build or backend (28):** all React/Vite/Next/TSX sources
+117|  (talkativecloud, d5niel, portfolio, ui-optimization, ai-productivity-
+118|  dashboard, blog-forum-with-z.ai, …), Flutter cooperating-screen, Flask
+119|  templates (picHosty, video platform), chat-app, tamagotchi (backend +
+120|  secrets), NoteNest server (feature runs as notes tool). Reason: no
+121|  runnable bundle checked in, or server required.
+122|- **Other (8):** drosemann (md+jpg only), llama coder (empty folder),
+123|  NexArena (one-line README), secure-vps-setup (run on a server),
+124|  document-recovery (run in PowerShell), vercel-clone scaffold, ArnoldC
+125|  esolang ecommerce, online-game-backend stubs.
+126|- **PHP (1):** sandstone-remover-pocketmine. (Guestbook, signin, shorteners,
+127|  zapfile frontend are covered above as embeds/ports.)
+128|
+129|## 4. Blockers
+130|
+131|1. **No JS runtime in this sandbox — browser verification impossible here.**
+132|   Tried, in order: node (not installed), Python (broken WindowsApps shim),
+133|   cscript parse check (access denied on settings load), headless Firefox
+134|   screenshots (process hangs on profile/cert lock; killing it denied),
+135|   .NET file APIs (constrained language mode), deno/bun/qjs (absent).
+136|   Escalated per repo rules after repeated failures. **Needed:** open the
+137|   app in a real browser (serve repo root, open `app/`) and report errors,
+138|   or provide a working runtime.
+139|2. **Server-backed features cannot run from a static page** (Discord bots
+140|   need tokens, Flask/Django need Python, PHP needs a PHP+SQL host,
+141|   pyautogui/OS automation is outside browser capability). Resolved by
+142|   documented local equivalents (localStorage, WebCrypto, generated move
+143|   scripts) or honest source-only pages — no fake backends were built.
+144|3. **Two `Copy-Item`/`Set-Content` quirks** hit during the work (sandbox temp
+145|   path, CRLF mismatches, a truncated write): all repaired and re-verified;
+146|   no stray files remain (temp entry list and verify harness deleted).
+147|
+148|## 5. Verification log (evidence, not claims)
+149|
+150|- `catalog.json` parses: 149 entries (was 76).
+151|- All 30 `RUNNABLE` entry files exist on disk; each was read (no stubs).
+152|- All 18 tool views + resolver + source-viewer present and modules closed
+153|  (tail checks); `PORTED` slugs all in catalog; no slug in two buckets
+154|  (30 + 21 + 98 = 149).
+155|- `tools/new-entries.txt`, `app/__verify.html` removed; `!Coding-Enviroment`
+156|  untouched (copies only).
+157|- **Not done:** executing any page in a browser (blocked, §4.1).
+158|
+159|## 6. How to verify (for the user)
+160|
+161|Serve the repo root (not `app/`, so `../projects/…` links resolve), e.g.
+162|`python -m http.server` in `d5/`, then open `app/`: Home stats, Catalog
+163|filters (incl. kind filter), one embed page, every `#/tools` entry
+164|(especially pong keys W/S + 1/2, speedtest, notes decrypt with wrong vs
+165|right password), one source-only page (README + files + reason).

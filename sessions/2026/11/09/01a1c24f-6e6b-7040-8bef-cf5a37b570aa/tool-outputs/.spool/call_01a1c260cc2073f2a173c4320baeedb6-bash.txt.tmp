@@ -1,0 +1,46 @@
+
+
+    Verzeichnis: C:\Program Files\Mozilla Firefox
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a----        05.11.2026     21:00        1083008 firefox.exe                                                          
+---ENTRY FILES---
+missing=33
+projects\ai-llm-projects-ai-discord-chatbot\Discord bot: needs a bot token and a Node process.
+projects\ai-llm-projects-ai-productivity-dashboard\React + build step: sources are .tsx, no runnable bundle is checked in.
+projects\ai-llm-projects-chatbot-html-css-javascript-and-python\Python backend (chatbot) with no runnable bundle.
+projects\ai-llm-projects-llama-coder\Empty project folder: nothing to run was ever committed.
+projects\archive-unsorted-helloworld\Plain Java sample: no browser runtime for Java.
+projects\archive-unsorted-pillars-of-fortune\Ships compiled .jar files: Java-only.
+projects\archive-unsorted-python-spammer\Desktop automation (pyautogui keypresses + Tenor API key): browsers cannot press OS-level keys.
+projects\archive-unsorted-webscrapemaster\Scraper backend: needs Python + network access the browser sandbox blocks.
+projects\cloud,-hosting-&-saas-secure-vps-setup\Shell setup script for a VPS: run it on a server, not in a browser.
+projects\cloud,-hosting-&-saas-vercel-clone\Clone scaffold: Next.js sources plus Python helpers, needs builds and cloud keys.
+projects\cloud,-hosting-&-saas-minisaas\Next.js + Ollama backend: needs a server with an LLM and auth secrets.
+projects\github-repos-cooperating-screen\Flutter\Dart app: needs the Flutter toolchain to build.
+projects\github-repos-drosemann\Markdown + image only: nothing runnable.
+projects\github-repos-forum-for-nerds\Full-stack forum (Python backend, thousands of files): needs its server stack.
+projects\learning-projects-katzen_python\Tkinter cat simulator: the file is corrupted (repeated fragments), so there is no faithful behavior to port.
+projects\learning-projects-programmierenlernen01\Two hello-world lines: shown here in full via the source view.
+projects\learning-projects-pseudocode\Notes and pseudocode text: nothing runnable.
+projects\learning-projects-python\SaaS-billing sketch with stubbed data layer: demo functions with canned answers.
+projects\learning-projects-python-code\Same billing sketch as learning-projects-python.
+projects\learning-projects-python-programming\Exercise files plus a 122 MB chat log used as data: not app behavior.
+projects\learning-projects-traumalang\C interpreter for the TraumaLang language with docs and examples: needs compiling.
+projects\minecraft-game-concepts-nexarena\One-line README: no code to run.
+projects\minecraft-game-concepts-old-python-openworldminigame\Pygame open-world prototype: needs Python + pygame.
+projects\minecraft-game-concepts-open-world-minigame\Pygame open-world prototype: needs Python + pygame.
+projects\productivity-sharing-apps-document-recovery\Single PowerShell recovery script: run it in Windows PowerShell.
+projects\productivity-sharing-apps-pichosty\Flask gallery templates: need the Python backend.
+projects\productivity-sharing-apps-todo\Django project (1000+ files): the same todo features run in d5 as the ToDo tool.
+projects\startup-business-concepts-agentenplattform\Agent platform (Python services + YAML): needs its backend stack.
+projects\startup-business-concepts-hearthrift\Java\Minecraft code: no browser runtime for Java.
+projects\startup-business-concepts-video-platform\Flask video templates: need the Python backend.
+projects\startup-business-concepts-zapfile-html-css-javascript\PHP file sharing: needs PHP + storage backend.
+projects\utilities-desktop-tools-keyboard-automation-tool-python\OS-level key automation: browsers cannot synthesize system keypresses.
+projects\utilities-desktop-tools-sessionlock\Java session plugin: no browser runtime for Java.
+
+
+

@@ -1,0 +1,68 @@
+warning: in the working copy of 'services/orchestrator-agent/.env.example', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/orchestrator-agent/webhook_server.py', LF will be replaced by CRLF the next time Git touches it
+diff --git a/services/orchestrator-agent/.env.example b/services/orchestrator-agent/.env.example
+index a847309..7b7ac62 100644
+--- a/services/orchestrator-agent/.env.example
++++ b/services/orchestrator-agent/.env.example
+@@ -22,7 +22,7 @@ LOG_LEVEL=INFO
+ GITOPS_WEBHOOK_PORT=8500
+ # GitHub webhook secret (HMAC verification; fail-closed if empty)
+ GITHUB_WEBHOOK_SECRET=
+-# Bearer token for /webhook/gitops (fail-closed if empty)
++# Bearer [REDACTED] for /webhook/gitops (fail-closed if empty)
+ GITOPS_WEBHOOK_TOKEN=
+ # Seconds a webhook timestamp/delivery stays valid against replay
+ WEBHOOK_REPLAY_WINDOW_SECONDS=300
+@@ -49,5 +49,10 @@ LIVING_FLEET_ENABLED=false
+ LIVING_FLEET_INTERVAL_S=60
+ LIVING_FLEET_DB=/data/living_fleet.db
+ 
++# Deploy-Freeze-Gate (Idee #20): manueller Freeze + wiederkehrende Fenster,
++# z.B. DEPLOY_FREEZE_WINDOWS="sat:00:00-sun:23:59;fri:22:00-sat:06:00"
++# DEPLOY_FREEZE=true
++# DEPLOY_FREEZE_WINDOWS=
++
+ # Disable service
+ ORCHESTRATOR_AGENT_DISABLED=true
+diff --git a/services/orchestrator-agent/webhook_server.py b/services/orchestrator-agent/webhook_server.py
+index aa917bd..ae6255b 100644
+--- a/services/orchestrator-agent/webhook_server.py
++++ b/services/orchestrator-agent/webhook_server.py
+@@ -18,6 +18,7 @@ from enum import Enum
+ from typing import Any, Callable, Optional
+ 
+ import compute.docker_provider  # noqa: F401  (self-registers the built-in provider)
++import deploy_freeze
+ import psutil
+ import rbac_store
+ from aiohttp import web
+@@ -504,11 +505,21 @@ async def deployment_apply(request: web.Request) -> web.Response:
+         return web.json_response({"error": f"invalid manifest: {exc}"}, status=400)
+     except Exception as exc:
+         return web.json_response({"error": f"invalid manifest: {exc}"}, status=400)
++    allowed, freeze_reason = deploy_freeze.check_deploy_allowed(body, dry_run=dry_run)
++    if not allowed:
++        logger.warning("deployment blocked by freeze: %s", freeze_reason)
++        return web.json_response(
++            {"error": "deployment frozen", "reason": freeze_reason}, status=423
++        )
+     result = await ManifestEngine(dry_run=dry_run).reconcile(desired)
+     status = 200 if not result.errors else 207
+     return web.json_response(_serialize_rbac(result), status=status)
+ 
+ 
++async def deploy_freeze_status(request: web.Request) -> web.Response:
++    return web.json_response(deploy_freeze.status())
++
++
+ async def deployment_providers(request: web.Request) -> web.Response:
+     """List registered compute providers (GET /api/v1/providers)."""
+     return web.json_response({"providers": ProviderRegistry.list_providers()})
+@@ -929,6 +940,7 @@ async def build_webhook_app(bot_instance=None) -> web.Application:
+     app.router.add_get("/api/v1/rbac/orgs/{org_id}/members", rbac_org_members)
+     app.router.add_post("/api/v1/deployments", deployment_apply)
+     app.router.add_get("/api/v1/providers", deployment_providers)
++    app.router.add_get("/api/v1/deploy-freeze", deploy_freeze_status)
+ 
+     # GitOps push webhook: converge toward the manifest sent in the body.
+     # Runs the same reconcile path as POST /api/v1/deployments, guarded by

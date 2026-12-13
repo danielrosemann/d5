@@ -1,0 +1,132 @@
+Read text file `services/discord-service/modules/templateManager.js`.
+1|const { EmbedBuilder } = require('discord.js');
+2|const { query } = require('./db');
+3|
+4|const COMMAND_SPECS = [
+5|  {
+6|    name: 'templatecreate',
+7|    description: 'Create a VPS template',
+8|    options: [
+9|      { name: 'name', description: 'Template name', type: 3, required: true },
+10|      { name: 'image', description: 'Docker image', type: 3, required: true },
+11|      { name: 'cpu', description: 'CPU cores', type: 10, required: false },
+12|      { name: 'memory', description: 'Memory MB', type: 4, required: false },
+13|    ],
+14|  },
+15|  {
+16|    name: 'templateapply',
+17|    description: 'Apply a template to create a VPS',
+18|    options: [
+19|      { name: 'template_name', description: 'Template name', type: 3, required: true },
+20|      { name: 'version', description: 'Template version (default: latest)', type: 4, required: false },
+21|    ],
+22|  },
+23|  { name: 'templatelist', description: 'List available templates', type: 1 },
+24|];
+25|
+26|function toSpec() {
+27|  return COMMAND_SPECS;
+28|}
+29|
+30|function isParsed(name) {
+31|  return COMMAND_SPECS.some((c) => c.name === name);
+32|}
+33|
+34|async function handle(interaction) {
+35|  const { commandName, options } = interaction;
+36|  if (commandName === 'templatecreate') {
+37|    const name = options.getString('name');
+38|    const image = options.getString('image');
+39|    const cpu = options.getNumber('cpu') ?? 1;
+40|    const memory = options.getInteger('memory') ?? 1024;
+41|    try {
+42|      for (let attempt = 0; attempt < 3; attempt++) {
+43|        const versionResult = await query(
+44|          'SELECT COALESCE(MAX(version), 0) + 1 AS next_version FROM templates WHERE name = $1',
+45|          [name]
+46|        );
+47|        const version = versionResult.rows[0].next_version;
+48|        try {
+49|          await query(
+50|            'INSERT INTO templates (name, version, config, created_by) VALUES ($1, $2, $3, $4)',
+51|            [name, version, JSON.stringify({ image, cpu, memory }), interaction.user.id]
+52|          );
+53|          break;
+54|        } catch (insertErr) {
+55|          if (attempt === 2 || !String(insertErr.code).startsWith('23')) throw insertErr;
+56|        }
+57|      }
+58|      const embed = new EmbedBuilder()
+59|        .setTitle('Template Created')
+60|        .setColor(0x28a745)
+61|        .addFields(
+62|          { name: 'Name', value: name, inline: true },
+63|          { name: 'Image', value: image, inline: true },
+64|          { name: 'CPU', value: String(cpu), inline: true },
+65|          { name: 'Memory', value: `${memory}MB`, inline: true }
+66|        );
+67|      return interaction.reply({ embeds: [embed], ephemeral: true });
+68|    } catch (err) {
+69|      return interaction.reply({ content: `❌ Error: ${err.message}`, ephemeral: true });
+70|    }
+71|  }
+72|  if (commandName === 'templateapply') {
+73|    await interaction.deferReply({ ephemeral: true });
+74|    const templateName = options.getString('template_name');
+75|    const version = options.getInteger('version');
+76|    try {
+77|      const sql = version
+78|        ? 'SELECT * FROM templates WHERE name = $1 AND version = $2'
+79|        : 'SELECT * FROM templates WHERE name = $1 ORDER BY version DESC LIMIT 1';
+80|      const params = version ? [templateName, version] : [templateName];
+81|      const result = await query(sql, params);
+82|      if (!result.rows.length) return interaction.editReply({ content: '❌ Template not found.' });
+83|      const template = result.rows[0];
+84|      const cfg = typeof template.config === 'string' ? JSON.parse(template.config) : template.config;
+85|      const vpsManager = require('./vpsManager');
+86|      const created = await vpsManager.createVps(interaction.user.id, {
+87|        cpu: cfg.cpu,
+88|        memory: cfg.memory,
+89|        image: cfg.image,
+90|      });
+91|      if (!created) return interaction.editReply({ content: '❌ Failed to create VPS.' });
+92|      if (created.error) return interaction.editReply({ content: `❌ ${created.error}` });
+93|      const embed = new EmbedBuilder()
+94|        .setTitle('VPS Created from Template')
+95|        .setColor(0x28a745)
+96|        .addFields(
+97|          { name: 'Template', value: templateName, inline: true },
+98|          { name: 'Container ID', value: `\`${created.containerId.slice(0, 12)}\``, inline: true },
+99|          { name: 'Image', value: cfg.image, inline: true }
+100|        );
+101|      return interaction.editReply({ embeds: [embed] });
+102|    } catch (err) {
+103|      return interaction.editReply({ content: `❌ Error: ${err.message}` });
+104|    }
+105|  }
+106|  if (commandName === 'templatelist') {
+107|    try {
+108|      const result = await query('SELECT * FROM templates ORDER BY name, version DESC');
+109|      const embed = new EmbedBuilder().setTitle('Available Templates').setColor(0x3498db);
+110|      if (!result.rows.length) {
+111|        embed.setDescription('No templates defined.');
+112|      } else {
+113|        const seen = new Set();
+114|        for (const t of result.rows) {
+115|          if (seen.has(t.name)) continue;
+116|          seen.add(t.name);
+117|          const cfg = typeof t.config === 'string' ? JSON.parse(t.config) : t.config;
+118|          embed.addFields({
+119|            name: `${t.name} (v${t.version})`,
+120|            value: `Image: ${cfg.image}\nCPU: ${cfg.cpu} | RAM: ${cfg.memory}MB`,
+121|            inline: false,
+122|          });
+123|        }
+124|      }
+125|      return interaction.reply({ embeds: [embed], ephemeral: true });
+126|    } catch (err) {
+127|      return interaction.reply({ content: `❌ Error: ${err.message}`, ephemeral: true });
+128|    }
+129|  }
+130|  return null;
+(more lines below)

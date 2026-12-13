@@ -1,0 +1,120 @@
+Read text file `scripts/docker-build.sh`.
+1|#!/usr/bin/env bash
+2|set -euo pipefail
+3|
+4|SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+5|ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+6|
+7|GREEN='\033[0;32m'
+8|BLUE='\033[0;34m'
+9|YELLOW='\033[1;33m'
+10|RED='\033[0;31m'
+11|NC='\033[0m'
+12|
+13|info()  { echo -e "${BLUE}${1}${NC}"; }
+14|success() { echo -e "${GREEN}${1}${NC}"; }
+15|warn()  { echo -e "${YELLOW}${1}${NC}"; }
+16|error() { echo -e "${RED}${1}${NC}" >&2; }
+17|
+18|usage() {
+19|  cat <<EOF
+20|Build Docker images for all Infra Pilot services.
+21|
+22|Usage: $(basename "$0") [OPTIONS]
+23|
+24|Options:
+25|  --push                Push images to registry after build
+26|  --registry REGISTRY   Container registry URL (default: \$REGISTRY env)
+27|  --help                Show this help message
+28|EOF
+29|  exit 0
+30|}
+31|
+32|REGISTRY="${REGISTRY:-}"
+33|SERVICES=(
+34|  "services/orchestrator-agent"
+35|  "services/discord-service"
+36|  "services/management-panel"
+37|)
+38|PUSH_IMAGES=false
+39|BUILD_FAILED=0
+40|
+41|while [[ $# -gt 0 ]]; do
+42|  case "$1" in
+43|    --push) PUSH_IMAGES=true; shift ;;
+44|    --registry) REGISTRY="$2"; shift 2 ;;
+45|    --help) usage ;;
+46|    *) echo "Unknown option: $1" >&2; usage ;;
+47|  esac
+48|done
+49|
+50|if ! command -v docker &> /dev/null; then
+51|  error "Docker is not installed"
+52|  exit 1
+53|fi
+54|
+55|success "Docker found: $(docker --version 2>/dev/null)"
+56|
+57|VERSION=$(git describe --tags --always 2>/dev/null || echo "latest")
+58|info "Using version tag: $VERSION"
+59|
+60|for service in "${SERVICES[@]}"; do
+61|  if [ ! -d "$ROOT_DIR/$service" ]; then
+62|    warn "Service directory not found: $service"
+63|    continue
+64|  fi
+65|
+66|  SERVICE_NAME=$(basename "$service")
+67|  DOCKER_FILE="$ROOT_DIR/$service/Dockerfile"
+68|
+69|  if [ ! -f "$DOCKER_FILE" ]; then
+70|    warn "Dockerfile not found for $SERVICE_NAME, skipping"
+71|    continue
+72|  fi
+73|
+74|  IMAGE_NAME="infra-pilot-$SERVICE_NAME"
+75|  IMAGE_TAG="$VERSION"
+76|
+77|  if [ -n "$REGISTRY" ]; then
+78|    IMAGE_NAME="$REGISTRY/$IMAGE_NAME"
+79|  fi
+80|
+81|  info "Building $SERVICE_NAME..."
+82|
+83|  if docker build \
+84|      -f "$DOCKER_FILE" \
+85|      -t "$IMAGE_NAME:$IMAGE_TAG" \
+86|      -t "$IMAGE_NAME:latest" \
+87|      "$ROOT_DIR/$service"; then
+88|    success "$SERVICE_NAME built successfully"
+89|
+90|    if [ "$PUSH_IMAGES" = true ]; then
+91|      if [ -n "$REGISTRY" ]; then
+92|        info "Pushing $IMAGE_NAME:$IMAGE_TAG..."
+93|        docker push "$IMAGE_NAME:$IMAGE_TAG" || {
+94|          error "Failed to push $SERVICE_NAME"
+95|          ((BUILD_FAILED++))
+96|        }
+97|        docker push "$IMAGE_NAME:latest" || true
+98|      else
+99|        warn "No registry specified, skipping push"
+100|      fi
+101|    fi
+102|  else
+103|    error "Failed to build $SERVICE_NAME"
+104|    ((BUILD_FAILED++))
+105|  fi
+106|done
+107|
+108|if [ $BUILD_FAILED -eq 0 ]; then
+109|  success "All builds completed successfully!"
+110|  if [ "$PUSH_IMAGES" = true ] && [ -n "$REGISTRY" ]; then
+111|    success "All images pushed to registry"
+112|  elif [ "$PUSH_IMAGES" = true ]; then
+113|    warn "Registry not configured, images not pushed"
+114|  fi
+115|  exit 0
+116|else
+117|  error "$BUILD_FAILED build(s) failed"
+118|  exit 1
+119|fi

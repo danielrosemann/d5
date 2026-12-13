@@ -1,0 +1,15 @@
+      id: "deployments",
+      label: "Deployments",
+      route: "/deployments",
+===OPENAPI===
+spec.paths['/feature-flags/evaluate'] = {
+spec.paths['/feature-flags'] = {
+===WIKI-USAGE===
+## GitOps: Infrastructure as Code
+ipilot gitops export -o production.yaml
+ipilot gitops plan -f production.yaml
+ipilot gitops apply -f production.yaml --dry-run
+ipilot gitops apply -f production.yaml -y
+ipilot gitops drift --scan
+===CLI-README===
+| `gitops`, `ssh`, `inventory`, `secrets` | Declarative operations, remote-access records, metadata, and secret workflows. |

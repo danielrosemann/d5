@@ -1,0 +1,13 @@
+main	https://github.com/danielrosemann/d5.git (fetch)
+main	https://github.com/danielrosemann/d5.git (push)
+---UPSTREAM---
+HEAD@
+git : fatal: ambiguous argument 'HEAD@': unknown revision or path not in the working tree.
+In Zeile:1 Zeichen:45
++ ... ost "---UPSTREAM---"; git rev-parse --abbrev-ref HEAD@{upstream} 2>&1
++                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: ambiguou...e working tree.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'

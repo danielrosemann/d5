@@ -1,0 +1,368 @@
+Die Methode kann nicht aufgerufen werden. Der Methodenaufruf wird in diesem Sprachmodus nur fÅr Kerntypen unterstÅtzt.
+In Zeile:1 Zeichen:435
++ ... anager.java'); $enc=[System.Text.Encoding]::GetEncoding(1252); $total ...
++                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage
+ 
+Die Methode kann nicht aufgerufen werden. Der Methodenaufruf wird in diesem Sprachmodus nur fÅr Kerntypen unterstÅtzt.
+In Zeile:1 Zeichen:543
++ ... $base $rel; $t=$enc.GetString([System.IO.File]::ReadAllBytes($p)); $o ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:605
++ ... p)); $o=$t; $t=$t.Replace('// TODO Auto-generated constructor stub',' ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:692
++ ... ference.'); $t=$t.Replace('// TODO Auto-generated method stub','// Im ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:774
++ ... follows.'); $t=$t.Replace('// TODO Auto-generated catch block','// Sa ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:866
++ ... ontinue.'); $t=$t.Replace('TODO Turn right direction','NOTE Turn righ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+unchanged: commands\CMD_bffa.java
+Die Methode kann nicht aufgerufen werden. Der Methodenaufruf wird in diesem Sprachmodus nur fÅr Kerntypen unterstÅtzt.
+In Zeile:1 Zeichen:543
++ ... $base $rel; $t=$enc.GetString([System.IO.File]::ReadAllBytes($p)); $o ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:605
++ ... p)); $o=$t; $t=$t.Replace('// TODO Auto-generated constructor stub',' ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:692
++ ... ference.'); $t=$t.Replace('// TODO Auto-generated method stub','// Im ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:774
++ ... follows.'); $t=$t.Replace('// TODO Auto-generated catch block','// Sa ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:866
++ ... ontinue.'); $t=$t.Replace('TODO Turn right direction','NOTE Turn righ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+unchanged: commands\CMD_build.java
+Die Methode kann nicht aufgerufen werden. Der Methodenaufruf wird in diesem Sprachmodus nur fÅr Kerntypen unterstÅtzt.
+In Zeile:1 Zeichen:543
++ ... $base $rel; $t=$enc.GetString([System.IO.File]::ReadAllBytes($p)); $o ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:605
++ ... p)); $o=$t; $t=$t.Replace('// TODO Auto-generated constructor stub',' ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:692
++ ... ference.'); $t=$t.Replace('// TODO Auto-generated method stub','// Im ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:774
++ ... follows.'); $t=$t.Replace('// TODO Auto-generated catch block','// Sa ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:866
++ ... ontinue.'); $t=$t.Replace('TODO Turn right direction','NOTE Turn righ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+unchanged: commands\CMD_setheight.java
+Die Methode kann nicht aufgerufen werden. Der Methodenaufruf wird in diesem Sprachmodus nur fÅr Kerntypen unterstÅtzt.
+In Zeile:1 Zeichen:543
++ ... $base $rel; $t=$enc.GetString([System.IO.File]::ReadAllBytes($p)); $o ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:605
++ ... p)); $o=$t; $t=$t.Replace('// TODO Auto-generated constructor stub',' ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:692
++ ... ference.'); $t=$t.Replace('// TODO Auto-generated method stub','// Im ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:774
++ ... follows.'); $t=$t.Replace('// TODO Auto-generated catch block','// Sa ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:866
++ ... ontinue.'); $t=$t.Replace('TODO Turn right direction','NOTE Turn righ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+unchanged: commands\CMD_setmap.java
+Die Methode kann nicht aufgerufen werden. Der Methodenaufruf wird in diesem Sprachmodus nur fÅr Kerntypen unterstÅtzt.
+In Zeile:1 Zeichen:543
++ ... $base $rel; $t=$enc.GetString([System.IO.File]::ReadAllBytes($p)); $o ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:605
++ ... p)); $o=$t; $t=$t.Replace('// TODO Auto-generated constructor stub',' ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:692
++ ... ference.'); $t=$t.Replace('// TODO Auto-generated method stub','// Im ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:774
++ ... follows.'); $t=$t.Replace('// TODO Auto-generated catch block','// Sa ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:866
++ ... ontinue.'); $t=$t.Replace('TODO Turn right direction','NOTE Turn righ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+unchanged: commands\CMD_setspawn.java
+Die Methode kann nicht aufgerufen werden. Der Methodenaufruf wird in diesem Sprachmodus nur fÅr Kerntypen unterstÅtzt.
+In Zeile:1 Zeichen:543
++ ... $base $rel; $t=$enc.GetString([System.IO.File]::ReadAllBytes($p)); $o ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:605
++ ... p)); $o=$t; $t=$t.Replace('// TODO Auto-generated constructor stub',' ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:692
++ ... ference.'); $t=$t.Replace('// TODO Auto-generated method stub','// Im ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:774
++ ... follows.'); $t=$t.Replace('// TODO Auto-generated catch block','// Sa ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:866
++ ... ontinue.'); $t=$t.Replace('TODO Turn right direction','NOTE Turn righ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+unchanged: commands\CMD_setvillager.java
+Die Methode kann nicht aufgerufen werden. Der Methodenaufruf wird in diesem Sprachmodus nur fÅr Kerntypen unterstÅtzt.
+In Zeile:1 Zeichen:543
++ ... $base $rel; $t=$enc.GetString([System.IO.File]::ReadAllBytes($p)); $o ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:605
++ ... p)); $o=$t; $t=$t.Replace('// TODO Auto-generated constructor stub',' ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:692
++ ... ference.'); $t=$t.Replace('// TODO Auto-generated method stub','// Im ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:774
++ ... follows.'); $t=$t.Replace('// TODO Auto-generated catch block','// Sa ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:866
++ ... ontinue.'); $t=$t.Replace('TODO Turn right direction','NOTE Turn righ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+unchanged: commands\CMD_stats.java
+Die Methode kann nicht aufgerufen werden. Der Methodenaufruf wird in diesem Sprachmodus nur fÅr Kerntypen unterstÅtzt.
+In Zeile:1 Zeichen:543
++ ... $base $rel; $t=$enc.GetString([System.IO.File]::ReadAllBytes($p)); $o ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:605
++ ... p)); $o=$t; $t=$t.Replace('// TODO Auto-generated constructor stub',' ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:692
++ ... ference.'); $t=$t.Replace('// TODO Auto-generated method stub','// Im ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:774
++ ... follows.'); $t=$t.Replace('// TODO Auto-generated catch block','// Sa ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:866
++ ... ontinue.'); $t=$t.Replace('TODO Turn right direction','NOTE Turn righ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+unchanged: events\GameListener.java
+Die Methode kann nicht aufgerufen werden. Der Methodenaufruf wird in diesem Sprachmodus nur fÅr Kerntypen unterstÅtzt.
+In Zeile:1 Zeichen:543
++ ... $base $rel; $t=$enc.GetString([System.IO.File]::ReadAllBytes($p)); $o ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:605
++ ... p)); $o=$t; $t=$t.Replace('// TODO Auto-generated constructor stub',' ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:692
++ ... ference.'); $t=$t.Replace('// TODO Auto-generated method stub','// Im ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:774
++ ... follows.'); $t=$t.Replace('// TODO Auto-generated catch block','// Sa ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+unchanged: events\PlaceListener.java 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:866
++ ... ontinue.'); $t=$t.Replace('TODO Turn right direction','NOTE Turn righ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Die Methode kann nicht aufgerufen werden. Der Methodenaufruf wird in diesem Sprachmodus nur fÅr Kerntypen unterstÅtzt.
+In Zeile:1 Zeichen:543
++ ... $base $rel; $t=$enc.GetString([System.IO.File]::ReadAllBytes($p)); $o ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:605
++ ... p)); $o=$t; $t=$t.Replace('// TODO Auto-generated constructor stub',' ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:692
++ ... ference.'); $t=$t.Replace('// TODO Auto-generated method stub','// Im ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:774
++ ... follows.'); $t=$t.Replace('// TODO Auto-generated catch block','// Sa ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:866
++ ... ontinue.'); $t=$t.Replace('TODO Turn right direction','NOTE Turn righ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+unchanged: utils\InventoryManager.java
+total edited: 0

@@ -1,0 +1,20 @@
+
+.gitattributes:12:*.tl text diff
+commit 071a78001a91e9db9addda331319e556d61b460c
+Author: Daniel Rosemann <daniel.rosemann10@gmail.com>
+Date:   Wed Dec 9 18:32:15 2026 +0100
+
+    Twin 13 small panel modules to .tl, resolve last 2 port todos
+
+diff --git a/d5stack/segments/github/infra-pilot/services/management-panel/src/lib/utils.tl b/d5stack/segments/github/infra-pilot/services/management-panel/src/lib/utils.tl
+new file mode 100644
+index 00000000..67cd9c94
+--- /dev/null
++++ b/d5stack/segments/github/infra-pilot/services/management-panel/src/lib/utils.tl
+@@ -0,0 +1,8 @@
++IT'S SHOWTIME
++PUT IT IN JIRA CnHelper
++TALK TO THE HAND "Class name helper merges conditional classes."
++WE NEED TO TAKE THIS OFFLINE cn
+
+

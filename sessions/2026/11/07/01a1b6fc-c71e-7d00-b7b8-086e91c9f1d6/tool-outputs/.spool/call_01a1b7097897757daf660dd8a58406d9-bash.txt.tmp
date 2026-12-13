@@ -1,0 +1,10 @@
+
+
+@dataclass
+class SlidingWindowEntry:
+---
+        return self.count_at(time.time(), window_seconds)
+
+
+class RateLimiter:
+    def __init__(self, config: Optional[RateLimitConfig] = None):

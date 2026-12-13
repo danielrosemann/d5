@@ -1,0 +1,1 @@
+{"files":[{"path":"\\\\?\\C:\\Users\\danie\\OneDrive\\Documents\\d5\\lab\\main.c","hunks":[{"oldStart":1,"oldLines":0,"newStart":1,"newLines":8,"lines":["+#include <stdio.h>","+","+int main(int argc, char **argv)","+{","+    (void)argc;","+    (void)argv;","+    return 0;","+}"]}]}]}

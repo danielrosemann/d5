@@ -1,0 +1,84 @@
+Read text file `cli/ipilot/commands/infrastructure/deployment.py`.
+1|import builtins
+2|
+3|import typer
+4|
+5|from ...client import ApiClient
+6|from ...config import DEFAULT_API_URL, load_config
+7|from ...output.formatters import print_output
+8|
+9|app = typer.Typer(help="Deployment")
+10|
+11|
+12|# Deployment is the part where configuration meets consequences.
+13|def _get_client(ctx: typer.Context) -> ApiClient:
+14|    config = load_config(profile=ctx.obj.get("profile"))
+15|    return ApiClient(config.get("api_url") or DEFAULT_API_URL, config.get("token"))
+16|
+17|
+18|@app.command()
+19|def deploy(
+20|    ctx: typer.Context,
+21|    server: str = typer.Argument(..., help="Server ID or name"),
+22|    branch: str = typer.Argument(..., help="Branch to deploy"),
+23|    repo_url: str = typer.Option(
+24|        None, "--repo-url", "-r", help="Git repository URL to deploy"
+25|    ),
+26|    template: str = typer.Option(
+27|        None, "--template", "-t", help="Deployment template to use"
+28|    ),
+29|) -> None:
+30|    """Deploy a branch
+31|
+32|    Args:
+33|        ctx: Typer context for accessing config and output format.
+34|
+35|    Returns:
+36|        None (output is printed via print_output).
+37|    """
+38|    client = _get_client(ctx)
+39|    if template:
+40|        result = client.deploy_template(
+41|            template, server, server=server, variables={"branch": branch}
+42|        )
+43|    else:
+44|        result = client.deploy(server, branch, repo_url)
+45|    print_output(result, ctx.obj.get("output", "table"))
+46|
+47|
+48|@app.command()
+49|def list(
+50|    ctx: typer.Context,
+51|    server: str = typer.Option(None, "--server", "-s", help="Filter by server"),
+52|) -> None:
+53|    """List deployments"""
+54|    client = _get_client(ctx)
+55|    result = client._get("/deployments")
+56|    data = (
+57|        result
+58|        if isinstance(result, builtins.list)
+59|        else result.get("deployments", result)
+60|    )
+61|    print_output(data, ctx.obj.get("output", "table"))
+62|
+63|
+64|@app.command()
+65|def status(
+66|    ctx: typer.Context,
+67|    deployment_id: str = typer.Argument(..., help="Deployment ID"),
+68|) -> None:
+69|    """Get deployment status"""
+70|    client = _get_client(ctx)
+71|    result = client._get(f"/deployments/{deployment_id}")
+72|    print_output(result, ctx.obj.get("output", "table"))
+73|
+74|
+75|@app.command()
+76|def rollback(
+77|    ctx: typer.Context,
+78|    deployment_id: str = typer.Argument(..., help="Deployment ID"),
+79|) -> None:
+80|    """Rollback a deployment"""
+81|    client = _get_client(ctx)
+82|    result = client._post(f"/deployments/{deployment_id}/rollback", {})
+83|    print_output(result, ctx.obj.get("output", "table"))

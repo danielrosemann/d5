@@ -1,0 +1,1 @@
+{"files":[{"path":"\\\\?\\C:\\Users\\danie\\OneDrive\\Documents\\d5\\tools\\check.py","hunks":[{"oldStart":4,"oldLines":8,"newStart":4,"newLines":9,"lines":[" import sys"," "," ROOT = pathlib.Path(__file__).resolve().parent.parent","-APP = ROOT / \"app\"","-SRC = APP / \"src\"","+APP = ROOT","+SRC = ROOT / \"src\"","+SEGMENTS = ROOT / \"segments\""," failures = []"," "," "]}]}]}

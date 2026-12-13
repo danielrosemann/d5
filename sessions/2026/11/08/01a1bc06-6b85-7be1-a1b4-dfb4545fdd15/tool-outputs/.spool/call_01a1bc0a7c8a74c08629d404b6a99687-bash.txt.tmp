@@ -1,0 +1,119 @@
+
+Mode   Name              
+----   ----              
+dar--l !Coding-Enviroment
+d----- .agents           
+d----- .eden             
+d----- .hg               
+d----- .muse             
+d----- .sl               
+-a---l README.MD         
+---
+git : fatal: not a git repository (or any of the parent directories): .git
+In Zeile:1 Zeichen:69
++ ... ; Write-Output "---"; git -C . rev-parse --show-toplevel 2>&1; git -C ...
++                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: not a gi...ectories): .git:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+git : fatal: not a git repository (or any of the parent directories): .git
+In Zeile:1 Zeichen:110
++ ...  -C . rev-parse --show-toplevel 2>&1; git -C . remote -v 2>&1; Write- ...
++                                           ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: not a gi...ectories): .git:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+--- subdirs with .git ---
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\AI & LLM Projects\ai assistant html, css, javascript, python (flask) for openai api
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\AI & LLM Projects\gpt-5-mini-game
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\AI & LLM Projects\web-scraping-chatbot
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\AI & LLM Projects\ai chat website\chat
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\AI & LLM Projects\ai chat website\super-fast-ai-chat
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\AI & LLM Projects\ai chat website\talkativecloud
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\AI & LLM Projects\llama coder\ollama-autocoder
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Archive - Unsorted\bodymassindex
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Archive - Unsorted\calculator
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Archive - Unsorted\chat app
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Archive - Unsorted\die_klasse_bruch
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Archive - Unsorted\drachen-im-asphalt
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Archive - Unsorted\goose-desktop-companion
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Archive - Unsorted\Kilometerz-hler
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Archive - Unsorted\Kilometerz„hler
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Archive - Unsorted\modernize-website-design
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Archive - Unsorted\Rebioot
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Archive - Unsorted\tokyo-metro-pricing
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Archive - Unsorted\vibe-expressing-frontend
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Archive - Unsorted\wetter-daten-analyse
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Browser Games\browser game
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Browser Games\tamagotchi-game
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Browser Games\browser game\online-game-backend
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Cloud, Hosting & SaaS\aktienwerk
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-discord-bot
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-redesign
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-site
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Cloud, Hosting & SaaS\minisaas
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Cloud, Hosting & SaaS\secure-vps-setup
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Cloud, Hosting & SaaS\uptime-site
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Cloud, Hosting & SaaS\vps-code
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-software\hosting-club-redesign
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-software\hosting-club-site
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-software\hosting-club-software
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\github-repos\ai-chat-webui
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\github-repos\cooperating-screen
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\github-repos\drosemann
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\github-repos\ed-docs
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\github-repos\forgecms
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\github-repos\forum-for-nerds
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\github-repos\infra-pilot
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\github-repos\stranded-horizons
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\github-repos\streuland
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Learning Projects\fun_ccna_learning
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Learning Projects\it-security-learning-platform
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Learning Projects\katzen_python
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Learning Projects\pseudocode
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Learning Projects\python
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Learning Projects\python-code
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Learning Projects\TraumaLang
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Minecraft Game Concepts\minecraft-server forge 1.12.2 template
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Minecraft Plugins & Server Systems\arena-auto-reset
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Minecraft Plugins & Server Systems\bedwars
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Minecraft Plugins & Server Systems\BuildFFA
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Minecraft Plugins & Server Systems\buildffa-revamp
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Minecraft Plugins & Server Systems\BungeeTeamChat
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Minecraft Plugins & Server Systems\casino-plugin
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Minecraft Plugins & Server Systems\clan-wars
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Minecraft Plugins & Server Systems\lobby-system
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Minecraft Plugins & Server Systems\locate-structure-minecraft
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Minecraft Plugins & Server Systems\minecraft replay systemn
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Minecraft Plugins & Server Systems\Minecraft-Casino-Plugin
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Minecraft Plugins & Server Systems\replayplugin
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Minecraft Plugins & Server Systems\ReplayPlugin_scr
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Minecraft Plugins & Server Systems\SlowAsyncWorldedit
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Minecraft Plugins & Server Systems\tnt-remover
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Minecraft Plugins & Server Systems\lobby system minecraft\SpooklyLobby
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Personal & Client Websites\d5niel
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Personal & Client Websites\dmh-site
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Personal & Client Websites\freeclaw-web
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Personal & Client Websites\jonathan-site
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Personal & Client Websites\portfolio
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Personal & Client Websites\site-dmh
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Productivity & Sharing Apps\link shortener
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Productivity & Sharing Apps\NoteNest
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Productivity & Sharing Apps\PhotoShare
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Productivity & Sharing Apps\ShareBox
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Productivity & Sharing Apps\Shortify
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Startup & Business Concepts\OLD-party-planner
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Startup & Business Concepts\online-game-backend
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Startup & Business Concepts\online-game-frontend
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Startup & Business Concepts\Party Planner
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Startup & Business Concepts\scalable-ArnoldC-ecommerce
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Startup & Business Concepts\Party Planner\party-planner
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Utilities & Desktop Tools\audio_visualizer
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Utilities & Desktop Tools\ClearCall
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Utilities & Desktop Tools\data-optimization
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Utilities & Desktop Tools\PterodactylEggFixer
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Utilities & Desktop Tools\ui-optimization
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Utilities & Desktop Tools\youtube-downloader
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Utilities & Desktop Tools\PterodactylEggFixer\VPS-Egg
+
+

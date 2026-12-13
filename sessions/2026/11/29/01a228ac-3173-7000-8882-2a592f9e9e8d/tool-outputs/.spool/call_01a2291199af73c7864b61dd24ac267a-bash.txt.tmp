@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import {
+  evaluateFlag,
+  rolloutBucket,
+  validateFlagKey,
+  validateRule,
+  envOverride,
+  type FlagDefinition,
+} from '../../server/feature-flags.ts';
+
+// Cases mirror tests/fixtures/feature-flag-contract.yaml (single source of
+// truth for cross-language consistency; the Python suite loads the YAML).
+function flag(key: string, status: 'active' | 'archived' = 'active'): FlagDefinition {
+  return {
+    key,
+    description: '',
+    value_type: 'boolean',
+    default_value: false,
+    fail_mode: 'closed',
+    status,
+    expires_at: null,
+    rules: {},
+  };
+}
+
+function withRule(f: FlagDefinition, rule: Record<string, unknown>): FlagDefinition {
+  return { ...f, rules: { production: rule as any } };
+}
+
+...

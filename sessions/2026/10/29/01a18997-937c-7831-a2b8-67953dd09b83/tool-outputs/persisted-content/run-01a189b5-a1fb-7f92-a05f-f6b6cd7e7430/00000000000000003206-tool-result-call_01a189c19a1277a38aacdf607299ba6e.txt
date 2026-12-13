@@ -1,0 +1,132 @@
+Read text file `services/orchestrator-agent/vps_health_monitoring.py`.
+1|"""Health checks, metrics, cloning, and usage history for VPS containers."""
+2|
+3|import os
+4|from datetime import datetime
+5|from typing import Any, Dict, List, Optional, Tuple
+6|
+7|from vps_docker_support import (
+8|    CPU_PERIOD,
+9|    DEFAULT_HEALTH_URL,
+10|    DEFAULT_PING_TARGET,
+11|    DEFAULT_PORT_CHECK,
+12|    DEFAULT_PROCESS,
+13|    MIGRATION_TMP_DIR,
+14|    RESTART_POLICY,
+15|    _is_safe_host,
+16|    _is_safe_process,
+17|    _is_safe_url,
+18|    _run_with_storage_opt_fallback,
+19|    _storage_opt,
+20|    logger,
+21|)
+22|
+23|
+24|class MonitoringMixin:
+25|    async def clone_vps(self, container_id: str, new_name: str) -> Optional[str]:
+26|        """Clone a VPS container into a new container.
+27|
+28|        Args:
+29|            container_id: The source container ID.
+30|            new_name: Name for the cloned container.
+31|
+32|        Returns:
+33|            The new container ID on success, or ``None``. Storage quota is
+34|            propagated via _storage_opt with fallback so cloning succeeds even
+35|            when the host's overlay2 lacks pquota.
+36|        """
+37|        try:
+38|            container = self.client.containers.get(container_id)
+39|            image = container.commit(repository=f"{new_name}_clone")
+40|
+41|            instance_info = self.vps_instances.get(container_id)
+42|            if not instance_info:
+43|                return None
+44|
+45|            cfg = instance_info["config"]
+46|            clone_kwargs: Dict[str, Any] = dict(
+47|                image=image.id,
+48|                detach=True,
+49|                cpu_period=CPU_PERIOD,
+50|                cpu_quota=int(cfg["cpu_limit"] * CPU_PERIOD),
+51|                mem_limit=f"{cfg['memory_limit']}m",
+52|                ports=cfg["ports"],
+53|                restart_policy=RESTART_POLICY,
+54|            )
+55|            so = _storage_opt(int(cfg.get("storage_limit", 0) or 0))
+56|            if so:
+57|                clone_kwargs["storage_opt"] = so
+58|            new_container = _run_with_storage_opt_fallback(self.client, clone_kwargs)
+59|
+60|            new_info = dict(instance_info)
+61|            new_info["container_id"] = new_container.id
+62|            new_info["created_at"] = datetime.now().isoformat()
+63|            new_info["cloned_from"] = container_id
+64|            self.vps_instances[new_container.id] = new_info
+65|            await self.save_instances()
+66|            return new_container.id
+67|        except Exception as exc:
+68|            logger.error("Error cloning VPS: %s", exc)
+69|            return None
+70|
+71|    async def migrate_vps(self, container_id: str, target_host: str) -> bool:
+72|        """Migrate a VPS container to another host by saving its image.
+73|
+74|        Args:
+75|            container_id: The Docker container ID.
+76|            target_host: The target hostname (for logging purposes).
+77|
+78|        Returns:
+79|            ``True`` on success.
+80|        """
+81|        try:
+82|            logger.info("Migrating container %s to %s", container_id, target_host)
+83|            container = self.client.containers.get(container_id)
+84|            image = container.commit(repository=f"migration_{container_id[:12]}")
+85|
+86|            save_path = os.path.join(MIGRATION_TMP_DIR, f"{container_id}_migration.tar")
+87|            with open(save_path, "wb") as f:
+88|                for chunk in self.client.images.get(image.id).save():
+89|                    f.write(chunk)
+90|
+91|            logger.info(
+92|                "Container %s saved for migration to %s",
+93|                container_id,
+94|                target_host,
+95|            )
+96|            return True
+97|        except Exception as exc:
+98|            logger.error("Error migrating VPS: %s", exc)
+99|            return False
+100|
+101|    async def run_health_check(
+102|        self,
+103|        container_id: str,
+104|        check_type: str,
+105|        target: Optional[str] = None,
+106|    ) -> Dict[str, Any]:
+107|        """Run a health check against a container.
+108|
+109|        Supported check types: ``ping``, ``port``, ``process``, ``api``.
+110|        All user-controlled ``target`` values are strictly validated against
+111|        allow-lists before any container exec to prevent command injection.
+112|        """
+113|        result: Dict[str, Any] = {
+114|            "status": "unknown",
+115|            "response_time_ms": 0,
+116|            "error": None,
+117|        }
+118|        start = datetime.now()
+119|
+120|        try:
+121|            container = self.client.containers.get(container_id)
+122|
+123|            if check_type == "ping":
+124|                ping_target = target or DEFAULT_PING_TARGET
+125|                if not _is_safe_host(ping_target):
+126|                    result["status"] = "failed"
+127|                    result["error"] = f"Invalid ping target: {ping_target!r}"
+128|                else:
+129|                    success, _ = self._exec_in_container(
+130|                        container, ["ping", "-c", "1", "-W", "2", ping_target]
+(more lines below)

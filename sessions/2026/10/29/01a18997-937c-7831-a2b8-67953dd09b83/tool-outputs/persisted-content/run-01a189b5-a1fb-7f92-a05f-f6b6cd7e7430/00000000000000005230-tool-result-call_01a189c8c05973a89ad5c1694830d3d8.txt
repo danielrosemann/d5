@@ -1,0 +1,132 @@
+Read text file `services/discord-service/modules/vpsCommands.js`.
+1|const {
+2|  ActionRowBuilder,
+3|  ButtonBuilder,
+4|  ButtonStyle,
+5|  ComponentType,
+6|  EmbedBuilder,
+7|} = require('discord.js');
+8|const vpsManager = require('./vpsManager');
+9|const { docker } = require('./docker');
+10|
+11|const COMMAND_SPECS = [
+12|  {
+13|    name: 'createvps',
+14|    description: 'Create a new VPS instance',
+15|    options: [
+16|      { name: 'cpu', description: 'CPU cores (0.5-4)', type: 10, required: true },
+17|      { name: 'memory', description: 'Memory in MB (512-8192)', type: 4, required: true },
+18|      { name: 'image', description: 'Docker image (default ubuntu:latest)', type: 3, required: false },
+19|    ],
+20|  },
+21|  { name: 'listvps', description: 'List all your VPS instances', type: 1 },
+22|  {
+23|    name: 'startvps',
+24|    description: 'Start a VPS instance',
+25|    options: [{ name: 'container_id', description: 'Container ID or name', type: 3, required: true }],
+26|  },
+27|  {
+28|    name: 'stopvps',
+29|    description: 'Stop a VPS instance',
+30|    options: [{ name: 'container_id', description: 'Container ID or name', type: 3, required: true }],
+31|  },
+32|  {
+33|    name: 'restartvps',
+34|    description: 'Restart a VPS instance',
+35|    options: [{ name: 'container_id', description: 'Container ID or name', type: 3, required: true }],
+36|  },
+37|  {
+38|    name: 'deletevps',
+39|    description: 'Delete a VPS instance',
+40|    options: [{ name: 'container_id', description: 'Container ID or name', type: 3, required: true }],
+41|  },
+42|  {
+43|    name: 'vpsstats',
+44|    description: 'Get live statistics for a VPS instance',
+45|    options: [{ name: 'container_id', description: 'Container ID or name', type: 3, required: true }],
+46|  },
+47|  {
+48|    name: 'backup',
+49|    description: 'Create a backup of a VPS instance',
+50|    options: [
+51|      { name: 'container_id', description: 'Container ID or name', type: 3, required: true },
+52|      { name: 'retention', description: 'daily/weekly/monthly', type: 3, required: false },
+53|    ],
+54|  },
+55|  {
+56|    name: 'backuplist',
+57|    description: 'List backups of a VPS instance',
+58|    options: [{ name: 'container_id', description: 'Container ID or name', type: 3, required: true }],
+59|  },
+60|  {
+61|    name: 'restore',
+62|    description: 'Restore a VPS from a backup',
+63|    options: [
+64|      { name: 'container_id', description: 'Container ID or name', type: 3, required: true },
+65|      { name: 'backup_id', description: 'Backup ID', type: 3, required: true },
+66|    ],
+67|  },
+68|  {
+69|    name: 'vpsupdate',
+70|    description: 'Update CPU and memory limits of a VPS',
+71|    options: [
+72|      { name: 'container_id', description: 'Container ID or name', type: 3, required: true },
+73|      { name: 'cpu', description: 'New CPU cores (0.5-4)', type: 10, required: false },
+74|      { name: 'memory', description: 'New memory in MB (512-8192)', type: 4, required: false },
+75|    ],
+76|  },
+77|];
+78|
+79|function toSpec() {
+80|  return COMMAND_SPECS;
+81|}
+82|
+83|function isParsed(name) {
+84|  return COMMAND_SPECS.some((c) => c.name === name);
+85|}
+86|
+87|async function handle(interaction) {
+88|  const { commandName, options } = interaction;
+89|  await interaction.deferReply({ ephemeral: true });
+90|  switch (commandName) {
+91|    case 'createvps': {
+92|      const cpu = options.getNumber('cpu');
+93|      const memory = options.getInteger('memory');
+94|      const image = options.getString('image') || 'ubuntu:latest';
+95|      const result = await vpsManager.createVps(interaction.user.id, { cpu, memory, image });
+96|      if (!result) return interaction.editReply({ content: '❌ Failed to create VPS instance' });
+97|      if (result.error) return interaction.editReply({ content: `❌ ${result.error}` });
+98|      const embed = new EmbedBuilder()
+99|        .setTitle('VPS Created Successfully')
+100|        .setColor(0x28a745)
+101|        .addFields(
+102|          { name: 'Container ID', value: `\`${result.containerId.slice(0, 12)}\``, inline: true },
+103|          { name: 'CPU Cores', value: String(cpu), inline: true },
+104|          { name: 'Memory', value: `${memory}MB`, inline: true },
+105|          { name: 'Image', value: image, inline: true }
+106|        );
+107|      return interaction.editReply({ embeds: [embed] });
+108|    }
+109|    case 'listvps': {
+110|      const instances = (await vpsManager.listUserInstances(interaction.user.id)).slice(0, 10);
+111|      if (!instances.length) return interaction.editReply({ content: "You don't have any VPS instances" });
+112|      const embed = new EmbedBuilder().setTitle('Your VPS Instances').setColor(0x3498db);
+113|      for (const instance of instances) {
+114|        const status = instance.stats ? instance.stats.status : instance.info.status;
+115|        const emoji = status === 'running' ? '🟢' : '🔴';
+116|        embed.addFields({
+117|          name: `Instance ${instance.container_name}`,
+118|          value:
+119|            `Status: ${emoji} ${status}\n` +
+120|            `CPU: ${instance.stats ? instance.stats.cpu_usage : '-'}% | RAM: ${instance.stats ? instance.stats.memory_usage : '-'}%\n` +
+121|            `Created: ${String(instance.info.created_at).slice(0, 19)}\n` +
+122|            `ID: \`${instance.container_id.slice(0, 12)}\``,
+123|          inline: false,
+124|        });
+125|      }
+126|      return interaction.editReply({ embeds: [embed] });
+127|    }
+128|    case 'startvps':
+129|    case 'stopvps':
+130|    case 'restartvps': {
+(more lines below)

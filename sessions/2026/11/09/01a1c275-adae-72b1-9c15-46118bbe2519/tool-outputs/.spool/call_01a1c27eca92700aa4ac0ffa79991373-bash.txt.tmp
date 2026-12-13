@@ -1,0 +1,9 @@
+Fehler beim AusfÅhren des Programms "winget.exe": Das System kann auf die Datei nicht zugreifenIn Zeile:1 Zeichen:1
++ winget install -e --id BrechtSanders.WinLibs.POSIX.UCRT --silent --ac ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.
+In Zeile:1 Zeichen:1
++ winget install -e --id BrechtSanders.WinLibs.POSIX.UCRT --silent --ac ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 

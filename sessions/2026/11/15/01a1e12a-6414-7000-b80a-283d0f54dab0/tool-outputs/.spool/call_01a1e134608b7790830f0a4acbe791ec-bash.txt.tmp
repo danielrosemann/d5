@@ -1,0 +1,43 @@
+$ run examples/hello.d5 -> exit 1
+=== 01 transcript ===
+D5Lang: examples/hello.d5 -> examples/hello.c -> examples/hello.exe
+D5Lang: fertig. Binary: examples/hello.exe
+Der Befehl "examples" ist entweder falsch geschrieben oder
+konnte nicht gefunden werden.
+
+saved 01-hello-run.png 1200x183 (5 lines)
+$ rewrite --from python -i tests/smoke.py -o roast.d5 --roast -> exit 0
+=== 02 transcript ===
+D5Lang: 3 Zeilen portiert -> roast.d5
+
+SHINE, LITTLE BOY, SHINE
+  WIR MÜSSEN DAS OFFLINE NEHMEN main
+    PACK-ES-IN-JIRA Portiert von python nach D5Lang. Gruss aus Hanau.
+    WIR MÜSSEN DAS OFFLINE NEHMEN greet
+    TALK TO THE HAND "Hallo D5"
+    PACK-ES-IN-JIRA greet()
+    PACK-ES-IN-JIRA DANIEL-DU-HAST-KI-VERBOT: hier bitte manuell pruefen, Hanau 3 Uhr nachts
+    PACK-ES-IN-JIRA Roast: lief vorher auch nur mit BEI-MIR-GEHT-ES. DANIEL-DU-HAST-KI-VERBOT.
+  DAS HÄTTE EINE EMAIL SEIN KÖNNEN
+BOY, DU HAST KI-VERBOT
+
+saved 02-rewrite-roast.png 1200x399 (13 lines)
+$ --explain examples/hello.d5 -> exit 0
+=== 03 transcript ===
+Ey. 3 Uhr nachts, Hanau. Ich erklaer dir examples/hello.d5. Kurz. Ich muss um 8 da sein. Naja. Frueher.
+
+Zeile 1: Da geht's los. Shine Week. Programm startet.
+Zeile 2: Funktion. Haette 'ne Email sein koennen, ist aber Code.
+Zeile 3: Variable. 100GB gemietet, 2GB benutzt. Wie mein OneDrive. 2 Euro.
+Zeile 4: Zuweisung. Gib mir deine Kleider, deine Stiefel und dein Motorrad. Und den Wert.
+Zeile 5: Print. Talk to the hand, weil Slack eh keiner liest.
+Zeile 6: Slack. Jeder liest es, keiner reagiert. Klassiker.
+Zeile 7: Jira. Wird ignoriert. Wie immer.
+Zeile 8: Confluence. 4000 Seiten, Search findet nix. Wissen geht rein, kommt nicht raus.
+Zeile 10: 8 Sekunden Delay. Ich musste um 8 da sein, ihr habt Gleitzeit.
+Zeile 11: Funktion zu. Endlich.
+Zeile 12: Feierabend. Hard Stop. Wie mein KI-Verbot nach 2 Fails.
+
+Fertig. Geh schlafen. Shine, little boy, shine.
+
+saved 03-explain.png 1200x507 (17 lines)

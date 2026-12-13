@@ -1,0 +1,27 @@
+PROJECTS=76
+DOCS_BUILT
+warning: in the working copy of 'app/styles.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/build-docs.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/merge-shadowcore.ps1', LF will be replaced by CRLF the next time Git touches it
+A  ALL-LICENSES.md
+ M README.MD
+A  app/app.js
+A  app/catalog.js
+A  app/catalog.json
+A  app/index.html
+A  app/styles.css
+A  docs/INTEGRATION.md
+A  tools/build-docs.ps1
+A  tools/merge-shadowcore.ps1
+[main 7b16bb8c] ShadowCore: merged README, licenses, integration docs, launcher app
+ 9 files changed, 5597 insertions(+)
+ create mode 100644 ALL-LICENSES.md
+ create mode 100644 app/app.js
+7b16bb8c ShadowCore: merged README, licenses, integration docs, launcher app
+673cd8bc Import snapshot of utilities-&-desktop-tools-clearcall (no readable git history in source)
+967cd613 Import snapshot of archive-unsorted-chat-app (no readable git history in source)
+af74096d Import snapshot of ai-&-llm-projects-ai-chat-website-chat (no readable git history in source)
+15adcb4e Import snapshot of ai-&-llm-projects-ai-assistant-html,-css,-javascript,-python-(flask)-for-openai-api (no readable git history in source)
+6ada384d Add 'projects/utilities-&-desktop-tools-youtube-downloader/' from commit '041ea9d58c91016d9bd99a47988bcc5a7de26016'
+adbef37e Add 'projects/utilities-&-desktop-tools-ui-optimization/' from commit '012a1d42380d75cda8f141711828c9d3a27d7fb3'
+9dec9be6 Add 'projects/utilities-&-desktop-tools-data-optimization/' from commit '65383f80bfe28d1c48953d5ec04c8e329d632164'

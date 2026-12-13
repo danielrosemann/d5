@@ -1,0 +1,37 @@
+C:\Users\danie\OneDrive\Documents\d5\d5lang\examples\hello.c:24: /* TODO: x (wird ignoriert) */
+C:\Users\danie\OneDrive\Documents\d5\d5lang\examples\hello.c.goose:33: //   /* TODO: x (wird ignoriert) */
+C:\Users\danie\OneDrive\Documents\d5\d5lang\d5lang.c:310: fprintf(out, "  /* TODO: %s (wird ignoriert) */\n", a);
+C:\Users\danie\OneDrive\Documents\d5\d5lang\d5lang.c.goose:319: //         fprintf(out, "  /* TODO: %s (wird ignoriert) */\n", a);
+C:\Users\danie\OneDrive\Documents\d5\d5lang\d5lang.c.zimbu:324: #         fprintf(out, "  /* TODO: %s (wird ignoriert) */\n", a);
+C:\Users\danie\OneDrive\Documents\d5\d5lang-port\projects\productivity-sharing-apps-todo\main.d5:3: PACK-ES-IN-JIRA Portiert 1:1 von projects/productivity-sharing-apps-todo/main.py. Tkinter ToDo: add/delete/save/load/done/edit, Prioritaet, pickle.
+C:\Users\danie\OneDrive\Documents\d5\d5lang-port\projects\productivity-sharing-apps-todo\main.d5.goose:12: //     PACK-ES-IN-JIRA Portiert 1:1 von projects/productivity-sharing-apps-todo/main.py. Tkinter ToDo: add/delete/save/load/done/edit, Prioritaet, pickle.
+C:\Users\danie\OneDrive\Documents\d5\d5lang-port\projects\productivity-sharing-apps-todo\main.d5.zimbu:14: #     PACK-ES-IN-JIRA Portiert 1:1 von projects/productivity-sharing-apps-todo/main.py. Tkinter ToDo: add/delete/save/load/done/edit, Prioritaet, pickle.
+C:\Users\danie\OneDrive\Documents\d5\projects\archive-unsorted-goose-desktop-companion\docs\FEATURES.md:91: | VS Code | Code.exe | Schreibt Kommentare | `// TODO: HONK` |
+C:\Users\danie\OneDrive\Documents\d5\projects\archive-unsorted-goose-desktop-companion\Fun\goose-appreactions.ps1.goose:83: //             "// TODO: HONK - fix this later",
+C:\Users\danie\OneDrive\Documents\d5\projects\archive-unsorted-goose-desktop-companion\Fun\goose-appreactions.ps1.zimbu:85: #             "// TODO: HONK - fix this later",
+C:\Users\danie\OneDrive\Documents\d5\projects\archive-unsorted-goose-desktop-companion\Fun\goose-codeassistant.ps1.goose:277: //                     "# TODO: Make it not crash HONK",
+C:\Users\danie\OneDrive\Documents\d5\projects\archive-unsorted-goose-desktop-companion\Fun\goose-codeassistant.ps1.goose:287: //                     "// TODO: Add more HONK",
+C:\Users\danie\OneDrive\Documents\d5\projects\archive-unsorted-goose-desktop-companion\Fun\goose-codeassistant.ps1.goose:295: //                     "# TODO: Fix later, maybe",
+C:\Users\danie\OneDrive\Documents\d5\projects\archive-unsorted-goose-desktop-companion\Fun\goose-codeassistant.ps1.goose:388: //                 1 { "TODO: Figure this out later" }
+C:\Users\danie\OneDrive\Documents\d5\projects\archive-unsorted-goose-desktop-companion\Fun\goose-codeassistant.ps1.zimbu:279: #                     "# TODO: Make it not crash HONK",
+C:\Users\danie\OneDrive\Documents\d5\projects\archive-unsorted-goose-desktop-companion\Fun\goose-codeassistant.ps1.zimbu:289: #                     "// TODO: Add more HONK",
+C:\Users\danie\OneDrive\Documents\d5\projects\archive-unsorted-goose-desktop-companion\Fun\goose-codeassistant.ps1.zimbu:297: #                     "# TODO: Fix later, maybe",
+C:\Users\danie\OneDrive\Documents\d5\projects\archive-unsorted-goose-desktop-companion\Fun\goose-codeassistant.ps1.zimbu:390: #                 1 { "TODO: Figure this out later" }
+C:\Users\danie\OneDrive\Documents\d5\projects\github-repos-cooperating-screen\cosc\lib\screens\device_list_screen.dart.goose:175: //                             // TODO: Implement edit device screen
+C:\Users\danie\OneDrive\Documents\d5\projects\github-repos-cooperating-screen\cosc\lib\screens\device_list_screen.dart.zimbu:177: #                             // TODO: Implement edit device screen
+C:\Users\danie\OneDrive\Documents\d5\projects\learning-projects-traumalang\examples\hello.py:2: # TODO: spaeter schoen machen
+C:\Users\danie\OneDrive\Documents\d5\projects\learning-projects-traumalang\examples\hello.py.goose:11: //     # TODO: spaeter schoen machen
+C:\Users\danie\OneDrive\Documents\d5\projects\learning-projects-traumalang\examples\hello.py.zimbu:13: #     # TODO: spaeter schoen machen
+C:\Users\danie\OneDrive\Documents\d5\projects\minecraft-game-concepts-old-python-openworldminigame\leaderboard\leaderboard.py:1: # TODO : Assuming player connection and position are managed elsewhere in the code
+C:\Users\danie\OneDrive\Documents\d5\projects\minecraft-game-concepts-old-python-openworldminigame\leaderboard\leaderboard.py.goose:10: // # TODO : Assuming player connection and position are managed elsewhere in the code
+C:\Users\danie\OneDrive\Documents\d5\projects\minecraft-game-concepts-old-python-openworldminigame\leaderboard\leaderboard.py.zimbu:12: # # TODO : Assuming player connection and position are managed elsewhere in the code
+C:\Users\danie\OneDrive\Documents\d5\projects\minecraft-game-concepts-open-world-minigame\leaderboard\leaderboard.py:1: # TODO : Assuming player connection and position are managed elsewhere in the code
+C:\Users\danie\OneDrive\Documents\d5\projects\minecraft-game-concepts-open-world-minigame\leaderboard\leaderboard.py.goose:10: // # TODO : Assuming player connection and position are managed elsewhere in the code
+C:\Users\danie\OneDrive\Documents\d5\projects\minecraft-game-concepts-open-world-minigame\leaderboard\leaderboard.py.zimbu:12: # # TODO : Assuming player connection and position are managed elsewhere in the code
+C:\Users\danie\OneDrive\Documents\d5\projects\minecraft-plugins-&-server-systems-buildffa-revamp\Private - BuildFFA\src\net\bote\bffa\main\Main.java.goose:66: // 	// TODO: Displayname looking for debugging, configure stats, inventory sorter
+C:\Users\danie\OneDrive\Documents\d5\projects\minecraft-plugins-&-server-systems-buildffa-revamp\Private - BuildFFA\src\net\bote\bffa\main\Main.java.zimbu:68: # 	// TODO: Displayname looking for debugging, configure stats, inventory sorter
+C:\Users\danie\OneDrive\Documents\d5\projects\minecraft-plugins-&-server-systems-buildffa-revamp\Private - BuildFFA\src\net\bote\bffa\utils\InventorySort.java.goose:36: // 				// TODO: handle exception
+C:\Users\danie\OneDrive\Documents\d5\projects\minecraft-plugins-&-server-systems-buildffa-revamp\Private - BuildFFA\src\net\bote\bffa\utils\InventorySort.java.zimbu:38: # 				// TODO: handle exception
+C:\Users\danie\OneDrive\Documents\d5\projects\startup-business-concepts-hearthrift\src\main\java\com\hearthrift\rewards\RewardManager.java.goose:171: //         // TODO: Implement login streak calculation from database
+C:\Users\danie\OneDrive\Documents\d5\projects\startup-business-concepts-hearthrift\src\main\java\com\hearthrift\rewards\RewardManager.java.zimbu:173: #         // TODO: Implement login streak calculation from database
+

@@ -1,0 +1,252 @@
+Read text file `cli/ipilot/commands/gitops/__init__.py`.
+1|"""Infrastructure as Code (GitOps) - YAML configs, apply, plan, drift detection."""
+2|
+3|import json
+4|import os
+5|from datetime import datetime
+6|from typing import Any, Dict, List, Optional
+7|
+8|import typer
+9|import yaml
+10|
+11|from ...client import ApiClient
+12|from ...config import DEFAULT_API_URL, load_config
+13|from ...output.formatters import print_output
+14|
+15|app = typer.Typer(help="Infrastructure as Code (GitOps) commands")
+16|
+17|
+18|# Git remembers everything, which is either comforting or a threat.
+19|def _get_client(ctx: typer.Context) -> ApiClient:
+20|    config = load_config(profile=ctx.obj.get("profile"))
+21|    return ApiClient(config.get("api_url", DEFAULT_API_URL), config.get("token"))
+22|
+23|
+24|@app.command()
+25|def export(
+26|    ctx: typer.Context,
+27|    output: str = typer.Option(
+28|        "ipilot-config.yaml", "--output", "-o", help="Output YAML file"
+29|    ),
+30|    server: Optional[str] = typer.Option(
+31|        None, "--server", "-s", help="Export specific server"
+32|    ),
+33|):
+34|    """Export all infrastructure config as YAML (GitOps)."""
+35|    client = _get_client(ctx)
+36|    config_data: Dict[str, Any] = {
+37|        "apiVersion": "ipilot.io/v1",
+38|        "kind": "InfrastructureConfig",
+39|        "metadata": {
+40|            "generated": datetime.utcnow().isoformat(),
+41|            "tool": "ipilot",
+42|        },
+43|        "spec": {
+44|            "servers": [],
+45|            "backups": [],
+46|            "deployments": [],
+47|            "dns": [],
+48|            "monitoring": [],
+49|        },
+50|    }
+51|
+52|    servers = client.list_servers()
+53|    if isinstance(servers, dict):
+54|        servers = servers.get("servers", servers)
+55|    if isinstance(servers, list):
+56|        for srv in servers:
+57|            if server and srv.get("id") != server and srv.get("name") != server:
+58|                continue
+59|            config_data["spec"]["servers"].append(srv)
+60|
+61|    if not server:
+62|        backups = client.list_backups()
+63|        if isinstance(backups, dict):
+64|            backups = backups.get("backups", backups)
+65|        if isinstance(backups, list):
+66|            config_data["spec"]["backups"] = backups
+67|
+68|        dns_zones = client.dns_zones()
+69|        if isinstance(dns_zones, list):
+70|            for zone in dns_zones:
+71|                zone_data = dict(zone)
+72|                zone_data["records"] = client.dns_records(zone.get("id"))
+73|                if isinstance(zone_data["records"], dict):
+74|                    zone_data["records"] = zone_data["records"].get("records", [])
+75|                config_data["spec"]["dns"].append(zone_data)
+76|
+77|    existing = ""
+78|    if os.path.exists(output):
+79|        with open(output, encoding="utf-8") as f:
+80|            existing = f.read()
+81|
+82|    with open(output, "w", encoding="utf-8") as f:
+83|        yaml.dump(config_data, f, default_flow_style=False, sort_keys=False)
+84|
+85|    print_output(
+86|        {
+87|            "status": "exported",
+88|            "file": output,
+89|            "servers": len(config_data["spec"]["servers"]),
+90|        },
+91|        ctx.obj.get("output", "table"),
+92|    )
+93|
+94|
+95|@app.command()
+96|def plan(
+97|    ctx: typer.Context,
+98|    file: str = typer.Option(
+99|        "ipilot-config.yaml", "--file", "-f", help="YAML config file"
+100|    ),
+101|):
+102|    """Show diff between current infra and YAML config (plan)."""
+103|    client = _get_client(ctx)
+104|
+105|    if not os.path.exists(file):
+106|        print_output({"error": f"Config file not found: {file}"}, "plain")
+107|        raise typer.Exit(code=1)
+108|
+109|    with open(file, encoding="utf-8") as f:
+110|        desired = yaml.safe_load(f)
+111|
+112|    if not desired or "spec" not in desired:
+113|        print_output({"error": "Invalid config file"}, "plain")
+114|        raise typer.Exit(code=1)
+115|
+116|    changes: List[Dict[str, str]] = []
+117|    current_servers = client.list_servers()
+118|    if isinstance(current_servers, dict):
+119|        current_servers = current_servers.get("servers", [])
+120|
+121|    current_names = {s.get("name") for s in current_servers}
+122|    desired_servers = desired.get("spec", {}).get("servers", [])
+123|
+124|    for ds in desired_servers:
+125|        name = ds.get("name")
+126|        if name not in current_names:
+127|            changes.append({"action": "create", "resource": "server", "name": name})
+128|        else:
+129|            for cs in current_servers:
+130|                if cs.get("name") == name:
+131|                    diff_keys = []
+132|                    for k in ("type", "memory", "status"):
+133|                        if k in ds and ds[k] != cs.get(k):
+134|                            diff_keys.append(k)
+135|                    if diff_keys:
+136|                        changes.append(
+137|                            {
+138|                                "action": "update",
+139|                                "resource": "server",
+140|                                "name": name,
+141|                                "fields": ",".join(diff_keys),
+142|                            }
+143|                        )
+144|                    break
+145|
+146|    for cs in current_servers:
+147|        name = cs.get("name")
+148|        if name not in {ds.get("name") for ds in desired_servers}:
+149|            changes.append({"action": "delete", "resource": "server", "name": name})
+150|
+151|    if not changes:
+152|        print_output(
+153|            {"message": "No changes detected. Infrastructure is up-to-date."}, "plain"
+154|        )
+155|        return
+156|
+157|    print_output(changes, "table")
+158|
+159|
+160|@app.command()
+161|def apply(
+162|    ctx: typer.Context,
+163|    file: str = typer.Option(
+164|        "ipilot-config.yaml", "--file", "-f", help="YAML config file"
+165|    ),
+166|    dry_run: bool = typer.Option(
+167|        False, "--dry-run", help="Show what would change without applying"
+168|    ),
+169|    auto_approve: bool = typer.Option(
+170|        False, "--auto-approve", "-y", help="Skip confirmation prompt"
+171|    ),
+172|):
+173|    """Apply YAML config to infrastructure (GitOps)."""
+174|    client = _get_client(ctx)
+175|
+176|    if not os.path.exists(file):
+177|        print_output({"error": f"Config file not found: {file}"}, "plain")
+178|        raise typer.Exit(code=1)
+179|
+180|    with open(file, encoding="utf-8") as f:
+181|        desired = yaml.safe_load(f)
+182|
+183|    if not desired or "spec" not in desired:
+184|        print_output({"error": "Invalid config file"}, "plain")
+185|        raise typer.Exit(code=1)
+186|
+187|    desired_servers = desired.get("spec", {}).get("servers", [])
+188|
+189|    if dry_run:
+190|        for ds in desired_servers:
+191|            print_output({"action": "would_create", "server": ds.get("name")}, "plain")
+192|        return
+193|
+194|    if not auto_approve:
+195|        typer.echo(f"About to apply {len(desired_servers)} server(s) from {file}")
+196|        typer.echo("Review the plan first with: ipilot gitops plan --file " + file)
+197|        confirm = typer.confirm("Are you sure you want to apply?")
+198|        if not confirm:
+199|            print_output({"status": "cancelled"}, "plain")
+200|            return
+201|
+202|    results = []
+203|    for ds in desired_servers:
+204|        try:
+205|            result = client.create_server(
+206|                name=ds.get("name", "unknown"),
+207|                image=ds.get("image") or ds.get("type", "standard"),
+208|                memory=ds.get("memory"),
+209|            )
+210|            results.append(
+211|                {"server": ds.get("name"), "status": "created", "result": str(result)}
+212|            )
+213|        except Exception as e:
+214|            results.append(
+215|                {"server": ds.get("name"), "status": "error", "error": str(e)}
+216|            )
+217|
+218|    drift_result = client.drift_scan()
+219|    if isinstance(drift_result, dict) and "error" not in drift_result:
+220|        results.append({"server": "system", "status": "drift_scan_completed"})
+221|
+222|    print_output(results, ctx.obj.get("output", "table"))
+223|
+224|
+225|@app.command()
+226|def drift(
+227|    ctx: typer.Context,
+228|    scan: bool = typer.Option(False, "--scan", help="Run a new drift scan"),
+229|):
+230|    """Detect configuration drift between desired and actual state."""
+231|    client = _get_client(ctx)
+232|
+233|    if scan:
+234|        result = client.drift_scan()
+235|        print_output(result, ctx.obj.get("output", "table"))
+236|        return
+237|
+238|    result = client.drift_list()
+239|    print_output(result, ctx.obj.get("output", "table"))
+240|
+241|
+242|@app.command()
+243|def import_config(
+244|    ctx: typer.Context,
+245|    file: str = typer.Argument(..., help="YAML file to import"),
+246|    plan_only: bool = typer.Option(
+247|        False, "--plan-only", help="Only show plan, don't apply"
+248|    ),
+249|):
+250|    """Import infrastructure config from a YAML file."""
+251|    return export(ctx, output=file)

@@ -1,0 +1,25 @@
+Die Methode kann nicht aufgerufen werden. Der Methodenaufruf wird in diesem Sprachmodus nur fÅr Kerntypen unterstÅtzt.
+In Zeile:1 Zeichen:44
++ ... /workflows/weekly-release.yml'; $t=[IO.File]::ReadAllText($p); if(-no ...
++                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:78
++ ... ml'; $t=[IO.File]::ReadAllText($p); if(-not $t.EndsWith("`n")){ [IO.F ...
++                                            ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+Fehler beim AusfÅhren des Programms "python.exe": Das System kann auf die Datei nicht zugreifenIn Zeile:1 Zeichen:143
++ ... $t+"`n") }; python -c "import yaml,sys; yaml.safe_load(open('.github/ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.
+In Zeile:1 Zeichen:143
++ ... $t+"`n") }; python -c "import yaml,sys; yaml.safe_load(open('.github/ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+ .github/workflows/weekly-release.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)

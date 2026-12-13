@@ -1,0 +1,7 @@
+Copy-Item : Der Prozess kann nicht auf die Datei zugreifen, da ein anderer Prozess einen Teil der Datei gesperrt hat.
+In Zeile:1 Zeichen:1
++ Copy-Item 'C:\Users\danie\.local\share\muse\sessions\2026' -Destinati ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (.session.lock:FileInfo) [Copy-Item], IOException
+    + FullyQualifiedErrorId : CopyDirectoryInfoItemIOError,Microsoft.PowerShell.Commands.CopyItemCommand
+ 

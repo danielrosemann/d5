@@ -1,0 +1,22 @@
+warning: in the working copy of '.github/workflows/weekly-release.yml', LF will be replaced by CRLF the next time Git touches it
+diff --git a/.github/workflows/weekly-release.yml b/.github/workflows/weekly-release.yml
+index d507637..bcff377 100644
+--- a/.github/workflows/weekly-release.yml
++++ b/.github/workflows/weekly-release.yml
+@@ -14,7 +14,7 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+       - name: Check out repository
+-        uses: actions/checkout@v4
++        uses: actions/checkout@v7
+         with:
+           fetch-depth: 0
+ 
+@@ -39,4 +39,4 @@ jobs:
+         with:
+           tag_name: ${{ steps.date.outputs.tag }}
+           name: ${{ steps.date.outputs.name }}
+-          generate_release_notes: true
+\ No newline at end of file
++          generate_release_notes: true
+ M .github/workflows/weekly-release.yml

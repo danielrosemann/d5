@@ -1,0 +1,1 @@
+{"files":[{"path":"\\\\?\\C:\\Users\\danie\\OneDrive\\Documents\\d5\\d5lang\\tests\\smoke.py","hunks":[{"oldStart":1,"oldLines":0,"newStart":1,"newLines":5,"lines":["+def greet():","+    print(\"Hallo D5\")","+","+","+greet()"]}]}]}

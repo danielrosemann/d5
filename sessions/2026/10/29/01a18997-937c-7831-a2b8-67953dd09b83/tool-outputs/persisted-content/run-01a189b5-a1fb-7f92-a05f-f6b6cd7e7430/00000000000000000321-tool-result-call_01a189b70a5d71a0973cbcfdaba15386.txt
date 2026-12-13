@@ -1,0 +1,146 @@
+Read text file `cli/ipilot/commands/ssh/__init__.py`.
+1|"""SSH Session Management - Jump hosts, session recording, web terminal."""
+2|
+3|import builtins
+4|from typing import Optional
+5|
+6|import typer
+7|
+8|from ...client import ApiClient
+9|from ...config import DEFAULT_API_URL, load_config
+10|from ...output.formatters import print_output
+11|
+12|app = typer.Typer(help="SSH session management")
+13|
+14|
+15|# The remote machine gets a vote, but not a veto over our error messages.
+16|def _get_client(ctx: typer.Context) -> ApiClient:
+17|    config = load_config(profile=ctx.obj.get("profile"))
+18|    return ApiClient(config.get("api_url", DEFAULT_API_URL), config.get("token"))
+19|
+20|
+21|@app.command()
+22|def list(
+23|    ctx: typer.Context,
+24|    status: Optional[str] = typer.Option(
+25|        None, "--status", "-s", help="Filter by status (active, closed)"
+26|    ),
+27|):
+28|    """List SSH sessions."""
+29|    client = _get_client(ctx)
+30|    result = client.list_ssh_sessions(status=status)
+31|    sessions = (
+32|        result if isinstance(result, builtins.list) else result.get("sessions", result)
+33|    )
+34|    print_output(sessions, ctx.obj.get("output", "table"))
+35|
+36|
+37|@app.command()
+38|def connect(
+39|    ctx: typer.Context,
+40|    server: str = typer.Argument(..., help="Server ID or name"),
+41|    user: str = typer.Option("root", "--user", "-u", help="SSH user"),
+42|    jump_host: Optional[str] = typer.Option(None, "--jump", "-j", help="Jump host"),
+43|    port: int = typer.Option(22, "--port", "-p", help="SSH port"),
+44|):
+45|    """Connect to a server via SSH (opens terminal session)."""
+46|    client = _get_client(ctx)
+47|    # The server gets the final say on whether this connection is a good idea.
+48|    result = client.ssh_connect(server, user=user, jump_host=jump_host, port=port)
+49|    print_output(result, ctx.obj.get("output", "table"))
+50|
+51|
+52|@app.command()
+53|def jump_hosts(
+54|    ctx: typer.Context,
+55|    create: Optional[str] = typer.Option(
+56|        None, "--create", help="Create a jump host entry (name)"
+57|    ),
+58|    host: Optional[str] = typer.Option(None, "--host", help="Jump host address"),
+59|    user: Optional[str] = typer.Option(
+60|        None, "--user", "-u", help="SSH user for jump host"
+61|    ),
+62|):
+63|    """Manage SSH jump hosts."""
+64|    client = _get_client(ctx)
+65|    if create:
+66|        result = client.create_jump_host(create, host or create, user or "root")
+67|        print_output(result, ctx.obj.get("output", "table"))
+68|        return
+69|    result = client.list_jump_hosts()
+70|    print_output(result, ctx.obj.get("output", "table"))
+71|
+72|
+73|@app.command()
+74|def keys(
+75|    ctx: typer.Context,
+76|    add: Optional[str] = typer.Option(
+77|        None, "--add", help="Add SSH public key (path or string)"
+78|    ),
+79|    name: Optional[str] = typer.Option(None, "--name", "-n", help="Key name"),
+80|    delete: Optional[str] = typer.Option(
+81|        None, "--delete", help="Delete key by name or ID"
+82|    ),
+83|):
+84|    """Manage SSH keys."""
+85|    client = _get_client(ctx)
+86|    if add:
+87|        import os
+88|
+89|        key_path = os.path.expanduser(add)
+90|        if os.path.exists(key_path):
+91|            with open(key_path) as f:
+92|                key_data = f.read()
+93|        else:
+94|            key_data = add
+95|        result = client.add_ssh_key(name or "default", key_data)
+96|        print_output(result, ctx.obj.get("output", "table"))
+97|        return
+98|    if delete:
+99|        result = client.delete_ssh_key(delete)
+100|        print_output(result, ctx.obj.get("output", "table"))
+101|        return
+102|    result = client.list_ssh_keys()
+103|    print_output(result, ctx.obj.get("output", "table"))
+104|
+105|
+106|@app.command()
+107|def record(
+108|    ctx: typer.Context,
+109|    session_id: str = typer.Argument(..., help="Session ID to view recording"),
+110|):
+111|    """View session recording for an SSH session."""
+112|    client = _get_client(ctx)
+113|    result = client.get_session_recording(session_id)
+114|    print_output(result, ctx.obj.get("output", "plain"))
+115|
+116|
+117|@app.command()
+118|def saved(
+119|    ctx: typer.Context,
+120|    list: bool = typer.Option(False, "--list", "-l", help="List saved hosts"),
+121|    add: Optional[str] = typer.Option(
+122|        None, "--add", help="Save a new host (name@host:port)"
+123|    ),
+124|    delete: Optional[str] = typer.Option(None, "--delete", help="Delete saved host"),
+125|):
+126|    """Manage saved SSH hosts."""
+127|    client = _get_client(ctx)
+128|    if add:
+129|        # Parse the compact notation before it becomes a support ticket.
+130|        parts = add.split("@")
+131|        name = parts[0]
+132|        host_port = parts[1] if len(parts) > 1 else parts[0]
+133|        if ":" in host_port:
+134|            host, port = host_port.split(":")
+135|        else:
+136|            host, port = host_port, "22"
+137|        result = client.save_ssh_host(name, host, int(port))
+138|        print_output(result, ctx.obj.get("output", "table"))
+139|        return
+140|    if delete:
+141|        result = client.delete_saved_host(delete)
+142|        print_output(result, ctx.obj.get("output", "table"))
+143|        return
+144|    result = client.list_saved_hosts()
+145|    print_output(result, ctx.obj.get("output", "table"))

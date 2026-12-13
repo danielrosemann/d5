@@ -1,0 +1,10 @@
+ M app-solid/src/App.jsx
+ M app-solid/src/tools/Apps.jsx
+ M app/app.js
+ M app/apps.js
+ M projects/ai-llm-projects-ai-discord-chatbot/discord-chatbot/README.md
+ M projects/ai-llm-projects-ai-discord-chatbot/discord-chatbot/index.js
+ M projects/productivity-sharing-apps-todo/main.py
+?? projects/ai-llm-projects-ai-discord-chatbot/discord-chatbot/package.json
+?? projects/productivity-sharing-apps-todo/rpg.py
+?? projects/productivity-sharing-apps-todo/test_rpg.py

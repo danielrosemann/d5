@@ -1,0 +1,503 @@
+Read text file `app/catalog.js`. Line endings: CRLF (rendered as LF).
+(120 line(s) above)
+121|    },
+122|    {
+123|        "slug":  "archive-unsorted-kilometerzähler",
+124|        "name":  "Kilometerzähler",
+125|        "category":  "Archive - Unsorted",
+126|        "stack":  "Python",
+127|        "status":  "Standalone for now: Python app. Planned port into the ShadowCore app.",
+128|        "path":  "projects/archive-unsorted-kilometerzähler",
+129|        "hasReadme":  false,
+130|        "hasLicense":  false
+131|    },
+132|    {
+133|        "slug":  "archive-unsorted-kilometerz-hler",
+134|        "name":  "Kilometerz-hler",
+135|        "category":  "Archive - Unsorted",
+136|        "stack":  "Python",
+137|        "status":  "Standalone for now: Python app. Planned port into the ShadowCore app.",
+138|        "path":  "projects/archive-unsorted-kilometerz-hler",
+139|        "hasReadme":  false,
+140|        "hasLicense":  false
+141|    },
+142|    {
+143|        "slug":  "archive-unsorted-modernize-website-design",
+144|        "name":  "modernize-website-design",
+145|        "category":  "Archive - Unsorted",
+146|        "stack":  "Web/JS",
+147|        "status":  "Web project: candidate to integrate into the ShadowCore web app.",
+148|        "path":  "projects/archive-unsorted-modernize-website-design",
+149|        "hasReadme":  false,
+150|        "hasLicense":  false
+151|    },
+152|    {
+153|        "slug":  "archive-unsorted-rebioot",
+154|        "name":  "Rebioot",
+155|        "category":  "Archive - Unsorted",
+156|        "stack":  "Web/JS",
+157|        "status":  "Web project: candidate to integrate into the ShadowCore web app.",
+158|        "path":  "projects/archive-unsorted-rebioot",
+159|        "hasReadme":  true,
+160|        "hasLicense":  false
+161|    },
+162|    {
+163|        "slug":  "archive-unsorted-tokyo-metro-pricing",
+164|        "name":  "tokyo-metro-pricing",
+165|        "category":  "Archive - Unsorted",
+166|        "stack":  "Python",
+167|        "status":  "Standalone for now: Python app. Planned port into the ShadowCore app.",
+168|        "path":  "projects/archive-unsorted-tokyo-metro-pricing",
+169|        "hasReadme":  false,
+170|        "hasLicense":  false
+171|    },
+172|    {
+173|        "slug":  "archive-unsorted-wetter-daten-analyse",
+174|        "name":  "wetter-daten-analyse",
+175|        "category":  "Archive - Unsorted",
+176|        "stack":  "Python",
+177|        "status":  "Standalone for now: Python app. Planned port into the ShadowCore app.",
+178|        "path":  "projects/archive-unsorted-wetter-daten-analyse",
+179|        "hasReadme":  false,
+180|        "hasLicense":  false
+181|    },
+182|    {
+183|        "slug":  "browser-games-browser-game",
+184|        "name":  "browser game",
+185|        "category":  "Browser Games",
+186|        "stack":  "Java, Web/JS",
+187|        "status":  "Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.",
+188|        "path":  "projects/browser-games-browser-game",
+189|        "hasReadme":  true,
+190|        "hasLicense":  true
+191|    },
+192|    {
+193|        "slug":  "browser-games-browser-game-online-game-backend",
+194|        "name":  "online-game-backend",
+195|        "category":  "Browser Games\\browser game",
+196|        "stack":  "Other",
+197|        "status":  "Standalone module: kept as-is, integration not yet planned in detail.",
+198|        "path":  "projects/browser-games-browser-game-online-game-backend",
+199|        "hasReadme":  true,
+200|        "hasLicense":  true
+201|    },
+202|    {
+203|        "slug":  "browser-games-tamagotchi-game",
+204|        "name":  "tamagotchi-game",
+205|        "category":  "Browser Games",
+206|        "stack":  "Web/JS",
+207|        "status":  "Web project: candidate to integrate into the ShadowCore web app.",
+208|        "path":  "projects/browser-games-tamagotchi-game",
+209|        "hasReadme":  true,
+210|        "hasLicense":  false
+211|    },
+212|    {
+213|        "slug":  "cloud,-hosting-\u0026-saas-aktienwerk",
+214|        "name":  "aktienwerk",
+215|        "category":  "Cloud, Hosting \u0026 SaaS",
+216|        "stack":  "Python",
+217|        "status":  "Standalone for now: Python app. Planned port into the ShadowCore app.",
+218|        "path":  "projects/cloud,-hosting-\u0026-saas-aktienwerk",
+219|        "hasReadme":  true,
+220|        "hasLicense":  true
+221|    },
+222|    {
+223|        "slug":  "cloud,-hosting-\u0026-saas-hosting-club-discord-bot",
+224|        "name":  "hosting-club-discord-bot",
+225|        "category":  "Cloud, Hosting \u0026 SaaS",
+226|        "stack":  "Web/JS",
+227|        "status":  "Web project: candidate to integrate into the ShadowCore web app.",
+228|        "path":  "projects/cloud,-hosting-\u0026-saas-hosting-club-discord-bot",
+229|        "hasReadme":  true,
+230|        "hasLicense":  true
+231|    },
+232|    {
+233|        "slug":  "cloud,-hosting-\u0026-saas-hosting-club-redesign",
+234|        "name":  "hosting-club-redesign",
+235|        "category":  "Cloud, Hosting \u0026 SaaS",
+236|        "stack":  "Web/JS",
+237|        "status":  "Web project: candidate to integrate into the ShadowCore web app.",
+238|        "path":  "projects/cloud,-hosting-\u0026-saas-hosting-club-redesign",
+239|        "hasReadme":  true,
+240|        "hasLicense":  true
+241|    },
+242|    {
+243|        "slug":  "cloud,-hosting-\u0026-saas-hosting-club-site",
+244|        "name":  "hosting-club-site",
+245|        "category":  "Cloud, Hosting \u0026 SaaS",
+246|        "stack":  "Web/JS",
+247|        "status":  "Web project: candidate to integrate into the ShadowCore web app.",
+248|        "path":  "projects/cloud,-hosting-\u0026-saas-hosting-club-site",
+249|        "hasReadme":  false,
+250|        "hasLicense":  false
+251|    },
+252|    {
+253|        "slug":  "cloud,-hosting-\u0026-saas-hosting-software-hosting-club-redesign",
+254|        "name":  "hosting-club-redesign",
+255|        "category":  "Cloud, Hosting \u0026 SaaS\\hosting-software",
+256|        "stack":  "Web/JS",
+257|        "status":  "Web project: candidate to integrate into the ShadowCore web app.",
+258|        "path":  "projects/cloud,-hosting-\u0026-saas-hosting-software-hosting-club-redesign",
+259|        "hasReadme":  true,
+260|        "hasLicense":  true
+261|    },
+262|    {
+263|        "slug":  "cloud,-hosting-\u0026-saas-hosting-software-hosting-club-site",
+264|        "name":  "hosting-club-site",
+265|        "category":  "Cloud, Hosting \u0026 SaaS\\hosting-software",
+266|        "stack":  "Web/JS",
+267|        "status":  "Web project: candidate to integrate into the ShadowCore web app.",
+268|        "path":  "projects/cloud,-hosting-\u0026-saas-hosting-software-hosting-club-site",
+269|        "hasReadme":  false,
+270|        "hasLicense":  false
+271|    },
+272|    {
+273|        "slug":  "cloud,-hosting-\u0026-saas-minisaas",
+274|        "name":  "minisaas",
+275|        "category":  "Cloud, Hosting \u0026 SaaS",
+276|        "stack":  "Web/JS",
+277|        "status":  "Web project: candidate to integrate into the ShadowCore web app.",
+278|        "path":  "projects/cloud,-hosting-\u0026-saas-minisaas",
+279|        "hasReadme":  true,
+280|        "hasLicense":  true
+281|    },
+282|    {
+283|        "slug":  "cloud,-hosting-\u0026-saas-secure-vps-setup",
+284|        "name":  "secure-vps-setup",
+285|        "category":  "Cloud, Hosting \u0026 SaaS",
+286|        "stack":  "Other",
+287|        "status":  "Standalone module: kept as-is, integration not yet planned in detail.",
+288|        "path":  "projects/cloud,-hosting-\u0026-saas-secure-vps-setup",
+289|        "hasReadme":  true,
+290|        "hasLicense":  true
+291|    },
+292|    {
+293|        "slug":  "cloud,-hosting-\u0026-saas-uptime-site",
+294|        "name":  "uptime-site",
+295|        "category":  "Cloud, Hosting \u0026 SaaS",
+296|        "stack":  "Web/JS",
+297|        "status":  "Web project: candidate to integrate into the ShadowCore web app.",
+298|        "path":  "projects/cloud,-hosting-\u0026-saas-uptime-site",
+299|        "hasReadme":  false,
+300|        "hasLicense":  false
+301|    },
+302|    {
+303|        "slug":  "github-repos-ai-chat-webui",
+304|        "name":  "ai-chat-webui",
+305|        "category":  "github-repos",
+306|        "stack":  "Web/JS",
+307|        "status":  "Web project: candidate to integrate into the ShadowCore web app.",
+308|        "path":  "projects/github-repos-ai-chat-webui",
+309|        "hasReadme":  true,
+310|        "hasLicense":  true
+311|    },
+312|    {
+313|        "slug":  "github-repos-cooperating-screen",
+314|        "name":  "cooperating-screen",
+315|        "category":  "github-repos",
+316|        "stack":  "Web/JS",
+317|        "status":  "Web project: candidate to integrate into the ShadowCore web app.",
+318|        "path":  "projects/github-repos-cooperating-screen",
+319|        "hasReadme":  true,
+320|        "hasLicense":  true
+321|    },
+322|    {
+323|        "slug":  "github-repos-drosemann",
+324|        "name":  "drosemann",
+325|        "category":  "github-repos",
+326|        "stack":  "Other",
+327|        "status":  "Standalone module: kept as-is, integration not yet planned in detail.",
+328|        "path":  "projects/github-repos-drosemann",
+329|        "hasReadme":  true,
+330|        "hasLicense":  false
+331|    },
+332|    {
+333|        "slug":  "github-repos-ed-docs",
+334|        "name":  "ed-docs",
+335|        "category":  "github-repos",
+336|        "stack":  "Web/JS",
+337|        "status":  "Web project: candidate to integrate into the ShadowCore web app.",
+338|        "path":  "projects/github-repos-ed-docs",
+339|        "hasReadme":  true,
+340|        "hasLicense":  true
+341|    },
+342|    {
+343|        "slug":  "github-repos-forgecms",
+344|        "name":  "forgecms",
+345|        "category":  "github-repos",
+346|        "stack":  "Python, Web/JS",
+347|        "status":  "Standalone for now: Python app. Planned port into the ShadowCore app.",
+348|        "path":  "projects/github-repos-forgecms",
+349|        "hasReadme":  true,
+350|        "hasLicense":  true
+351|    },
+352|    {
+353|        "slug":  "github-repos-forum-for-nerds",
+354|        "name":  "forum-for-nerds",
+355|        "category":  "github-repos",
+356|        "stack":  "Python, Web/JS, PHP",
+357|        "status":  "Standalone for now: Python app. Planned port into the ShadowCore app.",
+358|        "path":  "projects/github-repos-forum-for-nerds",
+359|        "hasReadme":  true,
+360|        "hasLicense":  true
+361|    },
+362|    {
+363|        "slug":  "github-repos-forum-for-nerds-blog,-cms-\u0026-community-platforms-blog",
+364|        "name":  "blog",
+365|        "category":  "github-repos\\forum-for-nerds\\Blog, CMS \u0026 Community Platforms",
+366|        "stack":  "Web/JS",
+367|        "status":  "Web project: candidate to integrate into the ShadowCore web app.",
+368|        "path":  "projects/github-repos-forum-for-nerds-blog,-cms-\u0026-community-platforms-blog",
+369|        "hasReadme":  true,
+370|        "hasLicense":  true
+371|    },
+372|    {
+373|        "slug":  "github-repos-forum-for-nerds-blog,-cms-\u0026-community-platforms-blogforge",
+374|        "name":  "BlogForge",
+375|        "category":  "github-repos\\forum-for-nerds\\Blog, CMS \u0026 Community Platforms",
+376|        "stack":  "Python, Web/JS",
+377|        "status":  "Standalone for now: Python app. Planned port into the ShadowCore app.",
+378|        "path":  "projects/github-repos-forum-for-nerds-blog,-cms-\u0026-community-platforms-blogforge",
+379|        "hasReadme":  true,
+380|        "hasLicense":  false
+381|    },
+382|    {
+383|        "slug":  "github-repos-forum-for-nerds-blog,-cms-\u0026-community-platforms-blog-forum-with-z.ai",
+384|        "name":  "blog-forum-with-z.ai",
+385|        "category":  "github-repos\\forum-for-nerds\\Blog, CMS \u0026 Community Platforms",
+386|        "stack":  "Web/JS",
+387|        "status":  "Web project: candidate to integrate into the ShadowCore web app.",
+388|        "path":  "projects/github-repos-forum-for-nerds-blog,-cms-\u0026-community-platforms-blog-forum-with-z.ai",
+389|        "hasReadme":  true,
+390|        "hasLicense":  false
+391|    },
+392|    {
+393|        "slug":  "github-repos-forum-for-nerds-blog,-cms-\u0026-community-platforms-blog-website-frontend-backend",
+394|        "name":  "blog-website-frontend---backend",
+395|        "category":  "github-repos\\forum-for-nerds\\Blog, CMS \u0026 Community Platforms",
+396|        "stack":  "Web/JS, PHP",
+397|        "status":  "Web project: candidate to integrate into the ShadowCore web app.",
+398|        "path":  "projects/github-repos-forum-for-nerds-blog,-cms-\u0026-community-platforms-blog-website-frontend-backend",
+399|        "hasReadme":  true,
+400|        "hasLicense":  false
+401|    },
+402|    {
+403|        "slug":  "github-repos-forum-for-nerds-blog,-cms-\u0026-community-platforms-forumino",
+404|        "name":  "Forumino",
+405|        "category":  "github-repos\\forum-for-nerds\\Blog, CMS \u0026 Community Platforms",
+406|        "stack":  "Web/JS",
+407|        "status":  "Web project: candidate to integrate into the ShadowCore web app.",
+408|        "path":  "projects/github-repos-forum-for-nerds-blog,-cms-\u0026-community-platforms-forumino",
+409|        "hasReadme":  true,
+410|        "hasLicense":  false
+411|    },
+412|    {
+413|        "slug":  "github-repos-infra-pilot",
+414|        "name":  "infra-pilot",
+415|        "category":  "github-repos",
+416|        "stack":  "Python, Web/JS",
+417|        "status":  "Standalone for now: Python app. Planned port into the ShadowCore app.",
+418|        "path":  "projects/github-repos-infra-pilot",
+419|        "hasReadme":  true,
+420|        "hasLicense":  true
+421|    },
+422|    {
+423|        "slug":  "github-repos-stranded-horizons",
+424|        "name":  "stranded-horizons",
+425|        "category":  "github-repos",
+426|        "stack":  "Python, Web/JS",
+427|        "status":  "Standalone for now: Python app. Planned port into the ShadowCore app.",
+428|        "path":  "projects/github-repos-stranded-horizons",
+429|        "hasReadme":  true,
+430|        "hasLicense":  true
+431|    },
+432|    {
+433|        "slug":  "github-repos-streuland",
+434|        "name":  "streuland",
+435|        "category":  "github-repos",
+436|        "stack":  "Java, Web/JS",
+437|        "status":  "Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.",
+438|        "path":  "projects/github-repos-streuland",
+439|        "hasReadme":  true,
+440|        "hasLicense":  true
+441|    },
+442|    {
+443|        "slug":  "learning-projects-fun_ccna_learning",
+444|        "name":  "fun_ccna_learning",
+445|        "category":  "Learning Projects",
+446|        "stack":  "Web/JS",
+447|        "status":  "Web project: candidate to integrate into the ShadowCore web app.",
+448|        "path":  "projects/learning-projects-fun_ccna_learning",
+449|        "hasReadme":  false,
+450|        "hasLicense":  false
+451|    },
+452|    {
+453|        "slug":  "learning-projects-it-security-learning-platform",
+454|        "name":  "it-security-learning-platform",
+455|        "category":  "Learning Projects",
+456|        "stack":  "Web/JS",
+457|        "status":  "Web project: candidate to integrate into the ShadowCore web app.",
+458|        "path":  "projects/learning-projects-it-security-learning-platform",
+459|        "hasReadme":  true,
+460|        "hasLicense":  true
+461|    },
+462|    {
+463|        "slug":  "learning-projects-katzen_python",
+464|        "name":  "katzen_python",
+465|        "category":  "Learning Projects",
+466|        "stack":  "Python",
+467|        "status":  "Standalone for now: Python app. Planned port into the ShadowCore app.",
+468|        "path":  "projects/learning-projects-katzen_python",
+469|        "hasReadme":  false,
+470|        "hasLicense":  false
+471|    },
+472|    {
+473|        "slug":  "learning-projects-pseudocode",
+474|        "name":  "pseudocode",
+475|        "category":  "Learning Projects",
+476|        "stack":  "Java, Python",
+477|        "status":  "Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.",
+478|        "path":  "projects/learning-projects-pseudocode",
+479|        "hasReadme":  false,
+480|        "hasLicense":  false
+481|    },
+482|    {
+483|        "slug":  "learning-projects-python",
+484|        "name":  "python",
+485|        "category":  "Learning Projects",
+486|        "stack":  "Python",
+487|        "status":  "Standalone for now: Python app. Planned port into the ShadowCore app.",
+488|        "path":  "projects/learning-projects-python",
+489|        "hasReadme":  false,
+490|        "hasLicense":  false
+491|    },
+492|    {
+493|        "slug":  "learning-projects-python-code",
+494|        "name":  "python-code",
+495|        "category":  "Learning Projects",
+496|        "stack":  "Python",
+497|        "status":  "Standalone for now: Python app. Planned port into the ShadowCore app.",
+498|        "path":  "projects/learning-projects-python-code",
+499|        "hasReadme":  false,
+500|        "hasLicense":  false
+501|    },
+502|    {
+503|        "slug":  "learning-projects-traumalang",
+504|        "name":  "TraumaLang",
+505|        "category":  "Learning Projects",
+506|        "stack":  "Python",
+507|        "status":  "Standalone for now: Python app. Planned port into the ShadowCore app.",
+508|        "path":  "projects/learning-projects-traumalang",
+509|        "hasReadme":  true,
+510|        "hasLicense":  true
+511|    },
+512|    {
+513|        "slug":  "minecraft-plugins-\u0026-server-systems-arena-auto-reset",
+514|        "name":  "arena-auto-reset",
+515|        "category":  "Minecraft Plugins \u0026 Server Systems",
+516|        "stack":  "Java",
+517|        "status":  "Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.",
+518|        "path":  "projects/minecraft-plugins-\u0026-server-systems-arena-auto-reset",
+519|        "hasReadme":  true,
+520|        "hasLicense":  false
+521|    },
+522|    {
+523|        "slug":  "minecraft-plugins-\u0026-server-systems-bedwars",
+524|        "name":  "bedwars",
+525|        "category":  "Minecraft Plugins \u0026 Server Systems",
+526|        "stack":  "Java",
+527|        "status":  "Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.",
+528|        "path":  "projects/minecraft-plugins-\u0026-server-systems-bedwars",
+529|        "hasReadme":  true,
+530|        "hasLicense":  true
+531|    },
+532|    {
+533|        "slug":  "minecraft-plugins-\u0026-server-systems-buildffa-revamp",
+534|        "name":  "buildffa-revamp",
+535|        "category":  "Minecraft Plugins \u0026 Server Systems",
+536|        "stack":  "Java",
+537|        "status":  "Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.",
+538|        "path":  "projects/minecraft-plugins-\u0026-server-systems-buildffa-revamp",
+539|        "hasReadme":  true,
+540|        "hasLicense":  false
+541|    },
+542|    {
+543|        "slug":  "minecraft-plugins-\u0026-server-systems-clan-wars",
+544|        "name":  "clan-wars",
+545|        "category":  "Minecraft Plugins \u0026 Server Systems",
+546|        "stack":  "Java",
+547|        "status":  "Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.",
+548|        "path":  "projects/minecraft-plugins-\u0026-server-systems-clan-wars",
+549|        "hasReadme":  true,
+550|        "hasLicense":  false
+551|    },
+552|    {
+553|        "slug":  "minecraft-plugins-\u0026-server-systems-locate-structure-minecraft",
+554|        "name":  "locate-structure-minecraft",
+555|        "category":  "Minecraft Plugins \u0026 Server Systems",
+556|        "stack":  "Java",
+557|        "status":  "Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.",
+558|        "path":  "projects/minecraft-plugins-\u0026-server-systems-locate-structure-minecraft",
+559|        "hasReadme":  false,
+560|        "hasLicense":  false
+561|    },
+562|    {
+563|        "slug":  "minecraft-plugins-\u0026-server-systems-tnt-remover",
+564|        "name":  "tnt-remover",
+565|        "category":  "Minecraft Plugins \u0026 Server Systems",
+566|        "stack":  "Java",
+567|        "status":  "Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.",
+568|        "path":  "projects/minecraft-plugins-\u0026-server-systems-tnt-remover",
+569|        "hasReadme":  false,
+570|        "hasLicense":  false
+571|    },
+572|    {
+573|        "slug":  "personal-\u0026-client-websites-d5niel",
+574|        "name":  "d5niel",
+575|        "category":  "Personal \u0026 Client Websites",
+576|        "stack":  "Web/JS",
+577|        "status":  "Web project: candidate to integrate into the ShadowCore web app.",
+578|        "path":  "projects/personal-\u0026-client-websites-d5niel",
+579|        "hasReadme":  true,
+580|        "hasLicense":  false
+581|    },
+582|    {
+583|        "slug":  "personal-\u0026-client-websites-jonathan-site",
+584|        "name":  "jonathan-site",
+585|        "category":  "Personal \u0026 Client Websites",
+586|        "stack":  "Web/JS",
+587|        "status":  "Web project: candidate to integrate into the ShadowCore web app.",
+588|        "path":  "projects/personal-\u0026-client-websites-jonathan-site",
+589|        "hasReadme":  false,
+590|        "hasLicense":  false
+591|    },
+592|    {
+593|        "slug":  "personal-\u0026-client-websites-portfolio",
+594|        "name":  "portfolio",
+595|        "category":  "Personal \u0026 Client Websites",
+596|        "stack":  "Web/JS",
+597|        "status":  "Web project: candidate to integrate into the ShadowCore web app.",
+598|        "path":  "projects/personal-\u0026-client-websites-portfolio",
+599|        "hasReadme":  false,
+600|        "hasLicense":  false
+601|    },
+602|    {
+603|        "slug":  "productivity-\u0026-sharing-apps-link-shortener",
+604|        "name":  "link shortener",
+605|        "category":  "Productivity \u0026 Sharing Apps",
+606|        "stack":  "PHP",
+607|        "status":  "Standalone module: kept as-is, integration not yet planned in detail.",
+608|        "path":  "projects/productivity-\u0026-sharing-apps-link-shortener",
+609|        "hasReadme":  true,
+610|        "hasLicense":  false
+611|    },
+612|    {
+613|        "slug":  "productivity-\u0026-sharing-apps-notenest",
+614|        "name":  "NoteNest",
+615|        "category":  "Productivity \u0026 Sharing Apps",
+616|        "stack":  "Web/JS",
+617|        "status":  "Web project: candidate to integrate into the ShadowCore web app.",
+618|        "path":  "projects/productivity-\u0026-sharing-apps-notenest",
+619|        "hasReadme":  true,
+620|        "hasLicense":  false
+(more lines below)

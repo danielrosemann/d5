@@ -1,0 +1,4 @@
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+[main 6944e6a] Ignore source archive folder
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+?? _merge_shadowcore.ps1

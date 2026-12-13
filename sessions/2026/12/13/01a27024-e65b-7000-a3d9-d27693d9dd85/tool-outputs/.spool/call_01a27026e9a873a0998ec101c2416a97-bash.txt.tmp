@@ -1,0 +1,56 @@
+ M .github/workflows/release.yml
+ M AGENTS.md
+ M PORT-TO-1-SUPER-APP.md
+ M archive/app-static/app.js
+ M archive/app-static/apps2.js
+ M archive/app-static/catalog.js
+ M archive/app-static/catalog.json
+ M archive/app-static/games.js
+ M archive/app-static/index.html
+ M archive/app-static/mc-games.js
+ M archive/app-static/mc-misc.js
+ M archive/app-static/mc-tools.js
+ M archive/app-static/stream.js
+ M archive/app-static/styles.css
+ M archive/app-static/tools.js
+ M archive/app-static/trip.js
+ M archive/d5lang-port/app/app.d5
+ M archive/d5lang-port/app/apps.d5
+ M archive/d5lang-port/app/apps2.d5
+ M archive/d5lang-port/app/catalog-js.d5
+ M archive/d5lang-port/app/catalog.d5
+ M archive/d5lang-port/app/games.d5
+ M archive/d5lang-port/app/index.d5
+ M archive/d5lang-port/app/styles.d5
+ M archive/d5lang-port/app/tools.d5
+ M archive/d5lang-port/d5lang/examples/hello.d5
+ M archive/d5lang-port/d5lang/examples/hosting.d5
+ M archive/d5lang-port/d5lang/examples/shine.d5
+ M archive/d5lang-port/docs/D5-PORT-REPORT.d5
+ M archive/d5lang-port/docs/INTEGRATION.d5
+---REMOTE---
+main	https://github.com/danielrosemann/d5.git (fetch)
+main	https://github.com/danielrosemann/d5.git (push)
+---BRANCH---
+feature/resolve-dependabot-pr9
+---IGNORE---
+# Source archive: the original standalone repos live here on disk and are
+# merged into segments/ in this repo. Do not track them twice.
+\!Coding-Enviroment/
+
+# Local tooling / other VCS state in this folder
+.agents/
+.muse/
+muse-code/
+trajectory-*.json
+.eden/
+.hg/
+.sl/
+
+# Scratch
+_merge_shadowcore.ps1.tmp
+
+# Build output (regenerate with npm run build)
+node_modules/
+dist/
+app/tools/__pycache__/

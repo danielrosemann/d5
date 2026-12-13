@@ -1,0 +1,22 @@
+
+cli\ipilot\client.py:28:        base_url: The base URL of the API server.
+cli\ipilot\client.py:32:    def __init__(self, base_url: str, token: Optional[str] = None):
+cli\ipilot\client.py:33:        self.base_url = base_url.rstrip("/")
+cli\ipilot\client.py:68:        url = f"{self.base_url}{API_PREFIX}{path}"
+---
+> cli\ipilot\client.py:684:    def list_changes(self, resource: Optional[str] = None, limit: int = 20) -> Any:
+  cli\ipilot\client.py:685:        """List recent changes."""
+  cli\ipilot\client.py:686:        params = f"?limit={limit}"
+  cli\ipilot\client.py:687:        if resource:
+  cli\ipilot\client.py:688:            params += f"&resource={resource}"
+> cli\ipilot\client.py:691:    def undo_change(self, change_id: str, dry_run: bool = False) -> Any:
+  cli\ipilot\client.py:692:        """Undo a change."""
+  cli\ipilot\client.py:693:        return self._request("POST", f"/changes/{change_id}/undo", {"dry_run": dry_run})
+  cli\ipilot\client.py:694:
+> cli\ipilot\client.py:695:    def rollback_resource(
+  cli\ipilot\client.py:696:        self, resource_type: str, resource_id: str, version: Optional[str] = None
+  cli\ipilot\client.py:697:    ) -> Any:
+  cli\ipilot\client.py:698:        """Rollback a resource."""
+  cli\ipilot\client.py:699:        data = {"resource_type": resource_type, "resource_id": resource_id}
+
+

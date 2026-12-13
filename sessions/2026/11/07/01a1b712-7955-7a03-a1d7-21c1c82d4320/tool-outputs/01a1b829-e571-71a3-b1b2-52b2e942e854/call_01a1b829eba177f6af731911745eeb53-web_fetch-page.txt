@@ -1,0 +1,500 @@
+GitHub - pingdotgg/t3code · GitHub
+
+[Skip to content](#start-of-content)
+
+## Navigation Menu
+
+[](/)
+
+[Sign in](/login?return_to=https%3A%2F%2Fgithub.com%2Fpingdotgg%2Ft3code)
+
+*   Products
+
+    *   Platform
+
+        *   [![](https://github.githubassets.com/assets/platform-4ce65ae0bf273ce2.png)![](https://github.githubassets.com/assets/platform-dark-ac89fbf373737ed3.png)GitHubRepository hosting, code review, and collaboration](https://github.com/platform)
+        *   [![](https://github.githubassets.com/assets/copilot-e2b89335a66dba00.png)![](https://github.githubassets.com/assets/copilot-dark-2b28403b6080e898.png)CopilotAI coding agent for tasks, projects, and automated work](https://github.com/features/copilot)
+
+    *   Build & Ship
+
+        *   [ActionsCI/CD and automation](https://github.com/features/actions)
+        *   [Code QualityQuality analysis, fixes, and enforcement](https://github.com/features/code-quality)
+        *   [CodespacesCloud development environments](https://github.com/features/codespaces)
+
+    *   Secure
+
+        *   [Code SecurityVulnerability detection and remediation](https://github.com/security/advanced-security/code-security)
+        *   [Secret ProtectionSecret scanning and leak prevention](https://github.com/security/advanced-security/secret-protection)
+
+    [All Features](https://github.com/features)
+
+*   Developers
+
+    *   Learn
+
+        *   [Documentation](https://docs.github.com/en)
+        *   [Training](https://learn.github.com/skills)
+        *   [Certifications](https://learn.github.com/credentials)
+
+    *   Build
+
+        *   [Build with Copilot](https://github.com/features/ai)
+        *   [Customize Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-copilot-overview)
+        *   [Integrations](https://github.com/marketplace)
+
+    *   Explore
+
+        *   [Trending repos](https://github.com/trending)
+        *   [GitHub Sponsors](https://github.com/open-source/sponsors)
+        *   [Developer articles](https://github.com/resources/articles)
+
+    *   Changelog
+
+        *   [![](https://github.githubassets.com/assets/changelog-fd687bff072883b0.png)![](https://github.githubassets.com/assets/changelog-dark-b1c25ae971bd641b.png)ChangelogYour source for the latest features, improvements, and fixes across GitHub products, all in one place.](https://github.blog/changelog/)
+
+*   Businesses
+
+    *   By Stage
+
+        *   [Enterprises](https://github.com/enterprise)
+        *   [Team](https://github.com/team)
+        *   [Startups](https://github.com/enterprise/startups)
+        *   [Nonprofits](https://github.com/solutions/industry/nonprofits)
+
+    *   By Industry
+
+        *   [Healthcare](https://github.com/solutions/industry/healthcare)
+        *   [Financial services](https://github.com/solutions/industry/financial-services)
+        *   [Manufacturing](https://github.com/solutions/industry/manufacturing)
+        *   [Government](https://github.com/solutions/industry/government)
+        *   [See all industries](https://github.com/solutions/industry)
+
+    *   Evaluate GitHub
+
+        *   [Why GitHub](https://github.com/why-github)
+        *   [Customer Stories](https://github.com/customer-stories)
+        *   [Business insights](https://github.com/solutions/executive-insights)
+        *   [Trust Center](https://github.com/trust-center)
+
+    *   Add-ons
+
+        *   [GitHub Advanced SecurityEnterprise-grade code security](https://github.com/security/advanced-security)
+        *   [Copilot for businessEnterprise-grade AI features](https://github.com/features/copilot/copilot-business)
+        *   [Premium SupportEnterprise-grade 24/7 support](https://github.com/enterprise/premium-support)
+
+*   Resources
+
+    *   Learn & Connect
+
+        *   [Documentation](https://docs.github.com/en)
+        *   [Resource center](https://github.com/resources)
+        *   [Blog](https://github.blog/)
+        *   [Events & webinars](https://github.com/resources/events)
+        *   [Community Forum](https://github.com/orgs/community/discussions)
+        *   [Customer Stories](https://github.com/customer-stories)
+        *   [Integrations](https://github.com/marketplace)
+
+    *   Support
+
+        *   [Customer support](https://help.github.com/)
+        *   [Training](https://learn.github.com/skills)
+        *   [GitHub Status](https://www.githubstatus.com/)
+
+    *   Company
+
+        *   [About](https://github.com/about)
+        *   [Partners](https://github.com/partners)
+        *   [Changelog](https://github.blog/changelog/)
+
+    *   GitHub Universe
+
+        *   [![](https://github.githubassets.com/assets/universe-a98cd54821b27569.png)![](https://github.githubassets.com/assets/universe-a98cd54821b27569.png)GitHub UniverseThe event for developers, by developers — talks, workshops, and what’s next for GitHub.](https://githubuniverse.com/)
+
+*   [Pricing](https://github.com/pricing)
+
+Search/
+
+[Sign in](/login?return_to=https%3A%2F%2Fgithub.com%2Fpingdotgg%2Ft3code)
+
+[Sign up](/signup?ref_cta=Sign+up&ref_loc=header+logged+out&ref_page=%2F%3Cuser-name%3E%2F%3Crepo-name%3E&source=header-repo&source_repo=pingdotgg%2Ft3code)
+
+Appearance settings
+
+ You signed in with another tab or window. [Reload]() to refresh your session. You signed out in another tab or window. [Reload]() to refresh your session. You switched accounts on another tab or window. [Reload]() to refresh your session. Dismiss alert 
+
+1.  [pingdotgg](/pingdotgg)
+2.  [t3code](/pingdotgg/t3code)
+
+## Repository navigation
+
+*
+*   [Code](/pingdotgg/t3code)
+*   [Issues1.9k (1.9k)](/pingdotgg/t3code/issues)
+*   [Pull requests3.8k (3.8k)](/pingdotgg/t3code/pulls)
+*   [Discussions](/pingdotgg/t3code/discussions)
+*   [Actions](/pingdotgg/t3code/actions)
+*   [Security and quality](/pingdotgg/t3code/security)
+*   [Insights](/pingdotgg/t3code/pulse)
+
+More items
+
+ 
+
+[](/pingdotgg/t3code)
+
+![pingdotgg](https://avatars.githubusercontent.com/u/89191727?s=60&v=4)
+
+**[t3code](/pingdotgg/t3code)**
+
+Public
+
+*   [Notifications](/login?return_to=%2Fpingdotgg%2Ft3code)You must be signed in to change notification settings
+*   [Fork9.9k (9.9k)](/login?return_to=%2Fpingdotgg%2Ft3code)
+*   [Star51.2k (51.2k)](/login?return_to=%2Fpingdotgg%2Ft3code)You must be signed in to star a repository
+
+## About
+
+[t3.codes](https://t3.codes)
+
+### Resources
+
+[Readme](#readme-ov-file)
+
+[MIT license](#MIT-1-ov-file)
+
+### Contributing
+
+[Contributing](#contributing-ov-file)
+
+### Security policy
+
+[Security policy](#security-ov-file)
+
+[Activity](/pingdotgg/t3code/activity)
+
+[Custom properties](/pingdotgg/t3code/custom-properties)
+
+### Stars
+
+**51.2k** stars
+
+### Watchers
+
+**107** watching
+
+### Forks
+
+[**9.9k** forks](/pingdotgg/t3code/forks)
+
+[Report repository](/contact/report-content?content_url=https%3A%2F%2Fgithub.com%2Fpingdotgg%2Ft3code&report=pingdotgg+%28user%29)
+
+main
+
+[Branches](/pingdotgg/t3code/branches)[Tags](/pingdotgg/t3code/tags)
+
+[](/pingdotgg/t3code/branches)[](/pingdotgg/t3code/tags)
+
+Go to file
+
+Code
+
+Open more actions menu
+
+## Latest commit
+
+ 
+
+## History
+
+[9,710 Commits](/pingdotgg/t3code/commits/main/)
+
+[](/pingdotgg/t3code/commits/main/)9,710 Commits
+
+## Folders and files
+
+| Name                                                                                                                                           | Name                                                                                                                                           | Last commit message | Last commit date |
+| ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- | ---------------- |
+| [.agents/skills](/pingdotgg/t3code/tree/main/.agents/skills "This path skips through empty directories")                                       | [.agents/skills](/pingdotgg/t3code/tree/main/.agents/skills "This path skips through empty directories")                                       |                     |                  |
+| [.claude](/pingdotgg/t3code/tree/main/.claude ".claude")                                                                                       | [.claude](/pingdotgg/t3code/tree/main/.claude ".claude")                                                                                       |                     |                  |
+| [.cursor](/pingdotgg/t3code/tree/main/.cursor ".cursor")                                                                                       | [.cursor](/pingdotgg/t3code/tree/main/.cursor ".cursor")                                                                                       |                     |                  |
+| [.devcontainer](/pingdotgg/t3code/tree/main/.devcontainer ".devcontainer")                                                                     | [.devcontainer](/pingdotgg/t3code/tree/main/.devcontainer ".devcontainer")                                                                     |                     |                  |
+| [.github](/pingdotgg/t3code/tree/main/.github ".github")                                                                                       | [.github](/pingdotgg/t3code/tree/main/.github ".github")                                                                                       |                     |                  |
+| [.macroscope](/pingdotgg/t3code/tree/main/.macroscope ".macroscope")                                                                           | [.macroscope](/pingdotgg/t3code/tree/main/.macroscope ".macroscope")                                                                           |                     |                  |
+| [.repos](/pingdotgg/t3code/tree/main/.repos ".repos")                                                                                          | [.repos](/pingdotgg/t3code/tree/main/.repos ".repos")                                                                                          |                     |                  |
+| [.vite-hooks](/pingdotgg/t3code/tree/main/.vite-hooks ".vite-hooks")                                                                           | [.vite-hooks](/pingdotgg/t3code/tree/main/.vite-hooks ".vite-hooks")                                                                           |                     |                  |
+| [.vscode](/pingdotgg/t3code/tree/main/.vscode ".vscode")                                                                                       | [.vscode](/pingdotgg/t3code/tree/main/.vscode ".vscode")                                                                                       |                     |                  |
+| [apps](/pingdotgg/t3code/tree/main/apps "apps")                                                                                                | [apps](/pingdotgg/t3code/tree/main/apps "apps")                                                                                                |                     |                  |
+| [assets](/pingdotgg/t3code/tree/main/assets "assets")                                                                                          | [assets](/pingdotgg/t3code/tree/main/assets "assets")                                                                                          |                     |                  |
+| [docs](/pingdotgg/t3code/tree/main/docs "docs")                                                                                                | [docs](/pingdotgg/t3code/tree/main/docs "docs")                                                                                                |                     |                  |
+| [evals](/pingdotgg/t3code/tree/main/evals "evals")                                                                                             | [evals](/pingdotgg/t3code/tree/main/evals "evals")                                                                                             |                     |                  |
+| [infra](/pingdotgg/t3code/tree/main/infra "infra")                                                                                             | [infra](/pingdotgg/t3code/tree/main/infra "infra")                                                                                             |                     |                  |
+| [native](/pingdotgg/t3code/tree/main/native "native")                                                                                          | [native](/pingdotgg/t3code/tree/main/native "native")                                                                                          |                     |                  |
+| [oxlint-plugin-t3code](/pingdotgg/t3code/tree/main/oxlint-plugin-t3code "oxlint-plugin-t3code")                                                | [oxlint-plugin-t3code](/pingdotgg/t3code/tree/main/oxlint-plugin-t3code "oxlint-plugin-t3code")                                                |                     |                  |
+| [packages](/pingdotgg/t3code/tree/main/packages "packages")                                                                                    | [packages](/pingdotgg/t3code/tree/main/packages "packages")                                                                                    |                     |                  |
+| [packaging/aur](/pingdotgg/t3code/tree/main/packaging/aur "This path skips through empty directories")                                         | [packaging/aur](/pingdotgg/t3code/tree/main/packaging/aur "This path skips through empty directories")                                         |                     |                  |
+| [patches](/pingdotgg/t3code/tree/main/patches "patches")                                                                                       | [patches](/pingdotgg/t3code/tree/main/patches "patches")                                                                                       |                     |                  |
+| [scripts](/pingdotgg/t3code/tree/main/scripts "scripts")                                                                                       | [scripts](/pingdotgg/t3code/tree/main/scripts "scripts")                                                                                       |                     |                  |
+| [third-party-licenses/spdx/v3.28.0](/pingdotgg/t3code/tree/main/third-party-licenses/spdx/v3.28.0 "This path skips through empty directories") | [third-party-licenses/spdx/v3.28.0](/pingdotgg/t3code/tree/main/third-party-licenses/spdx/v3.28.0 "This path skips through empty directories") |                     |                  |
+| [.coderabbit.config.ts](/pingdotgg/t3code/blob/main/.coderabbit.config.ts ".coderabbit.config.ts")                                             | [.coderabbit.config.ts](/pingdotgg/t3code/blob/main/.coderabbit.config.ts ".coderabbit.config.ts")                                             |                     |                  |
+| [.env.example](/pingdotgg/t3code/blob/main/.env.example ".env.example")                                                                        | [.env.example](/pingdotgg/t3code/blob/main/.env.example ".env.example")                                                                        |                     |                  |
+| [.gitattributes](/pingdotgg/t3code/blob/main/.gitattributes ".gitattributes")                                                                  | [.gitattributes](/pingdotgg/t3code/blob/main/.gitattributes ".gitattributes")                                                                  |                     |                  |
+| [.gitignore](/pingdotgg/t3code/blob/main/.gitignore ".gitignore")                                                                              | [.gitignore](/pingdotgg/t3code/blob/main/.gitignore ".gitignore")                                                                              |                     |                  |
+| [.pnpmfile.cjs](/pingdotgg/t3code/blob/main/.pnpmfile.cjs ".pnpmfile.cjs")                                                                     | [.pnpmfile.cjs](/pingdotgg/t3code/blob/main/.pnpmfile.cjs ".pnpmfile.cjs")                                                                     |                     |                  |
+| [.task-cache.json](/pingdotgg/t3code/blob/main/.task-cache.json ".task-cache.json")                                                            | [.task-cache.json](/pingdotgg/t3code/blob/main/.task-cache.json ".task-cache.json")                                                            |                     |                  |
+| [.vercelignore](/pingdotgg/t3code/blob/main/.vercelignore ".vercelignore")                                                                     | [.vercelignore](/pingdotgg/t3code/blob/main/.vercelignore ".vercelignore")                                                                     |                     |                  |
+| [AGENTS.md](/pingdotgg/t3code/blob/main/AGENTS.md "AGENTS.md")                                                                                 | [AGENTS.md](/pingdotgg/t3code/blob/main/AGENTS.md "AGENTS.md")                                                                                 |                     |                  |
+| [CLAUDE.md](/pingdotgg/t3code/blob/main/CLAUDE.md "CLAUDE.md")                                                                                 | [CLAUDE.md](/pingdotgg/t3code/blob/main/CLAUDE.md "CLAUDE.md")                                                                                 |                     |                  |
+| [CONTRIBUTING.md](/pingdotgg/t3code/blob/main/CONTRIBUTING.md "CONTRIBUTING.md")                                                               | [CONTRIBUTING.md](/pingdotgg/t3code/blob/main/CONTRIBUTING.md "CONTRIBUTING.md")                                                               |                     |                  |
+| [LICENSE](/pingdotgg/t3code/blob/main/LICENSE "LICENSE")                                                                                       | [LICENSE](/pingdotgg/t3code/blob/main/LICENSE "LICENSE")                                                                                       |                     |                  |
+| [README.md](/pingdotgg/t3code/blob/main/README.md "README.md")                                                                                 | [README.md](/pingdotgg/t3code/blob/main/README.md "README.md")                                                                                 |                     |                  |
+| [knip.jsonc](/pingdotgg/t3code/blob/main/knip.jsonc "knip.jsonc")                                                                              | [knip.jsonc](/pingdotgg/t3code/blob/main/knip.jsonc "knip.jsonc")                                                                              |                     |                  |
+| [package.json](/pingdotgg/t3code/blob/main/package.json "package.json")                                                                        | [package.json](/pingdotgg/t3code/blob/main/package.json "package.json")                                                                        |                     |                  |
+| [pnpm-lock.yaml](/pingdotgg/t3code/blob/main/pnpm-lock.yaml "pnpm-lock.yaml")                                                                  | [pnpm-lock.yaml](/pingdotgg/t3code/blob/main/pnpm-lock.yaml "pnpm-lock.yaml")                                                                  |                     |                  |
+| [pnpm-workspace.yaml](/pingdotgg/t3code/blob/main/pnpm-workspace.yaml "pnpm-workspace.yaml")                                                   | [pnpm-workspace.yaml](/pingdotgg/t3code/blob/main/pnpm-workspace.yaml "pnpm-workspace.yaml")                                                   |                     |                  |
+| [t3.json](/pingdotgg/t3code/blob/main/t3.json "t3.json")                                                                                       | [t3.json](/pingdotgg/t3code/blob/main/t3.json "t3.json")                                                                                       |                     |                  |
+| [third-party-licenses.config.json](/pingdotgg/t3code/blob/main/third-party-licenses.config.json "third-party-licenses.config.json")            | [third-party-licenses.config.json](/pingdotgg/t3code/blob/main/third-party-licenses.config.json "third-party-licenses.config.json")            |                     |                  |
+| [tsconfig.base.json](/pingdotgg/t3code/blob/main/tsconfig.base.json "tsconfig.base.json")                                                      | [tsconfig.base.json](/pingdotgg/t3code/blob/main/tsconfig.base.json "tsconfig.base.json")                                                      |                     |                  |
+| [tsconfig.effect.json](/pingdotgg/t3code/blob/main/tsconfig.effect.json "tsconfig.effect.json")                                                | [tsconfig.effect.json](/pingdotgg/t3code/blob/main/tsconfig.effect.json "tsconfig.effect.json")                                                |                     |                  |
+| [vite.config.ts](/pingdotgg/t3code/blob/main/vite.config.ts "vite.config.ts")                                                                  | [vite.config.ts](/pingdotgg/t3code/blob/main/vite.config.ts "vite.config.ts")                                                                  |                     |                  |
+| View all files                                                                                                                                 |                                                                                                                                                |                     |                  |
+
+## Repository files navigation
+
+*
+*   [README](#)
+*   [Contributing](#)
+*   [MIT license](#)
+*   [Security](#)
+
+More items
+
+# T3 Code
+
+[](#t3-code)
+
+T3 Code is an "agent harness control surface". It enables control of the agents on your machine with a best-in-class mobile app ([iOS](https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824), [Android](https://play.google.com/store/apps/details?id=com.t3tools.t3code)), [web app](https://app.t3.codes) and [Electron-based desktop app](https://t3.codes).
+
+Works with your subscriptions on Claude Code, Codex, Cursor, Grok Build, OpenCode, Google Antigravity, and fx. If they're set up on your computer, T3 Code can control them.
+
+## "Wait, what are you selling me?"
+
+[](#wait-what-are-you-selling-me)
+
+Nothing. We built T3 Code because we wanted the best possible development experience with agents. We were inspired by existing solutions like the Codex desktop app, Conductor, Claude Desktop and Cursor Glass, but none met our bar.
+
+We wanted something performant, remote-ready, and truly open. If we ever go the wrong direction, we want you to have everything you need to fork and build the editor that you want.
+
+## Installation
+
+[](#installation)
+
+Warning
+
+T3 Code currently supports Codex, Claude, Cursor, Grok Build, OpenCode, Antigravity, and fx. Install and authenticate at least one provider before use:
+
+*   Codex: install [Codex CLI](https://developers.openai.com/codex/cli) and run `codex login`
+*   Claude: install [Claude Code](https://claude.com/product/claude-code) and run `claude auth login`
+*   Cursor: install [Cursor CLI](https://cursor.com/cli) and run `agent login`
+*   Grok Build: install [Grok Build CLI](https://x.ai/cli) and run `grok login`
+*   OpenCode: install [OpenCode](https://opencode.ai) and run `opencode auth login`
+*   Antigravity: enable it in Settings, then use **Install Antigravity** and **Sign in with Google**. No CLI is required.
+*   fx: install [fx](https://fx.sh) and run `fx login` on the machine running the T3 Code server ([setup guide](/pingdotgg/t3code/blob/main/docs/user/providers-fx.md))
+
+### Command line
+
+[](#command-line)
+
+curl -fsSL https://t3.codes/install.sh | sh
+
+On Windows, in PowerShell:
+
+irm https://t3.codes/install.ps1 | iex
+
+Then run `t3` to start the server and open the local web app. `t3 service install` keeps it running in the background, `t3 update` moves to a newer release, and `t3 --help` has the full reference.
+
+To try it once without installing, run `npx t3@latest` instead.
+
+### Desktop app
+
+[](#desktop-app)
+
+Install the latest version of the desktop app from [GitHub Releases](https://github.com/pingdotgg/t3code/releases), or from your favorite package registry:
+
+#### Windows (`winget`)
+
+[](#windows-winget)
+
+winget install T3Tools.T3Code
+
+#### Windows (`scoop`)
+
+[](#windows-scoop)
+
+scoop install extras/t3code
+
+#### macOS (Homebrew)
+
+[](#macos-homebrew)
+
+brew install --cask t3-code
+
+#### Debian, Ubuntu (`.deb`)
+
+[](#debian-ubuntu-deb)
+
+Download the `.deb` from [GitHub Releases](https://github.com/pingdotgg/t3code/releases), then:
+
+sudo apt install ./T3-Code-*.deb
+
+#### Arch Linux (AUR)
+
+[](#arch-linux-aur)
+
+Stable:
+
+yay -S t3code-bin
+
+Nightly:
+
+yay -S t3code-nightly-bin
+
+The AUR packaging is maintained in this repository under [`packaging/aur`](/pingdotgg/t3code/blob/main/packaging/aur).
+
+#### Nix (nixpkgs)
+
+[](#nix-nixpkgs)
+
+nix profile add github:NixOS/nixpkgs/nixos-unstable#t3code
+
+The package is maintained in [nixpkgs](https://github.com/NixOS/nixpkgs/tree/nixos-unstable/pkgs/by-name/t3/t3code) and includes the desktop app (`t3code-desktop`) and the `t3` command. See [Nix installation](/pingdotgg/t3code/blob/main/docs/user/install.md#nix-nixpkgs) for NixOS configuration and updates.
+
+## Some notes
+
+[](#some-notes)
+
+We are very very early in this project. Expect bugs.
+
+We are (mostly) not accepting contributions yet. Small fixes may be considered. Big features will not be.
+
+## Documentation
+
+[](#documentation)
+
+Full docs live in [docs/](/pingdotgg/t3code/blob/main/docs). There's no docs site yet.
+
+*   [FAQ](/pingdotgg/t3code/blob/main/docs/user/faq.md)
+*   [Install and first run](/pingdotgg/t3code/blob/main/docs/user/install.md)
+*   [Permission modes](/pingdotgg/t3code/blob/main/docs/user/permission-modes.md)
+*   [Keyboard shortcuts](/pingdotgg/t3code/blob/main/docs/user/keybindings.md)
+*   [Project settings](/pingdotgg/t3code/blob/main/docs/user/project-settings.md)
+*   [Appearance preferences](/pingdotgg/t3code/blob/main/docs/user/appearance.md)
+*   [Remote access from a phone or another machine](/pingdotgg/t3code/blob/main/docs/user/remote-access.md)
+*   [Connect Claude Code, Codex, ChatGPT and other agents over MCP](/pingdotgg/t3code/blob/main/docs/user/outside-agents.md)
+*   [Keeping app and server in sync](/pingdotgg/t3code/blob/main/docs/user/updating.md)
+*   [Source control integrations](/pingdotgg/t3code/blob/main/docs/user/source-control.md)
+*   Multiple accounts: [Codex](/pingdotgg/t3code/blob/main/docs/user/providers-codex.md) · [Claude](/pingdotgg/t3code/blob/main/docs/user/providers-claude.md)
+*   [Run T3 Code as a background service](/pingdotgg/t3code/blob/main/docs/user/background-service.md)
+
+Building from source? Start at [docs/internals/overview.md](/pingdotgg/t3code/blob/main/docs/internals/overview.md).
+
+## If you REALLY want to contribute still.... read this first
+
+[](#if-you-really-want-to-contribute-still-read-this-first)
+
+### Install `vp`
+
+[](#install-vp)
+
+T3 Code uses Vite+ so you'll need to install the global `vp` command-line tool.
+
+#### macOS / Linux
+
+[](#macos--linux)
+
+curl -fsSL https://vite.plus | bash
+
+#### Windows
+
+[](#windows)
+
+irm https://vite.plus/ps1 | iex
+
+Checkout their getting started guide for more information: [https://viteplus.dev/guide/](https://viteplus.dev/guide/)
+
+### Install dependencies
+
+[](#install-dependencies)
+
+vp i
+
+Read [CONTRIBUTING.md](/pingdotgg/t3code/blob/main/CONTRIBUTING.md) before reporting a bug or opening a PR.
+
+Have a feature request? Start an [Ideas discussion](https://github.com/pingdotgg/t3code/discussions/categories/ideas).
+
+Need support? Join the [Discord](https://discord.gg/jn4EGJjrvv).
+
+## About
+
+[t3.codes](https://t3.codes)
+
+### Resources
+
+[Readme](#readme-ov-file)
+
+[MIT license](#MIT-1-ov-file)
+
+### Contributing
+
+[Contributing](#contributing-ov-file)
+
+### Security policy
+
+[Security policy](#security-ov-file)
+
+[Activity](/pingdotgg/t3code/activity)
+
+[Custom properties](/pingdotgg/t3code/custom-properties)
+
+### Stars
+
+**51.2k** stars
+
+### Watchers
+
+**107** watching
+
+### Forks
+
+[**9.9k** forks](/pingdotgg/t3code/forks)
+
+[Report repository](/contact/report-content?content_url=https%3A%2F%2Fgithub.com%2Fpingdotgg%2Ft3code&report=pingdotgg+%28user%29)
+
+## Releases
+
+## Used by
+
+## Contributors
+
+## Languages
+
+ 
+
+ 
+
+## Footer
+
+[](https://github.com) © 2026 GitHub, Inc. 
+
+### Footer navigation
+
+*   [Terms](https://docs.github.com/site-policy/github-terms/github-terms-of-service)
+*   [Privacy](https://docs.github.com/site-policy/privacy-policies/github-privacy-statement)
+*   [Security](https://github.com/security)
+*   [Status](https://www.githubstatus.com/)
+*   [Community](https://github.community/)
+*   [Docs](https://docs.github.com/)
+*   [Contact](https://support.github.com?tags=dotcom-footer)
+*   Manage cookies
+*   Do not share my personal information
+
+ You can’t perform that action at this time.

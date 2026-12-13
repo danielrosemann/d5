@@ -1,0 +1,83 @@
+Read text file `services/orchestrator-agent/alembic/versions/0001_initial_schema.py`.
+(226 line(s) above)
+227|            config JSONB,
+228|            created_by VARCHAR(255),
+229|            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+230|            UNIQUE (name, version)
+231|        )
+232|        """)
+233|    op.execute("""
+234|        CREATE TABLE IF NOT EXISTS scheduled_tasks (
+235|            id SERIAL PRIMARY KEY,
+236|            name VARCHAR(255) NOT NULL,
+237|            description TEXT,
+238|            task_type VARCHAR(50) NOT NULL,
+239|            target_app_id VARCHAR(255),
+240|            target_container_id VARCHAR(255),
+241|            cron_expression VARCHAR(100) NOT NULL,
+242|            command TEXT,
+243|            enabled BOOLEAN DEFAULT TRUE,
+244|            created_by VARCHAR(255),
+245|            last_run_at TIMESTAMP,
+246|            last_run_status VARCHAR(50),
+247|            next_run_at TIMESTAMP,
+248|            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+249|            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+250|        )
+251|        """)
+252|    op.execute("""
+253|        CREATE TABLE IF NOT EXISTS dr_plans (
+254|            id SERIAL PRIMARY KEY,
+255|            name VARCHAR(255) NOT NULL UNIQUE,
+256|            plan_type VARCHAR(50) NOT NULL,
+257|            status VARCHAR(50) DEFAULT 'ready',
+258|            config JSONB,
+259|            rto_actual_seconds INT,
+260|            rpo_actual_seconds INT,
+261|            last_drill TIMESTAMP,
+262|            last_drill_status VARCHAR(50),
+263|            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+264|            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+265|        )
+266|        """)
+267|    op.execute("""
+268|        CREATE TABLE IF NOT EXISTS dr_drills (
+269|            id SERIAL PRIMARY KEY,
+270|            plan_id INT NOT NULL REFERENCES dr_plans(id) ON DELETE CASCADE,
+271|            status VARCHAR(50) DEFAULT 'pending',
+272|            steps JSONB,
+273|            current_step INT DEFAULT 0,
+274|            rto_achieved INT,
+275|            rpo_achieved INT,
+276|            error_message TEXT,
+277|            started_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+278|            completed_at TIMESTAMP
+279|        )
+280|        """)
+281|    op.execute("CREATE INDEX IF NOT EXISTS idx_drill_plan ON dr_drills(plan_id);")
+282|    op.execute("""
+283|        CREATE TABLE IF NOT EXISTS runbooks (
+284|            id SERIAL PRIMARY KEY,
+285|            name VARCHAR(255) NOT NULL UNIQUE,
+286|            description TEXT,
+287|            steps JSONB,
+288|            gates JSONB,
+289|            rollback JSONB,
+290|            trigger_type VARCHAR(50) DEFAULT 'manual',
+291|            trigger_config JSONB,
+292|            enabled BOOLEAN DEFAULT TRUE,
+293|            created_by VARCHAR(255),
+294|            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+295|            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+296|        )
+297|        """)
+298|    op.execute("""
+299|        CREATE TABLE IF NOT EXISTS runbook_executions (
+300|            id SERIAL PRIMARY KEY,
+301|            runbook_id INT NOT NULL REFERENCES runbooks(id) ON DELETE CASCADE,
+302|            status VARCHAR(50) DEFAULT 'pending',
+303|            current_step INT DEFAULT 0,
+304|            step_results JSONB,
+305|            triggered_by VARCHAR(255),
+306|            error_message TEXT,
+(more lines below)

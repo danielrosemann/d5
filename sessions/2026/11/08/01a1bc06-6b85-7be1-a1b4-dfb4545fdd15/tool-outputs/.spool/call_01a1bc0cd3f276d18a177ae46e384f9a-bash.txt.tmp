@@ -1,0 +1,16 @@
+objects=False refs=False HEAD=True
+
+Name                                        Attributes
+----                                        ----------
+hooks       ReadOnly, Directory, Archive, ReparsePoint
+info        ReadOnly, Directory, Archive, ReparsePoint
+config                           Archive, ReparsePoint
+description                      Archive, ReparsePoint
+FETCH_HEAD                       Archive, ReparsePoint
+HEAD                             Archive, ReparsePoint
+--- count global lines in saved file ---
+global_entries=330
+repos_with_history=95
+9906
+
+

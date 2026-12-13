@@ -1,0 +1,17 @@
+
+Name           Mode  
+----           ----  
+d5lang         dar--l
+public         dar--l
+segments       dar--l
+src            dar--l
+tools          dar--l
+.dockerignore  -a---l
+Dockerfile     -a---l
+index.html     -a---l
+package.json   -a---l
+server.py      -a---l
+vite.config.js -a---l
+
+
+

@@ -1,0 +1,12 @@
+C:\Users\danie\AppData\Local\Temp\isort-cli.diff lines=63
+C:\Users\danie\AppData\Local\Temp\isort-orch.diff lines=111
+error: app/segments/github/infra-pilot/cli/ipilot/commands/__init__.py:after: No such file or directory
+error: app/segments/github/infra-pilot/cli/ipilot/output/styling.py:after: No such file or directory
+cli-check=False
+error: app/segments/github/infra-pilot/services/orchestrator-agent/vps_manager.py:after: No such file or directory
+error: app/segments/github/infra-pilot/services/orchestrator-agent/living_fleet.py:after: No such file or directory
+error: app/segments/github/infra-pilot/services/orchestrator-agent/feature_flags.py:after: No such file or directory
+error: app/segments/github/infra-pilot/services/orchestrator-agent/vps_instance_persistence.py:after: No such file or directory
+error: app/segments/github/infra-pilot/services/orchestrator-agent/tests/unit/test_auth_observability.py:after: No such file or directory
+error: app/segments/github/infra-pilot/services/orchestrator-agent/tests/unit/test_living_fleet.py:after: No such file or directory
+orch-check=False

@@ -1,0 +1,3 @@
+- [Installation](01-Installation.md) - prerequisites, required secrets, Compose profiles, and shutdown.
+- [Configuration](03-Configuration.md) - environment variables, CLI configuration, and authentication boundaries.
+- [First Deployment](02-First-Deployment.md) - a minimal CLI workflow.

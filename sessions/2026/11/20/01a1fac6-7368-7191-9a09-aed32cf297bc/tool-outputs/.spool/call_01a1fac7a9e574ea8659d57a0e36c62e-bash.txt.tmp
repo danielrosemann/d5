@@ -1,0 +1,119 @@
+# Hey, ich bin Daniel!
+
+**Dev aus Leidenschaft | Umgebung Frankfurt am Main | FISI-Azubi 1. Lehrjahr | Hosting-Nerd & KI-Bastler**
+
+Ich lebe für **Technik, IT-Infrastruktur und künstliche Intelligenz**. Learning by Doing ist mein Ding – ich baue lieber Server als Slides. Aktiv in der Minecraft- und Hosting-Community seit Jahren.
+
+---
+
+## Mein Stack
+
+**Full-Stack:** `HTML` • `CSS` • `JavaScript` • `Java` • `PHP` • `Python`  
+**Infra & Server:** `Docker` • `Linux` • `NGINX` • `Apache` • `Proxmox` • `Velocity`  
+**Panels (viel Erfahrung):** `Pterodactyl` • `Coolify` – aktuell nutze ich aber lieber pure Docker für meine Services, weniger Overhead, mehr Kontrolle  
+**Fokus:** `Cybersecurity` • `KI / AI` • `Cloud & Virtualisierung` • `Automation mit Python`
+
+## Aktuell
+- Ausbildung zum **Fachinformatiker für Systemintegration** (1. Lehrjahr)
+- Betreibe meinen Minecraft-Server **ShadowUnity** (seit 22.04.2018)
+
+## Mein Weg: Vom Free-Hoster zur eigenen KVM
+Nicht nur ein Server, sondern Jahre Hosting-Erfahrung durch alle Stufen:
+
+- **Aternos** → **Ploudos** – die ersten Schritte
+- **Minehub** (wurde Jahre später geschlossen)
+- **DeinServerHost** → **Strato** → **Host-Unlimited** → **Mine-Hoster**
+- **HT-Hosting** – Anbieter ging insolvent, dabei gelernt wie man unter Zeitdruck migriert, Backups sichert und Downtime minimiert
+- **Index Hosting** – bis Mitte März genutzt, gekündigt wegen Einstellung der AMD EPYC-Reihe, aktuell auf der Suche nach einem neuen Server
+
+## Erfahrung vor der Ausbildung
+- **3 Helpdesk-Praktika** – 2 Schulpraktika und 1 freiwilliges Praktikum, alle unbezahlt aus Freude am Werk
+- **YouTube & Streaming** – über mehrere Jahre Gaming-Content konsequent hochgeladen, über 2000 Videos produziert und hunderte Stunden live gestreamt. Dabei viel gelernt: Community-Aufbau, Live-Technik, Videoproduktion, Konstanz und Umgang mit Feedback. Die alten Videos später gelöscht, Fokus jetzt auf Tech-Content im Stil von Theo Browne
+
+## Projekte & Spielwiese
+- **ShadowUnity** – Minecraft-Server mit Fokus auf Community, Technik und Events. Keine Weltresets seit 2022, damit Spieler-Fortschritt erhalten bleibt. Eigene Infrastruktur auf shadowunity.de mit Forum und Gästebuch, aktuell liegt der Fokus bewusst auf dem Server selbst (play.shadowunity.de) statt auf vielen Modi. Gestartet mit CityBuild und Minigames, heute klar auf Qualität statt Quantität ausgerichtet.
+- **Raspberry Pi KI Pflanzen-Überwachung** – Sensorik + AI für smarte Pflanzen
+- **Hardware-Hacking & KI-Sicherheit** – weil Security nicht optional ist
+- **Server Automatisierung** – alles was mit Python scriptbar ist, wird scriptbar gemacht
+
+## Eigene Domains
+- **d5niel.de** – genutzt für mein Portfolio
+- **shadowunity.de** – Domain für den Minecraft-Server
+- **hosting-club.de** – ehemaliges Projekt für Hosting-Forum/Anbieter, nach einem Jahr beendet um den Fokus voll auf die Ausbildung zu legen
+
+## Meine 5-Jahres-Vision
+> Nicht nur irgendein Job – eigenes Ding aufbauen.
+
+- Gründung eines IT-Unternehmens für **Hosting, Infrastruktur & IT-Beratung**
+- Skalierbare Cloud-Lösungen statt 0815-Rootserver
+- Wissen teilen – eigener YouTube-Kanal zu IT & Hosting ist in Planung
+
+## Let's build
+Ich bin offen für Collabs in **IT, KI, Hosting, Gaming und Softwaredev**.  
+Wenn du Bock hast, was Echtes zu bauen – meld dich!
+
+In der Umgebung von Frankfurt am Main
+
+=====9b16b5c=====
+# Hey, ich bin Daniel!
+
+**Dev aus Leidenschaft | Umgebung Frankfurt am Main | FISI-Azubi 1. Lehrjahr | Hosting-Nerd & KI-Bastler**
+
+Ich lebe für **Technik, IT-Infrastruktur und künstliche Intelligenz**. Learning by Doing ist mein Ding – ich baue lieber Server als Slides. Aktiv in der Minecraft- und Hosting-Community seit Jahren.
+
+---
+
+## Mein Stack
+
+**Full-Stack:** `HTML` • `CSS` • `JavaScript` • `Java` • `PHP` • `Python`  
+**Infra & Server:** `Docker` • `Linux` • `NGINX` • `Apache` • `Proxmox` • `Velocity`  
+**Panels (viel Erfahrung):** `Pterodactyl` • `Coolify` – aktuell nutze ich aber lieber pure Docker für meine Services, weniger Overhead, mehr Kontrolle  
+**Tools & Services:** `Cloudflare` (DNS) • `HetrixTools` (Monitoring) • `Trello` + `Notion` (Projektmanagement für ShadowUnity)  
+**Fokus:** `Cybersecurity` • `KI / AI` • `Cloud & Virtualisierung` • `Automation mit Python`
+
+Ich teste regelmäßig moderne Tools sobald sie erscheinen – early adopter aus Neugier.
+
+## Aktuell
+- Ausbildung zum **Fachinformatiker für Systemintegration** (1. Lehrjahr)
+- Betreibe meinen Minecraft-Server **ShadowUnity** (seit 22.04.2018)
+
+## Mein Weg: Vom Free-Hoster zur eigenen KVM
+Nicht nur ein Server, sondern Jahre Hosting-Erfahrung durch alle Stufen:
+
+- **Aternos** → **Ploudos** – die ersten Schritte
+- **Minehub** (wurde Jahre später geschlossen)
+- **DeinServerHost** → **Strato** → **Host-Unlimited** → **LuxVPS** → **Mine-Hoster** (danach gewechselt, die Leistung reichte nicht mehr für meine Ansprüche)
+- **HT-Hosting** – Anbieter ging insolvent, dabei gelernt wie man unter Zeitdruck migriert, Backups sichert und Downtime minimiert
+- **Index Hosting** – bis Mitte März genutzt, gekündigt wegen Einstellung der AMD EPYC-Reihe, aktuell auf der Suche nach einem neuen Server
+
+Über ein paar Jahre habe ich teilweise 3-4 Server parallel administriert (2 Rootserver + 1 Gameserver als Dev-, Failover- und Main-System). Am Anfang nur einer aus Budgetgründen, heute bewusst nur einer aus Effizienzgründen.
+
+## Erfahrung vor der Ausbildung
+- **3 Helpdesk-Praktika** – 2 Schulpraktika und 1 freiwilliges Praktikum, alle unbezahlt aus Freude am Werk
+- **YouTube & Streaming** – über mehrere Jahre Gaming-Content konsequent hochgeladen, über 2000 Videos produziert und hunderte Stunden live gestreamt. Dabei viel gelernt: Community-Aufbau, Live-Technik, Videoproduktion, Konstanz und Umgang mit Feedback. Die alten Videos später gelöscht, Fokus jetzt auf Tech-Content im Stil von Theo Browne
+
+## Projekte & Spielwiese
+- **ShadowUnity** – Minecraft-Server mit Fokus auf Community, Technik und Events. Keine Weltresets seit 2022, damit Spieler-Fortschritt erhalten bleibt. Eigene Infrastruktur auf shadowunity.de mit Forum und Gästebuch, aktuell liegt der Fokus bewusst auf dem Server selbst (play.shadowunity.de) statt auf vielen Modi. Gestartet mit CityBuild und Minigames, heute klar auf Qualität statt Quantität ausgerichtet.
+- **Raspberry Pi KI Pflanzen-Überwachung** – Sensorik + AI für smarte Pflanzen
+- **Hardware-Hacking & KI-Sicherheit** – weil Security nicht optional ist
+- **Server Automatisierung** – alles was mit Python scriptbar ist, wird scriptbar gemacht
+
+## Eigene Domains
+Alle Domains miete ich bei netcup.
+
+- **d5niel.de** – genutzt für mein Portfolio
+- **shadowunity.de** – Domain für den Minecraft-Server
+- **hosting-club.de** – ehemaliges Projekt für Hosting-Forum/Anbieter, nach einem Jahr beendet um den Fokus voll auf die Ausbildung zu legen
+
+## Meine 5-Jahres-Vision
+> Nicht nur irgendein Job – eigenes Ding aufbauen.
+
+- Gründung eines IT-Unternehmens für **Hosting, Infrastruktur & IT-Beratung**
+- Skalierbare Cloud-Lösungen statt 0815-Rootserver
+- Wissen teilen – eigener YouTube-Kanal zu IT & Hosting ist in Planung
+
+## Let's build
+Ich bin offen für Collabs in **IT, KI, Hosting, Gaming und Softwaredev**.  
+Wenn du Bock hast, was Echtes zu bauen – meld dich!
+
+In der Umgebung von Frankfurt am Main

@@ -1,0 +1,7 @@
+warning: in the working copy of '.github/workflows/weekly-release.yml', LF will be replaced by CRLF the next time Git touches it
+[weekly-release-workflow cd38742] fix(release): bump checkout to v7 and add trailing newline
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+cd38742 fix(release): bump checkout to v7 and add trailing newline
+02d6e1b Merge remote-tracking branch 'origin/main' into weekly-release-workflow
+0af973f chore(deps): bump follow-redirects in /services/discord-service (#476)
+## weekly-release-workflow...origin/weekly-release-workflow [ahead 33]

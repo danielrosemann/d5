@@ -1,0 +1,11 @@
+In Zeile:1 Zeichen:325
++ ... ::ReadAllBytes('C:\Users\danie\AppData\Local\Temp\ts593.tgz') | ForEa ...
++                                                                  ~
+")" fehlt in einem Methodenaufruf.
+In Zeile:1 Zeichen:374
++ ... ts593.tgz') | ForEach-Object { $_ } | Select-Object -First 0); Write- ...
++                                                                 ~
+Unerwartetes Token ")" in Ausdruck oder Anweisung.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : MissingEndParenthesisInMethodCall
+ 

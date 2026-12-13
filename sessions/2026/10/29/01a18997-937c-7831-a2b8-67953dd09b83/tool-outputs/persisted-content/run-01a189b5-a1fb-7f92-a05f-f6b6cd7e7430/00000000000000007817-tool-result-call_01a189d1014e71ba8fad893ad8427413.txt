@@ -1,0 +1,72 @@
+Read text file `cli/ipilot/client.py`.
+(655 line(s) above)
+656|    def diagnose_server(self, server: str, issue: Optional[str] = None) -> Any:
+657|        """Diagnose a server."""
+658|        data = {}
+659|        if issue:
+660|            data["issue"] = issue
+661|        return self._request("POST", f"/doctor/diagnose/{server}", data)
+662|
+663|    def diagnose_system(self, issue: Optional[str] = None) -> Any:
+664|        """Diagnose the local system."""
+665|        data = {}
+666|        if issue:
+667|            data["issue"] = issue
+668|        return self._request("POST", "/doctor/diagnose", data)
+669|
+670|    # ------------------------------------------------------------------
+671|    # Rollback / Change History
+672|    # ------------------------------------------------------------------
+673|
+674|    def list_changes(self, resource: Optional[str] = None, limit: int = 20) -> Any:
+675|        """List recent changes."""
+676|        params = f"?limit={limit}"
+677|        if resource:
+678|            params += f"&resource={resource}"
+679|        return self._request("GET", f"/changes{params}")
+680|
+681|    def undo_change(self, change_id: str, dry_run: bool = False) -> Any:
+682|        """Undo a change."""
+683|        return self._request("POST", f"/changes/{change_id}/undo", {"dry_run": dry_run})
+684|
+685|    def rollback_resource(
+686|        self, resource_type: str, resource_id: str, version: Optional[str] = None
+687|    ) -> Any:
+688|        """Rollback a resource."""
+689|        data = {"resource_type": resource_type, "resource_id": resource_id}
+690|        if version:
+691|            data["version"] = version
+692|        return self._request("POST", "/rollback", data)
+693|
+694|    def get_change_history(
+695|        self, resource_type: Optional[str] = None, resource_id: Optional[str] = None
+696|    ) -> Any:
+697|        """Get change history."""
+698|        params = []
+699|        if resource_type:
+700|            params.append(f"resource_type={resource_type}")
+701|        if resource_id:
+702|            params.append(f"resource_id={resource_id}")
+703|        qs = "&".join(params)
+704|        path = f"/changes/history?{qs}" if qs else "/changes/history"
+705|        return self._request("GET", path)
+706|
+707|    # ------------------------------------------------------------------
+708|    # Living Fleet (barecode)
+709|    # ------------------------------------------------------------------
+710|
+711|    def list_creatures(self) -> Any:
+712|        """List all Living Fleet creatures."""
+713|        return self._request("GET", "/v1/fleet/creatures")
+714|
+715|    def get_creature(self, workload_id: str) -> Any:
+716|        """Get one creature with vitals and explanation."""
+717|        return self._request("GET", f"/v1/fleet/creatures/{workload_id}")
+718|
+719|    def rename_creature(self, workload_id: str, display_name: str) -> Any:
+720|        """Rename a creature (the only allowed mutation)."""
+721|        return self._request(
+722|            "POST",
+723|            f"/v1/fleet/creatures/{workload_id}/rename",
+724|            {"display_name": display_name},
+725|        )

@@ -1,0 +1,68 @@
+Read text file `projects/productivity-sharing-apps-splitwise/tests/test_auth.py`.
+1|import pytest
+2|from app import create_app, db
+3|from app.models.user import User
+4|
+5|@pytest.fixture
+6|def client():
+7|    app = create_app()
+8|    app.config['TESTING'] = True
+9|    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///:memory:'
+10|    
+11|    with app.test_client() as client:
+12|        with app.app_context():
+13|            db.create_all()
+14|            yield client
+15|            db.session.remove()
+16|            db.drop_all()
+17|
+18|def test_user_registration(client):
+19|    # Test successful user registration
+20|    response = client.post('/api/auth/register', json={
+21|        'username': 'testuser',
+22|        'email': 'test@example.com',
+23|        'password': 'securepassword'
+24|    })
+25|    
+26|    assert response.status_code == 201
+27|    data = response.get_json()
+28|    assert 'id' in data
+29|    assert data['username'] == 'testuser'
+30|    assert data['email'] == 'test@example.com'
+31|
+32|def test_user_login(client):
+33|    # First register a user
+34|    client.post('/api/auth/register', json={
+35|        'username': 'loginuser',
+36|        'email': 'login@example.com',
+37|        'password': 'loginpassword'
+38|    })
+39|    
+40|    # Then test login
+41|    response = client.post('/api/auth/login', json={
+42|        'username': 'loginuser',
+43|        'password': 'loginpassword'
+44|    })
+45|    
+46|    assert response.status_code == 200
+47|    data = response.get_json()
+48|    assert 'id' in data
+49|    assert data['username'] == 'loginuser'
+50|
+51|def test_duplicate_registration(client):
+52|    # Register first user
+53|    client.post('/api/auth/register', json={
+54|        'username': 'uniqueuser',
+55|        'email': 'unique@example.com',
+56|        'password': 'password123'
+57|    })
+58|    
+59|    # Try to register same user again
+60|    response = client.post('/api/auth/register', json={
+61|        'username': 'uniqueuser',
+62|        'email': 'unique@example.com',
+63|        'password': 'password456'
+64|    })
+65|    
+66|    assert response.status_code == 400
+67|    assert 'already exists' in response.get_json()['error']

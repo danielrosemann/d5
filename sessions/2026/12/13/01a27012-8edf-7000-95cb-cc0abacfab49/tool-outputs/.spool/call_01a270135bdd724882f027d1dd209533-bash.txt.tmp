@@ -1,0 +1,146 @@
+
+InputObject                                                                                                            
+-----------                                                                                                            
+              - 'd5stack/src/**'                                                                                       
+              - 'd5stack/public/**'                                                                                    
+              - 'd5stack/index.html'                                                                                   
+              - 'd5stack/server.py'                                                                                    
+              - 'd5stack/d5lang/**'                                                                                    
+              - 'd5stack/tools/**'                                                                                     
+              - 'd5stack/Dockerfile'                                                                                   
+              - 'd5stack/segments/github/infra-pilot/cli/**'                                                           
+              - 'd5stack/segments/github/infra-pilot/requirements.txt'                                                 
+              - 'd5stack/segments/github/infra-pilot/pyproject.toml'                                                   
+              - 'd5stack/segments/github/infra-pilot/Makefile'                                                         
+              - 'd5stack/segments/github/infra-pilot/pytest.ini'                                                       
+              - 'd5stack/segments/github/infra-pilot/bandit.yaml'                                                      
+              - 'd5stack/segments/github/infra-pilot/.pre-commit-config.yaml'                                          
+              - 'd5stack/segments/github/infra-pilot/.isort.cfg'                                                       
+              - 'd5stack/segments/github/infra-pilot/.editorconfig'                                                    
+              - 'd5stack/segments/github/infra-pilot/services/management-panel/**'                                     
+              - 'd5stack/segments/github/infra-pilot/services/discord-service/**'                                      
+              - 'd5stack/segments/github/infra-pilot/docs/**'                                                          
+              - 'd5stack/segments/github/infra-pilot/wiki/**'                                                          
+              - 'd5stack/segments/github/infra-pilot/*.md'                                                             
+              - 'd5stack/segments/github/infra-pilot/infra/**'                                                         
+              - 'd5stack/segments/github/infra-pilot/services/orchestrator-agent/**'                                   
+              - 'd5stack/segments/github/infra-pilot/scripts/**'                                                       
+              - 'd5stack/segments/github/infra-pilot/services/**'                                                      
+  # ── Super app (d5 d5stack/) ───────────────────────────...
+    name: serve (shell)                                                                                                
+      - name: Serve and smoke test                                                                                     
+        working-directory: d5stack                                                                                     
+          python -m py_compile server.py tools/check.py                                                                
+          PORT=3000 python server.py & SRV=$!                                                                          
+          sleep 2                                                                                                      
+          curl --fail --silent http://localhost:3000/ > /dev/null                                                      
+          curl --fail --silent http://localhost:3000/src/index.js > /dev/null                                          
+          curl --fail --silent http://localhost:3000/src/App.js > /dev/null                                            
+          curl --fail --silent http://localhost:3000/catalog.json > /dev/null                                          
+          kill $SRV                                                                                                    
+        working-directory: d5stack                                                                                     
+      - uses: actions/setup-python@v7                                                                                  
+          python-version: "3.11"                                                                                       
+        working-directory: d5stack                                                                                     
+          cache-dependency-path: d5stack/segments/github/infra-pilot/requirements.txt                                  
+          pip install -r d5stack/segments/github/infra-pilot/requirements.txt                                          
+          pip install ./d5stack/segments/github/infra-pilot/cli                                                        
+        working-directory: d5stack/segments/github/infra-pilot/services/discord-service                                
+        working-directory: d5stack/segments/github/infra-pilot/services/management-panel                               
+        run: bash d5stack/segments/github/infra-pilot/scripts/test.sh --coverage                                       
+            d5stack/segments/github/infra-pilot/requirements.txt                                                       
+            d5stack/segments/github/infra-pilot/cli/pyproject.toml                                                     
+          flake8 d5stack/segments/github/infra-pilot/cli --count --select=E9,F63,F7,F82 --show-source --statistics     
+          flake8 d5stack/segments/github/infra-pilot/cli --count --exit-zero --max-complexity=10 --max-line-length=1...
+        run: black --check d5stack/segments/github/infra-pilot/cli                                                     
+        run: isort --check-only d5stack/segments/github/infra-pilot/cli                                                
+            d5stack/segments/github/infra-pilot/requirements.txt                                                       
+            d5stack/segments/github/infra-pilot/cli/pyproject.toml                                                     
+          pip install -r d5stack/segments/github/infra-pilot/requirements.txt                                          
+          pip install ./d5stack/segments/github/infra-pilot/cli                                                        
+          pytest d5stack/segments/github/infra-pilot/tests/cli/ -q --cov=cli/ipilot --cov-report=xml --cov-report=te...
+        run: bandit -c d5stack/segments/github/infra-pilot/bandit.yaml -r d5stack/segments/github/infra-pilot/cli -f...
+          pip install -r d5stack/segments/github/infra-pilot/requirements.txt                                          
+===OURS-VS-THEIRS===
+              - 'app/src/**'                                                                                           
+              - 'app/public/**'                                                                                        
+              - 'app/index.html'                                                                                       
+              - 'app/vite.config.js'                                                                                   
+              - 'app/server.py'                                                                                        
+              - 'app/d5lang/**'                                                                                        
+              - 'app/tools/**'                                                                                         
+              - 'app/package.json'                                                                                     
+              - 'app/Dockerfile'                                                                                       
+              - 'app/segments/github/infra-pilot/cli/**'                                                               
+              - 'app/segments/github/infra-pilot/requirements.txt'                                                     
+              - 'app/segments/github/infra-pilot/pyproject.toml'                                                       
+              - 'app/segments/github/infra-pilot/Makefile'                                                             
+              - 'app/segments/github/infra-pilot/pytest.ini'                                                           
+              - 'app/segments/github/infra-pilot/bandit.yaml'                                                          
+              - 'app/segments/github/infra-pilot/.pre-commit-config.yaml'                                              
+              - 'app/segments/github/infra-pilot/.isort.cfg'                                                           
+              - 'app/segments/github/infra-pilot/.editorconfig'                                                        
+              - 'app/segments/github/infra-pilot/services/management-panel/**'                                         
+              - 'app/segments/github/infra-pilot/services/discord-service/**'                                          
+              - 'app/segments/github/infra-pilot/docs/**'                                                              
+              - 'app/segments/github/infra-pilot/wiki/**'                                                              
+              - 'app/segments/github/infra-pilot/*.md'                                                                 
+              - 'app/segments/github/infra-pilot/infra/**'                                                             
+              - 'app/segments/github/infra-pilot/services/orchestrator-agent/**'                                       
+              - 'app/segments/github/infra-pilot/scripts/**'                                                           
+              - 'app/segments/github/infra-pilot/services/**'                                                          
+  # ── Super app (d5 app/) ────────────────────────────�...
+    name: build (shell)                                                                                                
+      - uses: actions/setup-node@v7                                                                                    
+          node-version: "20"                                                                                           
+      - name: Install and build                                                                                        
+        working-directory: app                                                                                         
+          npm install                                                                                                  
+        working-directory: app                                                                                         
+        working-directory: app                                                                                         
+          cache-dependency-path: app/segments/github/infra-pilot/requirements.txt                                      
+          pip install -r app/segments/github/infra-pilot/requirements.txt                                              
+          pip install ./app/segments/github/infra-pilot/cli                                                            
+        working-directory: app/segments/github/infra-pilot/services/discord-service                                    
+        working-directory: app/segments/github/infra-pilot/services/management-panel                                   
+        run: bash app/segments/github/infra-pilot/scripts/test.sh --coverage                                           
+            app/segments/github/infra-pilot/requirements.txt                                                           
+            app/segments/github/infra-pilot/cli/pyproject.toml                                                         
+          flake8 app/segments/github/infra-pilot/cli --count --select=E9,F63,F7,F82 --show-source --statistics         
+          flake8 app/segments/github/infra-pilot/cli --count --exit-zero --max-complexity=10 --max-line-length=127 -...
+        run: black --check --diff app/segments/github/infra-pilot/cli                                                  
+        run: isort --check-only --diff app/segments/github/infra-pilot/cli                                             
+            app/segments/github/infra-pilot/requirements.txt                                                           
+            app/segments/github/infra-pilot/cli/pyproject.toml                                                         
+          pip install -r app/segments/github/infra-pilot/requirements.txt                                              
+          pip install ./app/segments/github/infra-pilot/cli                                                            
+          cd app/segments/github/infra-pilot                                                                           
+          pytest tests/cli/ -q                                                                                         
+          files: ./app/segments/github/infra-pilot/coverage.xml                                                        
+        run: bandit -c app/segments/github/infra-pilot/bandit.yaml -r app/segments/github/infra-pilot/cli              
+          pip install -r app/segments/github/infra-pilot/requirements.txt                                              
+          pip-audit -r app/segments/github/infra-pilot/requirements.txt                                                
+          context: app/segments/github/infra-pilot/cli                                                                 
+      service-path: app/segments/github/infra-pilot/services/management-panel                                          
+      coverage-files: ./app/segments/github/infra-pilot/services/management-panel/coverage/v8                          
+          cache-dependency-path: app/segments/github/infra-pilot/services/management-panel/package-lock.json           
+          cd app/segments/github/infra-pilot/services/management-panel                                                 
+          cd app/segments/github/infra-pilot/services/management-panel                                                 
+          cd app/segments/github/infra-pilot/services/management-panel                                                 
+          npm run build                                                                                                
+          cd app/segments/github/infra-pilot/services/management-panel                                                 
+          cd app/segments/github/infra-pilot/services/management-panel                                                 
+          cd app/segments/github/infra-pilot/services/management-panel                                                 
+      service-path: app/segments/github/infra-pilot/services/discord-service                                           
+      coverage-files: ./app/segments/github/infra-pilot/services/discord-service/coverage/v8                           
+          cache-dependency-path: app/segments/github/infra-pilot/services/orchestrator-agent/requirements.txt          
+          flake8 app/segments/github/infra-pilot/services/orchestrator-agent --count --select=E9,F63,F7,F82 --show-s...
+          flake8 app/segments/github/infra-pilot/services/orchestrator-agent --count --exit-zero --max-complexity=10...
+        run: black --check --diff app/segments/github/infra-pilot/services/orchestrator-agent                          
+        run: isort --check-only --diff app/segments/github/infra-pilot/services/orchestrator-agent                     
+            app/segments/github/infra-pilot/services/orchestrator-agent/requirements.txt                               
+            app/segments/github/infra-pilot/services/orchestrator-agent/requirements-dev.txt                           
+          pip install -r app/segments/github/infra-pilot/services/orchestrator-agent/requirements.txt                  
+          pip install -r app/segments/github/infra-pilot/services/orchestrator-agent/requirements-dev.txt              
+
+

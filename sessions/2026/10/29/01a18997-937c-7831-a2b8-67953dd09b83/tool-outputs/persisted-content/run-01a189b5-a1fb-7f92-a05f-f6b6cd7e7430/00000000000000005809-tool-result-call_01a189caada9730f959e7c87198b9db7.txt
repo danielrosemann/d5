@@ -1,0 +1,117 @@
+Read text file `services/discord-service/modules/dbManager.js`.
+1|const crypto = require('crypto');
+2|const { EmbedBuilder } = require('discord.js');
+3|const { docker, inspect, execArgv } = require('./docker');
+4|const { query } = require('./db');
+5|
+6|const COMMAND_SPECS = [
+7|  {
+8|    name: 'database',
+9|    description: 'Database management commands',
+10|    options: [
+11|      { name: 'create', description: 'Create a MySQL database', type: 1, options: [
+12|        { name: 'name', description: 'Database name', type: 3, required: true },
+13|        { name: 'app_id', description: 'Optional app id', type: 3, required: false },
+14|      ] },
+15|      { name: 'list', description: 'List your databases', type: 1 },
+16|      { name: 'delete', description: 'Delete a database', type: 1, options: [
+17|        { name: 'db_id', description: 'Database id', type: 3, required: true },
+18|      ] },
+19|      { name: 'info', description: 'Get database connection info (DM)', type: 1, options: [
+20|        { name: 'db_id', description: 'Database id', type: 3, required: true },
+21|      ] },
+22|    ],
+23|  },
+24|];
+25|
+26|// Centralize the database's quirks before they become everyone's personal problem.
+27|// Centralize the database's quirks before they become everyone's personal problem.
+28|function toSpec() {
+29|  return COMMAND_SPECS;
+30|}
+31|
+32|function isParsed(name) {
+33|  return COMMAND_SPECS.some((c) => c.name === name);
+34|}
+35|
+36|async function ensureTable() {
+37|  await query(`
+38|    CREATE TABLE IF NOT EXISTS managed_databases (
+39|      id VARCHAR(64) PRIMARY KEY,
+40|      name VARCHAR(255) NOT NULL,
+41|      container_name VARCHAR(255),
+42|      container_id VARCHAR(255),
+43|      host VARCHAR(255),
+44|      port INT,
+45|      username VARCHAR(255),
+46|      password VARCHAR(255),
+47|      connection_string TEXT,
+48|      user_id VARCHAR(255) NOT NULL,
+49|      app_id VARCHAR(255),
+50|      status VARCHAR(50),
+51|      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+52|    )
+53|  `);
+54|  await query('ALTER TABLE managed_databases DROP COLUMN IF EXISTS root_password');
+55|}
+56|
+57|function generatePassword(length = 24) {
+58|  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*';
+59|  return Array.from({ length }, () => chars[crypto.randomInt(0, chars.length)]).join('');
+60|}
+61|
+62|function isValidDbName(dbName) {
+63|  if (typeof dbName !== 'string' || !dbName.length) return false;
+64|  if (dbName.length > 64) return false;
+65|  if (/[/\\\.]/.test(dbName)) return false;
+66|  return /^[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(dbName);
+67|}
+68|
+69|async function waitForReady(containerName, rootPassword, maxWaitMs = 60000) {
+70|  const interval = 2000;
+71|  const attempts = Math.max(1, Math.floor(maxWaitMs / interval));
+72|  for (let i = 0; i < attempts; i++) {
+73|    try {
+74|      const out = await execArgv(containerName, [
+75|        'mysqladmin', 'ping', '-h', '127.0.0.1', '-uroot', `-p${rootPassword}`, '--silent',
+76|      ]);
+77|      if (out.includes('alive')) return true;
+78|    } catch (err) {
+79|      /* not ready yet */
+80|    }
+81|    await new Promise((resolve) => setTimeout(resolve, interval));
+82|  }
+83|  return false;
+84|}
+85|
+86|async function createDatabase(dbName, userId, appId = null) {
+87|  if (!isValidDbName(dbName)) {
+88|    return { error: 'Invalid database name: use letters, digits, _ or - (max 64 chars, no /, \\ or .)' };
+89|  }
+90|  const dbPassword = generatePassword();
+91|  const rootPassword = generatePassword();
+92|  const containerName = `mysql-${dbName}-${userId.slice(0, 8)}`;
+93|  try {
+94|    const existing = await inspect(containerName).catch(() => null);
+95|    if (existing) return { error: `Container ${containerName} already exists` };
+96|  } catch (err) {
+97|    /* not found */
+98|  }
+99|
+100|  try {
+101|    await docker([
+102|      'run', '-d', '--name', containerName,
+103|      '-e', `MYSQL_ROOT_PASSWORD=${rootPassword}`,
+104|      '-e', `MYSQL_DATABASE=${dbName}`,
+105|      '-e', `MYSQL_USER=${dbName}`,
+106|      '-e', `MYSQL_PASSWORD=${dbPassword}`,
+107|      '-P',
+108|      '--restart', 'always',
+109|      '-l', 'managed_by=infra-pilot',
+110|      '-l', `db_name=${dbName}`,
+111|      '-l', `user_id=${userId}`,
+112|      'mysql:8.0',
+113|    ], { timeout: 120000 });
+114|    const ready = await waitForReady(containerName, rootPassword);
+115|    const info = await inspect(containerName);
+(more lines below)

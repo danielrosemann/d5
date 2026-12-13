@@ -1,0 +1,52 @@
+
+.github\workflows\ci.yml:4:  push:
+.github\workflows\ci.yml:10:  group: ${{ github.workflow }}-${{ github.ref }}
+.github\workflows\ci.yml:11:  cancel-in-progress: true
+.github\workflows\ci.yml:14:  contents: read
+.github\workflows\ci.yml:17:  REGISTRY: ghcr.io
+.github\workflows\ci.yml:20:  run:
+.github\workflows\ci.yml:25:  secrets-scan:
+.github\workflows\ci.yml:27:    name: Gitleaks Secrets Scan
+.github\workflows\ci.yml:37:  changes:
+.github\workflows\ci.yml:83:  all-tests:
+.github\workflows\ci.yml:85:    name: Full Codebase Tests
+.github\workflows\ci.yml:116:  cli-lint:
+.github\workflows\ci.yml:120:    name: CLI Lint & Format
+.github\workflows\ci.yml:147:  cli-test:
+.github\workflows\ci.yml:151:    name: CLI Unit Tests
+.github\workflows\ci.yml:181:  cli-security:
+.github\workflows\ci.yml:185:    name: CLI Security Checks
+.github\workflows\ci.yml:206:  cli-build:
+.github\workflows\ci.yml:210:    name: CLI Build Image
+.github\workflows\ci.yml:246:  dashboard:
+.github\workflows\ci.yml:249:    name: Management Panel CI
+.github\workflows\ci.yml:267:  dashboard-playwright:
+.github\workflows\ci.yml:271:    name: Management Panel Playwright
+.github\workflows\ci.yml:314:  discord:
+.github\workflows\ci.yml:317:    name: Discord Service CI
+.github\workflows\ci.yml:334:  orchestrator-lint:
+.github\workflows\ci.yml:338:    name: Orchestrator Lint & Format
+.github\workflows\ci.yml:363:  orchestrator-test:
+.github\workflows\ci.yml:367:    name: Orchestrator Unit Tests
+.github\workflows\ci.yml:433:  orchestrator-security:
+.github\workflows\ci.yml:437:    name: Orchestrator Security Checks
+.github\workflows\ci.yml:458:  orchestrator-build:
+.github\workflows\ci.yml:462:    name: Orchestrator Build Image
+.github\workflows\ci.yml:498:  docs-markdown-lint:
+.github\workflows\ci.yml:502:    name: Docs Markdown Lint
+.github\workflows\ci.yml:517:  docs-check-links:
+.github\workflows\ci.yml:521:    name: Docs Check Links
+.github\workflows\ci.yml:532:  docs-spell-check:
+.github\workflows\ci.yml:536:    name: Docs Spell Check
+.github\workflows\ci.yml:548:  infra-lint-python:
+.github\workflows\ci.yml:552:    name: Infra Lint Python
+.github\workflows\ci.yml:570:  infra-validate-terraform:
+.github\workflows\ci.yml:574:    name: Infra Validate Terraform
+.github\workflows\ci.yml:591:  infra-validate-prometheus:
+.github\workflows\ci.yml:595:    name: Infra Validate Prometheus
+.github\workflows\ci.yml:628:  scripts-shellcheck:
+.github\workflows\ci.yml:632:    name: Scripts ShellCheck
+.github\workflows\ci.yml:644:  scripts-verify:
+.github\workflows\ci.yml:648:    name: Scripts Verify Syntax
+
+

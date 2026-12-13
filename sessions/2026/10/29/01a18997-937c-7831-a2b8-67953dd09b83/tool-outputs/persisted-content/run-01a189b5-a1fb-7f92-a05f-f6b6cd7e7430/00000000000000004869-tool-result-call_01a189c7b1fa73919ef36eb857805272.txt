@@ -1,0 +1,118 @@
+Read text file `services/discord-service/modules/roleManager.js`.
+(114 line(s) above)
+115|            .setTitle('Role Update')
+116|            .setDescription(`${added ? '✅ Added' : '❌ Removed'} role: ${role.name}`)
+117|            .setColor(added ? '#00ff00' : '#ff0000')
+118|            .setTimestamp();
+119|
+120|        try {
+121|            await member.send({ embeds: [embed] });
+122|        } catch (error) {
+123|            // User might have DMs disabled, silently ignore
+124|        }
+125|    }
+126|
+127|    /**
+128|     * Create a custom role in the guild.
+129|     * @param {import('discord.js').Guild} guild
+130|     * @param {Object} options
+131|     * @param {string} options.name - Role name
+132|     * @param {string} [options.color] - Role color hex
+133|     * @param {import('discord.js').PermissionResolvable[]} [options.permissions]
+134|     * @param {string} [options.reason]
+135|     * @returns {Promise<import('discord.js').Role>}
+136|     * @throws {Error} If role creation fails
+137|     */
+138|    async createCustomRole(guild, options) {
+139|        if (!guild || !options || !options.name) {
+140|            throw new Error('Guild and role name are required');
+141|        }
+142|
+143|        try {
+144|            const role = await guild.roles.create({
+145|                name: options.name,
+146|                color: options.color || DEFAULT_ROLE_COLOR,
+147|                permissions: options.permissions || [],
+148|                reason: options.reason || 'Custom role created through role manager'
+149|            });
+150|
+151|            return role;
+152|        } catch (error) {
+153|            console.error('[RoleManager] Error creating custom role:', error);
+154|            throw error;
+155|        }
+156|    }
+157|
+158|    /**
+159|     * Edit an existing role.
+160|     * @param {import('discord.js').Role} role
+161|     * @param {Object} options
+162|     * @param {string} [options.name]
+163|     * @param {string} [options.color]
+164|     * @param {import('discord.js').PermissionResolvable[]} [options.permissions]
+165|     * @param {string} [options.reason]
+166|     * @returns {Promise<import('discord.js').Role>}
+167|     * @throws {Error} If role edit fails
+168|     */
+169|    async editRole(role, options) {
+170|        if (!role) throw new Error('Role is required');
+171|
+172|        try {
+173|            await role.edit({
+174|                name: options.name,
+175|                color: options.color,
+176|                permissions: options.permissions,
+177|                reason: options.reason || 'Role edited through role manager'
+178|            });
+179|
+180|            return role;
+181|        } catch (error) {
+182|            console.error('[RoleManager] Error editing role:', error);
+183|            throw error;
+184|        }
+185|    }
+186|
+187|    /**
+188|     * Get an embed with guild role information.
+189|     * @param {import('discord.js').Guild} guild
+190|     * @returns {Promise<import('discord.js').EmbedBuilder>}
+191|     */
+192|    async getGuildRoleInfo(guild) {
+193|        if (!guild) throw new Error('Guild is required');
+194|
+195|        const roles = await guild.roles.fetch();
+196|        const totalRoles = roles.size;
+197|        const managedRoles = roles.filter(role => role.managed).size;
+198|        const customRoles = totalRoles - managedRoles;
+199|
+200|        const embed = new EmbedBuilder()
+201|            .setTitle('Guild Role Information')
+202|            .setColor('#00ff00')
+203|            .addFields([
+204|                { name: 'Total Roles', value: totalRoles.toString(), inline: true },
+205|                { name: 'Custom Roles', value: customRoles.toString(), inline: true },
+206|                { name: 'Managed Roles', value: managedRoles.toString(), inline: true }
+207|            ])
+208|            .setTimestamp();
+209|
+210|        return embed;
+211|    }
+212|
+213|    /**
+214|     * Validate whether a member can manage a given role (hierarchy check).
+215|     * @param {import('discord.js').GuildMember} member
+216|     * @param {import('discord.js').Role} role
+217|     * @returns {boolean}
+218|     */
+219|    validateRoleHierarchy(member, role) {
+220|        if (!member || !role) return false;
+221|
+222|        if (!member.permissions.has(PermissionsBitField.Flags.ManageRoles)) {
+223|            return false;
+224|        }
+225|
+226|        return member.roles.highest.position > role.position;
+227|    }
+228|
+229|    /**
+(more lines below)

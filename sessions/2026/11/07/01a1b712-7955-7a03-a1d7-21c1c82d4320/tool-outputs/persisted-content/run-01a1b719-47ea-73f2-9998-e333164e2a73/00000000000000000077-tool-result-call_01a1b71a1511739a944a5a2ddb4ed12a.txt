@@ -1,0 +1,59 @@
+Compatibility | hackiosx
+
+[hackios**x**](index.html) [Projects](projects.html) [r/hackios](https://www.reddit.com/r/hackios/) 
+
+hackios**x**
+
+Docs
+
+[Home](index.html) [Projects](projects.html) [How it works](how-it-works.html) [Compatibility](compatibility.html) [Port it to your phone](porting.html) [Open problems](future.html)
+
+* * *
+
+Source
+
+[HackiOS (POCO X5 Pro)](https://github.com/oosexgang/hackios-xnu-kernel) [ios-sweet (Redmi Note 10 Pro)](https://github.com/dipa-studio/ios-sweet) [UniXNU (Xiaomi Pad 6S Pro)](https://github.com/UniXNU/UniXNU) [Community ports](projects.html#community-ports)
+
+* * *
+
+[r/hackios](https://www.reddit.com/r/hackios/) 
+
+# Will it work on my phone?
+
+About ten phones and tablets run iOS or iPadOS today (see [Projects](projects.html)). Every other device needs a port. How much work that is depends mostly on the chip inside, so this page groups phones by chip family instead of listing models.
+
+## The basics your phone needs
+
+*   **An unlockable bootloader** that supports `fastboot boot` (starting an image from the PC without flashing it). Xiaomi, Poco, OnePlus, Pixel and most Motorola phones can do this. Samsung phones use Odin instead of fastboot, so the loader has to be flashed to the BOOT partition instead (the Galaxy S7 port does this). Huawei bootloaders can't be unlocked anymore. LG shut down its official unlock service at the end of 2021, so an LG phone (like the V60 in the community ports) only works if it's already unlocked or has an unofficial unlock method.
+*   **Ideally a Snapdragon chip.** Most working ports are on Qualcomm hardware, but a Pixel 6a (Tensor) and a Galaxy S7 (Exynos) port also boot iOS.
+*   **Enough RAM.** The iPhone X has 3 GB, but iOS 16 gets by with less: the Pixel (2016) port runs on 2 GB. HackiOS also loads the whole system image (about 2.5 GB) into RAM, so 6 GB or more is the safe target there.
+*   **Storage the project can read.** Most projects keep iOS on the phone's flash and have drivers for UFS, the storage in most mid-range and high-end phones. eMMC phones (common in budget models) need a new storage driver first. HackiOS can run entirely from RAM, so storage matters less for a first boot there.
+*   **A screen the bootloader leaves on.** Every project starts by drawing into the image buffer the bootloader or UEFI uses for its logo. Almost all Android phones leave the screen on like this.
+
+## Which project to start from
+
+Pick the project or community port whose device is closest to yours. Same chip is best, same chip family is next. A port that's already on a similar chip often saves more work than the original project, so check the [community ports](projects.html#community-ports) too.
+
+*   **HackiOS** if your phone has a Snapdragon 778G or a close relative, if your phone already has a Mu-Silicium (Windows on ARM) UEFI port, or if you want GPU, Wi-Fi and sound to build on.
+*   **ios-sweet** if your phone has a Snapdragon 730/732G, or if you'd rather start with a smaller codebase that boots with a simple shim and no UEFI. Most community ports started here, so there's probably one with a chip close to yours.
+*   **UniXNU** if you have a tablet and want iPadOS, or a recent high-end Snapdragon.
+
+## Chip families
+
+| Chip                                                                                                                        | Chance           | What a port involves                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| -------------------------
+
+[Answer truncated]
+
+Source: https://hackiosx.dev/compatibility
+Status: 200 OK
+Content-Type: text/html; charset=utf-8
+Fetched: 11954 bytes
+Processed: 13240 chars
+Cache: miss
+Truncated: true
+<system-reminder>
+Full output saved to: \\?\C:\Users\danie\.local\share\muse\sessions\2026\11\07\01a1b712-7955-7a03-a1d7-21c1c82d4320\tool-outputs\01a1b71a-0eee-77f3-98f4-2f3adf982e27\call_01a1b71a1511739a944a5a2ddb4ed12a-web_fetch-page.txt
+Full output is longer than the visible window.
+Use PowerShell commands such as Get-Content and Select-String to inspect and search the full output.
+</system-reminder>

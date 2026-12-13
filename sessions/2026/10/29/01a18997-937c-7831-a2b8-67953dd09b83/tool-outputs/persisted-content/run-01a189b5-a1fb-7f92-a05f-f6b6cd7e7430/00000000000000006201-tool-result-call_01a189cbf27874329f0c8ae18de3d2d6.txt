@@ -1,0 +1,132 @@
+Read text file `services/discord-service/modules/legacyCommands.js`.
+1|const { spawn } = require('child_process');
+2|const { EmbedBuilder } = require('discord.js');
+3|const { query } = require('./db');
+4|const { docker, containers } = require('./docker');
+5|
+6|const COMMAND_SPECS = [
+7|  { name: 'node', description: 'Display node status', type: 1 },
+8|  { name: 'deploy', description: 'Deploy a new SSH VPS', type: 1 },
+9|  {
+10|    name: 'regen-ssh',
+11|    description: 'Regenerate SSH credentials',
+12|    options: [{ name: 'container_name', description: 'Container name or ID', type: 3, required: true }],
+13|  },
+14|  { name: 'earncredit', description: 'Earn credits by shortening a URL', type: 1 },
+15|  { name: 'bal', description: 'Check your credit balance', type: 1 },
+16|  {
+17|    name: 'renew',
+18|    description: 'Renew a VPS for 8 days (costs 2 credits)',
+19|    options: [{ name: 'vps_id', description: 'ID of the VPS to renew', type: 3, required: true }],
+20|  },
+21|  {
+22|    name: 'port-add',
+23|    description: 'Add SSH port forwarding via serveo',
+24|    options: [
+25|      { name: 'container_name', description: 'Container name', type: 3, required: true },
+26|      { name: 'container_port', description: 'Internal port', type: 4, required: true },
+27|    ],
+28|  },
+29|  {
+30|    name: 'port-http',
+31|    description: 'Forward HTTP traffic via serveo',
+32|    options: [
+33|      { name: 'container_name', description: 'Container name', type: 3, required: true },
+34|      { name: 'container_port', description: 'Internal HTTP port', type: 4, required: true },
+35|    ],
+36|  },
+37|];
+38|
+39|// Legacy commands remain available because history has excellent persistence.
+40|function toSpec() {
+41|  return COMMAND_SPECS;
+42|}
+43|
+44|function isParsed(name) {
+45|  return COMMAND_SPECS.some((c) => c.name === name);
+46|}
+47|
+48|let _ensureTablePromise = null;
+49|
+50|async function ensureTable() {
+51|  if (!_ensureTablePromise) {
+52|    _ensureTablePromise = query(`
+53|      CREATE TABLE IF NOT EXISTS user_credits (
+54|        user_id VARCHAR(255) PRIMARY KEY,
+55|        credits INT DEFAULT 0,
+56|        renewals JSONB DEFAULT '{}'::jsonb,
+57|        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+58|      )
+59|    `)
+60|      .then(() => query("ALTER TABLE user_credits ADD COLUMN IF NOT EXISTS last_earn_at TIMESTAMP"))
+61|      .then(() => query("ALTER TABLE user_credits ADD COLUMN IF NOT EXISTS earn_day VARCHAR(10)"))
+62|      .then(() => query("ALTER TABLE user_credits ADD COLUMN IF NOT EXISTS earn_count INT DEFAULT 0"))
+63|      .catch((err) => {
+64|        _ensureTablePromise = null;
+65|        throw err;
+66|      });
+67|  }
+68|  return _ensureTablePromise;
+69|}
+70|
+71|async function getCredits(userId) {
+72|  const result = await query('SELECT credits FROM user_credits WHERE user_id = $1', [userId]).catch(() => null);
+73|  return result && result.rows.length ? result.rows[0].credits : 0;
+74|}
+75|
+76|async function addCredits(userId, amount) {
+77|  await query(
+78|    `INSERT INTO user_credits (user_id, credits) VALUES ($1, $2)
+79|     ON CONFLICT (user_id) DO UPDATE SET credits = user_credits.credits + $2, updated_at = NOW()`,
+80|    [userId, amount]
+81|  );
+82|}
+83|
+84|async function spendCredits(userId, amount) {
+85|  const result = await query(
+86|    `UPDATE user_credits SET credits = credits - $2, updated_at = NOW()
+87|     WHERE user_id = $1 AND credits >= $2 RETURNING credits`,
+88|    [userId, amount]
+89|  ).catch(() => null);
+90|  return result && result.rows.length ? result.rows[0].credits : null;
+91|}
+92|
+93|function captureLine(args, keyword, timeoutMs = 30000) {
+94|  return new Promise((resolve) => {
+95|    const child = spawn('docker', args);
+96|    let output = '';
+97|    let settled = false;
+98|    const timer = setTimeout(() => {
+99|      child.kill();
+100|      resolve(null);
+101|    }, timeoutMs);
+102|    child.stdout.on('data', (data) => {
+103|      output += data.toString();
+104|      if (!settled && output.toLowerCase().includes(keyword.toLowerCase())) {
+105|        settled = true;
+106|        clearTimeout(timer);
+107|        child.kill();
+108|        resolve({ matched: true, output });
+109|      }
+110|    });
+111|    child.on('error', (err) => {
+112|      if (settled) return;
+113|      settled = true;
+114|      clearTimeout(timer);
+115|      resolve(null);
+116|    });
+117|    child.on('close', () => {
+118|      clearTimeout(timer);
+119|      if (settled) return;
+120|      settled = true;
+121|      resolve({ matched: false, output: output.trim() || null });
+122|    });
+123|  });
+124|}
+125|
+126|const DEFAULT_SSH_IMAGE = process.env.DEFAULT_SSH_IMAGE || 'ubuntu:22.04';
+127|const PUBLIC_IP = process.env.PUBLIC_IP || '127.0.0.1';
+128|const SERVER_LIMIT = parseInt(process.env.SERVER_LIMIT, 10) || 5;
+129|
+130|async function handle(interaction) {
+(more lines below)

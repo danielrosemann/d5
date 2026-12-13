@@ -1,0 +1,87 @@
+Catalog apps in releases.json:
+storytold/figcraft  v0.12.1  tag=v0.12.1  https://github.com/storytold/figcraft/releases/tag/v0.12.1
+tangency-labs/solidcraft  v0.27.1  tag=v0.27.1  https://github.com/tangency-labs/solidcraft/releases/tag/v0.27.1
+
+feed.json type: PSCustomObject
+success
+release_info
+app_renames
+repo_renames
+important_notices
+
+== Program Files CADCraft / FigCraft ==
+
+FullName                                                                                      Length
+--------                                                                                      ------
+C:\Program Files\CADCraft\ATTRIBUTION.md                                                       13246
+C:\Program Files\CADCraft\cadcraft-cli.exe                                                  63125872
+C:\Program Files\CADCraft\cadcraft.exe                                                      91589488
+C:\Program Files\CADCraft\NOTICE                                                                3648
+C:\Program Files\CADCraft\OFL-biz-ud-mincho.txt                                                 4501
+C:\Program Files\CADCraft\OFL-biz-ud-pgothic.txt                                                4501
+C:\Program Files\CADCraft\OFL-lxgw-wenkai-lite.txt                                              5270
+C:\Program Files\CADCraft\OFL-nanum-gothic.txt                                                  4630
+C:\Program Files\CADCraft\OFL-noto-sans-arabic.txt                                              4475
+C:\Program Files\CADCraft\OFL-noto-sans-cjk-sc.txt                                              4393
+C:\Program Files\CADCraft\OFL-noto-sans-devanagari.txt                                          4479
+C:\Program Files\CADCraft\OFL-noto-sans-georgian.txt                                            4477
+C:\Program Files\CADCraft\OFL-noto-sans-hebrew.txt                                              4475
+C:\Program Files\CADCraft\OFL-noto-sans-symbols-2.txt                                           4476
+C:\Program Files\CADCraft\OFL-noto-sans-symbols.txt                                             4476
+C:\Program Files\CADCraft\OFL-noto-sans-thai.txt                                                4473
+C:\Program Files\CADCraft\OFL-shippori-mincho.txt                                               4492
+C:\Program Files\FigCraft\figcraft-cli.exe                                                  86236528
+C:\Program Files\FigCraft\figcraft.exe                                                     116690800
+C:\Program Files\FigCraft\NOTICE                                                                4008
+C:\Program Files\FigCraft\OFL-biz-ud-mincho.txt                                                 4501
+C:\Program Files\FigCraft\OFL-biz-ud-pgothic.txt                                                4501
+C:\Program Files\FigCraft\OFL-caladea.txt                                                       4486
+C:\Program Files\FigCraft\OFL-carlito.txt                                                       4518
+C:\Program Files\FigCraft\OFL-inter.txt                                                         4472
+C:\Program Files\FigCraft\OFL-lato.txt                                                          4500
+C:\Program Files\FigCraft\OFL-liberation-mono.txt                                               4516
+C:\Program Files\FigCraft\OFL-liberation-sans.txt                                               4516
+C:\Program Files\FigCraft\OFL-liberation-serif.txt                                              4516
+C:\Program Files\FigCraft\OFL-lxgw-wenkai-lite.txt                                              5270
+C:\Program Files\FigCraft\OFL-merriweather.txt                                                  4530
+C:\Program Files\FigCraft\OFL-montserrat.txt                                                    4492
+C:\Program Files\FigCraft\OFL-nanum-gothic.txt                                                  4630
+C:\Program Files\FigCraft\OFL-noto-sans-arabic.txt                                              4475
+C:\Program Files\FigCraft\OFL-noto-sans-cjk-sc.txt                                              4393
+C:\Program Files\FigCraft\OFL-noto-sans-devanagari.txt                                          4479
+C:\Program Files\FigCraft\OFL-noto-sans-georgian.txt                                            4477
+C:\Program Files\FigCraft\OFL-noto-sans-hebrew.txt                                              4475
+C:\Program Files\FigCraft\OFL-noto-sans-symbols-2.txt                                           4476
+C:\Program Files\FigCraft\OFL-noto-sans-symbols.txt                                             4476
+C:\Program Files\FigCraft\OFL-noto-sans-thai.txt                                                4473
+C:\Program Files\FigCraft\OFL-nunito-sans.txt                                                   4486
+C:\Program Files\FigCraft\OFL-open-sans.txt                                                     4481
+C:\Program Files\FigCraft\OFL-playfair-display.txt                                              4542
+C:\Program Files\FigCraft\OFL-poppins.txt                                                       4478
+C:\Program Files\FigCraft\OFL-roboto.txt                                                        4487
+C:\Program Files\FigCraft\OFL-shippori-mincho.txt                                               4492
+C:\Program Files\FigCraft\OFL-source-sans-3.txt                                                 4579
+C:\Program Files\FigCraft\OFL-source-serif-4.txt                                                4585
+
+== Start Menu shortcuts (all) ==
+C:\Users\danie\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\ArtCraft Launcher.lnk          
+C:\ProgramData\Microsoft\Windows\Start Menu\Programs\CADCraft.lnk                                   
+C:\ProgramData\Microsoft\Windows\Start Menu\Programs\FigCraft.lnk                                   
+CADCraft.lnk -> C:\WINDOWS\Installer\{C54DC3ED-D352-46E1-A885-8DD61648CB65}\CadcraftIcon.ico
+FigCraft.lnk -> C:\WINDOWS\Installer\{FFEABD32-AD33-4B74-93C5-8761FC6084CE}\FigcraftIcon.exe
+ArtCraft Launcher.lnk -> C:\Users\muse-sbx-r1\AppData\Local\Programs\ArtCraft Launcher\artcraft-launcher.exe
+
+== app.ron files ==
+{
+    "window": "(normal_geometry:(outer_position_pixels:Some((x:234.0,y:234.0)),scale_factor:1.0,inner_size_points:(x:1120.0,y:760.0)),fullscreen:false,maximized:true)",
+    "settings": "(install_locations:(root:None,per_app:{}),view:Grid,filter:All,sort:Suite,sort_descending:false,theme:System,language:\"auto\",close_to_tray:true,show_on_current_desktop:true,check_every:Hour,auto_update:false,notify:true,prereleases:false,versions:{},launcher_version:Stable,preferred_kinds:[],dismissed_notices:[],notified:{\"cadcraft\":\"0.14.0\",\"deckcraft\":\"0.10.0\",\"figcraft\":\"0.12.1\",\"gridcraft\":\"0.11.1\",\"wordcraft\":\"0.10.0\"},last_check:Some(1793408478),hidden:[],tray_hint_shown:true,launches:{\"cadcraft\":2})",
+    "egui": "(options:(theme_preference:System,fallback_theme:Dark,sync_window_theme:true,zoom_factor:1.0,tessellation_options:(feathering:true,feathering_size_in_pixels:1.0,coarse_tessellation_culling:true,prerasterized_discs:true,round_text_to_pixels:true,round_line_segments_to_pixels:true,round_rects_to_pixels:true,debug_paint_clip_rects:false,debug_paint_text_rects:false,debug_ignore_clip_rects:false,bezier_tolerance:0.1,epsilon:0.00001,parallel_tessellation:true,validate_meshes:false),repaint_on_widget_change:false,max_passes:2,screen_reader:false,warn_on_id_clash:false,input_options:(line_scroll_speed:40.0,scroll_zoom_speed:0.005,max_click_dist:6.0,max_click_duration:0.8,max_double_click_delay:0.3,zoom_modifier:(alt:false,ctrl:false,shift:false,mac_cmd:false,command:true),horizontal_scroll_modifier:(alt:false,ctrl:false,shift:true,mac_cmd:false,command:false),vertical_scroll_modifier:(alt:true,ctrl:false,shift:false,mac_cmd:false,command:false),surrender_focus_on:Clicks),reduce_texture_memory:false),data:([(15166717722818867365,(type_id:(7029016592768424111),ron:\"(outer_rect:(min:(x:0.0,y:0.0),max:(x:1920.0,y:48.0)))\",generation:5)),(16119461994416541720,(type_id:(7029016592768424111),ron:\"(outer_rect:(min:(x:0.0,y:998.0),max:(x:1920.0,y:1032.0)))\",generation:5)),(15316494486905248749,(type_id:(17407523522095491558),ron:\"(offset:(x:0.0,y:0.0),max_offset:(x:0.0,y:492.0),offset_target:(None,None),show_scroll:(x:false,y:true),content_is_too_large:(x:false,y:true),scroll_bar_interaction:(x:false,y:false),scroll_start_offset_from_top_left:(None,None),scroll_stuck_to_end:(x:true,y:false),interact_rect:Some((min:(x:20.0,y:124.0),max:(x:1900.0,y:998.0))))\",generation:1)),(6258265716709584122,(type_id:(8342143690936917745),ron:\"(offset:(x:0.0,y:0.0),offset_target:(None,None),show_scroll:(x:false,y:true),content_is_too_large:(x:false,y:true),scroll_bar_interaction:(x:false,y:false),scroll_start_offset_from_top_left:(None,None),scroll_stuck_to_end:(x:true,y:false),interact_rect:Some((min:(x:20.0,y:200.0),max:(x:1900.0,y:998.0))))\",generation:5)),(16980032886909524971,(type_id:(5351538307275631517),ron:\"(cursor:(ccursor_range:None))\",generation:1)),(17339945661016102333,(type_id:(5351538307275631517),ron:\"(cursor:(ccursor_range:None))\",generation:3)),(13126513051750633574,(type_id:(11348254105745216838),ron:\"(outer_rect:(min:(x:0.0,y:998.0),max:(x:1920.0,y:1032.0)))\",generation:1)),(8466907128229942516,(type_id:(11348254105745216838),ron:\"(outer_rect:(min:(x:0.0,y:0.0),max:(x:1920.0,y:48.0)))\",generation:1)),(17033905730361193935,(type_id:(6233879131165330415),ron:\"(cursor:(ccursor_range:None))\",generation:5)),(17825944709112724377,(type_id:(6233879131165330415),ron:\"(cursor:(ccursor_range:None))\",generation:5)),(1585687935986838857,(type_id:(6233879131165330415),ron:\"(cursor:(ccursor_range:None))\",generation:10)),(14675348155814443046,(type_id:(6233879131165330415),ron:\"(cursor:(ccursor_range:None))\",generation:11)),(16157073515260160796,(type_id:(6233879131165330415),ron:\"(cursor:(ccursor_range:None))\",generation:12))]),to_global:{},areas:{((18446744073709551615)):(areas:{(5574439132283191072):(pivot_pos:Some((x:725.0,y:414.0)),pivot:((Min,Min)),interactable:true),(593040156686928705):(pivot_pos:Some((x:110.0,y:236.0)),pivot:((Min,Min)),interactable:false),(12075429435426087426):(pivot_pos:Some((x:1920.25,y:52.0)),pivot:((Max,Min)),interactable:false),(6437673376342376643):(pivot_pos:Some((x:715.0,y:380.0)),pivot:((Min,Min)),interactable:true),(4209038104994339390):(pivot_pos:Some((x:0.0,y:0.0)),pivot:((Min,Min)),interactable:true),(8855865514643040428):(pivot_pos:Some((x:695.0,y:422.0)),pivot:((Min,Min)),interactable:true),(12576956051396298604):(pivot_pos:Some((x:695.0,y:422.0)),pivot:((Min,Min)),interactable:true),(10162993872385818988):(pivot_pos:Some((x:695.0,y:422.0)),pivot:((Min,Min)),interactable:true),(12363462076714768079):(pivot_pos:Some((x:1440.0,y:535.0)),pivot:((Min,Min)),interactable:false),(6188891653038904594):(pivot_pos:Some((x:725.0,y:414.0)),pivot:((Min,Min)),interactable:true),(14544855521316493267):(pivot_pos:Some((x:719.0,y:418.0)),pivot:((Min,Min)),interactable:true),(12339133460314697397):(pivot_pos:Some((x:1915.25,y:52.0)),pivot:((Max,Min)),interactable:false),(17285463481553784630):(pivot_pos:Some((x:295.0,y:286.0)),pivot:((Min,Min)),interactable:true),(14751761900056971543):(pivot_pos:Some((x:343.0,y:418.0)),pivot:((Min,Min)),interactable:true),(16329970652931729847):(pivot_pos:Some((x:715.0,y:380.0)),pivot:((Min,Min)),interactable:true),(8141637830260562329):(pivot_pos:Some((x:725.0,y:414.0)),pivot:((Min,Min)),interactable:true),(11770751470520866071):(pivot_pos:Some((x:1470.0,y:619.0)),pivot:((Min,Min)),interactable:true),(7938607561465525694):(pivot_pos:Some((x:110.0,y:616.0)),pivot:((Min,Min)),interactable:false),(16174061008024406079):(pivot_pos:Some((x:1650.0,y:850.0)),pivot:((Min,Min)),interactable:true)},visible_areas_last_frame:[(order:Background,id:(4209038104994339390))],visible_areas_current_frame:[],order:[(order:Background,id:(4209038104994339390)),(order:Foreground,id:(17285463481553784630)),(order:Foreground,id:(6437673376342376643)),(order:Foreground,id:(14751761900056971543)),(order:Foreground,id:(8141637830260562329)),(order:Foreground,id:(5574439132283191072)),(order:Foreground,id:(14544855521316493267)),(order:Foreground,id:(6188891653038904594)),(order:Foreground,id:(16329970652931729847)),(order:Foreground,id:(11770751470520866071)),(order:Foreground,id:(8855865514643040428)),(order:Foreground,id:(12576956051396298604)),(order:Foreground,id:(16174061008024406079)),(order:Foreground,id:(10162993872385818988)),(order:Tooltip,id:(12363462076714768079)),(order:Tooltip,id:(7938607561465525694)),(order:Tooltip,id:(12339133460314697397)),(order:Tooltip,id:(593040156686928705)),(order:Tooltip,id:(12075429435426087426))],order_map:{(order:Foreground,id:(10162993872385818988)):13,(order:Foreground,id:(11770751470520866071)):9,(order:Tooltip,id:(12339133460314697397)):16,(order:Foreground,id:(14544855521316493267)):6,(order:Foreground,id:(5574439132283191072)):5,(order:Foreground,id:(12576956051396298604)):11,(order:Foreground,id:(8141637830260562329)):4,(order:Foreground,id:(8855865514643040428)):10,(order:Foreground,id:(6437673376342376643)):2,(order:Foreground,id:(14751761900056971543)):3,(order:Tooltip,id:(12363462076714768079)):14,(order:Foreground,id:(6188891653038904594)):7,(order:Foreground,id:(16329970652931729847)):8,(order:Tooltip,id:(593040156686928705)):17,(order:Background,id:(4209038104994339390)):0,(order:Tooltip,id:(7938607561465525694)):15,(order:Foreground,id:(16174061008024406079)):12,(order:Foreground,id:(17285463481553784630)):1,(order:Tooltip,id:(12075429435426087426)):18},wants_to_be_on_top:[],sublayers:{})})",
+}
+---cadcraft app.ron---
+{
+    "cadcraft.profile": "{\"interfaceScale\":1.0,\"modelBackground\":null,\"paperBackground\":null,\"selectionColor\":null,\"snapMarkerSize\":11.0,\"systemCursor\":false,\"sysvars\":{\"APERTURE\":10.0,\"AUTOSNAP\":61,\"CROSSINGAREACOLOR\":100,\"CURSORSIZE\":5.0,\"DYNDIGRIP\":31,\"DYNDIVIS\":1,\"DYNMODE\":1,\"DYNPICOORDS\":0,\"DYNPIFORMAT\":0,\"DYNPROMPT\":1,\"GRIDMAJOR\":5,\"GRIDMODE\":1,\"GRIDUNIT\":[0.5,0.5],\"GRIPOBJLIMIT\":100,\"GRIPS\":1,\"GRIPSIZE\":5.0,\"LWDISPLAY\":0,\"MAXARRAY\":100000,\"ORTHOMODE\":0,\"OSMODE\":4133,\"OSNAPHATCH\":0,\"PICKADD\":1,\"PICKBOX\":3.0,\"PICKDRAG\":2,\"PICKFIRST\":1,\"PICKSTYLE\":1,\"POLARADDANG\":\"\",\"POLARANG\":90.0,\"POLARMODE\":0,\"PREVIEWEFFECT\":2,\"PREVIEWFILTER\":3,\"QPMODE\":0,\"SELECTIONAREA\":1,\"SELECTIONAREAOPACITY\":25,\"SELECTIONEFFECT\":1,\"SELECTIONPREVIEW\":3,\"SNAPMODE\":0,\"SNAPUNIT\":[0.5,0.5],\"WINDOWAREACOLOR\":150},\"timeSensitiveRightClick\":true,\"version\":1}",
+    "cadcraft.prefs": "{\"animations\":\"system\",\"interfaceLanguage\":\"auto\",\"saveFormat\":\"dxf\",\"saveVersion\":\"2018\",\"theme\":\"dark\"}",
+    "cadcraft.autosave": "{\"saveFilePath\":\"C:\\\\Users\\\\danie\\\\AppData\\\\Roaming\\\\CADCraft\\\\autosave\",\"savetime\":10}",
+}
+
+

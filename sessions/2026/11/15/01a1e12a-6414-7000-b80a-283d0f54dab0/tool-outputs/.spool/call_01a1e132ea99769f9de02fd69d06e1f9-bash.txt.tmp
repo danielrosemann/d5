@@ -1,0 +1,9 @@
+pip : 
+In Zeile:1 Zeichen:1
++ pip install pillow 2>&1 | Select-Object -Last 3
++ ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: C:\Users\danie\AppData\Local\Python\pythoncore-3.15-64\python.exe -m pip install --upgrade pip

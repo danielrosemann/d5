@@ -1,0 +1,10 @@
+TRAUMALANG-GAPS.md:77:- `services/orchestrator-agent/rate_limiter.tl` ← nur Zeilen 1–50 gelesen. Kernlogik
+TRAUMALANG-GAPS.md:80:- `services/orchestrator-agent/config.tl` ← nur Zeilen 1–50 gelesen. `checks`-Liste,
+TRAUMALANG-GAPS.md:189:### 2d. `services/orchestrator-agent/`-Reste (alle offen außer Köpfen von `config.py`, `rate_limiter.py`)
+TRAUMALANG-GAPS.md:198:  und `orchestrator-agent/config.py`-Platzhaltern).
+TRAUMALANG-GAPS.md:228:- `tests/infrastructure/`, `tests/discord/`, `tests/load/`, `tests/orchestrator/`,
+TRAUMALANG-GAPS.md:314:- `services/orchestrator-agent/rate_limiter.tl` — Zeile 8 (`from __future__ import
+TRAUMALANG-GAPS.md:318:- `services/orchestrator-agent/config.tl` — Zeile 3 (`import logging/os/typing`);
+TRAUMALANG-GAPS.md:370:- `services/orchestrator-agent/vps_docker_support.tl` (neu) Warnungen: Zeilen 14/17/82/85/86 (kompilierte `re`-Patterns, `frozenset`, Konstanten); Zeilen 30/40/44/59/100/121/148/161 (Validierungsfunktionen mit `raise ValueError`); Zeilen 169/195 (`docker.from_env`, Storage-Opt-Fallback mit Retry); Zeile 223 (`@dataclass VPSConfig`)
+TRAUMALANG-GAPS.md:371:- `services/orchestrator-agent/secrets_manager.tl` (neu) Warnungen: Zeilen 16/257/393/503 (ABC-Klassen `SecretsBackend`, Vault/AWS/Azure/Facade); Zeilen 47/264/408 (`hvac`/`boto3`/Azure-SDK-Connects mit Env-Fallbacks); überall `get/set/delete/list` mit `raise`/`try/except`; Zeilen 558/572 (globale Manager-Init); Secrets nie als Literale
+TRAUMALANG-GAPS.md:412:- Empfohlene nächste Dateien (klein, hoher Wert): `orchestrator config.py`-Rest, `rate_limiter.py`-Rest, `cli client.py` (erledigt: doctor, styling-Rest, formatters-Rest, healthcheck.sh, db-backup.sh, db-restore.sh, install-deps.sh, prerequisites-check.sh, verify.sh, setup.sh, release.sh, docker-build.sh, test.sh, test_pr_voting.py, test_backup_scripts.py, update_readme_coverage.sh, coverage_badge_updater.py, coverage_lib.py, coverage_report.py, Backend-Batch-36, Batch-2-5, Batch-3-2, Batch-4-3, Batch-5-3, Batch-6-2, Batch-7-4, Batch-8-3, Batch-9-3, Batch-10-3, Batch-11-4),

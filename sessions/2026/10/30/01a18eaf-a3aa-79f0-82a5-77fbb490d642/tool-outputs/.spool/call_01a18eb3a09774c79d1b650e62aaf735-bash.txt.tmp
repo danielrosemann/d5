@@ -1,0 +1,4 @@
+spec.paths['/feature-flags/evaluate'] = {
+spec.paths['/feature-flags'] = {
+===
+spec.paths['/feature-flags/evaluate'] = {

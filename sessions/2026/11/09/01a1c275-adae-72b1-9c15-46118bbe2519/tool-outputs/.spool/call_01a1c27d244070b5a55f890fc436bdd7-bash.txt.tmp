@@ -1,0 +1,8 @@
+Where-Object : Fehler beim Aufrufen der Methode, da [System.IO.Path] keine Methode mit dem Namen "GetRelativePath" 
+enth„lt.
+In C:\Users\danie\OneDrive\Documents\d5\tools\port-to-d5lang.ps1:39 Zeichen:55
++ $files = Get-ChildItem -Path $Source -Recurse -File | Where-Object {
++                                                       ~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Where-Object], RuntimeException
+    + FullyQualifiedErrorId : MethodNotFound,Microsoft.PowerShell.Commands.WhereObjectCommand
+ 

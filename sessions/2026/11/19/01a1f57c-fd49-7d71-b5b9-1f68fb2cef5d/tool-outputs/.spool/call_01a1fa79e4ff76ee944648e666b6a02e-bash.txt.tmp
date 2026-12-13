@@ -1,0 +1,17 @@
+warning: in the working copy of 'app/app.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/catalog.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/catalog.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/index.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/styles.css', LF will be replaced by CRLF the next time Git touches it
+ README.MD        | Bin 267676 -> 268284 bytes
+ app/app.js       | Bin 26063 -> 32280 bytes
+ app/catalog.js   | Bin 56425 -> 56418 bytes
+ app/catalog.json | Bin 56376 -> 56369 bytes
+ app/index.html   | Bin 906 -> 3312 bytes
+ app/styles.css   | Bin 3223 -> 6353 bytes
+ 6 files changed, 0 insertions(+), 0 deletions(-)
+--- verify shell renders ---
+  File "<string>", line 4
+    assert 'class=" shell\'
+           ^
+SyntaxError: unterminated string literal (detected at line 4); perhaps you escaped the end quote?

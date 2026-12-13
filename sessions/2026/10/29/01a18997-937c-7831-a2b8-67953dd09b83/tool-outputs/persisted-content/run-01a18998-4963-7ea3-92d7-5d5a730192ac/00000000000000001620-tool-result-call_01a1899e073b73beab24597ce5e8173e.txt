@@ -1,0 +1,203 @@
+Read text file `scripts/db-backup.sh`.
+(60 line(s) above)
+61|
+62|Restore: see scripts/db-restore.sh (supports .gpg artifacts).
+63|EOF
+64|  exit "${1:-0}"
+65|}
+66|
+67|KEEP=10
+68|KEEP_DAILY="${BACKUP_KEEP_DAILY:-7}"
+69|KEEP_WEEKLY="${BACKUP_KEEP_WEEKLY:-4}"
+70|KEEP_MONTHLY="${BACKUP_KEEP_MONTHLY:-6}"
+71|OUT_DIR="$ROOT_DIR/backups"
+72|S3_URI=""
+73|BORG_REPO="${BACKUP_BORG_REPO:-${BORG_REPO:-}}"
+74|RCLONE_REMOTE="${BACKUP_RCLONE_REMOTE:-${RCLONE_REMOTE:-}}"
+75|ENCRYPT_TO=""
+76|NO_PLAINTEXT=false
+77|WITH_REDIS=true
+78|WITH_GRAFANA=true
+79|DRY_RUN=false
+80|
+81|while [[ $# -gt 0 ]]; do
+82|  case "$1" in
+83|    --keep) KEEP="$2"; shift 2 ;;
+84|    --keep-daily) KEEP_DAILY="$2"; shift 2 ;;
+85|    --keep-weekly) KEEP_WEEKLY="$2"; shift 2 ;;
+86|    --keep-monthly) KEEP_MONTHLY="$2"; shift 2 ;;
+87|    --out) OUT_DIR="$2"; shift 2 ;;
+88|    --s3) S3_URI="$2"; shift 2 ;;
+89|    --borg-repo) BORG_REPO="$2"; shift 2 ;;
+90|    --rclone-remote) RCLONE_REMOTE="$2"; shift 2 ;;
+91|    --encrypt-to) ENCRYPT_TO="$2"; shift 2 ;;
+92|    --no-plaintext) NO_PLAINTEXT=true; shift ;;
+93|    --skip-redis) WITH_REDIS=false; shift ;;
+94|    --skip-grafana) WITH_GRAFANA=false; shift ;;
+95|    --dry-run) DRY_RUN=true; shift ;;
+96|    --help) usage ;;
+97|    *) echo "Unknown option: $1" >&2; usage 2 ;;
+98|  esac
+99|done
+100|
+101|POSTGRES_USER="${POSTGRES_USER:-infra_pilot}"
+102|POSTGRES_DB="${POSTGRES_DB:-infra_pilot}"
+103|
+104|if [[ "$DRY_RUN" == true ]]; then
+105|  info "Dry run: no backup will be created."
+106|  info "  out: $OUT_DIR (keep=$KEEP)"
+107|  info "  postgres: $POSTGRES_DB (user $POSTGRES_USER)"
+108|  info "  redis: $WITH_REDIS, grafana: $WITH_GRAFANA"
+109|  info "  s3: ${S3_URI:-disabled}"
+110|  info "  borg: ${BORG_REPO:-disabled}"
+111|  info "  rclone: ${RCLONE_REMOTE:-disabled}"
+112|  if [[ -n "${BORG_PASSPHRASE:-}" ]]; then
+113|    info "  borg passphrase: set (env)"
+114|  else
+115|    info "  borg passphrase: unset (env)"
+116|  fi
+117|  exit 0
+118|fi
+119|
+120|if [[ -n "$S3_URI" ]] && ! command -v aws &> /dev/null; then
+121|  error "aws CLI not found in PATH (required for --s3)"
+122|  exit 1
+123|fi
+124|
+125|if [[ -n "$BORG_REPO" ]] && ! command -v borg &> /dev/null; then
+126|  error "borg not found in PATH (required for --borg-repo)"
+127|  exit 1
+128|fi
+129|
+130|if [[ -n "$RCLONE_REMOTE" ]] && ! command -v rclone &> /dev/null; then
+131|  error "rclone not found in PATH (required for --rclone-remote)"
+132|  exit 1
+133|fi
+134|
+135|if [[ -n "$ENCRYPT_TO" ]] && ! command -v gpg &> /dev/null; then
+136|  error "gpg not found in PATH (required for --encrypt-to)"
+137|  exit 1
+138|fi
+139|
+140|if ! command -v docker &> /dev/null; then
+141|  error "docker not found in PATH"
+142|  exit 1
+143|fi
+144|
+145|LOCK_FILE="${BACKUP_LOCK_FILE:-$ROOT_DIR/.infra-pilot-backup.lock}"
+146|if command -v flock &> /dev/null; then
+147|  umask 077
+148|  exec 9>"$LOCK_FILE"
+149|  if ! flock -n 9; then
+150|    error "Another backup is already running (lock: $LOCK_FILE)"
+151|    exit 1
+152|  fi
+153|else
+154|  warn "flock not found; skipping backup lock ($LOCK_FILE)"
+155|fi
+156|
+157|COMPOSE=(docker compose -f "$ROOT_DIR/docker-compose.yml")
+158|
+159|if ! docker compose ls 2>/dev/null | grep -q infra-pilot; then
+160|  info "Infra Pilot stack is not running, starting postgres and redis..."
+161|  "${COMPOSE[@]}" up -d postgres redis
+162|  info "Waiting for postgres to become healthy..."
+163|  for _ in $(seq 1 30); do
+164|    if "${COMPOSE[@]}" exec -T postgres pg_isready -U "$POSTGRES_USER" > /dev/null 2>&1; then
+165|      break
+166|    fi
+167|    sleep 2
+168|  done
+169|fi
+170|
+171|mkdir -p "$OUT_DIR"
+172|OUT_DIR="$(cd "$OUT_DIR" && pwd)"
+173|stamp=$(date +%Y%m%d_%H%M%S)
+174|ARTIFACTS=()
+175|
+176|write_checksum() {
+177|  local file="$1"
+178|  if command -v sha256sum &> /dev/null; then
+179|    sha256sum "$file" > "${file}.sha256"
+180|    ARTIFACTS+=("${file}.sha256")
+181|  else
+182|    warn "sha256sum not found; skipping checksum for $(basename "$file")"
+183|  fi
+184|}
+185|
+186|maybe_encrypt_and_upload() {
+187|  local file="$1"
+188|  local upload_file="$file"
+189|  write_checksum "$file"
+190|  if [[ -n "$ENCRYPT_TO" ]]; then
+191|    info "Encrypting $file for $ENCRYPT_TO ..."
+192|    gpg --batch --yes --trust-model always --encrypt --recipient "$ENCRYPT_TO" \
+193|      --output "${file}.gpg" "$file"
+194|    upload_file="${file}.gpg"
+195|    ARTIFACTS+=("${file}.gpg")
+196|    write_checksum "${file}.gpg"
+197|    if [[ "$NO_PLAINTEXT" == true ]]; then
+198|      rm -f "$file" "${file}.sha256"
+199|    fi
+200|  fi
+201|  if [[ -n "$S3_URI" ]]; then
+202|    info "Uploading $upload_file to $S3_URI ..."
+203|    aws s3 cp "$upload_file" "$S3_URI/$(basename "$upload_file")"
+204|  fi
+205|  if [[ -n "$RCLONE_REMOTE" ]]; then
+206|    info "Copying $upload_file to $RCLONE_REMOTE with rclone ..."
+207|    rclone copyto "$upload_file" "$RCLONE_REMOTE/$(basename "$upload_file")"
+208|  fi
+209|}
+210|
+211|prune() {
+212|  local pattern="$1"
+213|  local kept="$2"
+214|  # $pattern is intentionally a glob.
+215|  # shellcheck disable=SC2086
+216|  mapfile -t old_files < <(ls -1t "$OUT_DIR"/$pattern 2>/dev/null | tail -n +"$((kept + 1))" || true)
+217|  if [[ ${#old_files[@]} -gt 0 ]]; then
+218|    info "Removing ${#old_files[@]} old file(s) of $pattern (keep=$kept)..."
+219|    for f in "${old_files[@]}"; do
+220|      info "  - $f"
+221|      rm -f "$f" "$f.sha256"
+222|    done
+223|  fi
+224|}
+225|
+226|# --- Postgres (custom-format dump) ---
+227|backup_file="$OUT_DIR/infra-pilot_${stamp}.dump"
+228|info "Creating Postgres backup: $backup_file"
+229|"${COMPOSE[@]}" exec -T postgres \
+230|  pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc > "$backup_file"
+231|ARTIFACTS+=("$backup_file")
+232|size=$(du -h "$backup_file" | cut -f1)
+233|success "Postgres backup created ($size): $backup_file"
+234|maybe_encrypt_and_upload "$backup_file"
+235|prune "infra-pilot_*.dump" "$KEEP"
+236|prune "infra-pilot_*.dump.gpg" "$KEEP"
+237|prune "infra-pilot_*.dump.sha256" "$KEEP"
+238|prune "infra-pilot_*.dump.gpg.sha256" "$KEEP"
+239|
+240|# --- Redis (RDB snapshot; AOF persists in redis_data volume) ---
+241|if [[ "$WITH_REDIS" == true ]]; then
+242|  redis_file="$OUT_DIR/redis_${stamp}.rdb"
+243|  info "Creating Redis snapshot: $redis_file"
+244|  if "${COMPOSE[@]}" exec -T redis redis-cli --rdb /tmp/snap.rdb > /dev/null 2>&1 \
+245|    && "${COMPOSE[@]}" cp redis:/tmp/snap.rdb "$redis_file" > /dev/null 2>&1; then
+246|    ARTIFACTS+=("$redis_file")
+247|    success "Redis snapshot created: $redis_file"
+248|    maybe_encrypt_and_upload "$redis_file"
+249|  else
+250|    warn "Redis snapshot failed (service may be stopped); skipping."
+251|    rm -f "$redis_file"
+252|  fi
+253|  prune "redis_*.rdb" "$KEEP"
+254|  prune "redis_*.rdb.gpg" "$KEEP"
+255|  prune "redis_*.rdb.sha256" "$KEEP"
+256|  prune "redis_*.rdb.gpg.sha256" "$KEEP"
+257|fi
+258|
+259|# --- Grafana data volume (dashboards provisioned from repo; archive covers
+260|# user edits, sessions and plugin state) ---
+(more lines below)

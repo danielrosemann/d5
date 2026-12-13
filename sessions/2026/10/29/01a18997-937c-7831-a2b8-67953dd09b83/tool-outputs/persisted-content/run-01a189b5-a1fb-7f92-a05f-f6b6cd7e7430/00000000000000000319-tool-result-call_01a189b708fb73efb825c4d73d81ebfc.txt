@@ -1,0 +1,150 @@
+Read text file `cli/ipilot/commands/inventory/__init__.py`.
+1|"""Server Inventory - Metadata, tags, environment tracking."""
+2|
+3|import builtins
+4|from typing import Optional
+5|
+6|import typer
+7|
+8|from ...client import ApiClient
+9|from ...config import DEFAULT_API_URL, load_config
+10|from ...output.formatters import print_output
+11|
+12|app = typer.Typer(help="Server inventory management")
+13|
+14|
+15|# An inventory is only as accurate as the last machine that answered.
+16|def _get_client(ctx: typer.Context) -> ApiClient:
+17|    config = load_config(profile=ctx.obj.get("profile"))
+18|    return ApiClient(config.get("api_url", DEFAULT_API_URL), config.get("token"))
+19|
+20|
+21|@app.command()
+22|def list(
+23|    ctx: typer.Context,
+24|    tag: Optional[str] = typer.Option(None, "--tag", "-t", help="Filter by tag"),
+25|    environment: Optional[str] = typer.Option(
+26|        None,
+27|        "--environment",
+28|        "-e",
+29|        help="Filter by environment (production, staging, dev)",
+30|    ),
+31|    region: Optional[str] = typer.Option(
+32|        None, "--region", "-r", help="Filter by region"
+33|    ),
+34|    owner: Optional[str] = typer.Option(None, "--owner", "-o", help="Filter by owner"),
+35|    provider: Optional[str] = typer.Option(
+36|        None, "--provider", "-p", help="Filter by provider"
+37|    ),
+38|    output: Optional[str] = typer.Option(None, "--output", "-o", help="Output format"),
+39|):
+40|    """List servers with inventory metadata.
+41|
+42|    Examples:
+43|        ipilot inventory list --tag production
+44|        ipilot inventory list --environment staging --region us-east
+45|    """
+46|    client = _get_client(ctx)
+47|    params = {}
+48|    if tag:
+49|        params["tag"] = tag
+50|    if environment:
+51|        params["environment"] = environment
+52|    if region:
+53|        params["region"] = region
+54|    if owner:
+55|        params["owner"] = owner
+56|    if provider:
+57|        params["provider"] = provider
+58|
+59|    result = client.list_inventory(**params)
+60|    data = (
+61|        result if isinstance(result, builtins.list) else result.get("inventory", result)
+62|    )
+63|    print_output(data, output or ctx.obj.get("output", "table"))
+64|
+65|
+66|@app.command()
+67|def show(
+68|    ctx: typer.Context,
+69|    server: str = typer.Argument(..., help="Server ID or name"),
+70|):
+71|    """Show detailed inventory metadata for a server."""
+72|    client = _get_client(ctx)
+73|    result = client.get_inventory(server)
+74|    print_output(result, ctx.obj.get("output", "table"))
+75|
+76|
+77|@app.command()
+78|def update(
+79|    ctx: typer.Context,
+80|    server: str = typer.Argument(..., help="Server ID or name"),
+81|    owner: Optional[str] = typer.Option(None, "--owner", "-o", help="Owner name"),
+82|    environment: Optional[str] = typer.Option(
+83|        None, "--environment", "-e", help="Environment"
+84|    ),
+85|    region: Optional[str] = typer.Option(None, "--region", "-r", help="Region"),
+86|    provider: Optional[str] = typer.Option(
+87|        None, "--provider", "-p", help="Cloud provider"
+88|    ),
+89|    os_version: Optional[str] = typer.Option(None, "--os", help="OS version"),
+90|    cost: Optional[float] = typer.Option(None, "--cost", "-c", help="Monthly cost"),
+91|    tags: Optional[str] = typer.Option(None, "--tags", help="Comma-separated tags"),
+92|    ssh_key: Optional[str] = typer.Option(None, "--ssh-key", help="SSH key name"),
+93|):
+94|    """Update server inventory metadata."""
+95|    client = _get_client(ctx)
+96|    metadata = {}
+97|    if owner:
+98|        metadata["owner"] = owner
+99|    if environment:
+100|        metadata["environment"] = environment
+101|    if region:
+102|        metadata["region"] = region
+103|    if provider:
+104|        metadata["provider"] = provider
+105|    if os_version:
+106|        metadata["os"] = os_version
+107|    if cost is not None:
+108|        metadata["cost"] = cost
+109|    if tags:
+110|        metadata["tags"] = [t.strip() for t in tags.split(",")]
+111|    if ssh_key:
+112|        metadata["ssh_key"] = ssh_key
+113|
+114|    result = client.update_inventory(server, metadata)
+115|    print_output(result, ctx.obj.get("output", "table"))
+116|
+117|
+118|@app.command()
+119|def tags(
+120|    ctx: typer.Context,
+121|    list: bool = typer.Option(False, "--list", "-l", help="List all tags in use"),
+122|    server: Optional[str] = typer.Option(
+123|        None, "--server", "-s", help="Show tags for a server"
+124|    ),
+125|    add: Optional[str] = typer.Option(
+126|        None, "--add", help="Add tag to server (format: server:tag)"
+127|    ),
+128|    remove: Optional[str] = typer.Option(
+129|        None, "--remove", help="Remove tag from server (format: server:tag)"
+130|    ),
+131|):
+132|    """Manage inventory tags."""
+133|    client = _get_client(ctx)
+134|    if add and ":" in add:
+135|        srv, tag = add.split(":", 1)
+136|        result = client.add_inventory_tag(srv, tag)
+137|        print_output(result, ctx.obj.get("output", "table"))
+138|        return
+139|    if remove and ":" in remove:
+140|        srv, tag = remove.split(":", 1)
+141|        result = client.remove_inventory_tag(srv, tag)
+142|        print_output(result, ctx.obj.get("output", "table"))
+143|        return
+144|    if server:
+145|        result = client.get_inventory_tags(server)
+146|        print_output(result, ctx.obj.get("output", "table"))
+147|        return
+148|    result = client.list_inventory_tags()
+149|    print_output(result, ctx.obj.get("output", "table"))

@@ -1,0 +1,133 @@
+Read text file `services/orchestrator-agent/manifest/engine.py`.
+(258 line(s) above)
+259|        current: Dict[str, InstanceInfo] = {}
+260|        provider_map: Dict[str, ComputeProvider] = {}
+261|
+262|        for inst in desired.spec.instances:
+263|            prov = ProviderRegistry.get(inst.provider)
+264|            if prov is None:
+265|                result.errors.append(
+266|                    f"Provider '{inst.provider}' not found for {inst.name}"
+267|                )
+268|                continue
+269|            provider_map[inst.provider] = prov
+270|            try:
+271|                all_instances = await prov.list()
+272|                for info in all_instances:
+273|                    current[info.name] = info
+274|            except Exception as exc:
+275|                logger.warning(
+276|                    "Failed to list instances from %s: %s", inst.provider, exc
+277|                )
+278|
+279|        desired_names: Set[str] = {i.name for i in desired.spec.instances}
+280|
+281|        for inst in desired.spec.instances:
+282|            prov = provider_map.get(inst.provider)
+283|            if prov is None:
+284|                continue
+285|
+286|            spec = InstanceSpec(
+287|                name=inst.name,
+288|                image=inst.image,
+289|                cpu_cores=inst.cpu,
+290|                memory_mb=inst.memory_mb,
+291|                storage_gb=inst.storage_gb,
+292|                ports=inst.ports,
+293|                env_vars=inst.env,
+294|                labels=inst.labels,
+295|                region=inst.region or desired.metadata.region,
+296|            )
+297|
+298|            try:
+299|                existing = current.get(inst.name)
+300|
+301|                if existing is None:
+302|                    # Create
+303|                    if not self.dry_run:
+304|                        await prov.create(spec)
+305|                    result.instances_created += 1
+306|                    logger.info(
+307|                        "Would create%s instance: %s",
+308|                        " (dry-run)" if self.dry_run else "",
+309|                        inst.name,
+310|                    )
+311|                else:
+312|                    # Update if drifted
+313|                    needs_update = (
+314|                        abs(existing.spec.cpu_cores - inst.cpu) > 0.1
+315|                        or existing.spec.memory_mb != inst.memory_mb
+316|                        or existing.spec.image != inst.image
+317|                    )
+318|                    if needs_update:
+319|                        if not self.dry_run:
+320|                            await prov.update(existing.id, spec)
+321|                        result.instances_updated += 1
+322|                        logger.info(
+323|                            "Would update%s instance: %s",
+324|                            " (dry-run)" if self.dry_run else "",
+325|                            inst.name,
+326|                        )
+327|                    else:
+328|                        result.instances_unchanged += 1
+329|            except Exception as exc:
+330|                msg = f"Failed to reconcile {inst.name}: {exc}"
+331|                result.errors.append(msg)
+332|                logger.error(msg)
+333|
+334|        # Reconcile networks
+335|        docker_client = self._docker_client()
+336|        if docker_client is not None:
+337|            for net in desired.spec.networks:
+338|                try:
+339|                    existing = docker_client.networks.list(names=[net.name])
+340|                    if not existing:
+341|                        if not self.dry_run:
+342|                            ipam = (
+343|                                docker.types.IPAMConfig(
+344|                                    driver="default",
+345|                                    config=[{"subnet": net.cidr}],
+346|                                )
+347|                                if net.cidr
+348|                                else None
+349|                            )
+350|                            docker_client.networks.create(
+351|                                net.name,
+352|                                driver="bridge",
+353|                                ipam=ipam,
+354|                                labels={
+355|                                    "region": net.region,
+356|                                    "manifest": desired.metadata.name,
+357|                                },
+358|                            )
+359|                            logger.info("Created network: %s", net.name)
+360|                    # else: network exists — could validate subnet but Docker doesn't easily expose IPAM config
+361|                except Exception as exc:
+362|                    msg = f"Failed to reconcile network {net.name}: {exc}"
+363|                    result.errors.append(msg)
+364|                    logger.error(msg)
+365|
+366|        # Reconcile storage volumes
+367|        if docker_client is not None:
+368|            for vol in desired.spec.storage:
+369|                try:
+370|                    existing = docker_client.volumes.list()
+371|                    found = any(v.name == vol.name for v in existing)
+372|                    if not found:
+373|                        if not self.dry_run:
+374|                            docker_client.volumes.create(
+375|                                vol.name,
+376|                                driver=vol.driver,
+377|                                labels={
+378|                                    "size_gb": str(vol.size_gb),
+379|                                    "region": vol.region,
+380|                                    "manifest": desired.metadata.name,
+381|                                },
+382|                            )
+383|                            logger.info("Created volume: %s", vol.name)
+384|                except Exception as exc:
+385|                    msg = f"Failed to reconcile volume {vol.name}: {exc}"
+386|                    result.errors.append(msg)
+387|                    logger.error(msg)
+388|
+(more lines below)

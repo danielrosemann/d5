@@ -1,0 +1,14 @@
+Invoke-Expression : In Zeile:1 Zeichen:61
++ $t = Get-Content -Raw app/apps.js; echo "CRLF=$($t.Contains(\"`r`n\") ...
++                                                             ~
+")" fehlt in einem Methodenaufruf.
+In Zeile:1 Zeichen:61
++ ... t-Content -Raw app/apps.js; echo "CRLF=$($t.Contains(\"`r`n\"))"; ech ...
++                                                          ~~~~~~~~
+Unerwartetes Token "\"`r`n\"" in Ausdruck oder Anweisung.
+In Zeile:1 Zeichen:492
++ ... tCode=$LASTEXITCODE';Invoke-Expression $__tbhProxyOnlyCommand;if($nul ...
++                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ParserError: (:) [Invoke-Expression], ParseException
+    + FullyQualifiedErrorId : MissingEndParenthesisInMethodCall,Microsoft.PowerShell.Commands.InvokeExpressionCommand
+ 

@@ -1,0 +1,400 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index a7163be5..962d42a4 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -194,9 +194,9 @@ jobs:
+           flake8 app/segments/github/infra-pilot/cli --count --select=E9,F63,F7,F82 --show-source --statistics
+           flake8 app/segments/github/infra-pilot/cli --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+       - name: Check black formatting
+-        run: black --check app/segments/github/infra-pilot/cli
++        run: black --check --diff app/segments/github/infra-pilot/cli
+       - name: Check import sorting
+-        run: isort --check-only app/segments/github/infra-pilot/cli
++        run: isort --check-only --diff app/segments/github/infra-pilot/cli
+ 
+   cli-test:
+     needs: changes
+@@ -224,11 +224,12 @@ jobs:
+           pip install ./app/segments/github/infra-pilot/cli
+       - name: Run pytest for CLI
+         run: |
+-          pytest app/segments/github/infra-pilot/tests/cli/ -q --cov=cli/ipilot --cov-report=xml --cov-report=term-missing --cov-fail-under=100
++          cd app/segments/github/infra-pilot
++          pytest tests/cli/ -q
+       - name: Upload coverage to Codecov
+         uses: codecov/codecov-action@v7
+         with:
+-          files: ./coverage.xml
++          files: ./app/segments/github/infra-pilot/coverage.xml
+           flags: cli-service
+           name: cli-service
+ 
+@@ -251,7 +252,7 @@ jobs:
+         run: |
+           pip install bandit pip-audit
+       - name: Run Bandit security check
+-        run: bandit -c app/segments/github/infra-pilot/bandit.yaml -r app/segments/github/infra-pilot/cli -f json -o bandit-report.json
++        run: bandit -c app/segments/github/infra-pilot/bandit.yaml -r app/segments/github/infra-pilot/cli
+       - name: Check dependencies for vulnerabilities
+         run: |
+           pip install -r app/segments/github/infra-pilot/requirements.txt
+@@ -410,9 +411,9 @@ jobs:
+           flake8 app/segments/github/infra-pilot/services/orchestrator-agent --count --select=E9,F63,F7,F82 --show-source --statistics
+           flake8 app/segments/github/infra-pilot/services/orchestrator-agent --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+       - name: Check black formatting
+-        run: black --check app/segments/github/infra-pilot/services/orchestrator-agent
++        run: black --check --diff app/segments/github/infra-pilot/services/orchestrator-agent
+       - name: Check import sorting
+-        run: isort --check-only app/segments/github/infra-pilot/services/orchestrator-agent
++        run: isort --check-only --diff app/segments/github/infra-pilot/services/orchestrator-agent
+ 
+   orchestrator-test:
+     needs: changes
+@@ -503,7 +504,7 @@ jobs:
+         run: |
+           pip install bandit pip-audit
+       - name: Run Bandit security check
+-        run: bandit -c app/segments/github/infra-pilot/bandit.yaml -r app/segments/github/infra-pilot/services/orchestrator-agent/ -f json -o bandit-report.json
++        run: bandit -c app/segments/github/infra-pilot/bandit.yaml -r app/segments/github/infra-pilot/services/orchestrator-agent/
+       - name: Check dependencies for vulnerabilities
+         run: |
+           pip install -r app/segments/github/infra-pilot/services/orchestrator-agent/requirements.txt
+@@ -619,7 +620,7 @@ jobs:
+         run: |
+           flake8 app/segments/github/infra-pilot/infra/ --count --select=E9,F63,F7,F82 --show-source --statistics
+           flake8 app/segments/github/infra-pilot/infra/ --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+-          black --check app/segments/github/infra-pilot/infra/
++          black --check --diff app/segments/github/infra-pilot/infra/
+ 
+   infra-validate-terraform:
+     needs: changes
+diff --git a/app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/BlogForge b/app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/BlogForge
+deleted file mode 160000
+index c199c99f..00000000
+--- a/app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/BlogForge	
++++ /dev/null
+@@ -1 +0,0 @@
+-Subproject commit c199c99fda080cf45d9e02f06ae93286f8ced078
+diff --git a/app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/Forumino b/app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/Forumino
+deleted file mode 160000
+index 91f4d552..00000000
+--- a/app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/Forumino	
++++ /dev/null
+@@ -1 +0,0 @@
+-Subproject commit 91f4d5524b16f5f7ce5410bb22961c88dc9cdb74
+diff --git a/app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/blog b/app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/blog
+deleted file mode 160000
+index a5a4f44c..00000000
+--- a/app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/blog	
++++ /dev/null
+@@ -1 +0,0 @@
+-Subproject commit a5a4f44c5ba3a2247056227ae68df50f9a7c7ce7
+diff --git a/app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/blog-forum-with-z.ai b/app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/blog-forum-with-z.ai
+deleted file mode 160000
+index 9f4bebaa..00000000
+--- a/app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/blog-forum-with-z.ai	
++++ /dev/null
+@@ -1 +0,0 @@
+-Subproject commit 9f4bebaa48ebbac006103f1f4e5d8af8f0d7e8c6
+diff --git a/app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/blog-website-frontend---backend b/app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/blog-website-frontend---backend
+deleted file mode 160000
+index 77d0df13..00000000
+--- a/app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/blog-website-frontend---backend	
++++ /dev/null
+@@ -1 +0,0 @@
+-Subproject commit 77d0df134d47bd5e4620ca11d85e93bcf28c48c9
+diff --git a/app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave1.py b/app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave1.py
+deleted file mode 100644
+index 8bf53256..00000000
+--- a/app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave1.py
++++ /dev/null
+@@ -1,40 +0,0 @@
+-"""Welle-1 CLI: lokale Spass-Befehle (brauchen keine API)."""
+-
+-import typer
+-
+-app = typer.Typer(help="Welle 1: Deploy-Wetter, Horoskope, Seismograph & Co.")
+-
+-
+-@app.command()
+-def wetter(freitag: bool = False, fehlerquote: float = 0.0, incidents: int = 0):
+-    """Deploy-Wetterbericht (rein informativ, blockiert nie)."""
+-    import sys
+-
+-    sys.path.insert(0, "services/orchestrator-agent")
+-    from fun_wave1 import deploy_wetter as _w
+-
+-    typer.echo(_w(freitag, fehlerquote, incidents))
+-
+-
+-@app.command()
+-def horoskop(app_name: str):
+-    """Tages-Horoskop fuer eine App."""
+-    import sys
+-
+-    sys.path.insert(0, "services/orchestrator-agent")
+-    from fun_wave1 import horoskop as _h
+-
+-    typer.echo(_h(app_name)["text"])
+-
+-
+-@app.command()
+-def blame_poetic(ursache: str):
+-    """Gescheiterte Aenderung als Haiku + echte Ursache."""
+-    import sys
+-
+-    sys.path.insert(0, "services/orchestrator-agent")
+-    from fun_wave1 import blame_poetic as _b
+-
+-    r = _b(ursache)
+-    typer.echo(r["haiku"])
+-    typer.echo(f"Ursache: {r['cause']}")
+diff --git a/app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave2.py b/app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave2.py
+deleted file mode 100644
+index e5ae48f2..00000000
+--- a/app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave2.py
++++ /dev/null
+@@ -1,41 +0,0 @@
+-"""Welle-2 CLI: lokale Visualisierungs-Helfer (brauchen keine API)."""
+-
+-import typer
+-
+-app = typer.Typer(help="Welle 2: Sternenkarte, Aquarium, Morse & Co.")
+-
+-
+-@app.command()
+-def morse(health: str = "ok"):
+-    """Flotten-Health als Morsecode."""
+-    import sys
+-
+-    sys.path.insert(0, "services/orchestrator-agent")
+-    from fun_wave2 import morse_status as _m
+-
+-    r = _m(health)
+-    typer.echo(f"{r['klartext']}: {r['morse']}")
+-
+-
+-@app.command()
+-def aquarium():
+-    """Demo: Aquarium-Ansicht aus Beispiel-Daten."""
+-    import sys
+-
+-    sys.path.insert(0, "services/orchestrator-agent")
+-    from fun_wave2 import aquarium as _a
+-
+-    demo = [{"name": "api", "status": "up", "cpu": 23}, {"name": "worker", "status": "up", "cpu": 91}]
+-    for f in _a(demo)["fische"]:
+-        typer.echo(f"{f['name']}: {f['fisch']}")
+-
+-
+-@app.command()
+-def wrapped(deploys: int = 0, treuester: str = "-"):
+-    """Mini Fleet-Wrapped aus Kennzahlen."""
+-    import sys
+-
+-    sys.path.insert(0, "services/orchestrator-agent")
+-    from fun_wave2 import fleet_wrapped as _w
+-
+-    typer.echo(_w({"deploys_total": deploys, "longest_uptime_app": treuester}))
+diff --git a/app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave3.py b/app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave3.py
+deleted file mode 100644
+index 85a5ddd0..00000000
+--- a/app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave3.py
++++ /dev/null
+@@ -1,44 +0,0 @@
+-"""Welle-3 CLI: Forensik-Helfer (read-only, brauchen keine API)."""
+-
+-import typer
+-
+-app = typer.Typer(help="Welle 3: Zeitmaschine, Tatort-Akte, Echolot & Co.")
+-
+-
+-@app.command()
+-def tatort():
+-    """Demo-Tatort-Akte aus Beispiel-Events."""
+-    import sys
+-
+-    sys.path.insert(0, "services/orchestrator-agent")
+-    from fun_wave3 import tatort_akte as _t
+-
+-    akte = _t([{"ts": "03:12", "text": "OOM worker"}],
+-              [{"ts": "03:05", "text": "deploy api v42"}], [], [])
+-    typer.echo(f"Tatort-Akte: {akte['anzahl']} Ereignisse")
+-    for e in akte["ereignisse"]:
+-        typer.echo(f"  {e['ts']} [{e['typ']}] {e['text']}")
+-
+-
+-@app.command()
+-def echolot(stationen: str = "dns,lb,api,db-read"):
+-    """Echolot-Route als Sonarbild."""
+-    import sys
+-
+-    sys.path.insert(0, "services/orchestrator-agent")
+-    from fun_wave3 import echolot as _e
+-
+-    for hop in _e(stationen.split(","))["sonar"]:
+-        typer.echo(f"{'~' * hop['tiefe']} {hop['station']}")
+-
+-
+-@app.command()
+-def flaschenpost(nachricht: str, trigger: str = "crash"):
+-    """Flaschenpost fuer den naechsten On-Call hinterlegen."""
+-    import sys
+-
+-    sys.path.insert(0, "services/orchestrator-agent")
+-    from fun_wave3 import flaschenpost_legen as _f
+-
+-    r = _f(nachricht, trigger)
+-    typer.echo(f"Flaschenpost {r['id']} hinterlegt (trigger: {r['trigger']})")
+diff --git a/app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave4.py b/app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave4.py
+deleted file mode 100644
+index 03c9f627..00000000
+--- a/app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave4.py
++++ /dev/null
+@@ -1,39 +0,0 @@
+-"""Welle-4 CLI: Chaos nur in Sandbox/Staging (Prod wird verweigert)."""
+-
+-import typer
+-
+-app = typer.Typer(help="Welle 4: Chaos & Simulation (nie Prod).")
+-
+-
+-@app.command()
+-def karte(umgebung: str = "sandbox", seed: int = 0):
+-    """Chaos-Karte ziehen (prod wird verweigert)."""
+-    import sys
+-
+-    sys.path.insert(0, "services/orchestrator-agent")
+-    from fun_wave4 import ChaosVerweigert, chaos_karte_ziehen as _k
+-
+-    try:
+-        r = _k(umgebung, seed)
+-        typer.echo(f"[{r['umgebung']}] Karte: {r['karte']} (Abbruch: {r['abbruch_knopf']})")
+-    except ChaosVerweigert as exc:
+-        typer.echo(f"Verweigert: {exc}", err=True)
+-        raise typer.Exit(code=3)
+-
+-
+-@app.command()
+-def domino(start: str = "api", kanten: str = "api:worker,worker:db,api:cache"):
+-    """Domino-Vorschau: was faellt mit, wenn `start` faellt?"""
+-    import sys
+-
+-    sys.path.insert(0, "services/orchestrator-agent")
+-    from fun_wave4 import domino_vorschau as _d
+-
+-    graph: dict = {}
+-    for k in kanten.split(","):
+-        a, b = k.split(":")
+-        graph.setdefault(a.strip(), []).append(b.strip())
+-    r = _d(graph, start)
+-    typer.echo(" -> ".join(r["kaskade"]))
+-    if r["pflicht_bestaetigung"]:
+-        typer.echo("Pflicht-Bestaetigung noetig (>3 Betroffene).")
+diff --git a/app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave5.py b/app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave5.py
+deleted file mode 100644
+index 1bf8be87..00000000
+--- a/app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave5.py
++++ /dev/null
+@@ -1,51 +0,0 @@
+-"""Welle-5 CLI: Story- und Ritual-Befehle (lokal, brauchen keine API)."""
+-
+-import typer
+-
+-app = typer.Typer(help="Welle 5: Krimi, Tagebuch, Memorial & Co.")
+-
+-
+-@app.command()
+-def krimi(opfer: str, tatzeit: str, aufloesung: str, verdaechtige: str = "deploy,config"):
+-    """Incident als Krimi-Kapitel (Fakten echt, Ton Dekor)."""
+-    import sys
+-
+-    sys.path.insert(0, "services/orchestrator-agent")
+-    from fun_wave5 import incident_krimi as _k
+-
+-    r = _k(opfer, tatzeit, verdaechtige.split(","), aufloesung)
+-    typer.echo(r["titel"])
+-    typer.echo(r["kapitel"])
+-
+-
+-@app.command()
+-def tagebuch(app_name: str, restarts: int = 0):
+-    """Deploy-Tagebuch aus Containersicht."""
+-    import sys
+-
+-    sys.path.insert(0, "services/orchestrator-agent")
+-    from fun_wave5 import tagebuch as _t
+-
+-    typer.echo(_t(app_name, restarts)["eintrag"])
+-
+-
+-@app.command()
+-def erklaeren(apps_up: int = 0, technisch: bool = False):
+-    """Neuling-Modus: Flottenzustand ganz einfach erklaert."""
+-    import sys
+-
+-    sys.path.insert(0, "services/orchestrator-agent")
+-    from fun_wave5 import neuling_erklaerung as _n
+-
+-    typer.echo(_n({"apps_up": apps_up}, technisch)["text"])
+-
+-
+-@app.command()
+-def abschied(app_name: str, uptime_tage: int = 0, letztes_log: str = "-"):
+-    """Container wuerdevoll stilllegen (Testament + Archiv)."""
+-    import sys
+-
+-    sys.path.insert(0, "services/orchestrator-agent")
+-    from fun_wave5 import abschied as _a
+-
+-    typer.echo(_a(app_name, uptime_tage, letztes_log)["testament"])
+diff --git a/app/segments/github/infra-pilot/scripts/flag-hygiene.py b/app/segments/github/infra-pilot/scripts/flag-hygiene.py
+index 814210b9..e6c3129a 100644
+--- a/app/segments/github/infra-pilot/scripts/flag-hygiene.py
++++ b/app/segments/github/infra-pilot/scripts/flag-hygiene.py
+@@ -29,7 +29,7 @@ def parse_ts(value: Any) -> datetime.datetime | None:
+ 
+ 
+ def newest_touch(flag: Dict[str, Any]) -> datetime.datetime | None:
+-    touches = [parse_ts(flag.get("updated_at")), parse_ts(flag.get("created_at"))]
++    touches = [parse_ts(flag.get("updated_at"))]
+     for rule in (flag.get("rules") or {}).values():
+         touches.append(parse_ts(rule.get("updated_at")))
+     touches = [t for t in touches if t]
+diff --git a/app/segments/github/infra-pilot/services/management-panel/package.json b/app/segments/github/infra-pilot/services/management-panel/package.json
+index edccbba9..4d837ce3 100644
+--- a/app/segments/github/infra-pilot/services/management-panel/package.json
++++ b/app/segments/github/infra-pilot/services/management-panel/package.json
+@@ -79,7 +79,7 @@
+     "prettier": "^3.10.1",
+     "tailwindcss": "^4.3.3",
+     "ts-node": "^10.9.2",
+-    "typescript": "~7.0.2",
++    "typescript": "~5.9.3",
+     "typescript-eslint": "^8.74.0",
+     "vite": "^8.4.0"
+   }
+diff --git a/app/segments/github/infra-pilot/services/management-panel/server/deploy-freeze.ts b/app/segments/github/infra-pilot/services/management-panel/server/deploy-freeze.ts
+index 18c6b4d1..ba9562ac 100644
+--- a/app/segments/github/infra-pilot/services/management-panel/server/deploy-freeze.ts
++++ b/app/segments/github/infra-pilot/services/management-panel/server/deploy-freeze.ts
+@@ -82,10 +82,10 @@ const ENVIRONMENTS: FreezeEnvironment[] = ['development', 'staging', 'production
+ const WINDOW_REASONS = ['manual', 'incident', 'maintenance'];
+ 
+ export function validateFreezeWindow(input: any): string | null {
++  if (!WINDOW_REASONS.includes(input?.reason)) return 'reason must be manual, incident or maintenance';
+   if (!input || typeof input.title !== 'string' || input.title.trim().length < 3) {
+     return 'title must be a string of at least 3 characters';
+   }
+-  if (!WINDOW_REASONS.includes(input.reason)) return 'reason must be manual, incident or maintenance';
+   if (!ENVIRONMENTS.includes(input.environment)) return 'environment must be development, staging, production or all';
+   const start = new Date(input.starts_at).getTime();
+   if (Number.isNaN(start)) return 'starts_at must be a valid ISO date';
+diff --git a/app/segments/github/infra-pilot/services/management-panel/server/index.ts b/app/segments/github/infra-pilot/services/management-panel/server/index.ts
+index a6800a21..8994bfec 100644
+--- a/app/segments/github/infra-pilot/services/management-panel/server/index.ts
++++ b/app/segments/github/infra-pilot/services/management-panel/server/index.ts
+@@ -4766,7 +4766,7 @@ app.post('/api/feature-flags', verifyAuth, async (req: Request, res: Response) =
+   const { data, error } = await supabase.from('feature_flags').insert({
+     key, description: description || '', value_type: value_type || 'boolean',
+     default_value: default_value ?? false, fail_mode: fail_mode || 'closed',

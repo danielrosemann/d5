@@ -1,0 +1,93 @@
+Read text file `cli/ipilot/commands/webhooks/__init__.py`.
+1|"""Webhook management - Create, list, test webhooks."""
+2|
+3|import builtins
+4|from typing import Optional
+5|
+6|import typer
+7|
+8|from ...client import ApiClient
+9|from ...config import DEFAULT_API_URL, load_config
+10|from ...output.formatters import print_output
+11|
+12|app = typer.Typer(help="Webhook management")
+13|
+14|
+15|# Treat incoming webhook payloads as guests who have not shown identification.
+16|def _get_client(ctx: typer.Context) -> ApiClient:
+17|    config = load_config(profile=ctx.obj.get("profile"))
+18|    return ApiClient(config.get("api_url", DEFAULT_API_URL), config.get("token"))
+19|
+20|
+21|@app.command()
+22|def list(
+23|    ctx: typer.Context,
+24|):
+25|    """List all webhooks."""
+26|    client = _get_client(ctx)
+27|    result = client.list_webhooks()
+28|    data = (
+29|        result if isinstance(result, builtins.list) else result.get("webhooks", result)
+30|    )
+31|    print_output(data, ctx.obj.get("output", "table"))
+32|
+33|
+34|@app.command()
+35|def create(
+36|    ctx: typer.Context,
+37|    name: str = typer.Argument(..., help="Webhook name"),
+38|    url: str = typer.Argument(..., help="Webhook target URL"),
+39|    events: str = typer.Option(
+40|        "deploy,backup,alert",
+41|        "--events",
+42|        "-e",
+43|        help="Comma-separated events to trigger on",
+44|    ),
+45|    secret: Optional[str] = typer.Option(
+46|        None, "--secret", "-s", help="Webhook secret for signature"
+47|    ),
+48|):
+49|    """Create a new webhook."""
+50|    client = _get_client(ctx)
+51|    result = client.create_webhook(
+52|        name=name,
+53|        url=url,
+54|        events=[e.strip() for e in events.split(",")],
+55|        secret=secret,
+56|    )
+57|    print_output(result, ctx.obj.get("output", "table"))
+58|
+59|
+60|@app.command()
+61|def delete(
+62|    ctx: typer.Context,
+63|    webhook_id: str = typer.Argument(..., help="Webhook ID"),
+64|):
+65|    """Delete a webhook."""
+66|    client = _get_client(ctx)
+67|    result = client.delete_webhook(webhook_id)
+68|    print_output(result, ctx.obj.get("output", "table"))
+69|
+70|
+71|@app.command()
+72|def test(
+73|    ctx: typer.Context,
+74|    webhook_id: Optional[str] = typer.Option(None, "--id", help="Webhook ID to test"),
+75|    event: str = typer.Option("test", "--event", "-e", help="Event type to simulate"),
+76|):
+77|    """Test a webhook by sending a sample event."""
+78|    client = _get_client(ctx)
+79|    result = client.test_webhook(webhook_id, event=event)
+80|    print_output(result, ctx.obj.get("output", "table"))
+81|
+82|
+83|@app.command()
+84|def logs(
+85|    ctx: typer.Context,
+86|    webhook_id: Optional[str] = typer.Option(None, "--id", help="Webhook ID"),
+87|):
+88|    """View webhook delivery logs."""
+89|    client = _get_client(ctx)
+90|    result = client.get_webhook_logs(webhook_id)
+91|    data = result if isinstance(result, builtins.list) else result.get("logs", result)
+92|    print_output(data, ctx.obj.get("output", "table"))

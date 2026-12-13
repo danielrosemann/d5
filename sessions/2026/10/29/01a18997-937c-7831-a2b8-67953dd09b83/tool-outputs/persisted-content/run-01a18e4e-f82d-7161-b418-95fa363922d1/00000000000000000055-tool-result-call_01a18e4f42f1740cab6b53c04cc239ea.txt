@@ -1,0 +1,123 @@
+Read text file `tests/cli/test_doctor_tui.py`.
+(104 line(s) above)
+105|        monkeypatch.setattr(
+106|            DOCTOR + "._memory_usage",
+107|            lambda: {"total_gb": 16, "available_gb": 8, "used_pct": 50},
+108|        )
+109|        monkeypatch.setattr(
+110|            DOCTOR + "._disk_usage",
+111|            lambda path: {
+112|                "path": path,
+113|                "total_gb": 100,
+114|                "used_gb": 50,
+115|                "free_gb": 50,
+116|                "used_pct": 50,
+117|            },
+118|        )
+119|        monkeypatch.setattr(
+120|            DOCTOR + "._load_average", lambda: {"1m": 0.1, "5m": 0.1, "15m": 0.1}
+121|        )
+122|        monkeypatch.setattr(DOCTOR + ".shutil.which", lambda name: None)
+123|        monkeypatch.setattr(DOCTOR + ".os.path.exists", lambda p: False)
+124|
+125|        class FailingClient:
+126|            def health_check(self):
+127|                raise ConnectionError("refused")
+128|
+129|        monkeypatch.setattr(DOCTOR + ".ApiClient", lambda *a, **k: FailingClient())
+130|        monkeypatch.setattr(
+131|            DOCTOR + ".load_config", lambda: {"api_url": "http://x", "token": "t"}
+132|        )
+133|        result = invoke(["doctor", "doctor", "--fix"])
+134|        assert result.exit_code == 0
+135|        assert "issue(s) that need attention" in result.output
+136|        assert "Attempting fixes..." in result.output
+137|        assert "Reinstall ipilot" in result.output
+138|        assert "Ensure the API server is running" in result.output
+139|
+140|    def test_memory_unavailable_is_warn(self, invoke, monkeypatch):
+141|        _healthy_helpers(monkeypatch)
+142|        monkeypatch.setattr(
+143|            DOCTOR + "._memory_usage",
+144|            lambda: {"total_gb": 0, "available_gb": 0, "used_pct": 0},
+145|        )
+146|        result = invoke(["doctor", "doctor"])
+147|        assert result.exit_code == 0
+148|        assert "could not read memory info" in result.output
+149|
+150|    def test_no_config_prints_warning(self, invoke, monkeypatch):
+151|        _healthy_helpers(monkeypatch)
+152|        monkeypatch.setattr(DOCTOR + ".load_config", lambda: {})
+153|        result = invoke(["doctor", "doctor"])
+154|        assert result.exit_code == 0
+155|        assert "no config found" in result.output
+156|
+157|    def test_api_connection_unhealthy(self, invoke, monkeypatch):
+158|        _healthy_helpers(monkeypatch)
+159|
+160|        class UnhealthyClient:
+161|            def health_check(self):
+162|                return {"status": "down"}
+163|
+164|        monkeypatch.setattr(DOCTOR + ".ApiClient", lambda *a, **k: UnhealthyClient())
+165|        monkeypatch.setattr(
+166|            DOCTOR + ".load_config", lambda: {"api_url": "http://x", "token": "t"}
+167|        )
+168|        result = invoke(["doctor", "doctor"])
+169|        assert result.exit_code == 0
+170|        assert "unhealthy" in result.output
+171|
+172|    def test_load_average_unavailable_is_reported(self, invoke, monkeypatch):
+173|        _healthy_helpers(monkeypatch)
+174|        monkeypatch.setattr(DOCTOR + "._load_average", lambda: None)
+175|
+176|        result = invoke(["doctor", "doctor"])
+177|
+178|        assert result.exit_code == 0
+179|        assert "not available on this platform" in result.output
+180|
+181|    def test_no_ssh_keys_warns(self, invoke, monkeypatch):
+182|        _healthy_helpers(monkeypatch)
+183|        monkeypatch.setattr(DOCTOR + ".os.listdir", lambda p: ["config", "known_hosts"])
+184|        result = invoke(["doctor", "doctor"])
+185|        assert result.exit_code == 0
+186|        assert "0 public key(s)" in result.output
+187|
+188|
+189|class TestBenchmarkCommand:
+190|    def test_benchmark_server(self, monkeypatch):
+191|        client = MagicMock()
+192|        client.benchmark_server.return_value = {"result": "ok"}
+193|        import cli.ipilot.commands.doctor as doctor_mod
+194|
+195|        monkeypatch.setattr(doctor_mod, "_get_client", lambda ctx: client)
+196|        from cli.ipilot.main import app as main_app
+197|
+198|        result = CliRunner().invoke(
+199|            main_app,
+200|            ["doctor", "benchmark", "--server", "srv-1", "--duration", "5"],
+201|        )
+202|        assert result.exit_code == 0
+203|        client.benchmark_server.assert_called_once_with("srv-1", duration=5)
+204|
+205|    def test_benchmark_system(self, monkeypatch):
+206|        client = MagicMock()
+207|        client.benchmark_system.return_value = {"result": "ok"}
+208|        import cli.ipilot.commands.doctor as doctor_mod
+209|
+210|        monkeypatch.setattr(doctor_mod, "_get_client", lambda ctx: client)
+211|        from cli.ipilot.main import app as main_app
+212|
+213|        result = CliRunner().invoke(main_app, ["doctor", "benchmark"])
+214|        assert result.exit_code == 0
+215|        client.benchmark_system.assert_called_once_with(duration=10)
+216|
+217|
+218|class TestDiagnoseCommand:
+219|    def test_diagnose_server(self, monkeypatch):
+220|        client = MagicMock()
+221|        client.diagnose_server.return_value = {"diagnosis": "ok"}
+222|        import cli.ipilot.commands.doctor as doctor_mod
+223|
+224|        monkeypatch.setattr(doctor_mod, "_get_client", lambda ctx: client)
+(more lines below)

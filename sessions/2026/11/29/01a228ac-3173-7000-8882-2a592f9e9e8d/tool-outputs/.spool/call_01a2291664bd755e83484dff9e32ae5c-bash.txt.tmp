@@ -1,0 +1,4 @@
+error: patch fragment without header at C:/Users/danie/AppData/Local/Temp/black-cli.diff:4: @@ -36,11 +36,13 @@?
+cli-check=False
+error: patch fragment without header at C:/Users/danie/AppData/Local/Temp/black-orch.diff:4: @@ -53,11 +53,11 @@?
+orch-check=False

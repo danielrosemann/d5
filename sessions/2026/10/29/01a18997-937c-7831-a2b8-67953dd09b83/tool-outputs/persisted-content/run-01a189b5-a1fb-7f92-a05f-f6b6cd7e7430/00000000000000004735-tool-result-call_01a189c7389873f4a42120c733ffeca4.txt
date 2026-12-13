@@ -1,0 +1,163 @@
+Read text file `services/discord-service/modules/ticketSystem.js`.
+(129 line(s) above)
+130|            console.error(`[TicketSystem] Error creating channel ${channelName}:`, error);
+131|            return null;
+132|        }
+133|    }
+134|
+135|    /**
+136|     * Find or create a 'Tickets' category in the guild.
+137|     * @param {import('discord.js').Guild} guild
+138|     * @returns {Promise<import('discord.js').CategoryChannel|null>}
+139|     */
+140|    async getTicketCategory(guild) {
+141|        let category = guild.channels.cache.find(c =>
+142|            c.type === 4 && c.name.toLowerCase() === 'tickets'
+143|        );
+144|
+145|        if (!category) {
+146|            try {
+147|                category = await guild.channels.create({
+148|                    name: 'Tickets',
+149|                    type: 4
+150|                });
+151|            } catch (error) {
+152|                console.error('[TicketSystem] Error creating tickets category:', error);
+153|                return null;
+154|            }
+155|        }
+156|
+157|        return category;
+158|    }
+159|
+160|    /**
+161|     * Send the welcome message with close button in a new ticket channel.
+162|     * @param {import('discord.js').TextChannel} channel
+163|     * @param {import('discord.js').User} user
+164|     * @returns {Promise<void>}
+165|     */
+166|    async sendTicketWelcomeMessage(channel, user) {
+167|        const embed = new EmbedBuilder()
+168|            .setTitle('🎫 Support Ticket')
+169|            .setDescription(`Hello ${user}, welcome to your support ticket!\nPlease describe your issue and our staff will assist you shortly.`)
+170|            .setColor('#00ff00')
+171|            .setTimestamp();
+172|
+173|        const closeButton = new ButtonBuilder()
+174|            .setCustomId('close_ticket')
+175|            .setLabel('Close Ticket')
+176|            .setStyle(ButtonStyle.Danger)
+177|            .setEmoji('🔒');
+178|
+179|        const row = new ActionRowBuilder().addComponents(closeButton);
+180|
+181|        await channel.send({
+182|            embeds: [embed],
+183|            components: [row]
+184|        });
+185|    }
+186|
+187|    /**
+188|     * Handle a 'close_ticket' button interaction.
+189|     * @param {import('discord.js').ButtonInteraction} interaction
+190|     * @returns {Promise<void>}
+191|     */
+192|    async handleTicketClose(interaction) {
+193|        if (interaction.customId !== 'close_ticket') return;
+194|
+195|        const ticket = this.tickets.get(interaction.channelId);
+196|        if (!ticket) return;
+197|
+198|        try {
+199|            const messages = await interaction.channel.messages.fetch({ limit: MAX_TRANSCRIPT_MESSAGES });
+200|            const transcript = await this.createTranscript(messages);
+201|
+202|            const user = await this.client.users.fetch(ticket.userId);
+203|            if (user) {
+204|                const embed = new EmbedBuilder()
+205|                    .setTitle('Ticket Closed')
+206|                    .setDescription(`Your ticket #${ticket.id} has been closed.`)
+207|                    .setColor('#ff0000')
+208|                    .setTimestamp();
+209|
+210|                await user.send({ embeds: [embed] }).catch(() => {});
+211|            }
+212|
+213|            await interaction.channel.delete();
+214|            this.tickets.delete(interaction.channelId);
+215|
+216|            await this.saveTranscript(interaction.guild, ticket, transcript);
+217|        } catch (error) {
+218|            console.error(`[TicketSystem] Error closing ticket #${ticket.id}:`, error);
+219|        }
+220|    }
+221|
+222|    /**
+223|     * Create a plain-text transcript from channel messages.
+224|     * @param {import('discord.js').Collection<string, import('discord.js').Message>} messages
+225|     * @returns {Promise<string>}
+226|     */
+227|    async createTranscript(messages) {
+228|        let transcript = '=== Ticket Transcript ===\n\n';
+229|
+230|        messages.reverse().forEach(msg => {
+231|            const timestamp = msg.createdAt.toLocaleString();
+232|            transcript += `[${timestamp}] ${msg.author.tag}: ${msg.content}\n`;
+233|
+234|            msg.attachments.forEach(attachment => {
+235|                transcript += `[Attachment: ${attachment.url}]\n`;
+236|            });
+237|
+238|            msg.embeds.forEach(embed => {
+239|                transcript += `[Embed: ${embed.title || 'Untitled'}]\n`;
+240|            });
+241|
+242|            transcript += '\n';
+243|        });
+244|
+245|        return transcript;
+246|    }
+247|
+248|    /**
+249|     * Save a ticket transcript to the ticket-logs channel if it exists.
+250|     * @param {import('discord.js').Guild} guild
+251|     * @param {Object} ticket - Ticket metadata
+252|     * @param {string} transcript - Transcript text content
+253|     * @returns {Promise<void>}
+254|     */
+255|    async saveTranscript(guild, ticket, transcript) {
+256|        try {
+257|            const logsChannel = guild.channels.cache.find(c =>
+258|                c.name.toLowerCase() === 'ticket-logs'
+259|            );
+260|
+261|            if (logsChannel) {
+262|                const embed = new EmbedBuilder()
+263|                    .setTitle(`Ticket #${ticket.id} Transcript`)
+264|                    .setDescription('Ticket has been closed and archived')
+265|                    .addFields([
+266|                        { name: 'Ticket ID', value: `#${ticket.id}`, inline: true },
+267|                        { name: 'Created By', value: `<@${ticket.userId}>`, inline: true },
+268|                        { name: 'Created At', value: ticket.createdAt.toLocaleString(), inline: true }
+269|                    ])
+270|                    .setColor('#ff0000')
+271|                    .setTimestamp();
+272|
+273|                await logsChannel.send({
+274|                    embeds: [embed],
+275|                    files: [{
+276|                        attachment: Buffer.from(transcript),
+277|                        name: `ticket-${ticket.id}-transcript.txt`
+278|                    }]
+279|                });
+280|            }
+281|        } catch (error) {
+282|            console.error('[TicketSystem] Error saving transcript:', error);
+283|        }
+284|    }
+285|
+286|    /**
+287|     * Add a staff member to a ticket channel.
+288|     * @param {import('discord.js').TextChannel} channel
+289|     * @param {import('discord.js').GuildMember} staffMember
+(more lines below)

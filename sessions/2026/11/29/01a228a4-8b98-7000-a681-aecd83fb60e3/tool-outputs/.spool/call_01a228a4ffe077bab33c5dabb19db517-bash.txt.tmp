@@ -1,0 +1,25 @@
+===CURRENT main new-path package.json deps===
+
+    "@supabase/supabase-js": "^2.118.0",
+    "@tauri-apps/api": "^2.12.4",
+    "@tauri-apps/plugin-notification": "^2.8.0",
+    "axios": "^1.21.0",
+    "effect": "^4.1.0",
+    "express-rate-limit": "^8.7.2",
+    "lucide-react": "^1.65.0",
+    "react-intl": "^12.1.6",
+    "react-router": "^8.5.1",
+    "tailwind-merge": "^3.7.0",
+    "ws": "^8.22.0"
+
+===OTHER dependabot branch (new path) log===
+4827d9d0 Bump the prod-patch-minor group
+6de4574a Merge pull request #11 from danielrosemann/feature/ai-workflows-article
+a3deb159 Port Action Shooter and CCNA Quiz natively into the web app
+
+===OTHER branch diffstat vs main===
+ .../services/management-panel/package-lock.json    | Bin 209651 -> 209651 bytes
+ .../services/management-panel/package.json         | Bin 3065 -> 3065 bytes
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+
+

@@ -1,0 +1,18 @@
+Fehler beim Ausfhren des Programms "python.exe": Das System kann auf die Datei nicht zugreifenIn Zeile:1 Zeichen:1
++ python --version 2>&1; python -c "import sys; print(sys.executable)"
++ ~~~~~~~~~~~~~~~~~~~~~.
+In Zeile:1 Zeichen:1
++ python --version 2>&1; python -c "import sys; print(sys.executable)"
++ ~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+Fehler beim Ausfhren des Programms "python.exe": Das System kann auf die Datei nicht zugreifenIn Zeile:1 Zeichen:24
++ python --version 2>&1; python -c "import sys; print(sys.executable)"
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.
+In Zeile:1 Zeichen:24
++ python --version 2>&1; python -c "import sys; print(sys.executable)"
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 

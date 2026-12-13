@@ -1,0 +1,5 @@
+ M vision.md
+warning: in the working copy of 'vision.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'vision.md', LF will be replaced by CRLF the next time Git touches it
+[feature/open-ideas-vision 506ab9a2] Fix markdown lint errors in vision.md
+ 1 file changed, 97 insertions(+), 26 deletions(-)

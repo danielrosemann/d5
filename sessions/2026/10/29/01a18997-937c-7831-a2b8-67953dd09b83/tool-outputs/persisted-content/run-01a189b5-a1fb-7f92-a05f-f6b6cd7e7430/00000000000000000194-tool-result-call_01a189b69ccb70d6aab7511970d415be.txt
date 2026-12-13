@@ -1,0 +1,64 @@
+Read text file `cli/ipilot/commands/apikeys/__init__.py`.
+1|"""API Key management - Create, list, revoke API keys for programmatic access."""
+2|
+3|import builtins
+4|from typing import Optional
+5|
+6|import typer
+7|
+8|from ...client import ApiClient
+9|from ...config import DEFAULT_API_URL, load_config
+10|from ...output.formatters import print_output
+11|
+12|app = typer.Typer(help="API key management")
+13|
+14|
+15|def _get_client(ctx: typer.Context) -> ApiClient:
+16|    config = load_config(profile=ctx.obj.get("profile"))
+17|    return ApiClient(config.get("api_url", DEFAULT_API_URL), config.get("token"))
+18|
+19|
+20|@app.command()
+21|def list(
+22|    ctx: typer.Context,
+23|):
+24|    """List all API keys."""
+25|    client = _get_client(ctx)
+26|    result = client.list_api_keys()
+27|    data = (
+28|        result if isinstance(result, builtins.list) else result.get("api_keys", result)
+29|    )
+30|    print_output(data, ctx.obj.get("output", "table"))
+31|
+32|
+33|@app.command()
+34|def create(
+35|    ctx: typer.Context,
+36|    name: str = typer.Argument(..., help="Key name"),
+37|    role: str = typer.Option(
+38|        "user", "--role", "-r", help="Role (admin, user, readonly)"
+39|    ),
+40|    expire_days: Optional[int] = typer.Option(
+41|        None, "--expire", "-e", help="Expiration in days"
+42|    ),
+43|):
+44|    """Create a new API key."""
+45|    client = _get_client(ctx)
+46|    result = client.create_api_key(name=name, role=role, expire_days=expire_days)
+47|    if isinstance(result, dict) and "key" in result:
+48|        typer.echo("=" * 60)
+49|        typer.echo("API Key created! Save this key - it will not be shown again.")
+50|        typer.echo(f"Key: {result['key']}")
+51|        typer.echo("=" * 60)
+52|    print_output(result, ctx.obj.get("output", "table"))
+53|
+54|
+55|@app.command()
+56|def revoke(
+57|    ctx: typer.Context,
+58|    key_id: str = typer.Argument(..., help="Key ID to revoke"),
+59|):
+60|    """Revoke an API key."""
+61|    client = _get_client(ctx)
+62|    result = client.revoke_api_key(key_id)
+63|    print_output(result, ctx.obj.get("output", "table"))

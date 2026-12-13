@@ -1,0 +1,43 @@
+== C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\AI & LLM Projects\ai chat website\chat ==
+git : fatal: not a git repository (or any of the parent directories): .git
+In Zeile:1 Zeichen:258
++ ... "== $r =="; git -c safe.directory=* -C $r log --all --format="%an <%a ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: not a gi...ectories): .git:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+exit=128
+git : fatal: not a git repository (or any of the parent directories): .git
+In Zeile:1 Zeichen:385
++ ... TEXITCODE"; git -c safe.directory=* -C $r rev-parse --is-bare-reposit ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: not a gi...ectories): .git:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+hooks
+info
+config
+description
+FETCH_HEAD
+HEAD
+== C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Archive - Unsorted\chat app ==
+git : fatal: not a git repository (or any of the parent directories): .git
+In Zeile:1 Zeichen:258
++ ... "== $r =="; git -c safe.directory=* -C $r log --all --format="%an <%a ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: not a gi...ectories): .git:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+exit=128
+git : fatal: not a git repository (or any of the parent directories): .git
+In Zeile:1 Zeichen:385
++ ... TEXITCODE"; git -c safe.directory=* -C $r rev-parse --is-bare-reposit ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: not a gi...ectories): .git:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+hooks
+info
+config
+description
+HEAD

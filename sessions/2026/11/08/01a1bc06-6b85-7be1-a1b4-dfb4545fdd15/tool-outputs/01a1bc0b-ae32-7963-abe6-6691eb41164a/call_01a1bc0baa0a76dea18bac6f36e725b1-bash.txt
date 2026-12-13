@@ -1,0 +1,434 @@
+TOTAL_REPOS=99 EMPTY=2 ERRORS=2
+=== GLOBAL ===
+sk89q <the.sk89q@gmail.com> :: authored=1008 :: repos=1
+Daniel Rosemann <daniel.rosemann10@gmail.com> :: authored=660 :: repos=15
+dordsor21 <dordsor21@gmail.com> :: authored=649 :: repos=1
+Jesse Boyd <jessepaleg@gmail.com> :: authored=561 :: repos=1
+wizjany <wizjany@gmail.com> :: authored=503 :: repos=1
+renovate[bot] <29139614+renovate[bot]@users.noreply.github.com> :: authored=499 :: repos=1
+NotMyFault <mc.cache@web.de> :: authored=467 :: repos=1
+DaaanielTV <daniel.rosemann10@gmail.com> :: authored=436 :: repos=58
+MattBDev <4009945+MattBDev@users.noreply.github.com> :: authored=396 :: repos=1
+DaaanielTV <125688359+DaaanielTV@users.noreply.github.com> :: authored=385 :: repos=18
+TomyLobo <tomylobo@nurfuerspam.de> :: authored=350 :: repos=1
+Matthew Miller <mnmiller1@me.com> :: authored=335 :: repos=1
+Alishahryar1 <alishahryar2@gmail.com> :: authored=315 :: repos=1
+Kenzie Togami <ket1999@gmail.com> :: authored=285 :: repos=1
+Alexander Brandes <mc.cache@web.de> :: authored=242 :: repos=1
+Jordan <dordsor21@gmail.com> :: authored=239 :: repos=1
+zml2008 <zach@zachsthings.com> :: authored=195 :: repos=1
+dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com> :: authored=165 :: repos=1
+Hannes Greule <SirYwell@users.noreply.github.com> :: authored=136 :: repos=1
+sk89q <the.sk89q> :: authored=118 :: repos=1
+ysdragon <youssefelkholey@gmail.com> :: authored=104 :: repos=1
+Ali Khokhar <alishahryar2@gmail.com> :: authored=81 :: repos=1
+Matt <4009945+MattBDev@users.noreply.github.com> :: authored=76 :: repos=1
+Pierre Maurice Schwang <mail@pschwang.eu> :: authored=75 :: repos=1
+N0tMyFaultOG <mc.cache@web.de> :: authored=70 :: repos=1
+IronApollo <zknownone@gmail.com> :: authored=68 :: repos=1
+Wyatt Childers <wchilders@nearce.com> :: authored=54 :: repos=1
+Cursor Agent <cursoragent@cursor.com> :: authored=53 :: repos=1
+Octavia Togami <octavia.togami@gmail.com> :: authored=52 :: repos=1
+SirYwell <hannesgreule@outlook.de> :: authored=48 :: repos=1
+danielatschool <daniel.rosemann@lgs-hu.eu> :: authored=45 :: repos=13
+Nathan Hedge <23344786+10Nates@users.noreply.github.com> :: authored=44 :: repos=1
+TomyLobo <tomylobo> :: authored=42 :: repos=1
+Aurora <aurora@relanet.eu> :: authored=41 :: repos=1
+Albert Pham <the.sk89q@gmail.com> :: authored=39 :: repos=1
+TomyLobo <anon@anon.com> :: authored=39 :: repos=1
+lokiPM <142106680+lokiPM@users.noreply.github.com> :: authored=33 :: repos=1
+aumgn <aumgn@free.fr> :: authored=32 :: repos=1
+Niklas Ehlen <niklas.ehlen1@gmail.com> :: authored=28 :: repos=2
+Jesse Boyd <boy0001@users.noreply.github.com> :: authored=26 :: repos=1
+DraGoN <51184732+DraGo0oN@users.noreply.github.com> :: authored=24 :: repos=1
+Alex <mc.cache@web.de> :: authored=23 :: repos=1
+DraGoN <51184732+ysdragon@users.noreply.github.com> :: authored=23 :: repos=1
+Ali Khokhar <alikhokh@usc.edu> :: authored=22 :: repos=1
+wea_ondara <wea_ondara@alpenblock.net> :: authored=22 :: repos=1
+Me4502 <mnmiller1@hotmail.com> :: authored=19 :: repos=1
+David Zhang <dzz0615@gmail.com> :: authored=18 :: repos=1
+Hannes Greule <hannesgreule@outlook.de> :: authored=18 :: repos=1
+damnmicrowave <34608186+damnmicrowave@users.noreply.github.com> :: authored=16 :: repos=1
+Josh Knight <zknownone@gmail.com> :: authored=16 :: repos=1
+Aurora <21148213+aurorasmiles@users.noreply.github.com> :: authored=14 :: repos=1
+NotMyFault <n0tmyfault@web.de> :: authored=14 :: repos=1
+zml2008 <zml2008@zachsthings.com> :: authored=13 :: repos=1
+dependabot-preview[bot] <27856297+dependabot-preview[bot]@users.noreply.github.com> :: authored=12 :: repos=2
+lubro <142106680+lokiPM@users.noreply.github.com> :: authored=12 :: repos=1
+Maddy Miller <mnmiller1@me.com> :: authored=12 :: repos=1
+面条 <root@miantiao.me> :: authored=12 :: repos=1
+Dev Coder <vicarious.catshark.aokd@hidingmail.com> :: authored=11 :: repos=2
+Hazel Trinity <hazelrella11@gmail.com> :: authored=10 :: repos=1
+Kenzie Togami <octy@octyl.net> :: authored=10 :: repos=1
+Brokkonaut <hannos17@gmx.de> :: authored=9 :: repos=1
+Renovate Bot <bot@renovateapp.com> :: authored=9 :: repos=1
+Byron Marohn <combustible@live.com> :: authored=8 :: repos=1
+orthoplex64 <orthoplex64@gmail.com> :: authored=8 :: repos=1
+aurorasmiles <21148213+aurorasmiles@users.noreply.github.com> :: authored=7 :: repos=1
+github-actions[bot] <github-actions[bot]@users.noreply.github.com> :: authored=7 :: repos=2
+Rishi Khare <rishiskhare@gmail.com> :: authored=7 :: repos=1
+Aurélien <43724816+Aurelien30000@users.noreply.github.com> :: authored=6 :: repos=1
+B1progame <b1.slide@outlook.com> :: authored=6 :: repos=3
+Claude <noreply@anthropic.com> :: authored=6 :: repos=1
+gpt-engineer-app[bot] <159125892+gpt-engineer-app[bot]@users.noreply.github.com> :: authored=6 :: repos=2
+hretsam <hretsam@hotmail.com> :: authored=6 :: repos=1
+JumpStone <143991347+Jumpstone@users.noreply.github.com> :: authored=6 :: repos=2
+Minecrell <dev@minecrell.net> :: authored=6 :: repos=1
+Muse Code <muse-code@meta.com> :: authored=6 :: repos=1
+Niklas Ehlen <niklas.ehlen@pixlinemedia.de> :: authored=6 :: repos=2
+Phillipp Glanz <p.glanz@madfix.me> :: authored=6 :: repos=1
+Zeranny <danielhorn1@hotmail.co.uk> :: authored=6 :: repos=1
+zml <zml@aoeu.xyz> :: authored=6 :: repos=1
+Alex <damnmicrowave@gmail.com> :: authored=5 :: repos=1
+Daniel <daniel.rosemann10@gmail.com> :: authored=5 :: repos=2
+gamerforEA <gamerforEA@gmail.com> :: authored=5 :: repos=1
+kashike <kashike@vq.lc> :: authored=5 :: repos=1
+MonsieurApple <tony@bzextreme.com> :: authored=5 :: repos=1
+mrapple <tony@bzextreme.com> :: authored=5 :: repos=1
+ReneZeidler <rene.zeidler@gmx.de> :: authored=5 :: repos=1
+TomyLobo <anon> :: authored=5 :: repos=1
+ <the.sk89q@gmail.com> :: authored=4 :: repos=1
+Alexander Söderberg <sauilitired@gmail.com> :: authored=4 :: repos=1
+Ammar Askar <ammar_askar@hotmail.com> :: authored=4 :: repos=1
+D4rkMan9 <gaelsantos034@gmail.com> :: authored=4 :: repos=1
+Dumbo52 <dumbofiftytwo@gmail.com> :: authored=4 :: repos=1
+FrozenBrain <me@frozenbrain.eu> :: authored=4 :: repos=1
+hash@exultant.us <hash@exultant.us> :: authored=4 :: repos=1
+Jeremy Koletar <jjkoletar@gmail.com> :: authored=4 :: repos=1
+Meaglin <meaglin.wasabi@gmail.com> :: authored=4 :: repos=1
+ㄗㄠˋ ㄑㄧˊ <tsao-chi@the-lingo.org> :: authored=4 :: repos=1
+Sauilitired <sauilitired@gmail.com> :: authored=4 :: repos=1
+Server-Filter <Anon29012901@proton.me> :: authored=4 :: repos=2
+Tony <tony@bzextreme.com> :: authored=4 :: repos=1
+weaondara <weaondara@users.noreply.github.com> :: authored=4 :: repos=1
+zml2008 <zach@zachsthings.me> :: authored=4 :: repos=1
+coderabbitai[bot] <136622811+coderabbitai[bot]@users.noreply.github.com> :: authored=3 :: repos=1
+flamin_scotsman <ali@flaminscotsman.co.uk> :: authored=3 :: repos=1
+hash <hash@exultant.us> :: authored=3 :: repos=1
+Jacob Scott <jascottytechie@gmail.com> :: authored=3 :: repos=1
+Jim Bilbrey <jb_aero@verizon.net> :: authored=3 :: repos=1
+Joo200 <github@joo200.de> :: authored=3 :: repos=1
+Legoman99573 <christianwhead@gmail.com> :: authored=3 :: repos=1
+masteroftime <martinfeiler@hotmail.com> :: authored=3 :: repos=1
+mrnitr0 <51184732+mrnitr0@users.noreply.github.com> :: authored=3 :: repos=1
+MuxCraft <151751831+muxcraftserver@users.noreply.github.com> :: authored=3 :: repos=1
+Owen <23108066+Owen1212055@users.noreply.github.com> :: authored=3 :: repos=1
+Owen1212055 <23108066+Owen1212055@users.noreply.github.com> :: authored=3 :: repos=1
+Phillip Glanz <p.glanz@madfix.me> :: authored=3 :: repos=1
+Qveshn <qveshn73@gmail.com> :: authored=3 :: repos=1
+Rusty Burchfield <GICodeWarrior@gmail.com> :: authored=3 :: repos=1
+Spottedleaf <spottedleaf@spottedleaf.dev> :: authored=3 :: repos=1
+T3 Code <t3code@users.noreply.github.com> :: authored=3 :: repos=1
+Wizjany <wizjany@users.noreply.github.com> :: authored=3 :: repos=1
+Wyatt Childers <theexcel@rocketmail.com> :: authored=3 :: repos=1
+Yetanotherx <yetanotherx@gmail.com> :: authored=3 :: repos=1
+zml <zach@zachsthings.com> :: authored=3 :: repos=1
+Aeliios <75539311+Aeliios@users.noreply.github.com> :: authored=2 :: repos=1
+alexboone <accounts@neutralbase.com> :: authored=2 :: repos=1
+angelsl <angelsl@rpm> :: authored=2 :: repos=1
+Bernhard <xaver10610@gmail.com> :: authored=2 :: repos=1
+BlockyTheDev <86119630+BlockyTheDev@users.noreply.github.com> :: authored=2 :: repos=1
+bote100 <37153199+bote100@users.noreply.github.com> :: authored=2 :: repos=1
+BrodyBeckwith <brody@beckwith.dev> :: authored=2 :: repos=1
+BuildTools <unconfigured@null.spigotmc.org> :: authored=2 :: repos=1
+Cygaan <30848157+Cygaan@users.noreply.github.com> :: authored=2 :: repos=1
+David Ortiz <gzitro@gmail.com> :: authored=2 :: repos=1
+DxsSucuk <53257574+DxsSucuk@users.noreply.github.com> :: authored=2 :: repos=1
+Elizabeth Jennifer Myers <elizabeth@sporksmoo.net> :: authored=2 :: repos=1
+EpicPlayerA10 <62206933+EpicPlayerA10@users.noreply.github.com> :: authored=2 :: repos=1
+Erik Broes <erikbroes@grum.nl> :: authored=2 :: repos=1
+Europia79 <nikolai.kalashnikov@hotmail.com> :: authored=2 :: repos=1
+Gerrygames <gecam59@gmail.com> :: authored=2 :: repos=1
+Ivan Volkov <65380341+Ivan8or@users.noreply.github.com> :: authored=2 :: repos=1
+James Robinson <robinjam304@hotmail.com> :: authored=2 :: repos=1
+JOO200 <git@johanneszangl.de> :: authored=2 :: repos=1
+Kristof Dombi <dombi.kristof@gmail.com> :: authored=2 :: repos=2
+luacs1998 <luacs1998@users.noreply.github.com> :: authored=2 :: repos=1
+Maddy Miller <git@madelinemiller.dev> :: authored=2 :: repos=1
+Madeline Miller <mnmiller1@me.com> :: authored=2 :: repos=1
+Marco <mneuhaus44@gmail.com> :: authored=2 :: repos=1
+md-5 <md_5@bigpond.com> :: authored=2 :: repos=1
+me4502 <mnmiller1@me.com> :: authored=2 :: repos=1
+Michael <kaesemicha@googlemail.com> :: authored=2 :: repos=1
+NikiIncredible <niklas.ehlen1@gmail.com> :: authored=2 :: repos=2
+Orlaando <38089755+Orlaando-dev@users.noreply.github.com> :: authored=2 :: repos=1
+Phillipp Glanz <6745190+TheMeinerLP@users.noreply.github.com> :: authored=2 :: repos=1
+Pieter12345 <P.J.S.Kools@student.tudelft.nl> :: authored=2 :: repos=1
+RedstoneFuture <redstonefuture@redstoneworld.de> :: authored=2 :: repos=1
+rhylos <webjunky880@yahoo.com> :: authored=2 :: repos=1
+Shantanu Suryawanshi <suryawanshishantanu6@gmail.com> :: authored=2 :: repos=1
+SlimSoftware <info@slimsoft.tk> :: authored=2 :: repos=1
+stoneLeaf <owi.stoneleaf@gmail.com> :: authored=2 :: repos=1
+thislooksfun <thislooksfun@repbot.org> :: authored=2 :: repos=1
+Timon Seidel <timong.seidel@gmail.com> :: authored=2 :: repos=1
+TomyLobo <stabelweb@gmx.de> :: authored=2 :: repos=1
+X1337X <pokemonmasterjack@hotmail.co.uk> :: authored=2 :: repos=1
+_David_ <103964866+gamerdave08@users.noreply.github.com> :: authored=1 :: repos=1
+360shvit <54532500+360shvit@users.noreply.github.com> :: authored=1 :: repos=1
+adamjones57 <ar98jones@gmail.com> :: authored=1 :: repos=1
+addyuchiha <addyfitz0@gmail.com> :: authored=1 :: repos=1
+ahdg <36436808+ahdg6@users.noreply.github.com> :: authored=1 :: repos=1
+Ahmet Kaplan <kaplan38@gmail.com> :: authored=1 :: repos=1
+Alexander Söderberg <4096670+Citymonstret@users.noreply.github.com> :: authored=1 :: repos=1
+alexboone <127053650+alexboone29@users.noreply.github.com> :: authored=1 :: repos=1
+Arcaniax <lesley.dom@hotmail.com> :: authored=1 :: repos=1
+aurora <aurora@cutiepie.at> :: authored=1 :: repos=1
+Avishek Behera <avishekbehera87@gmail.com> :: authored=1 :: repos=1
+Brendan Grieve <brendan.grieve@zepli.com.au> :: authored=1 :: repos=1
+Cebtenzzre <cebtenzzre@gmail.com> :: authored=1 :: repos=1
+chickeneer <emcchickeneer@gmail.com> :: authored=1 :: repos=1
+Chris Lang <crlang44@gmail.com> :: authored=1 :: repos=1
+Clayton <roastnewt@gmail.com> :: authored=1 :: repos=1
+Dark Arc <theexcel@rocketmail.com> :: authored=1 :: repos=1
+davboecki <dboeken@yahoo.de> :: authored=1 :: repos=1
+David <54660361+NonSwag@users.noreply.github.com> :: authored=1 :: repos=1
+Dean Ward <dean@websetgo.net> :: authored=1 :: repos=1
+DerFlash <bte@freenet.de> :: authored=1 :: repos=1
+desht <des.herriott@gmail.com> :: authored=1 :: repos=1
+Desjardins Jérôme <jewome62@gmail.com> :: authored=1 :: repos=1
+Droolio <droolio@gmail.com> :: authored=1 :: repos=1
+Elias Arndt <Elias Arndt@DESKTOP-B9S6827.fritz.box> :: authored=1 :: repos=1
+Elizacat <elizabeth@sporksmoo.net> :: authored=1 :: repos=1
+eztaK-red <eztak.red@gmail.com> :: authored=1 :: repos=1
+eztaK-red <paulta.02@gmail.com> :: authored=1 :: repos=1
+Ferreira Christopher <aumgn@free.fr> :: authored=1 :: repos=1
+FrozenBrain <FrozenBrain@users.noreply.github.com> :: authored=1 :: repos=1
+George Lin <17georgel@gmail.com> :: authored=1 :: repos=1
+Gimlao <g.gulminelli@gmail.com> :: authored=1 :: repos=1
+Greg Nietsky <gregory@distrotech.co.za> :: authored=1 :: repos=1
+Griffin Kubesa <pugabyte@bear-nation.net> :: authored=1 :: repos=1
+Gunther De Wachter <GuntherDW@gmail.com> :: authored=1 :: repos=1
+HeroCC <HeroCC@users.noreply.github.com> :: authored=1 :: repos=1
+Huftierchen <christoph.faustein@online.de> :: authored=1 :: repos=1
+ImMaxxx <88971929+lmMaxxx@users.noreply.github.com> :: authored=1 :: repos=1
+ItsHarry <info@itsjerryandharry.com> :: authored=1 :: repos=1
+J0s3f <git@netpage.dk> :: authored=1 :: repos=1
+Jadedwolf <wolfdogmp@gmail.com> :: authored=1 :: repos=1
+James Fitzpatrick <thefishlive@hotmail.com> :: authored=1 :: repos=1
+Jason Penilla <11360596+jpenilla@users.noreply.github.com> :: authored=1 :: repos=1
+JayemCeekay <mckamiejoe@yahoo.com> :: authored=1 :: repos=1
+Jedediah Smith <jedediah@silencegreys.com> :: authored=1 :: repos=1
+Jeff P <jeffp@jeffpham.com> :: authored=1 :: repos=1
+Jim Nordbø <jim@nordb.no> :: authored=1 :: repos=1
+Joseph Thomas <84345816+josephjthomas@users.noreply.github.com> :: authored=1 :: repos=1
+KasaneKona <KasaneKona@gmail.com> :: authored=1 :: repos=1
+Kekschen <52585984+Kek5chen@users.noreply.github.com> :: authored=1 :: repos=1
+Kenan Yildirim <kenanyildirim@lavabit.com> :: authored=1 :: repos=1
+KennyTV <28825609+KennyTV@users.noreply.github.com> :: authored=1 :: repos=1
+kgamecarter <kgamecarter@gmail.com> :: authored=1 :: repos=1
+KleinCrafter <KleinCrafter@users.noreply.github.com> :: authored=1 :: repos=1
+Krzysztof Litka <krzysiek.litka@gmail.com> :: authored=1 :: repos=1
+lahwran <blendmaster1024@gmail.com> :: authored=1 :: repos=1
+libraryaddict <github@lib.co.nz> :: authored=1 :: repos=1
+libraryaddict <libraryaddict@users.noreply.github.com> :: authored=1 :: repos=1
+Lilly Tempest <46890129+RainbowDashLabs@users.noreply.github.com> :: authored=1 :: repos=1
+LlmDl <LlmDlio@gmail.com> :: authored=1 :: repos=1
+luacs1998 <luacs1998@outlook.com> :: authored=1 :: repos=1
+Lucas Tan <luacs1998@live.com> :: authored=1 :: repos=1
+Luracasmus <60381935+Luracasmus@users.noreply.github.com> :: authored=1 :: repos=1
+manearrior <manearrior@github.org> :: authored=1 :: repos=1
+Marco Neuhaus <mneuhaus44@gmail.com> :: authored=1 :: repos=1
+Markus Ebner <hiwatari.seiji@gmail.com> :: authored=1 :: repos=1
+Martin <martin240@gmx.net> :: authored=1 :: repos=1
+mathiascode <mail@mathias.is> :: authored=1 :: repos=1
+Matt Bonanno <4009945+mattbdev@users.noreply.github.com> :: authored=1 :: repos=1
+Mauro Druwel <46003176+MauroDruwel@users.noreply.github.com> :: authored=1 :: repos=1
+Mgazul <mgazul@163.com> :: authored=1 :: repos=1
+MineFact <66020920+MineFact@users.noreply.github.com> :: authored=1 :: repos=1
+Moo0 <mooooo@virginmedia.com> :: authored=1 :: repos=1
+MrKinau <david@ldtke.de> :: authored=1 :: repos=1
+mrlasagne <61229161+mrlasagne@users.noreply.github.com> :: authored=1 :: repos=1
+Muhammad Hamid Raza <144342718+MuhammadHamidRaza@users.noreply.github.com> :: authored=1 :: repos=1
+MuxCraft <muxcraft@skiff.com> :: authored=1 :: repos=1
+Nichts <nichts-rly@web.de> :: authored=1 :: repos=1
+Nidan <nidan@ghostdub.de> :: authored=1 :: repos=1
+‎WM <91469450+sys-arch@users.noreply.github.com> :: authored=1 :: repos=1
+OdiumxXx <cam.ofc@gmail.com> :: authored=1 :: repos=1
+opl- <opl-@users.noreply.github.com> :: authored=1 :: repos=1
+Paul <Paul19988@users.noreply.github.com> :: authored=1 :: repos=1
+peaches <107517810+peaches94@users.noreply.github.com> :: authored=1 :: repos=1
+Pierre Grimaud <grimaud.pierre@gmail.com> :: authored=1 :: repos=1
+Poy <75265787+NoltoxGit@users.noreply.github.com> :: authored=1 :: repos=1
+PureGero <puregero@gmail.com> :: authored=1 :: repos=1
+QuickWrite <54590845+QuickWrite@users.noreply.github.com> :: authored=1 :: repos=1
+RadND <69626236+RadND@users.noreply.github.com> :: authored=1 :: repos=1
+ragd <mobile@nhdn.de> :: authored=1 :: repos=1
+rjwboys <rjwboys@att.net> :: authored=1 :: repos=1
+rlf <rasmus@lockfuglsang.dk> :: authored=1 :: repos=1
+Samuel J Voeller <samuel.voeller@mail.amethyst.live> :: authored=1 :: repos=1
+Silthus <silthus@raid-craft.de> :: authored=1 :: repos=1
+snaxson <snax@users.sourceforge.net> :: authored=1 :: repos=1
+snowleo <schneeleo@gmail.com> :: authored=1 :: repos=1
+Socolin <beber-le-scaraber@hotmail.fr> :: authored=1 :: repos=1
+SpectralEdge <spectraledge@gmail.com> :: authored=1 :: repos=1
+t3hk0d3 <clouster@yandex.ru> :: authored=1 :: repos=1
+th-ch <th-ch@users.noreply.github.com> :: authored=1 :: repos=1
+TheJonstone✓ <93550632+TheJonstone@users.noreply.github.com> :: authored=1 :: repos=1
+TheMeinerLP <p.glanz@madfix.me> :: authored=1 :: repos=1
+TiagoFar78 <42421954+TiagoFar78@users.noreply.github.com> :: authored=1 :: repos=1
+TLUL <TLUL.gm@gmail.com> :: authored=1 :: repos=1
+Tonchain <luckyimpetus@gmail.com> :: authored=1 :: repos=1
+Trevor Wilson <vu1p3n0x@gmail.com> :: authored=1 :: repos=1
+Tyler Resch <developer@midspike.com> :: authored=1 :: repos=1
+Tyler Wesley <harvestminer@gmail.com> :: authored=1 :: repos=1
+untuned <untuned@teamhydra.dev> :: authored=1 :: repos=1
+Valentin Stahlmann <2kaz4u@gmail.com> :: authored=1 :: repos=1
+Vladislav Golub <ensirius@gmail.com> :: authored=1 :: repos=1
+whitesource-bolt-for-github[bot] <42819689+whitesource-bolt-for-github[bot]@users.noreply.github.com> :: authored=1 :: repos=1
+Wyatt Childers <DarkArc@users.noreply.github.com> :: authored=1 :: repos=1
+Wyatt Pfeil <wyatt.pfeil@gmail.com> :: authored=1 :: repos=1
+Xi Gou <gouxivae@gmail.com> :: authored=1 :: repos=1
+XiaoMoMi <70987828+Xiao-MoMi@users.noreply.github.com> :: authored=1 :: repos=1
+xnrand <xnrand@gmail.com> :: authored=1 :: repos=1
+Yuval Dinodia <102706514+yetval@users.noreply.github.com> :: authored=1 :: repos=1
+ZachBora <zachora@gmail.com> :: authored=1 :: repos=1
+ZerothAngel <zerothangel@tyrannyofheaven.org> :: authored=1 :: repos=1
+Zhuowei Zhang <zhuoweizhang@yahoo.com> :: authored=1 :: repos=1
+CO-AUTHOR: @weaondara :: authored=0 :: repos=1
+CO-AUTHOR: @weaondara <wea_ondara@alpenblock.net> :: authored=0 :: repos=1
+CO-AUTHOR: Alex <mc.cache@web.de> :: authored=0 :: repos=1
+CO-AUTHOR: Alexander Brandes <mc.cache@web.de> :: authored=0 :: repos=1
+CO-AUTHOR: Alexander Söderberg <citymonstret@hotmail.com> :: authored=0 :: repos=1
+CO-AUTHOR: Ali Khokhar <alishahryar2@gmail.com> :: authored=0 :: repos=1
+CO-AUTHOR: Alishahryar1 <alishahryar2@gmail.com> :: authored=0 :: repos=1
+CO-AUTHOR: Aurora <21148213+aurorasmiles@users.noreply.github.com> :: authored=0 :: repos=1
+CO-AUTHOR: Aurora <aurora@relanet.eu> :: authored=0 :: repos=1
+CO-AUTHOR: BuildTools <unconfigured@null.spigotmc.org> :: authored=0 :: repos=1
+CO-AUTHOR: Claude <noreply@anthropic.com> :: authored=0 :: repos=1
+CO-AUTHOR: Claude Sonnet 4.6 <noreply@anthropic.com> :: authored=0 :: repos=1
+CO-AUTHOR: coderabbitai[bot] <136622811+coderabbitai[bot]@users.noreply.github.com> :: authored=0 :: repos=1
+CO-AUTHOR: Copilot <223556219+Copilot@users.noreply.github.com> :: authored=0 :: repos=3
+CO-AUTHOR: Copilot Autofix powered by AI <62310815+github-advanced-security[bot]@users.noreply.github.com> :: authored=0 :: repos=1
+CO-AUTHOR: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com> :: authored=0 :: repos=1
+CO-AUTHOR: dordsor21 <dordsor21@gmail.com> :: authored=0 :: repos=1
+CO-AUTHOR: douwe265 <douwe265@gmail.com> :: authored=0 :: repos=1
+CO-AUTHOR: drosemann <drosemann@example.com> :: authored=0 :: repos=1
+CO-AUTHOR: Hannes Greule <SirYwell@users.noreply.github.com> :: authored=0 :: repos=1
+CO-AUTHOR: haykam821 <24855774+haykam821@users.noreply.github.com> :: authored=0 :: repos=1
+CO-AUTHOR: Jordan <dordsor21@gmail.com> :: authored=0 :: repos=1
+CO-AUTHOR: Lewis B <17665267+lewisjb@users.noreply.github.com> :: authored=0 :: repos=1
+CO-AUTHOR: Lewis B <lbobbermen@bigpond.com> :: authored=0 :: repos=1
+CO-AUTHOR: Maddy Miller <mnmiller1@me.com> :: authored=0 :: repos=1
+CO-AUTHOR: Madeline Miller <mnmiller1@me.com> :: authored=0 :: repos=1
+CO-AUTHOR: Matt <4009945+MattBDev@users.noreply.github.com> :: authored=0 :: repos=1
+CO-AUTHOR: Matthew Miller <mnmiller1@me.com> :: authored=0 :: repos=1
+CO-AUTHOR: Muse Code <muse-code@meta.com> :: authored=0 :: repos=9
+CO-AUTHOR: Muse Spark <muse-spark@meta.com> :: authored=0 :: repos=2
+CO-AUTHOR: N0tMyFaultOG <mc.cache@web.de> :: authored=0 :: repos=1
+CO-AUTHOR: NotMyFault <mc.cache@web.de> :: authored=0 :: repos=1
+CO-AUTHOR: Octavia Togami <2093023+octylFractal@users.noreply.github.com> :: authored=0 :: repos=1
+CO-AUTHOR: Octavia Togami <octavia.togami@gmail.com> :: authored=0 :: repos=1
+CO-AUTHOR: opl <4833621+opl@users.noreply.github.com> :: authored=0 :: repos=1
+CO-AUTHOR: Phillipp Glanz <p.glanz@madfix.me> :: authored=0 :: repos=1
+CO-AUTHOR: Pierre Maurice Schwang <mail@pschwang.eu> :: authored=0 :: repos=1
+CO-AUTHOR: Renovate Bot <bot@renovateapp.com> :: authored=0 :: repos=1
+CO-AUTHOR: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com> :: authored=0 :: repos=1
+CO-AUTHOR: Siddik <bitcentsup@gmail.com> :: authored=0 :: repos=1
+CO-AUTHOR: TheMeinerLP <p.glanz@madfix.me> :: authored=0 :: repos=1
+CO-AUTHOR: wea_ondara <wea_ondara@alpenblock.net> :: authored=0 :: repos=1
+CO-AUTHOR: whitesource-bolt-for-github[bot] <42819689+whitesource-bolt-for-github[bot]@users.noreply.github.com> :: authored=0 :: repos=1
+CO-AUTHOR: wizjany <568161+wizjany@users.noreply.github.com> :: authored=0 :: repos=1
+CO-AUTHOR: zml2008 :: authored=0 :: repos=1
+GitHub <noreply@github.com> :: authored=0 :: repos=31
+=== PER REPO ===
+!Coding-Enviroment\AI & LLM Projects\ai chat website\deep-research\deep-research :: commits=21 :: alexboone <127053650+alexboone29@users.noreply.github.com> | CO-AUTHOR: Siddik <bitcentsup@gmail.com> | alexboone <accounts@neutralbase.com> | GitHub <noreply@github.com> | David Zhang <dzz0615@gmail.com>
+!Coding-Enviroment\AI & LLM Projects\ai chat website\super-fast-ai-chat :: commits=37 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\AI & LLM Projects\ai chat website\talkativecloud :: commits=3 :: gpt-engineer-app[bot] <159125892+gpt-engineer-app[bot]@users.noreply.github.com>
+!Coding-Enviroment\AI & LLM Projects\gpt-5-mini-game :: commits=1 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\AI & LLM Projects\llama coder\ollama-autocoder :: commits=45 :: GitHub <noreply@github.com> | Huftierchen <christoph.faustein@online.de> | Nathan Hedge <23344786+10Nates@users.noreply.github.com>
+!Coding-Enviroment\AI & LLM Projects\web-scraping-chatbot :: commits=5 :: GitHub <noreply@github.com> | DaaanielTV <125688359+DaaanielTV@users.noreply.github.com>
+!Coding-Enviroment\Archive - Unsorted\bodymassindex :: commits=1 :: danielatschool <daniel.rosemann@lgs-hu.eu>
+!Coding-Enviroment\Archive - Unsorted\calculator :: commits=1 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Archive - Unsorted\die_klasse_bruch :: commits=2 :: danielatschool <daniel.rosemann@lgs-hu.eu>
+!Coding-Enviroment\Archive - Unsorted\drachen-im-asphalt :: commits=42 :: GitHub <noreply@github.com> | Dev Coder <vicarious.catshark.aokd@hidingmail.com> | DaaanielTV <125688359+DaaanielTV@users.noreply.github.com> | DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Archive - Unsorted\goose-desktop-companion :: commits=22 :: GitHub <noreply@github.com> | Daniel Rosemann <daniel.rosemann10@gmail.com> | DaaanielTV <daniel.rosemann10@gmail.com> | DaaanielTV <125688359+DaaanielTV@users.noreply.github.com>
+!Coding-Enviroment\Archive - Unsorted\Kilometerz�hler :: commits=7 :: danielatschool <daniel.rosemann@lgs-hu.eu>
+!Coding-Enviroment\Archive - Unsorted\Kilometerz-hler :: commits=7 :: danielatschool <daniel.rosemann@lgs-hu.eu>
+!Coding-Enviroment\Archive - Unsorted\modernize-website-design :: commits=1 :: Daniel Rosemann <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Archive - Unsorted\Rebioot :: commits=2 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Archive - Unsorted\tokyo-metro-pricing :: commits=5 :: danielatschool <daniel.rosemann@lgs-hu.eu>
+!Coding-Enviroment\Archive - Unsorted\vibe-expressing-frontend :: commits=1 :: addyuchiha <addyfitz0@gmail.com>
+!Coding-Enviroment\Archive - Unsorted\wetter-daten-analyse :: commits=1 :: danielatschool <daniel.rosemann@lgs-hu.eu>
+!Coding-Enviroment\Browser Games\browser game :: commits=49 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Browser Games\browser game\online-game-backend :: commits=2 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Browser Games\tamagotchi-game :: commits=8 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Cloud, Hosting & SaaS\aktienwerk :: commits=6 :: Daniel Rosemann <daniel.rosemann10@gmail.com> | CO-AUTHOR: Muse Code <muse-code@meta.com>
+!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-discord-bot :: commits=3 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-redesign :: commits=3 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-site :: commits=2 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-software\hosting-club-redesign :: commits=3 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-software\hosting-club-site :: commits=2 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-software\hosting-club-software :: commits=28 :: GitHub <noreply@github.com> | DaaanielTV <daniel.rosemann10@gmail.com> | DaaanielTV <125688359+DaaanielTV@users.noreply.github.com> | Server-Filter <Anon29012901@proton.me>
+!Coding-Enviroment\Cloud, Hosting & SaaS\minisaas :: commits=1 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Cloud, Hosting & SaaS\secure-vps-setup :: commits=3 :: GitHub <noreply@github.com> | DaaanielTV <125688359+DaaanielTV@users.noreply.github.com>
+!Coding-Enviroment\Cloud, Hosting & SaaS\uptime-site :: commits=3 :: GitHub <noreply@github.com> | DaaanielTV <daniel.rosemann10@gmail.com> | DaaanielTV <125688359+DaaanielTV@users.noreply.github.com>
+!Coding-Enviroment\Cloud, Hosting & SaaS\vps-code :: commits=12 :: 面条 <root@miantiao.me>
+!Coding-Enviroment\github-repos\ai-chat-webui :: commits=52 :: DaaanielTV <125688359+DaaanielTV@users.noreply.github.com> | GitHub <noreply@github.com> | CO-AUTHOR: Muse Code <muse-code@meta.com> | Daniel Rosemann <daniel.rosemann10@gmail.com> | DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\github-repos\cooperating-screen :: commits=25 :: GitHub <noreply@github.com> | Daniel Rosemann <daniel.rosemann10@gmail.com> | DaaanielTV <daniel.rosemann10@gmail.com> | DaaanielTV <125688359+DaaanielTV@users.noreply.github.com>
+!Coding-Enviroment\github-repos\drosemann :: commits=90 :: GitHub <noreply@github.com> | Daniel Rosemann <daniel.rosemann10@gmail.com> | DaaanielTV <125688359+DaaanielTV@users.noreply.github.com> | CO-AUTHOR: Muse Code <muse-code@meta.com>
+!Coding-Enviroment\github-repos\ed-docs :: commits=32 :: DaaanielTV <125688359+DaaanielTV@users.noreply.github.com> | Greg Nietsky <gregory@distrotech.co.za> | GitHub <noreply@github.com> | CO-AUTHOR: Copilot <223556219+Copilot@users.noreply.github.com> | CO-AUTHOR: Muse Code <muse-code@meta.com> | Daniel Rosemann <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\github-repos\forgecms :: commits=20 :: GitHub <noreply@github.com> | Daniel Rosemann <daniel.rosemann10@gmail.com> | DaaanielTV <daniel.rosemann10@gmail.com> | DaaanielTV <125688359+DaaanielTV@users.noreply.github.com> | CO-AUTHOR: Muse Code <muse-code@meta.com>
+!Coding-Enviroment\github-repos\forum-for-nerds :: commits=2 :: Daniel Rosemann <daniel.rosemann10@gmail.com> | CO-AUTHOR: Muse Code <muse-code@meta.com>
+!Coding-Enviroment\github-repos\forum-for-nerds\Blog, CMS & Community Platforms\blog :: commits=16 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\github-repos\forum-for-nerds\Blog, CMS & Community Platforms\blog\nextjs-blog :: commits=1 :: Kristof Dombi <dombi.kristof@gmail.com>
+!Coding-Enviroment\github-repos\forum-for-nerds\Blog, CMS & Community Platforms\BlogForge :: commits=1 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\github-repos\forum-for-nerds\Blog, CMS & Community Platforms\blog-forum-with-z.ai :: commits=1 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\github-repos\forum-for-nerds\Blog, CMS & Community Platforms\blog-website-frontend---backend :: commits=12 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\github-repos\forum-for-nerds\Blog, CMS & Community Platforms\Forumino :: commits=1 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\github-repos\forum-for-nerds\Blog, CMS & Community Platforms\nextjs-blog :: commits=1 :: Kristof Dombi <dombi.kristof@gmail.com>
+!Coding-Enviroment\github-repos\infra-pilot :: commits=832 :: DaaanielTV <125688359+DaaanielTV@users.noreply.github.com> | CO-AUTHOR: Copilot <223556219+Copilot@users.noreply.github.com> | GitHub <noreply@github.com> | Muse Code <muse-code@meta.com> | Dev Coder <vicarious.catshark.aokd@hidingmail.com> | CO-AUTHOR: coderabbitai[bot] <136622811+coderabbitai[bot]@users.noreply.github.com> | DaaanielTV <daniel.rosemann10@gmail.com> | CO-AUTHOR: drosemann <drosemann@example.com> | CO-AUTHOR: Muse Code <muse-code@meta.com> | dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com> | Tonchain <luckyimpetus@gmail.com> | coderabbitai[bot] <136622811+coderabbitai[bot]@users.noreply.github.com> | github-actions[bot] <github-actions[bot]@users.noreply.github.com> | CO-AUTHOR: Copilot Autofix powered by AI <62310815+github-advanced-security[bot]@users.noreply.github.com> | CO-AUTHOR: Muse Spark <muse-spark@meta.com> | Daniel Rosemann <daniel.rosemann10@gmail.com> | CO-AUTHOR: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com> | Server-Filter <Anon29012901@proton.me>
+!Coding-Enviroment\github-repos\stranded-horizons :: commits=68 :: DaaanielTV <125688359+DaaanielTV@users.noreply.github.com> | CO-AUTHOR: Muse Spark <muse-spark@meta.com> | Daniel Rosemann <daniel.rosemann10@gmail.com> | CO-AUTHOR: Muse Code <muse-code@meta.com> | GitHub <noreply@github.com> | DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\github-repos\streuland :: commits=208 :: DaaanielTV <125688359+DaaanielTV@users.noreply.github.com> | Daniel <daniel.rosemann10@gmail.com> | GitHub <noreply@github.com> | CO-AUTHOR: Copilot <223556219+Copilot@users.noreply.github.com> | Daniel Rosemann <daniel.rosemann10@gmail.com> | DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Learning Projects\fun_ccna_learning :: commits=1 :: danielatschool <daniel.rosemann@lgs-hu.eu>
+!Coding-Enviroment\Learning Projects\it-security-learning-platform :: commits=4 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Learning Projects\katzen_python :: commits=2 :: danielatschool <daniel.rosemann@lgs-hu.eu>
+!Coding-Enviroment\Learning Projects\pseudocode :: commits=2 :: danielatschool <daniel.rosemann@lgs-hu.eu>
+!Coding-Enviroment\Learning Projects\python :: commits=3 :: danielatschool <daniel.rosemann@lgs-hu.eu>
+!Coding-Enviroment\Learning Projects\python-code :: commits=3 :: danielatschool <daniel.rosemann@lgs-hu.eu>
+!Coding-Enviroment\Learning Projects\TraumaLang :: commits=2 :: Daniel Rosemann <daniel.rosemann10@gmail.com> | CO-AUTHOR: Muse Code <muse-code@meta.com>
+!Coding-Enviroment\Minecraft Game Concepts\minecraft-server forge 1.12.2 template :: commits=21 :: GitHub <noreply@github.com> | Alex <damnmicrowave@gmail.com> | damnmicrowave <34608186+damnmicrowave@users.noreply.github.com>
+!Coding-Enviroment\Minecraft Plugins & Server Systems\arena-auto-reset :: commits=1 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Minecraft Plugins & Server Systems\bedwars :: commits=10 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Minecraft Plugins & Server Systems\BuildFFA :: commits=4 :: GitHub <noreply@github.com> | bote100 <37153199+bote100@users.noreply.github.com> | Elias Arndt <Elias Arndt@DESKTOP-B9S6827.fritz.box> | DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Minecraft Plugins & Server Systems\buildffa-revamp :: commits=2 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Minecraft Plugins & Server Systems\BungeeTeamChat :: commits=3 :: GitHub <noreply@github.com> | DaaanielTV <daniel.rosemann10@gmail.com> | DxsSucuk <53257574+DxsSucuk@users.noreply.github.com>
+!Coding-Enviroment\Minecraft Plugins & Server Systems\casino-plugin :: commits=4 :: GitHub <noreply@github.com> | MuxCraft <151751831+muxcraftserver@users.noreply.github.com> | MuxCraft <muxcraft@skiff.com>
+!Coding-Enviroment\Minecraft Plugins & Server Systems\clan-wars :: commits=2 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Minecraft Plugins & Server Systems\lobby system minecraft\SpooklyLobby :: commits=31 :: dependabot-preview[bot] <27856297+dependabot-preview[bot]@users.noreply.github.com> | Niklas Ehlen <niklas.ehlen1@gmail.com> | Niklas Ehlen <niklas.ehlen@pixlinemedia.de> | NikiIncredible <niklas.ehlen1@gmail.com> | GitHub <noreply@github.com> | DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Minecraft Plugins & Server Systems\lobby-system :: commits=27 :: Niklas Ehlen <niklas.ehlen1@gmail.com> | Niklas Ehlen <niklas.ehlen@pixlinemedia.de> | NikiIncredible <niklas.ehlen1@gmail.com> | GitHub <noreply@github.com> | dependabot-preview[bot] <27856297+dependabot-preview[bot]@users.noreply.github.com> | DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Minecraft Plugins & Server Systems\locate-structure-minecraft :: commits=1 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Minecraft Plugins & Server Systems\minecraft replay systemn :: commits=6 :: B1progame <b1.slide@outlook.com> | DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Minecraft Plugins & Server Systems\Minecraft-Casino-Plugin :: commits=3 :: DaaanielTV <daniel.rosemann10@gmail.com> | Wyatt Pfeil <wyatt.pfeil@gmail.com>
+!Coding-Enviroment\Minecraft Plugins & Server Systems\replayplugin :: commits=6 :: B1progame <b1.slide@outlook.com> | DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Minecraft Plugins & Server Systems\ReplayPlugin_scr :: commits=2 :: B1progame <b1.slide@outlook.com>
+!Coding-Enviroment\Minecraft Plugins & Server Systems\SlowAsyncWorldedit :: commits=7266 :: wea_ondara <wea_ondara@alpenblock.net> | Socolin <beber-le-scaraber@hotmail.fr> | libraryaddict <github@lib.co.nz> | Vladislav Golub <ensirius@gmail.com> | rhylos <webjunky880@yahoo.com> | Josh Knight <zknownone@gmail.com> | Tony <tony@bzextreme.com> | zml <zach@zachsthings.com> | thislooksfun <thislooksfun@repbot.org> | Michael <kaesemicha@googlemail.com> | KennyTV <28825609+KennyTV@users.noreply.github.com> | Elizabeth Jennifer Myers <elizabeth@sporksmoo.net> | ragd <mobile@nhdn.de> | TLUL <TLUL.gm@gmail.com> | Joseph Thomas <84345816+josephjthomas@users.noreply.github.com> | Jedediah Smith <jedediah@silencegreys.com> | masteroftime <martinfeiler@hotmail.com> |  <the.sk89q@gmail.com> | Wyatt Childers <theexcel@rocketmail.com> | kashike <kashike@vq.lc> | CO-AUTHOR: Renovate Bot <bot@renovateapp.com> | xnrand <xnrand@gmail.com> | FrozenBrain <FrozenBrain@users.noreply.github.com> | SlimSoftware <info@slimsoft.tk> | Silthus <silthus@raid-craft.de> | t3hk0d3 <clouster@yandex.ru> | mathiascode <mail@mathias.is> | renovate[bot] <29139614+renovate[bot]@users.noreply.github.com> | Wizjany <wizjany@users.noreply.github.com> | aurorasmiles <21148213+aurorasmiles@users.noreply.github.com> | CO-AUTHOR: Alexander Brandes <mc.cache@web.de> | TomyLobo <tomylobo@nurfuerspam.de> | Yetanotherx <yetanotherx@gmail.com> | me4502 <mnmiller1@me.com> | Europia79 <nikolai.kalashnikov@hotmail.com> | kgamecarter <kgamecarter@gmail.com> | Aurora <aurora@relanet.eu> | NotMyFault <n0tmyfault@web.de> | TomyLobo <tomylobo> | Me4502 <mnmiller1@hotmail.com> | Phillipp Glanz <p.glanz@madfix.me> | Matt <4009945+MattBDev@users.noreply.github.com> | weaondara <weaondara@users.noreply.github.com> | Pierre Grimaud <grimaud.pierre@gmail.com> | Kenzie Togami <octy@octyl.net> | rjwboys <rjwboys@att.net> | zml2008 <zml2008@zachsthings.com> | CO-AUTHOR: NotMyFault <mc.cache@web.de> | hash@exultant.us <hash@exultant.us> | eztaK-red <eztak.red@gmail.com> | RadND <69626236+RadND@users.noreply.github.com> | Cebtenzzre <cebtenzzre@gmail.com> | Sauilitired <sauilitired@gmail.com> | wizjany <wizjany@gmail.com> | JayemCeekay <mckamiejoe@yahoo.com> | Jeff P <jeffp@jeffpham.com> | Byron Marohn <combustible@live.com> | Jesse Boyd <boy0001@users.noreply.github.com> | CO-AUTHOR: @weaondara | Alexander Söderberg <sauilitired@gmail.com> | Ivan Volkov <65380341+Ivan8or@users.noreply.github.com> | Hazel Trinity <hazelrella11@gmail.com> | adamjones57 <ar98jones@gmail.com> | TomyLobo <anon> | Brokkonaut <hannos17@gmx.de> | Qveshn <qveshn73@gmail.com> | CO-AUTHOR: TheMeinerLP <p.glanz@madfix.me> | PureGero <puregero@gmail.com> | GitHub <noreply@github.com> | FrozenBrain <me@frozenbrain.eu> | TiagoFar78 <42421954+TiagoFar78@users.noreply.github.com> | XiaoMoMi <70987828+Xiao-MoMi@users.noreply.github.com> | CO-AUTHOR: dordsor21 <dordsor21@gmail.com> | CO-AUTHOR: zml2008 | Moo0 <mooooo@virginmedia.com> | TomyLobo <stabelweb@gmx.de> | CO-AUTHOR: Matthew Miller <mnmiller1@me.com> | dordsor21 <dordsor21@gmail.com> | X1337X <pokemonmasterjack@hotmail.co.uk> | Krzysztof Litka <krzysiek.litka@gmail.com> | SpectralEdge <spectraledge@gmail.com> | Owen1212055 <23108066+Owen1212055@users.noreply.github.com> | Alex <mc.cache@web.de> | David <54660361+NonSwag@users.noreply.github.com> | ZerothAngel <zerothangel@tyrannyofheaven.org> | Pierre Maurice Schwang <mail@pschwang.eu> | CO-AUTHOR: Lewis B <17665267+lewisjb@users.noreply.github.com> | Wyatt Childers <wchilders@nearce.com> | lahwran <blendmaster1024@gmail.com> | untuned <untuned@teamhydra.dev> | CO-AUTHOR: haykam821 <24855774+haykam821@users.noreply.github.com> | KleinCrafter <KleinCrafter@users.noreply.github.com> | Orlaando <38089755+Orlaando-dev@users.noreply.github.com> | Cygaan <30848157+Cygaan@users.noreply.github.com> | luacs1998 <luacs1998@outlook.com> | Luracasmus <60381935+Luracasmus@users.noreply.github.com> | Dark Arc <theexcel@rocketmail.com> | Kenzie Togami <ket1999@gmail.com> | whitesource-bolt-for-github[bot] <42819689+whitesource-bolt-for-github[bot]@users.noreply.github.com> | snowleo <schneeleo@gmail.com> | Jacob Scott <jascottytechie@gmail.com> | Hannes Greule <hannesgreule@outlook.de> | chickeneer <emcchickeneer@gmail.com> | KasaneKona <KasaneKona@gmail.com> | orthoplex64 <orthoplex64@gmail.com> | Lucas Tan <luacs1998@live.com> | Erik Broes <erikbroes@grum.nl> | NotMyFault <mc.cache@web.de> | CO-AUTHOR: Madeline Miller <mnmiller1@me.com> | CO-AUTHOR: N0tMyFaultOG <mc.cache@web.de> | Kekschen <52585984+Kek5chen@users.noreply.github.com> | CO-AUTHOR: douwe265 <douwe265@gmail.com> | ImMaxxx <88971929+lmMaxxx@users.noreply.github.com> | Jordan <dordsor21@gmail.com> | mrapple <tony@bzextreme.com> | Pieter12345 <P.J.S.Kools@student.tudelft.nl> | Brendan Grieve <brendan.grieve@zepli.com.au> | Minecrell <dev@minecrell.net> | aumgn <aumgn@free.fr> | QuickWrite <54590845+QuickWrite@users.noreply.github.com> | hretsam <hretsam@hotmail.com> | sk89q <the.sk89q> | Matt Bonanno <4009945+mattbdev@users.noreply.github.com> | 360shvit <54532500+360shvit@users.noreply.github.com> | angelsl <angelsl@rpm> | CO-AUTHOR: Octavia Togami <2093023+octylFractal@users.noreply.github.com> | Aeliios <75539311+Aeliios@users.noreply.github.com> | David Ortiz <gzitro@gmail.com> | Jeremy Koletar <jjkoletar@gmail.com> | Ferreira Christopher <aumgn@free.fr> | Meaglin <meaglin.wasabi@gmail.com> | RedstoneFuture <redstonefuture@redstoneworld.de> | Bernhard <xaver10610@gmail.com> | ZachBora <zachora@gmail.com> | Jadedwolf <wolfdogmp@gmail.com> | Octavia Togami <octavia.togami@gmail.com> | Matthew Miller <mnmiller1@me.com> | ReneZeidler <rene.zeidler@gmx.de> | Aurélien <43724816+Aurelien30000@users.noreply.github.com> | stoneLeaf <owi.stoneleaf@gmail.com> | zml <zml@aoeu.xyz> | Jesse Boyd <jessepaleg@gmail.com> | Arcaniax <lesley.dom@hotmail.com> | CO-AUTHOR: @weaondara <wea_ondara@alpenblock.net> | Nidan <nidan@ghostdub.de> | Dumbo52 <dumbofiftytwo@gmail.com> | Desjardins Jérôme <jewome62@gmail.com> | Paul <Paul19988@users.noreply.github.com> | sk89q <the.sk89q@gmail.com> | peaches <107517810+peaches94@users.noreply.github.com> | MineFact <66020920+MineFact@users.noreply.github.com> | ahdg <36436808+ahdg6@users.noreply.github.com> | CO-AUTHOR: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com> | CO-AUTHOR: wizjany <568161+wizjany@users.noreply.github.com> | gamerforEA <gamerforEA@gmail.com> | MrKinau <david@ldtke.de> | Alexander Söderberg <4096670+Citymonstret@users.noreply.github.com> | TomyLobo <anon@anon.com> | davboecki <dboeken@yahoo.de> | IronApollo <zknownone@gmail.com> | Rusty Burchfield <GICodeWarrior@gmail.com> | zml2008 <zach@zachsthings.com> | libraryaddict <libraryaddict@users.noreply.github.com> | Jason Penilla <11360596+jpenilla@users.noreply.github.com> | Owen <23108066+Owen1212055@users.noreply.github.com> | Wyatt Childers <DarkArc@users.noreply.github.com> | mrlasagne <61229161+mrlasagne@users.noreply.github.com> | Tyler Resch <developer@midspike.com> | snaxson <snax@users.sourceforge.net> | opl- <opl-@users.noreply.github.com> | Kenan Yildirim <kenanyildirim@lavabit.com> | Marco Neuhaus <mneuhaus44@gmail.com> | Lilly Tempest <46890129+RainbowDashLabs@users.noreply.github.com> | Alexander Brandes <mc.cache@web.de> | Jim Nordbø <jim@nordb.no> | Gerrygames <gecam59@gmail.com> | Phillipp Glanz <6745190+TheMeinerLP@users.noreply.github.com> | Marco <mneuhaus44@gmail.com> | CO-AUTHOR: Hannes Greule <SirYwell@users.noreply.github.com> | CO-AUTHOR: Aurora <21148213+aurorasmiles@users.noreply.github.com> | Aurora <21148213+aurorasmiles@users.noreply.github.com> | Zhuowei Zhang <zhuoweizhang@yahoo.com> | Ammar Askar <ammar_askar@hotmail.com> | CO-AUTHOR: wea_ondara <wea_ondara@alpenblock.net> | Nichts <nichts-rly@web.de> | CO-AUTHOR: Octavia Togami <octavia.togami@gmail.com> | Mgazul <mgazul@163.com> | Maddy Miller <git@madelinemiller.dev> | James Robinson <robinjam304@hotmail.com> | BrodyBeckwith <brody@beckwith.dev> | Gimlao <g.gulminelli@gmail.com> | ㄗㄠˋ ㄑㄧˊ <tsao-chi@the-lingo.org> | JOO200 <git@johanneszangl.de> | EpicPlayerA10 <62206933+EpicPlayerA10@users.noreply.github.com> | George Lin <17georgel@gmail.com> | TheMeinerLP <p.glanz@madfix.me> | CO-AUTHOR: Jordan <dordsor21@gmail.com> | CO-AUTHOR: Pierre Maurice Schwang <mail@pschwang.eu> | MattBDev <4009945+MattBDev@users.noreply.github.com> | flamin_scotsman <ali@flaminscotsman.co.uk> | BlockyTheDev <86119630+BlockyTheDev@users.noreply.github.com> | Martin <martin240@gmx.net> | James Fitzpatrick <thefishlive@hotmail.com> | zml2008 <zach@zachsthings.me> | Timon Seidel <timong.seidel@gmail.com> | DerFlash <bte@freenet.de> | J0s3f <git@netpage.dk> | Renovate Bot <bot@renovateapp.com> | N0tMyFaultOG <mc.cache@web.de> | BuildTools <unconfigured@null.spigotmc.org> | manearrior <manearrior@github.org> | Spottedleaf <spottedleaf@spottedleaf.dev> | MonsieurApple <tony@bzextreme.com> | DaaanielTV <daniel.rosemann10@gmail.com> | aurora <aurora@cutiepie.at> | Markus Ebner <hiwatari.seiji@gmail.com> | hash <hash@exultant.us> | Valentin Stahlmann <2kaz4u@gmail.com> | Chris Lang <crlang44@gmail.com> | CO-AUTHOR: Alex <mc.cache@web.de> | Hannes Greule <SirYwell@users.noreply.github.com> | Joo200 <github@joo200.de> | Griffin Kubesa <pugabyte@bear-nation.net> | rlf <rasmus@lockfuglsang.dk> | TheJonstone✓ <93550632+TheJonstone@users.noreply.github.com> | desht <des.herriott@gmail.com> | CO-AUTHOR: Maddy Miller <mnmiller1@me.com> | OdiumxXx <cam.ofc@gmail.com> | Madeline Miller <mnmiller1@me.com> | Droolio <droolio@gmail.com> | Clayton <roastnewt@gmail.com> | CO-AUTHOR: BuildTools <unconfigured@null.spigotmc.org> | CO-AUTHOR: Lewis B <lbobbermen@bigpond.com> | CO-AUTHOR: Aurora <aurora@relanet.eu> | HeroCC <HeroCC@users.noreply.github.com> | Poy <75265787+NoltoxGit@users.noreply.github.com> | Gunther De Wachter <GuntherDW@gmail.com> | Albert Pham <the.sk89q@gmail.com> | Phillip Glanz <p.glanz@madfix.me> | CO-AUTHOR: opl <4833621+opl@users.noreply.github.com> | CO-AUTHOR: Alexander Söderberg <citymonstret@hotmail.com> | LlmDl <LlmDlio@gmail.com> | CO-AUTHOR: Matt <4009945+MattBDev@users.noreply.github.com> | Legoman99573 <christianwhead@gmail.com> | CO-AUTHOR: whitesource-bolt-for-github[bot] <42819689+whitesource-bolt-for-github[bot]@users.noreply.github.com> | Maddy Miller <mnmiller1@me.com> | CO-AUTHOR: Phillipp Glanz <p.glanz@madfix.me> | luacs1998 <luacs1998@users.noreply.github.com> | SirYwell <hannesgreule@outlook.de> | Zeranny <danielhorn1@hotmail.co.uk> | Jim Bilbrey <jb_aero@verizon.net> | Tyler Wesley <harvestminer@gmail.com> | md-5 <md_5@bigpond.com> | ItsHarry <info@itsjerryandharry.com> | Elizacat <elizabeth@sporksmoo.net> | Samuel J Voeller <samuel.voeller@mail.amethyst.live> | Trevor Wilson <vu1p3n0x@gmail.com> | Dean Ward <dean@websetgo.net> | eztaK-red <paulta.02@gmail.com>
+!Coding-Enviroment\Minecraft Plugins & Server Systems\tnt-remover :: commits=1 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Personal & Client Websites\d5niel :: commits=5 :: GitHub <noreply@github.com> | DaaanielTV <daniel.rosemann10@gmail.com> | DaaanielTV <125688359+DaaanielTV@users.noreply.github.com> | gpt-engineer-app[bot] <159125892+gpt-engineer-app[bot]@users.noreply.github.com>
+!Coding-Enviroment\Personal & Client Websites\dmh-site :: commits=8 :: GitHub <noreply@github.com> | DaaanielTV <daniel.rosemann10@gmail.com> | DaaanielTV <125688359+DaaanielTV@users.noreply.github.com> | JumpStone <143991347+Jumpstone@users.noreply.github.com>
+!Coding-Enviroment\Personal & Client Websites\freeclaw-web :: commits=498 :: D4rkMan9 <gaelsantos034@gmail.com> | GitHub <noreply@github.com> | Alishahryar1 <alishahryar2@gmail.com> | Claude <noreply@anthropic.com> | CO-AUTHOR: Claude Sonnet 4.6 <noreply@anthropic.com> | Ali Khokhar <alishahryar2@gmail.com> | Muhammad Hamid Raza <144342718+MuhammadHamidRaza@users.noreply.github.com> | Mauro Druwel <46003176+MauroDruwel@users.noreply.github.com> | CO-AUTHOR: Alishahryar1 <alishahryar2@gmail.com> | Avishek Behera <avishekbehera87@gmail.com> | Xi Gou <gouxivae@gmail.com> | CO-AUTHOR: Claude <noreply@anthropic.com> | Cursor Agent <cursoragent@cursor.com> | Ahmet Kaplan <kaplan38@gmail.com> | CO-AUTHOR: Ali Khokhar <alishahryar2@gmail.com> | Yuval Dinodia <102706514+yetval@users.noreply.github.com> | Ali Khokhar <alikhokh@usc.edu> | github-actions[bot] <github-actions[bot]@users.noreply.github.com> | Rishi Khare <rishiskhare@gmail.com> | th-ch <th-ch@users.noreply.github.com> | Shantanu Suryawanshi <suryawanshishantanu6@gmail.com>
+!Coding-Enviroment\Personal & Client Websites\jonathan-site :: commits=5 :: GitHub <noreply@github.com> | DaaanielTV <125688359+DaaanielTV@users.noreply.github.com>
+!Coding-Enviroment\Personal & Client Websites\portfolio :: commits=4 :: T3 Code <t3code@users.noreply.github.com> | Daniel Rosemann <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Personal & Client Websites\site-dmh :: commits=4 :: GitHub <noreply@github.com> | DaaanielTV <daniel.rosemann10@gmail.com> | JumpStone <143991347+Jumpstone@users.noreply.github.com>
+!Coding-Enviroment\Productivity & Sharing Apps\link shortener :: commits=1 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Productivity & Sharing Apps\NoteNest :: commits=1 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Productivity & Sharing Apps\PhotoShare :: commits=1 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Productivity & Sharing Apps\ShareBox :: commits=1 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Productivity & Sharing Apps\Shortify :: commits=1 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Startup & Business Concepts\OLD-party-planner :: commits=1 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Startup & Business Concepts\online-game-backend :: commits=2 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Startup & Business Concepts\online-game-frontend :: commits=49 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Startup & Business Concepts\Party Planner :: commits=1 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Startup & Business Concepts\Party Planner\party-planner :: commits=1 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Startup & Business Concepts\scalable-ArnoldC-ecommerce :: commits=3 :: danielatschool <daniel.rosemann@lgs-hu.eu>
+!Coding-Enviroment\Utilities & Desktop Tools\audio_visualizer :: commits=1 :: DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Utilities & Desktop Tools\data-optimization :: commits=8 :: danielatschool <daniel.rosemann@lgs-hu.eu>
+!Coding-Enviroment\Utilities & Desktop Tools\PterodactylEggFixer :: commits=51 :: GitHub <noreply@github.com> | lubro <142106680+lokiPM@users.noreply.github.com> | lokiPM <142106680+lokiPM@users.noreply.github.com> | DaaanielTV <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Utilities & Desktop Tools\PterodactylEggFixer\VPS-Egg :: commits=156 :: DraGoN <51184732+ysdragon@users.noreply.github.com> | ysdragon <youssefelkholey@gmail.com> | _David_ <103964866+gamerdave08@users.noreply.github.com> | ‎WM <91469450+sys-arch@users.noreply.github.com> | DraGoN <51184732+DraGo0oN@users.noreply.github.com> | GitHub <noreply@github.com> | mrnitr0 <51184732+mrnitr0@users.noreply.github.com>
+!Coding-Enviroment\Utilities & Desktop Tools\ui-optimization :: commits=1 :: Daniel Rosemann <daniel.rosemann10@gmail.com>
+!Coding-Enviroment\Utilities & Desktop Tools\youtube-downloader :: commits=5 :: GitHub <noreply@github.com> | DaaanielTV <125688359+DaaanielTV@users.noreply.github.com> | Daniel <daniel.rosemann10@gmail.com>
+=== EMPTY ===
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\AI & LLM Projects\ai assistant html, css, javascript, python (flask) for openai api
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Utilities & Desktop Tools\ClearCall
+=== ERRORS ===
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\AI & LLM Projects\ai chat website\chat
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Archive - Unsorted\chat app

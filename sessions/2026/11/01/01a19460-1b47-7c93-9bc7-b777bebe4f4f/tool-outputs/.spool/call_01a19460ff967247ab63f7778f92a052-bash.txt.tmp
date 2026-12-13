@@ -1,0 +1,19 @@
+
+0af973f chore(deps): bump follow-redirects in /services/discord-service (#476)
+898c3e1 chore(deps): bump follow-redirects in /services/management-panel (#477)
+0761eb7 Merge me but make it sexy: blame-aware GitOps (#16) is on duty (#475)
+2a9a288 ci(screenshots): commit captures to main only, not PR branches (#474)
+4dc9b00 chore(deps): bump systeminformation in /services/discord-service (#468)
+Name                     
+----                     
+bootstrap-lockfile.yml   
+ci.yml                   
+deploy.yml               
+load-test.yml            
+pr-vote-merge.yml        
+release.yml              
+reusable-node-service.yml
+screenshots.yml          
+ancestor_exit=1
+
+

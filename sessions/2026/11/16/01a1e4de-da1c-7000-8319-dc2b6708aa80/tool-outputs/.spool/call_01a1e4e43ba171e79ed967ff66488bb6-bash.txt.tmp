@@ -1,0 +1,2 @@
+CHECK-EXIT=True
+Goose-Spiegel: projects/foo/bar.js

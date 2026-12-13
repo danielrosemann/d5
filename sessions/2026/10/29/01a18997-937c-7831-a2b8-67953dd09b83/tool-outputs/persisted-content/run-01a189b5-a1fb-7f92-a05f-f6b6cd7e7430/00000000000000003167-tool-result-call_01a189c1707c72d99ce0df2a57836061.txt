@@ -1,0 +1,143 @@
+Read text file `services/orchestrator-agent/vps_container_lifecycle.py`.
+(129 line(s) above)
+130|        Args:
+131|            container_id: The Docker container ID.
+132|
+133|        Returns:
+134|            ``True`` on success.
+135|        """
+136|        try:
+137|            container = self.client.containers.get(container_id)
+138|            container.restart()
+139|            await self._update_status(container_id, "running")
+140|            return True
+141|        except Exception as exc:
+142|            logger.error("Error restarting VPS: %s", exc)
+143|            return False
+144|
+145|    async def _update_status(self, container_id: str, status: str):
+146|        """Update and persist the VPS instance status.
+147|
+148|        Args:
+149|            container_id: The Docker container ID.
+150|            status: The new status string.
+151|        """
+152|        if container_id in self.vps_instances:
+153|            self.vps_instances[container_id]["status"] = status
+154|            await self.save_instances()
+155|
+156|    async def get_vps_stats(self, container_id: str) -> Optional[Dict[str, Any]]:
+157|        """Retrieve live CPU, memory, and network stats for a container.
+158|
+159|        Args:
+160|            container_id: The Docker container ID.
+161|
+162|        Returns:
+163|            A dict with ``status``, ``cpu_usage``, ``memory_usage``, and
+164|            ``network`` keys, or ``None`` on failure.
+165|        """
+166|        try:
+167|            container = self.client.containers.get(container_id)
+168|            stats = container.stats(stream=False)
+169|
+170|            cpu_delta = (
+171|                stats["cpu_stats"]["cpu_usage"]["total_usage"]
+172|                - stats["precpu_stats"]["cpu_usage"]["total_usage"]
+173|            )
+174|            system_delta = (
+175|                stats["cpu_stats"]["system_cpu_usage"]
+176|                - stats["precpu_stats"]["system_cpu_usage"]
+177|            )
+178|            cpu_usage = (cpu_delta / system_delta) * 100.0 if system_delta > 0 else 0.0
+179|
+180|            memory_usage = stats["memory_stats"]["usage"]
+181|            memory_limit = stats["memory_stats"]["limit"]
+182|            memory_percent = (memory_usage / memory_limit) * 100.0
+183|
+184|            networks = stats.get("networks", {})
+185|            eth0 = networks.get("eth0", {})
+186|
+187|            return {
+188|                "status": container.status,
+189|                "cpu_usage": round(cpu_usage, 2),
+190|                "memory_usage": round(memory_percent, 2),
+191|                "network": {
+192|                    "rx_bytes": eth0.get("rx_bytes", 0),
+193|                    "tx_bytes": eth0.get("tx_bytes", 0),
+194|                },
+195|            }
+196|        except Exception as exc:
+197|            logger.error("Error getting VPS stats: %s", exc)
+198|            return None
+199|
+200|    async def list_user_instances(self, user_id: str) -> List[Dict]:
+201|        """List all VPS instances for a user with live stats.
+202|
+203|        Args:
+204|            user_id: The Discord user ID.
+205|
+206|        Returns:
+207|            A list of dicts with ``container_id``, ``info``, and ``stats``.
+208|        """
+209|        results = []
+210|        for cid, info in self.vps_instances.items():
+211|            if info["user_id"] == user_id:
+212|                stats = await self.get_vps_stats(cid)
+213|                results.append({"container_id": cid, "info": info, "stats": stats})
+214|        return results
+215|
+216|    async def update_vps_config(self, container_id: str, cfg: VPSConfig) -> bool:
+217|        """Update a running VPS container's resource limits.
+218|
+219|        Args:
+220|            container_id: The Docker container ID.
+221|            cfg: The new VPS configuration.
+222|
+223|        Returns:
+224|            ``True`` on success.
+225|        """
+226|        container = None
+227|        was_running = False
+228|        try:
+229|            _validate_resource_limits(cfg)
+230|            # Storage quota cannot be resized via container.update (writable layer size is immutable).
+231|            # We update CPU/memory via container.update and persist the new storage_limit in metadata,
+232|            # but the writable-layer quota will only be enforced after container recreation (e.g. via
+233|            # clone/restore). Log that the live quota is not resized.
+234|            if container_id in self.vps_instances:
+235|                old_storage = (
+236|                    self.vps_instances[container_id]
+237|                    .get("config", {})
+238|                    .get("storage_limit")
+239|                )
+240|                if old_storage is not None and cfg.storage_limit != old_storage:
+241|                    logger.warning(
+242|                        "Storage_limit change %s->%s for %s: quota requires recreation, live layer not resized (metadata updated)",
+243|                        old_storage,
+244|                        cfg.storage_limit,
+245|                        container_id,
+246|                    )
+247|            container = self.client.containers.get(container_id)
+248|            was_running = container.status == "running"
+249|            if was_running:
+250|                container.stop()
+251|            container.update(
+252|                cpu_period=CPU_PERIOD,
+253|                cpu_quota=int(cfg.cpu_limit * CPU_PERIOD),
+254|                mem_limit=f"{cfg.memory_limit}m",
+255|            )
+256|            if was_running:
+257|                container.start()
+258|            container.reload()
+259|            if container_id in self.vps_instances:
+260|                self.vps_instances[container_id]["config"].update(
+261|                    {
+262|                        "cpu_limit": cfg.cpu_limit,
+263|                        "memory_limit": cfg.memory_limit,
+264|                        "storage_limit": cfg.storage_limit,
+265|                    }
+266|                )
+267|                self.vps_instances[container_id]["status"] = container.status
+268|                await self.save_instances()
+269|            return True
+(more lines below)

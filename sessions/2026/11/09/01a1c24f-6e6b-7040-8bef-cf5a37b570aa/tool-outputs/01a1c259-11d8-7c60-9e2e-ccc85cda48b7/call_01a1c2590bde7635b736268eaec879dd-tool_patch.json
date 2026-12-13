@@ -1,0 +1,1 @@
+{"files":[{"path":"\\\\?\\C:\\Users\\danie\\OneDrive\\Documents\\d5\\app\\index.html","hunks":[{"oldStart":22,"oldLines":6,"newStart":22,"newLines":7,"lines":[" </footer>"," <script src=\"catalog.js\"></script>"," <script src=\"tools.js\"></script>","+<script src=\"games.js\"></script>"," <script src=\"app.js\"></script>"," </body>"," </html>"]}]}]}

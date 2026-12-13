@@ -1,0 +1,65 @@
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\Documents\d5
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+dar--l        08.11.2026     17:43                .agents                                                              
+dar--l        08.11.2026     17:43                .eden                                                                
+darh-l        05.12.2026     14:56                .git                                                                 
+dar--l        01.12.2026     18:58                .github                                                              
+dar--l        08.11.2026     17:43                .hg                                                                  
+dar--l        08.11.2026     17:43                .muse                                                                
+dar--l        08.11.2026     17:43                .sl                                                                  
+dar--l        03.12.2026     20:02                archive                                                              
+dar--l        03.12.2026     20:01                d5stack                                                              
+dar--l        03.12.2026     22:31                docs                                                                 
+dar--l        02.12.2026     22:01                generated_images                                                     
+dar--l        01.12.2026     18:59                meta-trip                                                            
+dar--l        15.11.2026     17:06                muse-code                                                            
+-a---l        03.12.2026     20:10           1271 .gitattributes                                                       
+-a---l        03.12.2026     20:03            422 .gitignore                                                           
+-a---l        29.11.2026     21:52           2322 AGENTS.md                                                            
+-a---l        03.12.2026     20:05         147672 ALL-LICENSES.md                                                      
+-a---l        03.12.2026     20:02           4744 architecture.md                                                      
+-a---l        29.11.2026     21:52           3614 LICENSE                                                              
+-a---l        03.12.2026     20:02           3738 memory.md                                                            
+-a---l        29.11.2026     21:52           7201 PORT-TO-1-SUPER-APP.md                                               
+-a---l        03.12.2026     20:10           8129 PORT-TO-D5STACK.md                                                   
+-a---l        03.12.2026     20:02         258782 README.MD                                                            
+-a---l        15.11.2026     16:19       35067149 trajectory-2026-11-15-151954.json                                    
+-a---l        03.12.2026     20:02           3006 vision.md                                                            
+---
+## port-to-d5stack...main/port-to-d5stack
+ M .github/workflows/release.yml
+ M AGENTS.md
+ M PORT-TO-1-SUPER-APP.md
+ M archive/app-static/app.js
+ M archive/app-static/apps2.js
+ M archive/app-static/catalog.js
+ M archive/app-static/catalog.json
+ M archive/app-static/games.js
+ M archive/app-static/index.html
+ M archive/app-static/mc-games.js
+ M archive/app-static/mc-misc.js
+ M archive/app-static/mc-tools.js
+ M archive/app-static/stream.js
+ M archive/app-static/styles.css
+ M archive/app-static/tools.js
+ M archive/app-static/trip.js
+ M archive/d5lang-port/app/app.d5
+ M archive/d5lang-port/app/apps.d5
+ M archive/d5lang-port/app/apps2.d5
+ M archive/d5lang-port/app/catalog-js.d5
+ M archive/d5lang-port/app/catalog.d5
+ M archive/d5lang-port/app/games.d5
+ M archive/d5lang-port/app/index.d5
+ M archive/d5lang-port/app/styles.d5
+ M archive/d5lang-port/app/tools.d5
+ M archive/d5lang-port/d5lang/examples/hello.d5
+ M archive/d5lang-port/d5lang/examples/hosting.d5
+ M archive/d5lang-port/d5lang/examples/shine.d5
+ M archive/d5lang-port/docs/D5-PORT-REPORT.d5
+
+

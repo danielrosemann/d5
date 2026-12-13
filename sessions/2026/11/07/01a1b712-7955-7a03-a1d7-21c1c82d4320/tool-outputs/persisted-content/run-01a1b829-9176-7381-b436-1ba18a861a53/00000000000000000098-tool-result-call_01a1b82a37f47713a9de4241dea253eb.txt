@@ -1,0 +1,123 @@
+T3 Code | AGRO
+
+[Skip to main content](#__docusaurus_skipToContent_fallback)
+
+[![AGRO Logo](/img/logo.svg)![AGRO Logo](/img/logo-dark.svg)
+
+**AGRO**](/)[Console](/docs)[Self-host AGRO](/docs/agro/intro)[Blog](/blog)
+
+[GitHub](https://github.com/mifunedev/agro)
+
+[![AGRO Logo](/img/logo.svg)![AGRO Logo](/img/logo-dark.svg)**AGRO**](/)
+
+*   [Introduction](/docs/agro/intro)
+*   [Quickstart](/docs/agro/quickstart)
+*   [Installation](/docs/agro/installation)
+*   [Creating a sandbox: agro sandbox install docker](/docs/agro/deployment-prebuilt-image)
+*   [Connecting to the Sandbox](/docs/agro/connecting)
+*   [Lifecycle commands](/docs/agro/lifecycle-commands)
+*   [Configuration](/docs/agro/configuration)
+*   [Security considerations](/docs/agro/security-considerations)
+*   [.agro/ directory layout](/docs/agro/agro-directory-layout)
+*   [Harnesses](/docs/agro/harnesses/overview)
+
+    *   [Claude Code](/docs/agro/harnesses/claude-code)
+    *   [Codex](/docs/agro/harnesses/codex)
+    *   [Pi](/docs/agro/harnesses/pi)
+    *   [Roder](/docs/agro/harnesses/roder)
+    *   [OpenCode](/docs/agro/harnesses/opencode)
+    *   [Hermes](/docs/agro/harnesses/hermes)
+    *   [OpenClaw](/docs/agro/harnesses/openclaw)
+    *   [Grok Build](/docs/agro/harnesses/grok-build)
+    *   [Muse Code](/docs/agro/harnesses/muse-code)
+    *   [Antigravity CLI](/docs/agro/harnesses/antigravity-cli)
+    *   [fx](/docs/agro/harnesses/fx)
+    *   [Prime Agent](/docs/agro/harnesses/prime-agent)
+    *   [T3 Code](/docs/agro/harnesses/t3code)
+*   [Sandbox Python](/docs/agro/sandbox-python)
+*   [Runtimes](/docs/agro/runtimes/overview)
+
+*   [Integrations](/docs/agro/integrations/herdr)
+
+*   [Contributing](/docs/agro/contributing)
+*   [More](/docs/open-core)
+
+*   [](/)
+*   [Harnesses](/docs/agro/harnesses/overview)
+*   T3 Code
+
+On this page
+
+# T3 Code
+
+T3 Code is a web-based coding agent harness from Theo Browne / ping.gg. Unlike the other harnesses listed here, T3 Code is **not a CLI you talk to in a terminal**. T3 Code runs a web UI backed by a server on port `3773`. T3 Code drives an underlying provider (Claude Code, Codex, or OpenCode) as the actual coding agent. Bring your own already-authenticated provider. T3 Code then drives that provider from a browser or from the T3 Code mobile app.
+
+## Purpose[​](#purpose "Direct link to Purpose")
+
+Use T3 Code when you want a browser or phone UI over the same providers the other harnesses run from the terminal. T3 Code adds multi-thread sessions, conversational history, and a UI for review/approval flows, and reuses whatever provider auth you already set up in the sandbox.
+
+## Requirements[​](#requirements "Direct link to Requirements")
+
+T3 Code's server package requires Node `^22.16 || ^23.11 || >=24.10`. The sandbox base image pins `node:24.22.1-trixie-slim` by digest. Node 24.22.1 satisfies `>=24.10`. A sandbox built from an old local image can hold a 24.x version older than 24.10, and that version fails. Check before you launch:
+
+```bash
+
+
+node -v  
+
+```
+
+`/t3 doctor` runs the same check and reports an actionable error when the version is out of range.
+
+## Install[​](#install "Direct link to Install")
+
+T3 Code is an **on-demand** harness: `agro harness install` does not install T3 Code, and T3 Code is not in the sandbox image. The `/t3` skill starts T3 Code on demand via `npx --yes t3@latest serve` and keeps the server in tmux:
+
+```text
+
+
+/t3  
+
+```
+
+The first launch downloads the package and starts the server. A global install is optional; install `t3` globally for faster subsequent starts:
+
+```bash
+
+
+pnpm add -g t3  
+
+```
+
+Verify:
+
+```bash
+
+
+npx --yes t3@latest --version  
+
+```
+
+Inside the sandbox, prefer the `/t3` skill over calling `npx` by hand; the skill owns the tmux session and the preflight checks.
+
+## Authentication[​](#authentication "Direct link to Authentication")
+
+T3 Code currently supports Codex, Claude, and OpenCode as backends. Install and authenticate **at least one provider** in the sandbox before you launch T3 Code:
+
+*   **[Codex](/docs/agro/harnesses/codex)**: run `codex login`
+*   **[Claude Code](/d
+
+[Answer truncated]
+
+Source: https://agro.mifune.dev/docs/agro/harnesses/t3code
+Status: 200 OK
+Content-Type: text/html; charset=utf-8
+Fetched: 37571 bytes
+Processed: 9349 chars
+Cache: miss
+Truncated: true
+<system-reminder>
+Full output saved to: \\?\C:\Users\danie\.local\share\muse\sessions\2026\11\07\01a1b712-7955-7a03-a1d7-21c1c82d4320\tool-outputs\01a1b82a-3012-7602-94bf-1db4e1bd1b5a\call_01a1b82a37f47713a9de4241dea253eb-web_fetch-page.txt
+Full output is longer than the visible window.
+Use PowerShell commands such as Get-Content and Select-String to inspect and search the full output.
+</system-reminder>

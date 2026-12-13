@@ -1,0 +1,13 @@
+warning: in the working copy of 'docs/PERFORMANCE.md', LF will be replaced by CRLF the next time Git touches it
+[chore/dead-code-build 8738bc1] chore: drop tracked binary, modernize web build target
+ 4 files changed, 30 insertions(+), 1 deletion(-)
+ create mode 100644 docs/PERFORMANCE.md
+ delete mode 100644 python.exe
+8738bc1 chore: drop tracked binary, modernize web build target
+* chore/dead-code-build
+  perf/api-payloads
+  perf/frontend-polling
+  perf/rate-limiter
+  perf/resource-monitor
+  perf/server-subprocess
+  perf/ws-metrics-sampler

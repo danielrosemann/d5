@@ -1,0 +1,10 @@
+15b636c76270370e8c6e7cac3cd9db02454a7ce9 Daniel Rosemann
+---object---
+git : fatal: git cat-file: could not get object info
+In Zeile:1 Zeichen:148
++ ... object---"; git -c safe.directory=* cat-file -t 296f2bb91d679686ed1ff ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: git cat-...get object info:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+---unique retry---

@@ -1,0 +1,89 @@
+OURS:
+docker==7.2.0
+psutil==7.2.2
+aiohttp==3.14.5
+asyncpg==0.32.0
+psycopg2-binary==2.9.13
+requests==2.34.2
+aiofiles==25.1.0
+alembic==1.20.1
+hvac==2.4.0
+pyyaml==6.0.3
+THEIRS:
+docker==7.2.0
+python-dotenv==1.2.4
+colorama==0.4.6
+psutil==7.2.2
+aiohttp==3.14.5
+asyncpg==0.32.0
+psycopg2-binary==2.9.13
+cryptography==50.0.2
+pillow==13.0.0
+typing-extensions==4.16.0
+requests==2.34.2
+croniter==7.0.0
+aiofiles==25.1.0
+alembic==1.20.1
+hvac==2.4.0
+pyyaml==6.0.4
+===LOCK-OURS-CHANGES===
+diff --git a/d5stack/segments/github/infra-pilot/services/discord-service/package-lock.json b/d5stack/segments/github/infra-pilot/services/discord-service/package-lock.json
+index 050b7579..9cf353a4 100644
+--- a/d5stack/segments/github/infra-pilot/services/discord-service/package-lock.json
++++ b/d5stack/segments/github/infra-pilot/services/discord-service/package-lock.json
+@@ -10,13 +10,10 @@
+       "dependencies": {
+         "@discordjs/builders": "^1.7.0",
+         "axios": "^1.21.0",
+-        "canvas": "^3.2.3",
+         "discord.js": "^14.14.1",
+         "dotenv": "^18.0.9",
+-        "fast-xml-parser": "^5.11.2",
+         "node-cron": "^4.2.1",
+         "pg": "^8.23.1",
+-        "pretty-bytes": "^7.2.0",
+         "quickchart-js": "^4.0.0",
+         "systeminformation": "^5.33.19"
+       }
+@@ -334,20 +331,6 @@
+         "node": ">= 0.4"
+       }
+     },
+-    "node_modules/canvas": {
+-      "version": "3.2.3",
+-      "resolved": "https://registry.npmjs.org/canvas/-/canvas-3.2.3.tgz",
+-      "integrity": "sha512-PzE5nJZPz72YUAfo8oTp0u3fqqY7IzlTubneAihqDYAUcBk7ryeCmBbdJBEdaH0bptSOe2VT2Zwcb3UaFyaSWw==",
+-      "hasInstallScript": true,
+-      "license": "MIT",
+-      "dependencies": {
+-        "node-addon-api": "^7.0.0",
+diff --git a/d5stack/segments/github/infra-pilot/services/management-panel/package-lock.json b/d5stack/segments/github/infra-pilot/services/management-panel/package-lock.json
+index 27136641..34f53368 100644
+--- a/d5stack/segments/github/infra-pilot/services/management-panel/package-lock.json
++++ b/d5stack/segments/github/infra-pilot/services/management-panel/package-lock.json
+@@ -13,7 +13,6 @@
+         "@tauri-apps/api": "^2.12.4",
+         "@tauri-apps/plugin-fs": "^2.7.1",
+         "@tauri-apps/plugin-notification": "^2.8.0",
+-        "@tauri-apps/plugin-shell": "^2.6.0",
+         "@tauri-apps/plugin-updater": "^2.14.1",
+         "axios": "^1.21.0",
+         "clsx": "^2.1.1",
+@@ -50,9 +49,7 @@
+         "globals": "^17.13.0",
+         "playwright": "^1.62.1",
+         "postcss": "~8",
+-        "prettier": "^3.9.10",
+         "tailwindcss": "^4.3.3",
+-        "ts-node": "^10.9.2",
+         "typescript": "~7.0.2",
+         "typescript-eslint": "^8.72.1",
+         "vite": "^8.3.5"
+@@ -1924,15 +1921,6 @@
+         "@tauri-apps/api": "^2.12.0"
+       }
+     },
+-    "node_modules/@tauri-apps/plugin-shell": {
+-      "version": "2.6.0",
+-      "resolved": "https://registry.npmjs.org/@tauri-apps/plugin-shell/-/plugin-shell-2.6.0.tgz",
+-      "integrity": "sha512-z9LZGSr8jfD0FWWJ+CdD99i2FQcmJ26ebNJlYJdrlFdMLcggUS29BYrfS4hJlXO1UAI6A6r084vJUAG5734Y6w==",

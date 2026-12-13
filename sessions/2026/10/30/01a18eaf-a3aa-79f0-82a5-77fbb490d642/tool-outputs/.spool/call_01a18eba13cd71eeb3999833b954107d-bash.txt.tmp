@@ -1,0 +1,11 @@
+`docker compose
+up -d` instead.
+
+## API and authentication
+
+| Surface | URL | Notes |
+| --- | --- | --- |
+| Health | `GET /health`, `GET /api/health` | Used by Compose health checks. |
+| OpenAPI | `GET /api/openapi.json` | Current panel API contract. |
+| Swagger UI | `GET /api/docs` | Interactive API documentation. |
+| WebSocket | `ws://host:3001?appId=<id>` | Live application logs and m

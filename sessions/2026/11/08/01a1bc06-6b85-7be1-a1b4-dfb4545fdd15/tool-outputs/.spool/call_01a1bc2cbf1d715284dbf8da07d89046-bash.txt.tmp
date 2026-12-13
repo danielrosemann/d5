@@ -1,0 +1,18 @@
+Invoke-Expression : In Zeile:1 Zeichen:52
++ git -c safe.directory=* log refs/projects/personal-&-client-websites- ...
++                                                    ~
+Das kaufmÑnnische Und-Zeichen (&) ist nicht zulÑssig. Der &-Operator ist fÅr eine zukÅnftige Verwendung reserviert. 
+Verwenden Sie das kaufmÑnnische Und-Zeichen in doppelten AnfÅhrungszeichen ("&"), um es als Teil einer Zeichenfolge zu 
+Åbergeben.
+In Zeile:1 Zeichen:228
++ ... fe.directory=* log main --format="%an" -- projects/personal-&-client- ...
++                                                                 ~
+Das kaufmÑnnische Und-Zeichen (&) ist nicht zulÑssig. Der &-Operator ist fÅr eine zukÅnftige Verwendung reserviert. 
+Verwenden Sie das kaufmÑnnische Und-Zeichen in doppelten AnfÅhrungszeichen ("&"), um es als Teil einer Zeichenfolge zu 
+Åbergeben.
+In Zeile:1 Zeichen:492
++ ... tCode=$LASTEXITCODE';Invoke-Expression $__tbhProxyOnlyCommand;if($nul ...
++                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ParserError: (:) [Invoke-Expression], ParseException
+    + FullyQualifiedErrorId : AmpersandNotAllowed,Microsoft.PowerShell.Commands.InvokeExpressionCommand
+ 

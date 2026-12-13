@@ -1,0 +1,133 @@
+Read text file `services/orchestrator-agent/rate_limiter.py`.
+(179 line(s) above)
+180|        assert now >= 0.0
+181|        bucket = self._get_bucket(key, now)
+182|        if cost > bucket.capacity:
+183|            return False
+184|        return bucket.consume_at(now, cost)
+185|
+186|    def check_token_bucket(self, key: str, cost: float = 1.0) -> bool:
+187|        return self.check_token_bucket_at(key, time.time(), cost)
+188|
+189|    def _get_sliding_entry(self, key: str) -> SlidingWindowEntry:
+190|        assert key
+191|        assert self.config.requests <= MAX_REQUESTS_PER_WINDOW
+192|        self._ensure_capacity(self._sliding_windows, key)
+193|        if key not in self._sliding_windows:
+194|            self._sliding_windows[key] = SlidingWindowEntry(self.config.requests)
+195|        return self._sliding_windows[key]
+196|
+197|    def check_sliding_window_at(self, key: str, now: float) -> bool:
+198|        assert key
+199|        assert now >= 0.0
+200|        return self._get_sliding_entry(key).add_at(now, self.config.window_seconds)
+201|
+202|    def check_sliding_window(self, key: str) -> bool:
+203|        return self.check_sliding_window_at(key, time.time())
+204|
+205|    def check_fixed_window_at(self, key: str, now: float) -> bool:
+206|        assert key
+207|        assert now >= 0.0
+208|        window_id = int(now // self.config.window_seconds)
+209|        self._ensure_capacity(self._fixed_windows, key)
+210|        count, stored_window, start = self._fixed_windows.get(key, (0, window_id, now))
+211|        if stored_window != window_id:
+212|            count, stored_window, start = 0, window_id, now
+213|        if count >= self.config.requests:
+214|            self._fixed_windows[key] = (count, stored_window, start)
+215|            return False
+216|        self._fixed_windows[key] = (count + 1, stored_window, start)
+217|        assert self._fixed_windows[key][0] <= self.config.requests
+218|        return True
+219|
+220|    def check_fixed_window(self, key: str) -> bool:
+221|        return self.check_fixed_window_at(key, time.time())
+222|
+223|    def check_rate_limit_at(self, key: str, now: float, cost: float = 1.0) -> bool:
+224|        assert key
+225|        assert now >= 0.0
+226|        if self.config.strategy == RateLimitStrategy.TOKEN_BUCKET:
+227|            return self.check_token_bucket_at(key, now, cost)
+228|        if self.config.strategy == RateLimitStrategy.SLIDING_WINDOW:
+229|            return self.check_sliding_window_at(key, now)
+230|        if self.config.strategy == RateLimitStrategy.FIXED_WINDOW:
+231|            return self.check_fixed_window_at(key, now)
+232|        raise AssertionError(f"unsupported strategy: {self.config.strategy}")
+233|
+234|    def check_rate_limit(self, key: str, cost: float = 1.0) -> bool:
+235|        return self.check_rate_limit_at(key, time.time(), cost)
+236|
+237|    def check_concurrency(self, key: str) -> bool:
+238|        assert key
+239|        assert self.config.concurrency_limit > 0
+240|        self._ensure_capacity(self._concurrency, key)
+241|        count = self._concurrency.get(key, 0)
+242|        if count >= self.config.concurrency_limit:
+243|            return False
+244|        self._concurrency[key] = count + 1
+245|        assert 0 < self._concurrency[key] <= self.config.concurrency_limit
+246|        return True
+247|
+248|    def release_concurrency(self, key: str) -> None:
+249|        assert key
+250|        assert self.config.concurrency_limit > 0
+251|        count = self._concurrency.get(key, 0)
+252|        if count > 1:
+253|            self._concurrency[key] = count - 1
+254|        elif count == 1:
+255|            self._concurrency[key] = 0
+256|        else:
+257|            self._ensure_capacity(self._concurrency, key)
+258|            self._concurrency[key] = 0
+259|        assert self._concurrency[key] >= 0
+260|
+261|    def get_remaining_at(self, key: str, now: float) -> int:
+262|        assert key
+263|        assert now >= 0.0
+264|        if self.config.strategy == RateLimitStrategy.TOKEN_BUCKET:
+265|            return int(self._get_bucket(key, now).tokens)
+266|        if self.config.strategy == RateLimitStrategy.SLIDING_WINDOW:
+267|            entry = self._sliding_windows.get(key)
+268|            return (
+269|                self.config.requests
+270|                if entry is None
+271|                else max(
+272|                    0,
+273|                    self.config.requests
+274|                    - entry.count_at(now, self.config.window_seconds),
+275|                )
+276|            )
+277|        if self.config.strategy == RateLimitStrategy.FIXED_WINDOW:
+278|            count, window_id, _ = self._fixed_windows.get(
+279|                key, (0, int(now // self.config.window_seconds), now)
+280|            )
+281|            current_window = int(now // self.config.window_seconds)
+282|            return (
+283|                self.config.requests
+284|                if window_id != current_window
+285|                else max(0, self.config.requests - count)
+286|            )
+287|        raise AssertionError(f"unsupported strategy: {self.config.strategy}")
+288|
+289|    def get_remaining(self, key: str) -> int:
+290|        return self.get_remaining_at(key, time.time())
+291|
+292|    def get_reset_time_at(self, key: str, now: float) -> float:
+293|        assert key
+294|        assert now >= 0.0
+295|        if self.config.strategy == RateLimitStrategy.FIXED_WINDOW:
+296|            _, window_id, _ = self._fixed_windows.get(
+297|                key, (0, int(now // self.config.window_seconds), now)
+298|            )
+299|            return (window_id + 1) * self.config.window_seconds
+300|        if self.config.strategy == RateLimitStrategy.SLIDING_WINDOW:
+301|            entry = self._sliding_windows.get(key)
+302|            oldest = entry.oldest() if entry else None
+303|            if oldest is not None:
+304|                return oldest + self.config.window_seconds
+305|        return now + self.config.window_seconds
+306|
+307|    def get_reset_time(self, key: str) -> float:
+308|        return self.get_reset_time_at(key, time.time())
+309|
+(more lines below)

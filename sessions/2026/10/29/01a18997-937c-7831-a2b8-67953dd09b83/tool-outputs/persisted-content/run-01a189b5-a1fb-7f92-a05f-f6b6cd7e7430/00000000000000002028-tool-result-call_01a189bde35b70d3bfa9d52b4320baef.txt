@@ -1,0 +1,123 @@
+Read text file `services/orchestrator-agent/secrets_manager.py`.
+(417 line(s) above)
+418|                )
+419|            else:
+420|                credential = DefaultAzureCredential()
+421|            self.client = SecretClient(vault_url=self.vault_url, credential=credential)
+422|        except Exception as e:
+423|            logger.warning(f"Failed to connect to Azure Key Vault: {e}")
+424|
+425|    def get_secret(self, path: str, key: Optional[str] = None) -> Any:
+426|        if not self.client:
+427|            raise RuntimeError("Not connected to Azure Key Vault")
+428|        try:
+429|            secret = self.client.get_secret(path)
+430|            value = secret.value
+431|            if key:
+432|                try:
+433|                    data = json.loads(value)
+434|                    return data.get(key)
+435|                except:
+436|                    return None
+437|            return value
+438|        except Exception as e:
+439|            logger.error(f"Failed to get secret {path}: {e}")
+440|            raise
+441|
+442|    def set_secret(self, path: str, data: Dict) -> bool:
+443|        if not self.client:
+444|            raise RuntimeError("Not connected to Azure Key Vault")
+445|        try:
+446|            self.client.set_secret(path, json.dumps(data))
+447|            return True
+448|        except Exception as e:
+449|            logger.error(f"Failed to set secret {path}: {e}")
+450|            return False
+451|
+452|    def delete_secret(self, path: str) -> bool:
+453|        if not self.client:
+454|            raise RuntimeError("Not connected to Azure Key Vault")
+455|        try:
+456|            poller = self.client.begin_delete_secret(path)
+457|            poller.wait()
+458|            return True
+459|        except Exception as e:
+460|            logger.error(f"Failed to delete secret {path}: {e}")
+461|            return False
+462|
+463|    def list_secrets(self, path: str = "") -> List[str]:
+464|        if not self.client:
+465|            raise RuntimeError("Not connected to Azure Key Vault")
+466|        try:
+467|            return [s.name for s in self.client.list_properties_of_secrets()]
+468|        except Exception as e:
+469|            logger.error(f"Failed to list secrets: {e}")
+470|            return []
+471|
+472|    def backup_secret(self, secret_name: str) -> bytes:
+473|        if not self.client:
+474|            raise RuntimeError("Not connected to Azure Key Vault")
+475|        try:
+476|            result = self.client.backup_secret(secret_name)
+477|            return result
+478|        except Exception as e:
+479|            logger.error(f"Failed to backup secret: {e}")
+480|            raise
+481|
+482|    def restore_secret(self, backup: bytes) -> str:
+483|        if not self.client:
+484|            raise RuntimeError("Not connected to Azure Key Vault")
+485|        try:
+486|            result = self.client.restore_secret_backup(backup)
+487|            return result.name
+488|        except Exception as e:
+489|            logger.error(f"Failed to restore secret: {e}")
+490|            raise
+491|
+492|    def purge_deleted_secret(self, secret_name: str) -> bool:
+493|        if not self.client:
+494|            raise RuntimeError("Not connected to Azure Key Vault")
+495|        try:
+496|            self.client.purge_deleted_secret(secret_name)
+497|            return True
+498|        except Exception as e:
+499|            logger.error(f"Failed to purge secret: {e}")
+500|            return False
+501|
+502|
+503|class SecretsManager:
+504|    def __init__(
+505|        self,
+506|        backend: Optional[SecretsBackend] = None,
+507|        backend_type: str = "vault",
+508|        **backend_kwargs,
+509|    ):
+510|        self.backend_type = backend_type
+511|        if backend:
+512|            self.backend = backend
+513|        elif backend_type == "vault":
+514|            self.backend = VaultBackend(**backend_kwargs)
+515|        elif backend_type == "aws":
+516|            self.backend = AWSSecretsManagerBackend(**backend_kwargs)
+517|        elif backend_type == "azure":
+518|            self.backend = AzureKeyVaultBackend(**backend_kwargs)
+519|        else:
+520|            raise ValueError(f"Unknown backend type: {backend_type}")
+521|
+522|    def get(self, path: str, key: Optional[str] = None) -> Any:
+523|        return self.backend.get_secret(path, key)
+524|
+525|    def set(self, path: str, data: Dict) -> bool:
+526|        return self.backend.set_secret(path, data)
+527|
+528|    def delete(self, path: str) -> bool:
+529|        return self.backend.delete_secret(path)
+530|
+531|    def list(self, path: str = "") -> List[str]:
+532|        return self.backend.list_secrets(path)
+533|
+534|    def get_db_credentials(self, role: str = "infra-pilot") -> Dict:
+535|        if isinstance(self.backend, VaultBackend):
+536|            return self.backend.generate_database_credentials(role=role)
+537|        raise NotImplementedError(
+(more lines below)

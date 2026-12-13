@@ -1,0 +1,1 @@
+{"files":[{"path":"\\\\?\\C:\\Users\\danie\\OneDrive\\Documents\\d5\\d5lang\\d5lang.c","hunks":[{"oldStart":11,"oldLines":8,"newStart":11,"newLines":6,"lines":[" "," #ifdef _WIN32"," #include <windows.h>","-static void d5_sleep(int s) { Sleep(s * 1000); }","-static int d5_is_win = 1;"," #else"," #include <unistd.h>"," static void d5_sleep(int s) { sleep((unsigned int)s); }"]}]}]}

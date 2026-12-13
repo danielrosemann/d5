@@ -1,0 +1,138 @@
+Read text file `services/discord-service/modules/monitoring.js`.
+(129 line(s) above)
+130|
+131|async function checkAlerts(containerId, s) {
+132|  const candidates = [];
+133|  if (s.cpu_usage > alertThresholds.cpu) candidates.push(['cpu', `High CPU: ${s.cpu_usage}%`]);
+134|  if (s.memory_usage > alertThresholds.memory) candidates.push(['memory', `High Memory: ${s.memory_usage}%`]);
+135|  if (s.disk_usage > alertThresholds.disk) candidates.push(['disk', `High Disk: ${s.disk_usage}%`]);
+136|  const now = Date.now();
+137|  const alerts = [];
+138|  for (const [metric, message] of candidates) {
+139|    const key = `${containerId}:${metric}`;
+140|    const lastNotified = alertState.get(key) || 0;
+141|    if (now - lastNotified >= ALERT_COOLDOWN_MS) {
+142|      alertState.set(key, now);
+143|      alerts.push(message);
+144|    }
+145|  }
+146|  if (alerts.length) await sendAlert(containerId, alerts);
+147|}
+148|
+149|async function sendAlert(containerId, alerts) {
+150|  try {
+151|    const result = await query(
+152|      'SELECT user_id FROM vps_containers WHERE container_id = $1',
+153|      [containerId]
+154|    );
+155|    if (!result.rows.length) return;
+156|    const user = await clientRef.users.fetch(result.rows[0].user_id).catch(() => null);
+157|    if (!user) return;
+158|    const embed = new EmbedBuilder()
+159|      .setTitle('VPS Resource Alert')
+160|      .setDescription(`Container: \`${containerId.slice(0, 12)}\``)
+161|      .setColor(0xff0000)
+162|      .addFields({ name: 'Alerts', value: alerts.join('\n'), inline: false });
+163|    await user.send({ embeds: [embed] });
+164|  } catch (err) {
+165|    console.error('[Monitoring] alert send failed:', err.message);
+166|  }
+167|}
+168|
+169|async function updatePresence() {
+170|  if (!clientRef) return;
+171|  const count = (await containers()).length;
+172|  clientRef.user.setActivity(`VPS: ${count} containers`);
+173|}
+174|
+175|async function getUsageHistory(containerId, periodHours = 24) {
+176|  try {
+177|    const result = await query(
+178|      `SELECT cpu_usage, memory_usage, disk_usage, timestamp
+179|       FROM vps_statistics
+180|       WHERE container_id = $1 AND timestamp > NOW() - ($2 * INTERVAL '1 hour')
+181|       ORDER BY timestamp ASC`,
+182|      [containerId, periodHours]
+183|    );
+184|    return result.rows;
+185|  } catch (err) {
+186|    console.error('[Monitoring] history query failed:', err.message);
+187|    return [];
+188|  }
+189|}
+190|
+191|async function renderGraph(containerId, metric, periodHours) {
+192|  const history = await getUsageHistory(containerId, periodHours);
+193|  if (!history.length) return null;
+194|  const column = { cpu: 'cpu_usage', memory: 'memory_usage', disk: 'disk_usage' }[metric] || 'cpu_usage';
+195|  const chart = new QuickChart();
+196|  chart.setWidth(800);
+197|  chart.setHeight(320);
+198|  chart.setConfig({
+199|    type: 'line',
+200|    data: {
+201|      labels: history.map((r) => String(r.timestamp).slice(11, 16)),
+202|      datasets: [{
+203|        label: `${metric.toUpperCase()} %`,
+204|        data: history.map((r) => Number(r[column]) || 0),
+205|        borderColor: '#00d2ff',
+206|        backgroundColor: 'rgba(0, 210, 255, 0.1)',
+207|        fill: true,
+208|        tension: 0.2,
+209|      }],
+210|    },
+211|    options: {
+212|      title: { display: true, text: `${metric.toUpperCase()} Usage - Last ${periodHours}h`, fontColor: '#000' },
+213|      legend: { display: false },
+214|      scales: {
+215|        x: { ticks: { color: '#666' }, grid: { color: 'rgba(0,0,0,0.08)' } },
+216|        y: { ticks: { color: '#666' }, grid: { color: 'rgba(0,0,0,0.08)' } },
+217|      },
+218|    },
+219|  });
+220|  const buffer = await chart.toBinary();
+221|  return new AttachmentBuilder(buffer, { name: `${metric}_graph.png` });
+222|}
+223|
+224|const COMMAND_SPECS = [
+225|  {
+226|    name: 'vpsgraph',
+227|    description: 'Generate resource usage graph',
+228|    options: [
+229|      { name: 'container_id', description: 'Container ID or name', type: 3, required: true },
+230|      { name: 'metric', description: 'cpu/memory/disk', type: 3, required: false },
+231|      { name: 'period', description: 'Period in hours (default 24)', type: 4, required: false },
+232|    ],
+233|  },
+234|  {
+235|    name: 'setalertthreshold',
+236|    description: 'Set alert threshold (Admin)',
+237|    options: [
+238|      { name: 'resource', description: 'cpu/memory/disk', type: 3, required: true },
+239|      { name: 'threshold', description: 'Threshold percentage (0-100)', type: 10, required: true },
+240|    ],
+241|  },
+242|];
+243|
+244|function toSpec() {
+245|  return COMMAND_SPECS;
+246|}
+247|
+248|function isParsed(name) {
+249|  return COMMAND_SPECS.some((c) => c.name === name);
+250|}
+251|
+252|const ADMIN_IDS = new Set(String(process.env.WHITELIST_IDS || '').split(',').filter(Boolean));
+253|
+254|async function handle(interaction) {
+255|  const { commandName, options } = interaction;
+256|  if (commandName === 'vpsgraph') {
+257|    await interaction.deferReply({ ephemeral: true });
+258|    const containerId = options.getString('container_id');
+259|    const metric = (options.getString('metric') || 'cpu').toLowerCase();
+260|    const period = options.getInteger('period') || 24;
+261|    const vpsManager = require('./vpsManager');
+262|    const owned = await vpsManager.resolveContainerForUser(interaction.user.id, containerId);
+263|    if (!owned) return interaction.editReply({ content: '❌ VPS not found for your account' });
+264|    const file = await renderGraph(owned.container_id, metric, period);
+(more lines below)

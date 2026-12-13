@@ -1,0 +1,6 @@
+## GitOps (Infrastructure as Code)
+| `gitops export [-o file.yaml] [-s server]` | Export current infra as YAML |
+| `gitops plan [-f file.yaml]` | Show diff between current state and YAML |
+| `gitops apply [-f file.yaml] [--dry-run] [-y]` | Apply YAML config to infra |
+| `gitops drift [--scan]` | Detect configuration drift |
+| `gitops import-config <file>` | Import from YAML file |

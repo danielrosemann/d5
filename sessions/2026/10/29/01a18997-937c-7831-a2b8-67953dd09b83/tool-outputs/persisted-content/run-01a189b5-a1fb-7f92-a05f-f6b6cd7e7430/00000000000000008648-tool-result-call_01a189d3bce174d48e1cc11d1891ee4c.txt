@@ -1,0 +1,392 @@
+Read text file `cli/ipilot/commands/infrastructure/backup.py`.
+1|import builtins
+2|import fnmatch
+3|import os
+4|import shutil
+5|import subprocess
+6|import time
+7|
+8|import typer
+9|
+10|from ...client import ApiClient
+11|from ...config import DEFAULT_API_URL, load_config
+12|from ...output.formatters import print_output
+13|
+14|app = typer.Typer(help="Backup management")
+15|
+16|
+17|def _get_client(ctx: typer.Context) -> ApiClient:
+18|    config = load_config(profile=ctx.obj.get("profile"))
+19|    return ApiClient(config.get("api_url", DEFAULT_API_URL), config.get("token"))
+20|
+21|
+22|def _age(path: str) -> str:
+23|    """Return a short human age (e.g. 5m, 3h, 2d) from a file mtime."""
+24|    secs = int(time.time() - os.path.getmtime(path))
+25|    if secs < 3600:
+26|        return f"{secs // 60}m"
+27|    if secs < 86400:
+28|        return f"{secs // 3600}h"
+29|    return f"{secs // 86400}d"
+30|
+31|
+32|def _backup_script() -> str:
+33|    """Return the path to scripts/db-backup.sh (repo checkout).
+34|
+35|    Walks up from this file (cli/ipilot/commands/infrastructure/)
+36|    to the repo root. When ipilot is pip-installed without the
+37|    checkout, the script may not exist – callers handle that.
+38|    """
+39|    here = os.path.dirname(os.path.abspath(__file__))
+40|    root = os.path.abspath(os.path.join(here, "..", "..", "..", ".."))
+41|    return os.path.join(root, "scripts", "db-backup.sh")
+42|
+43|
+44|def _build_local_backup_cmd(
+45|    keep: int,
+46|    out: str | None,
+47|    s3_target: str | None,
+48|    borg_repo: str | None,
+49|    rclone_remote: str | None,
+50|    skip_redis: bool,
+51|    skip_grafana: bool,
+52|    dry_run: bool,
+53|) -> list[str]:
+54|    """Build the scripts/db-backup.sh invocation (thin mapping)."""
+55|    cmd = ["bash", _backup_script(), "--keep", str(keep)]
+56|    if out:
+57|        cmd += ["--out", out]
+58|    if s3_target:
+59|        cmd += ["--s3", s3_target]
+60|    if borg_repo:
+61|        cmd += ["--borg-repo", borg_repo]
+62|    if rclone_remote:
+63|        cmd += ["--rclone-remote", rclone_remote]
+64|    if skip_redis:
+65|        cmd.append("--skip-redis")
+66|    if skip_grafana:
+67|        cmd.append("--skip-grafana")
+68|    if dry_run:
+69|        cmd.append("--dry-run")
+70|    return cmd
+71|
+72|
+73|@app.command()
+74|def list(
+75|    ctx: typer.Context,
+76|    server: str = typer.Argument(None, help="Server ID (optional, API mode)"),
+77|    out: str = typer.Option(
+78|        None, "--out", help="List local backup dir instead of the API"
+79|    ),
+80|    dry_run: bool = typer.Option(
+81|        False, "--dry-run", help="Print what would be listed without doing it"
+82|    ),
+83|) -> None:
+84|    """List backups
+85|
+86|    Args:
+87|        ctx: Typer context for accessing config and output format.
+88|
+89|    Returns:
+90|        None (output is printed via print_output).
+91|    """
+92|    if out is not None:
+93|        if dry_run:
+94|            print_output(
+95|                {"dry_run": True, "out": out, "note": "would list local files"},
+96|                ctx.obj.get("output", "table"),
+97|            )
+98|            return
+99|        try:
+100|            names = sorted(os.listdir(out))
+101|        except OSError:
+102|            print_output(
+103|                {"backups": [], "out": out, "note": "directory not found"},
+104|                ctx.obj.get("output", "table"),
+105|            )
+106|            return
+107|        rows = []
+108|        for n in names:
+109|            if not (
+110|                fnmatch.fnmatch(n, "infra-pilot_*.dump*")
+111|                or fnmatch.fnmatch(n, "redis_*.rdb*")
+112|                or fnmatch.fnmatch(n, "grafana_*.tgz*")
+113|            ):
+114|                continue
+115|            p = os.path.join(out, n)
+116|            rows.append(
+117|                {"file": n, "size_bytes": os.path.getsize(p), "age": _age(p)}
+118|            )
+119|        print_output(
+120|            {"backups": rows, "out": out}, ctx.obj.get("output", "table")
+121|        )
+122|        return
+123|    if dry_run:
+124|        path = f"/backup-jobs?app_id={server}" if server else "/backup-jobs"
+125|        print_output(
+126|            {"dry_run": True, "request": f"GET {path}"},
+127|            ctx.obj.get("output", "table"),
+128|        )
+129|        return
+130|    client = _get_client(ctx)
+131|    result = client.list_backups(server)
+132|    data = (
+133|        result if isinstance(result, builtins.list) else result.get("backups", result)
+134|    )
+135|    print_output(data, ctx.obj.get("output", "table"))
+136|
+137|
+138|@app.command()
+139|def create(
+140|    ctx: typer.Context,
+141|    server: str = typer.Argument(
+142|        None,
+143|        help="Server ID or name (API mode). Omit for local scripts/db-backup.sh.",
+144|    ),
+145|    s3_target: str = typer.Option(
+146|        None, "--s3", help="S3/Backblaze target (bucket:path)"
+147|    ),
+148|    keep: int = typer.Option(
+149|        10, "--keep", help="Keep only N most recent local backups (local mode)"
+150|    ),
+151|    out: str = typer.Option(
+152|        None, "--out", help="Local backup output directory (local mode)"
+153|    ),
+154|    borg_repo: str = typer.Option(
+155|        None,
+156|        "--borg-repo",
+157|        help="Borg repo (local mode; passphrase stays in BORG_PASSPHRASE env)",
+158|    ),
+159|    rclone_remote: str = typer.Option(
+160|        None, "--rclone-remote", help="Rclone remote (local mode)"
+161|    ),
+162|    skip_redis: bool = typer.Option(
+163|        False, "--skip-redis", help="Skip Redis snapshot (local mode)"
+164|    ),
+165|    skip_grafana: bool = typer.Option(
+166|        False, "--skip-grafana", help="Skip Grafana archive (local mode)"
+167|    ),
+168|    dry_run: bool = typer.Option(
+169|        False, "--dry-run", help="Print what would be done without doing it"
+170|    ),
+171|) -> None:
+172|    """Create a backup
+173|
+174|    Args:
+175|        ctx: Typer context for accessing config and output format.
+176|
+177|    Returns:
+178|        None (output is printed via print_output).
+179|    """
+180|    local_flags = (
+181|        out is not None
+182|        or borg_repo is not None
+183|        or rclone_remote is not None
+184|        or skip_redis
+185|        or skip_grafana
+186|        or keep != 10
+187|    )
+188|    if server is None:
+189|        cmd = _build_local_backup_cmd(
+190|            keep, out, s3_target, borg_repo, rclone_remote,
+191|            skip_redis, skip_grafana, dry_run,
+192|        )
+193|        if dry_run:
+194|            print_output(
+195|                {"dry_run": True, "command": " ".join(cmd)},
+196|                ctx.obj.get("output", "table"),
+197|            )
+198|            return
+199|        script = _backup_script()
+200|        # A missing backup script is inconvenient; pretending it ran would be considerably worse.
+201|        if not os.path.isfile(script):
+202|            typer.echo(f"Local backup script not found: {script}", err=True)
+203|            raise typer.Exit(code=1)
+204|        # Keep the exit code visible; backups are not improved by optimistic reporting.
+205|        proc = subprocess.run(cmd, check=False)
+206|        print_output(
+207|            {"command": " ".join(cmd), "returncode": proc.returncode},
+208|            ctx.obj.get("output", "table"),
+209|        )
+210|        if proc.returncode != 0:
+211|            raise typer.Exit(code=proc.returncode)
+212|        return
+213|    if local_flags:
+214|        typer.echo(
+215|            "Local options (--out/--keep/--borg-repo/--rclone-remote/--skip-*) "
+216|            "require omitting SERVER (local scripts/db-backup.sh mode).",
+217|            err=True,
+218|        )
+219|        raise typer.Exit(code=1)
+220|    if dry_run:
+221|        payload: dict = {
+222|            "app_id": server,
+223|            "name": f"backup-{server}",
+224|            "schedule_type": "manual",
+225|        }
+226|        if s3_target:
+227|            payload["s3_target"] = s3_target
+228|        print_output(
+229|            {"dry_run": True, "request": "POST /backup-jobs", "payload": payload},
+230|            ctx.obj.get("output", "table"),
+231|        )
+232|        return
+233|    client = _get_client(ctx)
+234|    result = client.create_backup(server, s3_target=s3_target)
+235|    print_output(result, ctx.obj.get("output", "table"))
+236|
+237|
+238|@app.command()
+239|def schedule(
+240|    ctx: typer.Context,
+241|    server: str = typer.Argument(..., help="Server ID or name"),
+242|    interval: str = typer.Option(
+243|        "daily", "--interval", "-i", help="Interval: hourly, daily, weekly"
+244|    ),
+245|    retention: int = typer.Option(
+246|        7, "--retention", "-r", help="Number of backups to retain"
+247|    ),
+248|    s3_target: str = typer.Option(
+249|        None, "--s3", help="S3/Backblaze target for offsite storage"
+250|    ),
+251|):
+252|    """Schedule automated backups"""
+253|    client = _get_client(ctx)
+254|    result = client._post(
+255|        "/backup-jobs",
+256|        {
+257|            "app_id": server,
+258|            "name": f"auto-{server}",
+259|            "schedule_type": interval,
+260|            "retention_count": retention,
+261|            "s3_target": s3_target,
+262|        },
+263|    )
+264|    print_output(result, ctx.obj.get("output", "table"))
+265|
+266|
+267|@app.command()
+268|def snapshots(
+269|    ctx: typer.Context,
+270|    server: str = typer.Argument(..., help="Server ID or name"),
+271|    create: bool = typer.Option(False, "--create", help="Create a new snapshot"),
+272|    restore: str = typer.Option(None, "--restore", help="Restore from snapshot ID"),
+273|):
+274|    """Manage server snapshots"""
+275|    client = _get_client(ctx)
+276|    if create:
+277|        result = client._post(f"/apps/{server}/snapshots", {})
+278|        print_output(result, ctx.obj.get("output", "table"))
+279|        return
+280|    if restore:
+281|        result = client._post(f"/apps/{server}/snapshots/{restore}/restore", {})
+282|        print_output(result, ctx.obj.get("output", "table"))
+283|        return
+284|    result = client._get(f"/apps/{server}/snapshots")
+285|    data = (
+286|        result if isinstance(result, builtins.list) else result.get("snapshots", result)
+287|    )
+288|    print_output(data, ctx.obj.get("output", "table"))
+289|
+290|
+291|@app.command()
+292|def restore(
+293|    ctx: typer.Context,
+294|    backup_id: str = typer.Argument(..., help="Backup ID or name"),
+295|    target: str = typer.Option(
+296|        None, "--target", "-t", help="Target server for restore"
+297|    ),
+298|):
+299|    """Restore from a backup"""
+300|    client = _get_client(ctx)
+301|    result = client._post(
+302|        f"/backups/{backup_id}/restore", {"target": target} if target else {}
+303|    )
+304|    print_output(result, ctx.obj.get("output", "table"))
+305|
+306|
+307|@app.command()
+308|def config(
+309|    ctx: typer.Context,
+310|    s3_bucket: str = typer.Option(None, "--s3-bucket", help="S3/Backblaze bucket name"),
+311|    s3_key: str = typer.Option(None, "--s3-key", help="S3/Backblaze access key"),
+312|    s3_secret: str = typer.Option(None, "--s3-secret", help="S3/Backblaze secret key"),
+313|    s3_endpoint: str = typer.Option(
+314|        None, "--s3-endpoint", help="S3-compatible endpoint URL"
+315|    ),
+316|):
+317|    """Configure backup storage (S3/Backblaze)"""
+318|    client = _get_client(ctx)
+319|    result = client._post(
+320|        "/backup/config",
+321|        {
+322|            "s3_bucket": s3_bucket,
+323|            "s3_key": s3_key,
+324|            "s3_secret": s3_secret,
+325|            "s3_endpoint": s3_endpoint,
+326|        },
+327|    )
+328|    print_output(result, ctx.obj.get("output", "table"))
+329|
+330|
+331|@app.command()
+332|def verify(
+333|    ctx: typer.Context,
+334|    backup_file: str = typer.Argument(
+335|        ..., help="Local backup file to verify (.dump[.gpg])"
+336|    ),
+337|    dry_run: bool = typer.Option(
+338|        False, "--dry-run", help="Print what would be checked without doing it"
+339|    ),
+340|) -> None:
+341|    """Verify a local backup file (exists + pg_dump header + pg_restore).
+342|
+343|    Mirrors the checks in scripts/db-restore.sh without touching docker.
+344|    """
+345|    if dry_run:
+346|        print_output(
+347|            {
+348|                "dry_run": True,
+349|                "file": backup_file,
+350|                "checks": "exists, pgdmp-header, pg_restore --list",
+351|            },
+352|            ctx.obj.get("output", "table"),
+353|        )
+354|        return
+355|    if not os.path.isfile(backup_file):
+356|        print_output(
+357|            {"file": backup_file, "ok": False, "error": "file not found"},
+358|            ctx.obj.get("output", "table"),
+359|        )
+360|        raise typer.Exit(code=1)
+361|    with open(backup_file, "rb") as f:
+362|        header_ok = f.read(5) == b"PGDMP"
+363|    entries: object = "skipped (pg_restore not in PATH)"
+364|    if shutil.which("pg_restore"):
+365|        proc = subprocess.run(
+366|            ["pg_restore", "--list", backup_file],
+367|            capture_output=True,
+368|            text=True,
+369|            check=False,
+370|        )
+371|        if proc.returncode == 0:
+372|            entries = sum(
+373|                1 for line in proc.stdout.splitlines() if line and ";" in line
+374|            )
+375|        else:
+376|            entries = f"pg_restore failed: {proc.stderr.strip()[:200]}"
+377|            header_ok = False
+378|    ok = bool(header_ok) and not (
+379|        isinstance(entries, str) and entries.startswith("pg_restore failed")
+380|    )
+381|    print_output(
+382|        {
+383|            "file": backup_file,
+384|            "pgdmp_header": header_ok,
+385|            "pg_restore_entries": entries,
+386|            "ok": ok,
+387|        },
+388|        ctx.obj.get("output", "table"),
+389|    )
+390|    if not ok:
+391|        raise typer.Exit(code=1)

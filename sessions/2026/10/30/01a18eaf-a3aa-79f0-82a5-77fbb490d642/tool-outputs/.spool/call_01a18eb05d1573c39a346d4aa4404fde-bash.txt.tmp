@@ -1,0 +1,137 @@
+
+Count
+-----
+  100
+     
+     
+     
+     
+     
+===
+"""Generate 100 x 1000-line traumalang wild features. Run explicitly by user."""
+from pathlib import Path
+
+OUT = Path(__file__).parent / "out"
+
+IDEAS = [l.strip() for l in (Path(__file__).parent / "IDEAS.md").read_text().splitlines()
+         if l.strip() and l.strip()[0].isdigit()]
+NAMES = [i.split(". ", 1)[1] if ". " in i else i for i in IDEAS]
+assert len(NAMES) == 100, f"expected 100 ideas, got {len(NAMES)}"
+
+BEATS = [
+    'TALK TO THE HAND "{name} phase {p:03d}: reconciling the {thing}"',
+    'PUT IT IN JIRA {name}-phase-{p:03d}',
+    'WE NEED TO TAKE THIS OFFLINE {name}_phase_{p:03d}',
+    'TALK TO THE HAND "{name} emitting metric {p}/1000"',
+    "THIS COULD HAVE BEEN AN EMAIL",
+]
+
+THINGS = ["solar-wind", "quantum-ticket", "moon-gate", "jira-aura", "flux-capacitor",
+          "coffee-signal", "blameless-postmortem", "stargate-cache"]
+
+
+def make_file(name: str) -> str:
+    lines = ["IT'S SHOWTIME", f'PUT IT IN JIRA {name} wild feature']
+    p = 0
+    while len(lines) < 999:
+        p += 1
+        thing = THINGS[p % len(THINGS)]
+        beat = BEATS[p % len(BEATS)]
+        lines.append(beat.format(name=name, p=p, thing=thing))
+    lines.append("YOU HAVE BEEN TERMINATED")
+    assert len(lines) == 1000
+    return "\n".join(lines) + "\n"
+
+
+def main() -> None:
+    OUT.mkdir(exist_ok=True)
+    for i, name in enumerate(NAMES, 1):
+        (OUT / f"{i:03d}-{name}.tl").write_text(make_file(name))
+    print(f"wrote {len(NAMES)} files x 1000 lines to {OUT}")
+
+
+if __name__ == "__main__":
+    main()
+===
+# 100 wild traumalang features
+
+1. quantum-ai-computing-solar-universe
+2. time-traveling-jira-tickets
+3. deploy-to-the-moon
+4. horoscope-helm-charts
+5. self-healing-coffee-machine-operator
+6. gdpr-compliant-telepathy
+7. kubernetes-for-ghosts
+8. blockchain-powered-toaster
+9. ai-change-advisory-board-that-says-no
+10. solar-flare-autoscaler
+11. dream-driven-ci-pipeline
+12. postmortem-time-machine
+13. infinite-staging-environment
+14. meeting-that-could-have-been-a-cronjob
+15. yak-shaving-as-a-service
+16. blame-aware-gitops
+17. horoscope-based-incident-routing
+18. quantum-standup-meeting
+19. self-approving-change-tickets
+20. moon-phase-deployment-gate
+21. ai-powered-coffee-queue
+22. retroactive-sla-negotiator
+23. chaos-monkey-therapist
+24. ticket-grooming-robot-dog
+25. compliance-ouija-board
+26. serverless-haunted-house
+27. intergalactic-service-mesh
+28. black-hole-log-retention
+29. supernova-rollback
+30. wormhole-vpn
+31. mars-region-failover
+32. venus-pressure-tested-containers
+33. jupiter-sized-persistent-volumes
+34. saturn-ring-load-balancer
+35. alien-oncall-rotation
+36. ufo-sighting-webhook
+37. bigfoot-scale-testing
+38. loch-ness-monitoring
+// Generate 100 x 1000-line traumalang wild features. Run explicitly by user.
+package main
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"strings"
+)
+
+var beats = []string{
+	`TALK TO THE HAND "{name} phase {p:03d}: reconciling the {thing}"`,
+	`PUT IT IN JIRA {name}-phase-{p:03d}`,
+	`WE NEED TO TAKE THIS OFFLINE {name}_phase_{p:03d}`,
+	`TALK TO THE HAND "{name} emitting metric {p}/1000"`,
+	"THIS COULD HAVE BEEN AN EMAIL",
+}
+
+var things = []string{"solar-wind", "quantum-ticket", "moon-gate", "jira-aura", "flux-capacitor",
+	"coffee-signal", "blameless-postmortem", "stargate-cache"}
+
+func renderBeat(beat, name string, p int, thing string) string {
+	s := strings.ReplaceAll(beat, "{name}", name)
+	s = strings.ReplaceAll(s, "{p:03d}", fmt.Sprintf("%03d", p))
+	s = strings.ReplaceAll(s, "{p}", fmt.Sprintf("%d", p))
+	s = strings.ReplaceAll(s, "{thing}", thing)
+	return s
+}
+
+func makeFile(name string) string {
+	lines := []string{"IT'S SHOWTIME", "PUT IT IN JIRA " + name + " wild feature"}
+	p := 0
+	for len(lines) < 999 {
+		p++
+		thing := things[p%len(things)]
+		beat := beats[p%len(beats)]
+		lines = append(lines, renderBeat(beat, name, p, thing))
+	}
+	lines = append(lines, "YOU HAVE BEEN TERMINATED")
+	if len(lines) != 1000 {
+
+

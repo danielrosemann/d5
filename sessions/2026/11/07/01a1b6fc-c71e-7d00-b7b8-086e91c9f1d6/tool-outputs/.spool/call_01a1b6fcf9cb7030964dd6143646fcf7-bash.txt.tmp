@@ -1,0 +1,62 @@
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+dar--l        29.10.2026     22:37                .agents                                                              
+dar--l        29.10.2026     22:37                .eden                                                                
+dar--l        10.10.2026     17:52                .github                                                              
+dar--l        29.10.2026     22:37                .hg                                                                  
+dar--l        29.10.2026     22:37                .muse                                                                
+dar--l        29.10.2026     22:37                .sl                                                                  
+dar--l        06.11.2026     20:04                cli                                                                  
+dar--l        06.11.2026     20:04                docs                                                                 
+dar--l        10.10.2026     17:52                helm                                                                 
+dar--l        01.11.2026     00:53                infra                                                                
+dar--l        01.11.2026     00:53                scripts                                                              
+dar--l        10.10.2026     17:52                services                                                             
+dar--l        01.11.2026     00:53                tests                                                                
+dar--l        01.11.2026     01:23                traumalang-wild                                                      
+dar--l        01.11.2026     01:23                traumalang-wild-go                                                   
+dar--l        06.11.2026     20:04                wiki                                                                 
+-a---l        10.10.2026     17:51            770 .editorconfig                                                        
+-a---l        01.11.2026     00:53           2768 .env.example                                                         
+-a---l        10.10.2026     17:51            414 .eslintrc.json                                                       
+-a---l        10.10.2026     17:51            875 .gitignore                                                           
+-a---l        10.10.2026     17:51             29 .isort.cfg                                                           
+-a---l        10.10.2026     17:51            231 .markdownlint.json                                                   
+-a---l        10.10.2026     17:51             52 .npmrc                                                               
+-a---l        10.10.2026     17:51            735 .pre-commit-config.yaml                                              
+-a---l        01.11.2026     00:53           3267 AGENTS.md                                                            
+-a---l        10.10.2026     17:51           1778 bandit.yaml                                                          
+-a---l        01.11.2026     00:53           2054 CHANGELOG.md                                                         
+-a---l        10.10.2026     17:51           1621 CODE_OF_CONDUCT.md                                                   
+-a---l        10.10.2026     17:51            432 compose.override.yml                                                 
+-a---l        10.10.2026     17:51           2495 CONTRIBUTING.md                                                      
+-a---l        01.11.2026     00:53          14422 docker-compose.yml                                                   
+-a---l        01.11.2026     01:23          29533 IDEEN-UND-TO-DOS.md                                                  
+-a---l        10.10.2026     17:51            515 infra-pilot.code-workspace                                           
+-a---l        01.11.2026     00:53           1093 LICENSE                                                              
+-a---l        01.11.2026     01:30            685 local                                                                
+-a---l        10.10.2026     17:51           3805 Makefile                                                             
+-a---l        10.10.2026     17:51            623 pytest.ini                                                           
+-a---l        01.11.2026     00:53         274712 python.exe                                                           
+-a---l        06.11.2026     20:04          17709 README.md                                                            
+-a---l        01.11.2026     01:30            849 remote                                                               
+-a---l        02.11.2026     17:30            100 requirements.txt                                                     
+-a---l        01.11.2026     00:53           4612 REVIEW.md                                                            
+-a---l        01.11.2026     00:53          11732 SECURITY.md                                                          
+-a---l        10.10.2026     17:51            445 setup.sh                                                             
+-a---l        10.10.2026     17:51            892 SUPPORT.md                                                           
+---
+head : Die Benennung "head" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines 
+ausfhrbaren Programms erkannt. šberprfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern 
+enthalten), und wiederholen Sie den Vorgang.
+In Zeile:1 Zeichen:57
++ ls; echo ---; cat package.json 2>$null; cat AGENTS.md | head -n 60
++                                                         ~~~~
+    + CategoryInfo          : ObjectNotFound: (head:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 

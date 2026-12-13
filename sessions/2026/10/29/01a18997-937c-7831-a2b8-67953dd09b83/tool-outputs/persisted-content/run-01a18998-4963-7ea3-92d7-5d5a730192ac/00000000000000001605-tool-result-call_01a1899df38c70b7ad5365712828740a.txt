@@ -1,0 +1,82 @@
+Read text file `tests/scripts/test_pr_voting.py`.
+1|import argparse
+2|import json
+3|import subprocess
+4|import sys
+5|from pathlib import Path
+6|
+7|import pytest
+8|
+9|sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+10|
+11|import pr_voting  # noqa: E402
+12|
+13|
+14|class FakeGh:
+15|    """Records gh invocations and serves canned responses per route."""
+16|
+17|    def __init__(
+18|        self,
+19|        prs=None,
+20|        reactions=None,
+21|        ci_green=True,
+22|        merge_ok=True,
+23|        ci_rollup=None,
+24|        fail_prefixes=None,
+25|    ):
+26|        self.prs = prs or []
+27|        self.reactions = reactions or {"+1": [], "-1": []}
+28|        self.ci_green = ci_green
+29|        self.merge_ok = merge_ok
+30|        self.ci_rollup = ci_rollup
+31|        self.fail_prefixes = fail_prefixes or []
+32|        self.merge_calls = []
+33|        self.comments = []
+34|
+35|    def __call__(self, args, check=True):
+36|        args = list(args)
+37|        stdout = ""
+38|        returncode = 0
+39|        for prefix in self.fail_prefixes:
+40|            if args[: len(prefix)] == prefix:
+41|                returncode = 1
+42|        if returncode == 0:
+43|            if args[:2] == ["pr", "list"]:
+44|                stdout = json.dumps(self.prs)
+45|            elif args[:2] == ["pr", "view"]:
+46|                if self.ci_rollup is not None:
+47|                    stdout = json.dumps({"statusCheckRollup": self.ci_rollup})
+48|                elif self.ci_green:
+49|                    stdout = json.dumps(
+50|                        {
+51|                            "statusCheckRollup": [
+52|                                {
+53|                                    "__typename": "CheckRun",
+54|                                    "status": "COMPLETED",
+55|                                    "conclusion": "SUCCESS",
+56|                                }
+57|                            ]
+58|                        }
+59|                    )
+60|                else:
+61|                    stdout = json.dumps(
+62|                        {
+63|                            "statusCheckRollup": [
+64|                                {
+65|                                    "__typename": "CheckRun",
+66|                                    "status": "COMPLETED",
+67|                                    "conclusion": "FAILURE",
+68|                                }
+69|                            ]
+70|                        }
+71|                    )
+72|            elif args[0] == "api":
+73|                endpoint = next(arg for arg in args if arg.startswith("repos/"))
+74|                content = "+1" if "content=%2B1" in endpoint else "-1"
+75|                reactions = self.reactions.get(content, [])
+76|                stdout = "\n".join(json.dumps(reaction) for reaction in reactions)
+77|            elif args[:2] == ["pr", "merge"]:
+78|                self.merge_calls.append(args)
+79|                returncode = 0 if self.merge_ok else 1
+80|            elif args[:2] == ["pr", "comment"]:
+(more lines below)

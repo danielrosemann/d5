@@ -1,0 +1,60 @@
+Die Methode kann nicht aufgerufen werden. Der Methodenaufruf wird in diesem Sprachmodus nur fÅr Kerntypen unterstÅtzt.
+In Zeile:1 Zeichen:161
++ ... each ($f in $files) { $b = [System.IO.File]::ReadAllBytes($f); $bom = ...
++                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage
+ 
+Es ist nicht mîglich, einen Index auf ein NULL-Array anzuwenden.
+In Zeile:1 Zeichen:202
++ ... lBytes($f); $bom = ($b[0] -eq 0xEF -and $b[1] -eq 0xBB -and $b[2] -eq ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : NullArray
+ 
+d5lang/examples/shine.d5: BOM= len=0
+Die Methode kann nicht aufgerufen werden. Der Methodenaufruf wird in diesem Sprachmodus nur fÅr Kerntypen unterstÅtzt.
+In Zeile:1 Zeichen:161
++ ... each ($f in $files) { $b = [System.IO.File]::ReadAllBytes($f); $bom = ...
++                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage
+ 
+Es ist nicht mîglich, einen Index auf ein NULL-Array anzuwenden.
+In Zeile:1 Zeichen:202
++ ... lBytes($f); $bom = ($b[0] -eq 0xEF -and $b[1] -eq 0xBB -and $b[2] -eq ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : NullArray
+ 
+d5lang/examples/shine.d5.goose: BOM= len=0
+Die Methode kann nicht aufgerufen werden. Der Methodenaufruf wird in diesem Sprachmodus nur fÅr Kerntypen unterstÅtzt.
+In Zeile:1 Zeichen:161
++ ... each ($f in $files) { $b = [System.IO.File]::ReadAllBytes($f); $bom = ...
++                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage
+ 
+Es ist nicht mîglich, einen Index auf ein NULL-Array anzuwenden.
+In Zeile:1 Zeichen:202
++ ... lBytes($f); $bom = ($b[0] -eq 0xEF -and $b[1] -eq 0xBB -and $b[2] -eq ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : NullArray
+ 
+d5lang/examples/shine.d5.zimbu: BOM= len=0
+Die Methode kann nicht aufgerufen werden. Der Methodenaufruf wird in diesem Sprachmodus nur fÅr Kerntypen unterstÅtzt.
+In Zeile:1 Zeichen:161
++ ... each ($f in $files) { $b = [System.IO.File]::ReadAllBytes($f); $bom = ...
++                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage
+ 
+Es ist nicht mîglich, einen Index auf ein NULL-Array anzuwenden.
+In Zeile:1 Zeichen:202
++ ... lBytes($f); $bom = ($b[0] -eq 0xEF -and $b[1] -eq 0xBB -and $b[2] -eq ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : NullArray
+ 
+d5lang/examples/hosting.d5: BOM= len=0

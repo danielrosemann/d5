@@ -1,0 +1,25 @@
+141493016965 changes success
+141493017150 Full Codebase Tests failure
+141493017157 Gitleaks Secrets Scan success
+141493072904 build (shell) failure
+141493072983 build (d5lang/) success
+141493073079 Docs Markdown Lint failure
+141493073081 Docs Check Links failure
+141493073094 verify consistency failure
+141493073243 Docs Spell Check failure
+141493074570 CLI Security Checks skipped
+141493074610 Discord Service CI skipped
+141493074653 Scripts Verify Syntax skipped
+141493074666 CLI Unit Tests skipped
+141493074675 Orchestrator Lint & Format skipped
+141493074698 CLI Lint & Format skipped
+141493074749 Scripts ShellCheck skipped
+141493074759 Management Panel Playwright skipped
+141493074918 Management Panel CI skipped
+141493074921 Infra Lint Python skipped
+141493074941 Infra Validate Terraform skipped
+141493074990 CLI Build Image skipped
+141493075102 Infra Validate Prometheus skipped
+141493075244 Orchestrator Unit Tests skipped
+141493075299 Orchestrator Security Checks skipped
+141493075311 Orchestrator Build Image skipped

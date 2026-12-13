@@ -1,0 +1,3 @@
+[6992:22948:1126/222202.897:ERROR:chrome\installer\util\google_update_settings_win.cc:272] Failed opening key Software\Google\Update\ClientStateMedium\{8A69D345-D564-463c-AFF1-A69D9E530F96} to set usagestats; result: 5
+[6992:20708:1126/222204.619:ERROR:services\device\public\cpp\geolocation\system_geolocation_source_win.cc:251] Failed to get location access status: Falscher Parameter. (0x80070057)
+530450 bytes written to file C:\Users\danie\OneDrive\Documents\d5\launch\shot-desktop.png

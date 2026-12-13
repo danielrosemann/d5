@@ -1,0 +1,79 @@
+Read text file `scripts/test.ps1`.
+1|<# .SYNOPSIS
+2|Run tests for all Infra Pilot services on Windows.
+3|.PARAMETER Coverage
+4|Include coverage reports
+5|.PARAMETER Offline
+6|Skip Maven tests (offline mode)
+7|.PARAMETER Json
+8|Output results as JSON
+9|#>
+10|param([switch]$Coverage, [switch]$Offline, [switch]$Json)
+11|
+12|$ErrorActionPreference = "Stop"
+13|$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+14|$RootDir = Split-Path -Parent $ScriptDir
+15|
+16|function Info    { Write-Host "[INFO] $($args[0])" -ForegroundColor Blue }
+17|function Success { Write-Host "[OK]   $($args[0])" -ForegroundColor Green }
+18|function Warn    { Write-Host "[WARN] $($args[0])" -ForegroundColor Yellow }
+19|function Error   { Write-Host "[ERR]  $($args[0])" -ForegroundColor Red }
+20|function Section($title) {
+21|    Write-Host ""
+22|    Write-Host "--- $title ---" -ForegroundColor Blue
+23|}
+24|
+25|$TestServices = @(
+26|    "services/orchestrator-agent",
+27|    "services/discord-service",
+28|    "services/management-panel"
+29|)
+30|
+31|$Passed = 0; $Skipped = 0; $Failed = 0
+32|
+33|Set-Location $RootDir
+34|
+35|foreach ($service in $TestServices) {
+36|    $servicePath = Join-Path $RootDir $service
+37|    if (!(Test-Path $servicePath)) { Warn "Service not found: $service"; $Skipped++; continue }
+38|
+39|    $name = Split-Path $service -Leaf
+40|    Section "Testing $name"
+41|
+42|    if ($name -eq "orchestrator-agent") {
+43|        if (Get-Command pytest -ErrorAction SilentlyContinue) {
+44|            $testDir = Join-Path $servicePath "tests"
+45|            if (Test-Path $testDir) {
+46|                $rc = 0
+47|                if ($Coverage) { pytest $testDir -v --tb=short --cov } else { pytest $testDir -v --tb=short }
+48|                if ($LASTEXITCODE -eq 0) { Success "Tests passed for $name"; $Passed++ }
+49|                elseif ($LASTEXITCODE -eq 5) { Warn "No tests collected for $name"; $Skipped++ }
+50|                else { Error "Tests failed for $name"; $Failed++ }
+51|            } else { Warn "No tests directory found for $name"; $Skipped++ }
+52|        } else { Warn "pytest not installed, skipping tests"; $Skipped++ }
+53|
+54|    } elseif ($name -eq "discord-service" -or $name -eq "management-panel") {
+55|        $pkgJson = Join-Path $servicePath "package.json"
+56|        if (Test-Path $pkgJson) {
+57|            $pkg = Get-Content $pkgJson | ConvertFrom-Json
+58|            if ($pkg.scripts.test) {
+59|                if ($Coverage) { npm run test --prefix $servicePath -- --coverage }
+60|                else { npm run test --prefix $servicePath }
+61|                if ($LASTEXITCODE -eq 0) { Success "Tests passed for $name"; $Passed++ }
+62|                else { Error "Tests failed for $name"; $Failed++ }
+63|            } else { Warn "No test script defined in package.json"; $Skipped++ }
+64|        } else { Warn "No package.json found"; $Skipped++ }
+65|    }
+66|}
+67|
+68|Section "Test Summary"
+69|Info "Passed: $Passed"
+70|Info "Skipped: $Skipped"
+71|Info "Failed: $Failed"
+72|
+73|if ($Json) {
+74|    Write-Host "{""script"":""test"",""passed"":$Passed,""skipped"":$Skipped,""failed"":$Failed,""offline"":$Offline}"
+75|}
+76|
+77|if ($Failed -eq 0) { Success "No failing test suites detected"; exit 0 }
+78|else { Error "$Failed test suite(s) failed"; exit 1 }

@@ -1,0 +1,11 @@
+true
+---
+Fehler beim AusfÅhren des Programms "python.exe": Das System kann auf die Datei nicht zugreifenIn Zeile:1 Zeichen:60
++ ... it config core.autocrlf; git config core.eol; echo "---"; python -c "
++                                                               ~~~~~~~~~~~.
+In Zeile:1 Zeichen:60
++ ... it config core.autocrlf; git config core.eol; echo "---"; python -c "
++                                                               ~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 

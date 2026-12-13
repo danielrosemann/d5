@@ -1,0 +1,294 @@
+Read text file `TRAUMALANG-GAPS.md`.
+1|# TraumaLang-Port — Lücken, offene Arbeiten, Anleitung
+2|
+3|Stand: 21 `.tl`-Dateien. Sprache: [TraumaLang v2.2](https://github.com/drosemann/TraumaLang)
+4|(Compiler `traumalang`, `.tl` → C via GCC; Referenz: `docs/LANGUAGE.md`, `docs/GRAMMAR.md`,
+5|`docs/KEYWORDS.md`, `docs/REWRITER.md` im verlinkten Repo).
+6|Übersichts-Doku: [docs/TRAUMALANG.md](./docs/TRAUMALANG.md).
+7|
+8|Diese Datei listet **alles, was noch fehlt**, damit ein anderer Agent die Portierung
+9|anders/fortführend implementieren kann: offene Quelldateien, nur angerissene Module,
+10|nicht unterstützte Konstrukte, sämtliche Zeilen-Warnungen und eine Arbeitsanleitung.
+11|
+12|Grundsätze (aus dem Ursprungsauftrag, bitte einhalten):
+13|
+14|- Nur lesen und schreiben. Keine Befehle ausführen, nichts bauen/installieren/testen.
+15|  Build/Test-Status aller `.tl`-Dateien: **nicht ausgeführt** (gilt fort, bis jemand
+16|  mit Compiler-Zugriff `traumalang build/run` tatsächlich laufen lässt).
+17|- Jedes Programm beginnt mit `IT'S SHOWTIME`, endet mit `YOU HAVE BEEN TERMINATED`.
+18|- Ausgaben via `TALK TO THE HAND "…"` (direkte String-Literale erlaubt).
+19|- Quellkommentare/Docstrings → `PUT IT IN JIRA <name>`.
+20|- Nicht übersetzbare Konstrukte **niemals** als semantisch gleichwertig ausgeben, sondern
+21|  Warnung im Format `Zeile N: Konstrukt nicht vollständig unterstützt`.
+22|- Der offizielle Weg wäre `traumalang rewrite --from <lang> -i <datei> -o <datei.tl>`
+23|  (optional `--roast`); bisher wurde er **nicht ausgeführt**, alles ist manuell nach
+24|  dem Rewriter-Mapping (`docs/REWRITER.md`) nachgebildet. `--roast` wurde nirgends verwendet.
+25|
+26|## Arbeitsanleitung für den nächsten Agenten
+27|
+28|1. Nächste offene Datei aus Abschnitt 2/3 wählen (kleine zuerst).
+29|2. Quelle mit Lesezugriff lesen (bei großen Dateien in Fenstern, gelesenen Bereich im
+30|   Abschlussbericht vermerken).
+31|3. `.tl`-Datei daneben schreiben (gleicher Name, Endung `.tl`), Rahmen + Keyword-Mappings
+32|   aus [docs/TRAUMALANG.md](./docs/TRAUMALANG.md) nutzen.
+33|4. Pro nicht abbildbarem Konstrukt eine `Zeile N`-Warnung in den Abschlussbericht aufnehmen.
+34|5. Diese Datei (`TRAUMALANG-GAPS.md`) und [docs/TRAUMALANG.md](./docs/TRAUMALANG.md)
+35|   aktualisieren: Datei aus „offen" streichen, Dateiliste + Warnungen ergänzen.
+36|6. Tokens sparen: keine Subagenten, keine parallelen Erkundungen, keine Rewrites
+37|   bereits fertiger `.tl`-Dateien ohne Anlass.
+38|
+39|## 1. Übersetzte Dateien — was jeweils noch fehlt
+40|
+41|Jede `.tl`-Datei ist eine **Satire-Skizze, kein lauffähiges Äquivalent**.
+42|Was pro Datei konkret fehlt bzw. nur angerissen ist:
+43|
+44|- `tests/conftest.tl` ← `tests/conftest.py`: Hook-Logik (`inspect.iscoroutinefunction`,
+45|  Fixture-Dict, `asyncio.run`) nur als Strings. Fehlt: alles jenseits der gelesenen 35 Zeilen
+46|  gibt es nicht (Datei ist vollständig gelesen, aber semantisch nur Hülle).
+47|- `tests/scripts/test_update_flow.tl` ← nur Zeilen 1–50 gelesen. Rest der Datei
+48|  (Stub-Bodies für docker/git/compose, eigentliche Testfunktionen, Assertions) **nicht gelesen,
+49|  nicht portiert**.
+50|- `cli/__init__.tl`, `cli/ipilot/__init__.tl`: reine Docstring-/Versionsdateien, vollständig.
+51|  Keine Lücke.
+52|- `cli/ipilot/config.tl` ← `config.py` voll gelesen (186 Zeilen). Semantik (JSON laden/speichern,
+53|  Profile, `os.environ`-Final-Word, F-String-Pfade) nur als Strings. Fehlt: echte
+54|  `load`/`save`-Abläufe, `get` ist Hülle ohne Rückgabe.
+55|- `cli/ipilot/main.tl` ← nur Zeilen 1–120 gelesen. Rest ab Zeile 120
+56|  (`benchmark`-Command und alles danach) **nicht gelesen, nicht portiert**.
+57|- `cli/ipilot/client.tl` ← nur Zeilen 1–50 gelesen. Rest (`_headers`-Rest, alle
+58|  `cmd_*`/Endpoint-Methoden, Fehlerbehandlung) **nicht gelesen, nicht portiert**.
+59|- `cli/ipilot/core/exceptions.tl`: 7 Klassen nur als `PUT IT IN JIRA` + Sammel-`TALK TO THE HAND`.
+60|  Fehlt: Vererbungshierarchie, Raise-/Catch-Semantik (in TraumaLang nicht ausdrückbar).
+61|- `cli/ipilot/core/__init__.tl` ← nur Zeilen 1–30 gelesen. `__all__`-Rest ab Zeile 30
+62|  **nicht gelesen, nicht portiert**.
+63|- `cli/ipilot/core/command_registry.tl` ← voll gelesen (89 Zeilen). Echte Registry-Logik
+64|  (Dict mit Tupeln, `walk_packages`, `add_typer`) nur als Strings.
+65|- `cli/ipilot/core/cli.tl` ← nur Zeilen 1–60 gelesen. `get_client`-Rest ab Zeile 58
+66|  **nicht gelesen, nicht portiert**.
+67|- `cli/ipilot/output/__init__.tl` ← nur Zeilen 1–30 gelesen. `__all__`-Rest
+68|  **nicht gelesen, nicht portiert**.
+69|- `cli/ipilot/output/formatters.tl` ← nur Zeilen 1–140 gelesen. Rest ab Zeile 140
+70|  (`_dict_table`, `_key_value_table`, `print_output` u.a.) **nicht gelesen, nicht portiert**.
+71|- `cli/ipilot/output/styling.tl` ← nur Zeilen 1–60 gelesen. Rest ab Zeile 60
+72|  (`print_error/info/json/success`, `spinner` u.a.) **nicht gelesen, nicht portiert**.
+73|- `cli/ipilot/commands/__init__.tl` ← nur Zeilen 1–50 gelesen. `__all__`-Rest
+74|  **nicht gelesen, nicht portiert**.
+75|- `cli/ipilot/commands/pet.tl` ← nur Zeilen 1–60 gelesen. `rename`-Rest ab Zeile 60
+76|  **nicht gelesen, nicht portiert**.
+77|- `services/orchestrator-agent/rate_limiter.tl` ← nur Zeilen 1–50 gelesen. Kernlogik
+78|  (Ringpuffer, Token-Bucket/Sliding-Window-Entscheidung, Zeitgrenzen) **nicht gelesen,
+79|  nicht portiert**.
+80|- `services/orchestrator-agent/config.tl` ← nur Zeilen 1–50 gelesen. `checks`-Liste,
+81|  Produktions-Branch (`raise` vs. Warnung + Rückgabe) **nicht gelesen, nicht portiert**.
+82|- `services/discord-service/index.tl` ← nur Zeilen 1–50 gelesen. Bot-Login,
+83|  Event-Handler, Command-Dispatch (Rest der Datei) **nicht gelesen, nicht portiert**.
+84|- `scripts/generate-env.tl` ← voll gelesen. `gen_secret`-/`fill`-Logik (openssl, grep, awk,
+85|  mv) nur als Strings; kein ausführbarer Ersatz.
+86|- `scripts/update.tl` ← voll gelesen (177 Zeilen). 4-Schritte-Ablauf (Preflight, Backup,
+87|  `git pull --ff-only`, `compose up -d --build`, Healthcheck + Volume-Verify) nur als
+88|  `TALK TO THE HAND`-Kette; Flags/Guards nur als Strings.
+89|
+90|## 2. Noch gar nicht übersetzte Quelldateien
+91|
+92|### 2a. `cli/ipilot/commands/`-Submodule (alle offen außer `pet.py`-Kopf)
+93|
+94|- `commands/infrastructure/__init__.py`, `commands/infrastructure/server.py`,
+95|  `commands/infrastructure/backup.py`, `commands/infrastructure/deployment.py`,
+96|  `commands/infrastructure/logs.py`
+97|- `commands/apikeys/__init__.py`, `commands/doctor/__init__.py`,
+98|  `commands/gitops/__init__.py`, `commands/inventory/__init__.py`,
+99|  `commands/plugins/__init__.py`, `commands/rollback/__init__.py`,
+100|  `commands/secrets/__init__.py`, `commands/ssh/__init__.py`,
+101|  `commands/templates/__init__.py`, `commands/tui/__init__.py`,
+102|  `commands/webhooks/__init__.py`
+103|- Hinweis: Registrierungsnamen stehen in `commands/__init__.tl`
+104|  (server, backup, deploy, logs, gitops, ssh, inventory, secrets, plugins, doctor,
+105|  webhooks, apikeys, templates, tui, rollback, pet) — die Module dahinter fehlen alle.
+106|
+107|### 2b. `cli/ipilot/`-Reste
+108|
+109|- `client.py` ab Zeile 51 (alle Endpoint-Methoden, Fehlerklassen `APIError`,
+110|  `AuthenticationError`, `ConnectionError` aus `core/exceptions.py`)
+111|- `main.py` ab Zeile 121 (`benchmark`-Command und alles danach)
+112|- `core/cli.py` ab Zeile 61 (`get_client`-Rest)
+113|- `core/__init__.py` ab Zeile 31 (`__all__`-Rest)
+114|- `output/__init__.py` ab Zeile 31 (`__all__`-Rest)
+115|- `output/formatters.py` ab Zeile 141 (`_dict_table`, `_key_value_table`, `print_output`)
+116|- `output/styling.py` ab Zeile 61 (`print_error`, `print_info`, `print_json`,
+117|  `print_success`, `spinner`)
+118|- `commands/__init__.py` ab Zeile 51 (`__all__`-Rest)
+119|- `commands/pet.py` ab Zeile 61 (`rename`-Rest)
+120|
+121|### 2c. `scripts/`-Reste (alle offen außer `generate-env.sh`, `update.sh`)
+122|
+123|- `db-backup.sh`, `db-restore.sh`, `healthcheck.sh`, `install-deps.sh`,
+124|  `prerequisites-check.sh`, `release.sh`, `setup.sh`, `test.sh` (Kopf Zeilen 1–40 gelesen,
+125|  Rest ungelesen), `verify.sh`, `update_readme_coverage.sh`, `capture-screenshots.mjs`,
+126|  `coverage_badge_updater.py`, `coverage_lib.py`, `coverage_report.py`, `coverage_report.sh`,
+127|  `coverage_summary.py`, `pr_voting.py`
+128|- jeweils auch die `.ps1`-Zwillinge, wo vorhanden (`docker-build`, `generate-env`,
+129|  `healthcheck`, `install-deps`, `prerequisites-check`, `release`, `setup`, `test`, `verify`)
+130|- `docker-build.sh` (kein `.tl`-Zwilling)
+131|
+132|### 2d. `services/orchestrator-agent/`-Reste (alle offen außer Köpfen von `config.py`, `rate_limiter.py`)
+133|
+134|- `main.py`, `webhook_server.py`, `db.py`, `config.py` (ab Zeile 51), `rate_limiter.py`
+135|  (ab Zeile 51), `rbac_store.py`, `secrets_manager.py`, `integration.py`, `discord_auth.py`,
+136|  `fleet_collect.py`, `living_fleet.py`, `resource_monitor.py`, `vps_manager.py`,
+137|  `vps_backup_snapshots.py`, `vps_container_lifecycle.py`, `vps_docker_support.py`,
+138|  `vps_health_monitoring.py`, `vps_instance_persistence.py`
+139|- Hersteller-Logik (DB, RBAC, Secrets, Webhooks) enthält Security-Sensibles:
+140|  Secrets **niemals** als Literale in `.tl` übernehmen (vgl. Warnung zu `config.py` Zeile 29
+141|  und `orchestrator-agent/config.py`-Platzhaltern).
+142|
+143|### 2e. `services/discord-service/`-Reste (alle offen außer `index.js`-Kopf)
+144|
+145|- `index.js` ab Zeile 51, `cli-bridge.js`, `integration.js`, alle Dateien unter `modules/`
+146|  (`pterodactyl`, `validation`, `serverLimits`, `serverStatus`, `ticketSystem`,
+147|  `ticketCommands`, `statsCommands`, `roleManager`, `vpsCommands`, `monitoring`,
+148|  `healthChecks`, `backupScheduler`, `alertManager`, `taskScheduler`, `maintenance`,
+149|  `templateManager`, `resourcePools`, `dbManager`, `legacyCommands`, `petCommands`)
+150|- JS ist Rewriter-Sprache (`--from javascript`); `async function` mappt zusätzlich auf
+151|  `I WAS DOUBLE-BOOKED ON 2 OFFSITES` — bisher ungenutzt, steht für den nächsten Agenten bereit.
+152|
+153|### 2f. `services/management-panel/` (komplett offen)
+154|
+155|- TypeScript/React/Express-App (`server/index.ts`, `src/`, `src/components/`,
+156|  `src/pages/`). Rewriter-Sprache wäre `--from typescript`. Bisher keine einzige
+157|  `.tl`-Datei; wegen Größe dateiweise vorgehen, mit kleinen Modulen beginnen.
+158|- OpenAPI-Vertrag (`/api/openapi.json`) und `api_docs/openapi.yaml` des Orchestrators
+159|  sind als Kontraktquellen zu lesen, aber keine `.tl`-Ziele.
+160|
+161|### 2g. `tests/`-Reste (alle offen außer `conftest.py`, `test_update_flow.py`-Kopf)
+162|
+163|- `tests/cli/`: `test_client.py`, `test_command_registry.py`, `test_config.py`,
+164|  `test_config_profiles.py`, `test_core_cli.py`, `test_doctor_tui.py`,
+165|  `test_gitops_commands.py`, `test_inventory_commands.py`, `test_main.py`,
+166|  `test_main_extra.py`, `test_output.py`,
+167|  `test_secrets_ssh_plugins_webhooks_apikeys.py`, `test_styling.py`,
+168|  `test_templates_rollback_infra_gitops.py`
+169|- `tests/scripts/`: `test_backup_scripts.py`, `test_pr_voting.py`,
+170|  `test_update_flow.py` (ab Zeile 51)
+171|- `tests/infrastructure/`, `tests/discord/`, `tests/load/`, `tests/orchestrator/`,
+172|  `tests/fixtures/` (noch nicht inventarisiert — erst per Dateisuche listen, dann übersetzen)
+173|- Tests enthalten fast nur Asserts/Subprozess-Stubs: in TraumaLang nur als
+174|  Funktionshüllen + `TALK TO THE HAND` abbildbar (kein Assert-Keyword in v2.2).
+175|
+176|## 3. Nicht unterstützte Konstrukte (Katalog)
+177|
+178|Alle folgenden Konstrukte haben **kein** TraumaLang-v2.2-Äquivalent und wurden in den
+179|`.tl`-Dateien nur als `PUT IT IN JIRA`-Kommentar oder `TALK TO THE HAND`-String
+180|abgebildet — niemals als gleichwertige Semantik:
+181|
+182|- Imports/Re-Exports aller Art (`import`, `from … import`, `require()`, relative Imports,
+183|  `importlib.import_module`, `pkgutil.walk_packages`, `__future__`-Imports)
+184|- `sys.path`-Manipulation, Modul-`__getattr__`-Lazy-Loading, `getattr`
+185|- `asyncio` (`iscoroutinefunction`, `asyncio.run`, `**kwargs`-Calls)
+186|- Klassen, Vererbung (`class X(Y)`), `self`, `Enum`, `@dataclass` (+ `__post_init__`-Asserts),
+187|  Closures/Dekorator-Fabriken (`register(…)(app)`, `@app.command`, `@app.callback`)
+188|- Typer-App-Modell: `typer.Typer(…)`, `Context`, `typer.Option`/`typer.Argument`,
+189|  `typer.echo`, `get_completion_script`, `add_typer`, `ctx.ensure_object`
+190|- `requests`-Sessions/Header-Dicts, `process.env`/`os.environ`, `parseInt`-Fallbacks
+191|- Datei-I/O (`open`, `json.load`/`json.dump`, `os.path.*`, `os.listdir`, `os.remove`,
+192|  `symlink_to`, `chmod`, `write_text`), `yaml.safe_load`, `dotenv.config()`
+193|- String-Operationen jenseits von Literalen: F-Strings, `.strip().lower()`, Slicing
+194|  (`fname[7:-5]`), `join`/Generator-`join`, `.items()`-Schleifen
+195|- Datenstrukturen mit Verhalten: typisierte Dicts/Tupel, `OrderedDict`, `frozenset`,
+196|  Dispatch-Dicts mit Funktionsreferenzen, Dict-/List-Comprehensions
+197|- Kontrollfluss ohne Keyword: `for` über Module/Registry/Items, `while` über `$#` mit
+198|  `shift`, `case`-Muster, Rekursion (`_to_yaml` mit Akkumulator), `walk_packages`-Schleifen
+199|- Fehlerbehandlung: `try/except`, `raise`, `logger.warning/error/exception`, Exit-Codes
+200|- Shell: Subshells/Pipes (`openssl | tr`, `grep`, `awk`, `sed`, `mv`), `BASH_SOURCE`-Pfade,
+201|  `read -p`-Prompts, `command -v`, `docker compose`, `git pull --ff-only`, `bash`-Subskripte
+202|- Serialisierung/Prüfung: `isinstance`-/`is None`-/`bool`-Dispatch, `json.dumps`,
+203|  Rich-Rendering (`Console`, `RichTable`, `Panel`, `spinner`), Test-Harness
+204|  (`subprocess.run`, Stub-Bodies, `shutil.which`), Asserts generell
+205|
+206|## 4. Warnungsindex (alle `Zeile N`-Warnungen der 21 `.tl`-Dateien)
+207|
+208|- `tests/conftest.tl` — Zeile 1 (`import sys/inspect/asyncio/pathlib`); Zeile 14
+209|  (`for mod in list(sys.modules)` mit `del`); Zeile 27 (`inspect.iscoroutinefunction`);
+210|  Zeile 30 (Dict-Comprehension); Zeile 34 (`asyncio.run` mit `**kwargs`)
+211|- `tests/scripts/test_update_flow.tl` — Zeilen 8/12
+212|  (`import shutil/subprocess/pathlib/pytest`); Zeile 14
+213|  (`Path(__file__).resolve().parents[2]`); Zeile 17 (`shutil.which("bash")`); Zeile 20
+214|  (Variadic-Helper mit `CompletedProcess`-Rückgabe); Zeilen 32/42 (innere `stub`-Funktion
+215|  mit Closure, `symlink_to`, `chmod`, F-String-Stub-Bodies)
+216|- `cli/ipilot/config.tl` — Zeile 3 (`import json/logging/os/typing`); Zeile 43
+217|  (`dict()`-Kopie mit Typannotation); Zeilen 46/58 (`os.path.exists`, `open`, `json.load`
+218|  mit `try/except`); Zeilen 67/69/71 (`os.environ`-Zugriff); Zeile 84 (`dict.pop` mit
+219|  Default); Zeile 142 (`os.listdir`-Schleife mit String-Slicing); Zeilen 158/159
+220|  (`os.path.exists`, `os.remove` mit `try/except`); Zeile 174 (F-String-Pfad)
+221|- `cli/ipilot/main.tl` — Zeile 7 (`import typer/yaml`, relative Imports);
+222|  Zeilen 22/46/57 (`@app.command`-Dekoratoren); Zeilen 26/73/99
+223|  (`typer.Argument/Option`-Parameter); Zeilen 62/83/85/106 (`typer.echo`,
+224|  `get_completion_script`); Zeile 104 (`yaml.safe_load` mit `try/except`); Zeile 113
+225|  (`for op in …`)
+226|- `cli/ipilot/client.tl` — Zeile 10 (`import requests`); Zeile 21 (`class ApiClient`
+227|  mit `self`); Zeilen 32/44 (`__init__`, `requests.Session`, Header-Dict); Zeile 29
+228|  (Token-Parameter als Secret erkannt, nicht als Literal übernommen)
+229|- `cli/ipilot/core/exceptions.tl` — Zeilen 9/13/17/21/25/29/33
+230|  (`class …(Exception)`-Vererbung, 7 Klassen)
+231|- `cli/ipilot/core/__init__.tl` — Zeilen 5/6 (relative Re-Export-Imports); Zeile 17
+232|  (Modul-`__getattr__`-Lazy-Import mit `getattr`)
+233|- `cli/ipilot/core/command_registry.tl` — Zeilen 3/8 (`import importlib/pkgutil/typer`);
+234|  Zeile 12 (typisiertes Registry-Dict mit Tupel); Zeilen 27/34 (Dekorator-Fabrik mit
+235|  Closure); Zeilen 44/55 (`importlib.import_module`, `pkgutil.walk_packages`);
+236|  Zeilen 52/71/81 (`for`-Schleifen, Dict-Comprehension); Zeile 72 (`app.add_typer`)
+237|- `cli/ipilot/core/cli.tl` — Zeilen 3/6/8 (`import logging/typer`, relative Imports);
+238|  Zeilen 21/28 (`typer.Typer(…)`-Konstruktion, `@app.callback`-Dekorator);
+239|  Zeilen 31/37/43 (`typer.Option`-Parameter); Zeilen 49/50 (`ctx.ensure_object`,
+240|  `load_config`-Kontextbefüllung)
+241|- `cli/ipilot/output/__init__.tl` — Zeilen 3/11 (relative Re-Export-Imports)
+242|- `cli/ipilot/output/formatters.tl` — Zeile 3 (`import json/logging/sys/typing`);
+243|  Zeilen 27/33 (Formatter-Dispatch-Dict mit Funktionsreferenzen); Zeile 46
+244|  (`json.dumps` mit `default=str`); Zeilen 58/71 (Rekursion `_to_yaml` mit
+245|  Akkumulator-Liste); Zeilen 72/79 (`isinstance`-Verzweigungen, `.items()`-Schleifen);
+246|  Zeilen 99/101 (`is None`-/`isinstance(bool)`-Checks); Zeile 126 (Generator-`join`)
+247|- `cli/ipilot/output/styling.tl` — Zeile 7 (`import rich`-Komponenten); Zeile 15
+248|  (globale `Console()`-Instanz); Zeilen 17/44 (Style-Konstanten, `RichTable` mit Spalten);
+249|  Zeilen 39/46 (leere-Liste-Guard, `for`-Schleifen mit Comprehension); Zeile 59
+250|  (`Panel`-Rendering)
+251|- `cli/ipilot/commands/__init__.tl` — Zeilen 6/7/17 (relative Sub-App-Imports);
+252|  Zeilen 12/30 (`register(…)(app)`-Dekoratoraufrufe); Zeile 43 (`__all__: list[str]`)
+253|- `cli/ipilot/commands/pet.tl` — Zeilen 3/6/8 (`import builtins/typer`, relative Imports);
+254|  Zeile 12 (`typer.Typer(…)`-App-Instanz); Zeilen 20/35/51 (`@app.command` mit `name=`);
+255|  Zeilen 23/39/55 (`typer.Option`/`typer.Argument`); Zeilen 31/47
+256|  (`list_creatures`/`get_creature` mit `print_output`)
+257|- `services/orchestrator-agent/rate_limiter.tl` — Zeile 8 (`from __future__ import
+258|  annotations`); Zeilen 10/14 (`import logging/re/time`, `OrderedDict`, `dataclass`,
+259|  `Enum`); Zeile 27 (`class RateLimitStrategy(Enum)`); Zeile 33
+260|  (`@dataclass(frozen=True)` mit Defaults); Zeile 42 (`__post_init__`-Asserts)
+261|- `services/orchestrator-agent/config.tl` — Zeile 3 (`import logging/os/typing`);
+262|  Zeile 12 (`frozenset`-Tupel mit Placeholders); Zeilen 29/32 (Default-Argumente mit
+263|  `nosec`-Markern, `-> list`-Annotation); Zeile 40 (`strip().lower()`-Normalisierung
+264|  mit `isinstance`-Check)
+265|- `services/discord-service/index.tl` — Zeile 1 (`require('discord.js')`-Destructuring);
+266|  Zeilen 2/3 (`require('dotenv'/'http')`); Zeile 5 (`dotenv.config()`); Zeilen 7/11
+267|  (20 `require('./modules/…')`-Imports); Zeile 29 (`COMMAND_MODULES`-Array mit
+268|  Objektreferenzen); Zeilen 44/49 (`process.env`-Zugriffe, `parseInt`-Fallbacks)
+269|- `scripts/generate-env.tl` — Zeile 13 (`openssl rand | tr`); Zeile 26 (`grep -Eq`);
+270|  Zeile 27 (`awk`-Rewrite); Zeile 33 (`mv`, Datei-Append); Zeilen 4/6 (`BASH_SOURCE`,
+271|  Pfadauflösung)
+272|- `scripts/update.tl` — Zeile 69 (`while` über `$#` mit `shift`/`case`); Zeile 87
+273|  (`case`-Muster gegen Volume-Löschflags); Zeilen 94/99 (`command -v docker/git`);
+274|  Zeilen 110/143/148/151/155 (`docker compose`, `git pull --ff-only`, `bash`-Subskripte,
+275|  `sed`-Parsing); Zeile 124 (`read -p`-Prompt); Zeile 161 (`for vol in …`,
+276|  `docker volume inspect`)
+277|- `cli/__init__.tl`, `cli/ipilot/__init__.tl` — keine Warnungen (Kommentar-/Versionsdateien)
+278|
+279|## 5. Sonstiges für den nächsten Agenten
+280|
+281|- `--roast`-Modus des Rewriters wurde nie verwendet; sarkastische Marker
+282|  (`PUT IT IN JIRA THIS IS BLOCKED BY ANOTHER TEAM` u.a.) kommen in keiner `.tl`-Datei vor.
+283|- Secrets kamen in Quellen vor (`token`, `DISCORD_TOKEN`, Platzhalter wie `CHANGE_ME`):
+284|  bewusst nie als Literale übernommen. So beibehalten.
+285|- Keine `.tl`-Datei wurde je kompiliert oder getestet (`traumalang build/run`,
+286|  Repo-Tests der angefassten Bereiche). Erste Verifikation mit Compiler-Zugriff:
+287|  alle 21 Dateien durch `traumalang build` schicken, Fehler pro Datei hier dokumentieren.
+288|- TraumaLang ist klein und unbekannt — bei Unklarheiten gilt immer das
+289|  [Repo](https://github.com/drosemann/TraumaLang) (`src/`-Compiler ist maßgeblich),
+290|  nicht diese Portierung.
+291|- Empfohlene nächste Dateien (klein, hoher Wert): `commands/doctor/__init__.py`,
+292|  `output/styling.py`-Rest (ab Zeile 61), `output/formatters.py`-Rest (ab Zeile 141),
+293|  `commands/pet.py`-Rest (ab Zeile 61), `test_pr_voting.py`, `healthcheck.sh`.

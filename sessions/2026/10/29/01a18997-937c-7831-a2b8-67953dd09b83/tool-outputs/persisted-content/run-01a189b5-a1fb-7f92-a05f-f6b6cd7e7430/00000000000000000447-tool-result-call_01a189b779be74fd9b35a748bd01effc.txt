@@ -1,0 +1,209 @@
+Read text file `services/discord-service/modules/serverStatus.js`.
+1|/**
+2| * @file Server status widget for the Discord bot.
+3| * Displays live system information (CPU, RAM, uptime) with auto-refresh.
+4| */
+5|
+6|const { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
+7|const si = require('systeminformation');
+8|
+9|/** @constant {number} */
+10|const WIDGET_UPDATE_INTERVAL_MS = 30000;
+11|/** @constant {Array<string>} */
+12|const BYTE_UNITS = ['B', 'KB', 'MB', 'GB', 'TB'];
+13|
+14|class ServerStatus {
+15|    /**
+16|     * @param {import('discord.js').Client} client
+17|     */
+18|    constructor(client) {
+19|        this.client = client;
+20|        /** @type {Map<string, Object>} */
+21|        this.widgets = new Map();
+22|        /** @type {Map<string, NodeJS.Timeout>} */
+23|        this.updateIntervals = new Map();
+24|    }
+25|
+26|    /**
+27|     * Initialize all registered status widgets.
+28|     * @param {import('discord.js').Client} client
+29|     * @returns {void}
+30|     */
+31|    initialize(client) {
+32|        for (const [channelId] of this.widgets) {
+33|            this.startWidgetUpdate(channelId);
+34|        }
+35|    }
+36|
+37|    /**
+38|     * Route a /status subcommand interaction.
+39|     * @param {import('discord.js').CommandInteraction} interaction
+40|     * @returns {Promise<void>}
+41|     */
+42|    async handleCommand(interaction) {
+43|        if (interaction.commandName !== 'status') return;
+44|
+45|        const sub = interaction.options.getSubcommand();
+46|        if (sub === 'widget') {
+47|            await this.createWidget(interaction);
+48|        } else if (sub === 'info') {
+49|            await this.showStatus(interaction);
+50|        }
+51|    }
+52|
+53|    /**
+54|     * Create a live status widget in the current channel.
+55|     * @param {import('discord.js').CommandInteraction} interaction
+56|     * @returns {Promise<void>}
+57|     */
+58|    async createWidget(interaction) {
+59|        if (!interaction.member.permissions.has('ADMINISTRATOR')) {
+60|            return interaction.reply({ content: '❌ Du benötigst Administrator-Rechte.', ephemeral: true });
+61|        }
+62|
+63|        await interaction.deferReply();
+64|
+65|        const embed = await this.createStatusEmbed();
+66|        const row = new ActionRowBuilder().addComponents(
+67|            new ButtonBuilder()
+68|                .setCustomId('refresh_status')
+69|                .setLabel('Refresh')
+70|                .setStyle(ButtonStyle.Primary)
+71|                .setEmoji('🔄')
+72|        );
+73|
+74|        const msg = await interaction.channel.send({ embeds: [embed], components: [row] });
+75|        this.widgets.set(interaction.channelId, { messageId: msg.id, channelId: interaction.channelId });
+76|        this.startWidgetUpdate(interaction.channelId);
+77|
+78|        await interaction.editReply({ content: '✅ Status-Widget erstellt!', ephemeral: true });
+79|    }
+80|
+81|    /**
+82|     * Start the periodic update interval for a widget.
+83|     * @param {string} channelId
+84|     * @returns {void}
+85|     */
+86|    startWidgetUpdate(channelId) {
+87|        if (this.updateIntervals.has(channelId)) {
+88|            clearInterval(this.updateIntervals.get(channelId));
+89|        }
+90|        const interval = setInterval(() => this.updateWidget(channelId), WIDGET_UPDATE_INTERVAL_MS);
+91|        this.updateIntervals.set(channelId, interval);
+92|    }
+93|
+94|    /**
+95|     * Update a single widget with fresh system data.
+96|     * @param {string} channelId
+97|     * @returns {Promise<void>}
+98|     */
+99|    async updateWidget(channelId) {
+100|        const config = this.widgets.get(channelId);
+101|        if (!config) return;
+102|
+103|        try {
+104|            const channel = await this.client.channels.fetch(channelId).catch(() => null);
+105|            if (!channel) return;
+106|
+107|            const msg = await channel.messages.fetch(config.messageId).catch(() => null);
+108|            if (!msg) {
+109|                this.widgets.delete(channelId);
+110|                clearInterval(this.updateIntervals.get(channelId));
+111|                return;
+112|            }
+113|
+114|            const embed = await this.createStatusEmbed();
+115|            await msg.edit({ embeds: [embed] });
+116|        } catch (e) {
+117|            console.error(`[ServerStatus] Widget update error for ${channelId}:`, e.message);
+118|        }
+119|    }
+120|
+121|    /**
+122|     * Create a status embed with current system information.
+123|     * @returns {Promise<import('discord.js').EmbedBuilder>}
+124|     */
+125|    async createStatusEmbed() {
+126|        try {
+127|            const [cpu, mem, os, load, time] = await Promise.all([
+128|                si.cpu(),
+129|                si.mem(),
+130|                si.osInfo(),
+131|                si.currentLoad(),
+132|                si.time()
+133|            ]);
+134|
+135|            const uptime = this.formatUptime(time.uptime);
+136|
+137|            return new EmbedBuilder()
+138|                .setTitle('🖥️ Server Status')
+139|                .setColor('#6C5CE7')
+140|                .addFields([
+141|                    { name: 'CPU', value: `${cpu.manufacturer} ${cpu.brand}\nAuslastung: ${load.currentLoad.toFixed(1)}%`, inline: true },
+142|                    { name: 'RAM', value: `Belegt: ${this.formatBytes(mem.used)}\nGesamt: ${this.formatBytes(mem.total)}`, inline: true },
+143|                    { name: 'System', value: `${os.platform} ${os.release}`, inline: true },
+144|                    { name: 'Uptime', value: uptime, inline: true },
+145|                    { name: 'Online since', value: time.timezone, inline: true }
+146|                ])
+147|                .setFooter({ text: 'Aktualisiert alle 30s' })
+148|                .setTimestamp();
+149|        } catch (e) {
+150|            console.error('[ServerStatus] Error creating status embed:', e.message);
+151|            return new EmbedBuilder()
+152|                .setTitle('❌ Status-Fehler')
+153|                .setDescription('Konnte Systeminformationen nicht abrufen.')
+154|                .setColor('#ff0000');
+155|        }
+156|    }
+157|
+158|    /**
+159|     * Show a one-shot status embed.
+160|     * @param {import('discord.js').CommandInteraction} interaction
+161|     * @returns {Promise<void>}
+162|     */
+163|    async showStatus(interaction) {
+164|        await interaction.deferReply();
+165|        const embed = await this.createStatusEmbed();
+166|        await interaction.editReply({ embeds: [embed] });
+167|    }
+168|
+169|    /**
+170|     * Handle the refresh button interaction.
+171|     * @param {import('discord.js').ButtonInteraction} interaction
+172|     * @returns {Promise<void>}
+173|     */
+174|    async handleButton(interaction) {
+175|        if (interaction.customId !== 'refresh_status') return;
+176|        await interaction.deferUpdate();
+177|        await this.updateWidget(interaction.channelId);
+178|    }
+179|
+180|    /**
+181|     * Format bytes into a human-readable string.
+182|     * @param {number} bytes
+183|     * @returns {string}
+184|     */
+185|    formatBytes(bytes) {
+186|        if (bytes === 0) return '0 B';
+187|        const i = parseInt(Math.floor(Math.log(bytes) / Math.log(1024)), 10);
+188|        return (bytes / Math.pow(1024, i)).toFixed(1) + ' ' + BYTE_UNITS[i];
+189|    }
+190|
+191|    /**
+192|     * Convert seconds into a human-readable uptime string.
+193|     * @param {number} seconds
+194|     * @returns {string}
+195|     */
+196|    formatUptime(seconds) {
+197|        const d = Math.floor(seconds / 86400);
+198|        const h = Math.floor((seconds % 86400) / 3600);
+199|        const m = Math.floor((seconds % 3600) / 60);
+200|        const parts = [];
+201|        if (d > 0) parts.push(`${d}d`);
+202|        if (h > 0) parts.push(`${h}h`);
+203|        parts.push(`${m}m`);
+204|        return parts.join(' ');
+205|    }
+206|}
+207|
+208|module.exports = ServerStatus;

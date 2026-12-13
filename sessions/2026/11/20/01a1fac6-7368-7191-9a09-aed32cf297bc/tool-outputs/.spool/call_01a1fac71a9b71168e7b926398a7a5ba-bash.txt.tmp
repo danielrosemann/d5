@@ -1,0 +1,70 @@
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\Documents\drosemann
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----        20.11.2026     22:05                .agents                                                              
+d-----        20.11.2026     22:05                .eden                                                                
+darh-l        20.11.2026     22:04                .git                                                                 
+d-----        20.11.2026     22:05                .hg                                                                  
+d-----        20.11.2026     22:05                .muse                                                                
+d-----        20.11.2026     22:05                .sl                                                                  
+-a---l        20.11.2026     22:02            149 README.md                                                            
+---GIT---
+git : fatal: detected dubious ownership in repository at 'C:/Users/danie/OneDrive/Documents/drosemann'
+In Zeile:1 Zeichen:47
++ ... t "---GIT---"; git log --oneline --all --decorate -n 100 2>&1 | Selec ...
++                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: detected...ents/drosemann':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+'C:/Users/danie/OneDrive/Documents/drosemann' is owned by:
+	DESKTOP-EQSTMGS/danie (S-1-5-21-3847753050-59663446-417543816-1001)
+but the current user is:
+	DESKTOP-EQSTMGS/muse-sbx-r1 (S-1-5-21-3847753050-59663446-417543816-1003)
+To add an exception for this directory, call:
+	git config --global --add safe.directory C:/Users/danie/OneDrive/Documents/drosemann
+---REMOTE---
+git : fatal: detected dubious ownership in repository at 'C:/Users/danie/OneDrive/Documents/drosemann'
+In Zeile:1 Zeichen:149
++ ... ect -First 100; Write-Host "---REMOTE---"; git remote -v 2>&1; Write- ...
++                                                ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: detected...ents/drosemann':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+'C:/Users/danie/OneDrive/Documents/drosemann' is owned by:
+	DESKTOP-EQSTMGS/danie (S-1-5-21-3847753050-59663446-417543816-1001)
+but the current user is:
+	DESKTOP-EQSTMGS/muse-sbx-r1 (S-1-5-21-3847753050-59663446-417543816-1003)
+To add an exception for this directory, call:
+	git config --global --add safe.directory C:/Users/danie/OneDrive/Documents/drosemann
+---BRANCHES---
+git : fatal: detected dubious ownership in repository at 'C:/Users/danie/OneDrive/Documents/drosemann'
+In Zeile:1 Zeichen:198
++ ... mote -v 2>&1; Write-Host "---BRANCHES---"; git branch -a 2>&1; Write- ...
++                                                ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: detected...ents/drosemann':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+'C:/Users/danie/OneDrive/Documents/drosemann' is owned by:
+	DESKTOP-EQSTMGS/danie (S-1-5-21-3847753050-59663446-417543816-1001)
+but the current user is:
+	DESKTOP-EQSTMGS/muse-sbx-r1 (S-1-5-21-3847753050-59663446-417543816-1003)
+To add an exception for this directory, call:
+	git config --global --add safe.directory C:/Users/danie/OneDrive/Documents/drosemann
+---STATUS---
+git : fatal: detected dubious ownership in repository at 'C:/Users/danie/OneDrive/Documents/drosemann'
+In Zeile:1 Zeichen:245
++ ... it branch -a 2>&1; Write-Host "---STATUS---"; git status 2>&1 | Selec ...
++                                                   ~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: detected...ents/drosemann':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+'C:/Users/danie/OneDrive/Documents/drosemann' is owned by:
+	DESKTOP-EQSTMGS/danie (S-1-5-21-3847753050-59663446-417543816-1001)
+but the current user is:
+	DESKTOP-EQSTMGS/muse-sbx-r1 (S-1-5-21-3847753050-59663446-417543816-1003)
+To add an exception for this directory, call:
+	git config --global --add safe.directory C:/Users/danie/OneDrive/Documents/drosemann

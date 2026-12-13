@@ -1,0 +1,10 @@
+Out-File : Ein Teil des Pfades 
+"C:\Users\danie\AppData\LocalLow\muse-shell-sandbox-01a1c24f-6eca-74d3-b513-574572274337\new-entries.txt" konnte nicht 
+gefunden werden.
+In Zeile:1 Zeichen:10765
++ ... oin ",`n" | Out-File -FilePath C:\Users\danie\AppData\LocalLow\muse-s ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OpenError: (:) [Out-File], DirectoryNotFoundException
+    + FullyQualifiedErrorId : FileOpenFailure,Microsoft.PowerShell.Commands.OutFileCommand
+ 
+wrote 73 entries

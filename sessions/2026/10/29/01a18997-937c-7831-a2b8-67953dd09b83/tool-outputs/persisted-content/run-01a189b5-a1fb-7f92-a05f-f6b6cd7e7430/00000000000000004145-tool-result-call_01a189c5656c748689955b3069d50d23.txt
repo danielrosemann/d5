@@ -1,0 +1,103 @@
+Read text file `services/discord-service/index.js`.
+(149 line(s) above)
+150|    await saveServerLimits(message.author.id, serverResponse.identifier);
+151|    try {
+152|      const member = await message.guild.members.fetch(message.author.id);
+153|      await member.roles.add(SERVER_CREATOR_ROLE_ID);
+154|    } catch (roleError) {
+155|      console.error('[ServerCreation] Error assigning role:', roleError);
+156|    }
+157|    const successEmbed = new EmbedBuilder()
+158|      .setTitle('Server-Erstellung erfolgreich')
+159|      .setDescription(`Dein ${serverConfig.name} wurde erfolgreich erstellt.\n\n**Serverdetails:**\n- Name: ${serverResponse.name}\n- Typ: ${serverConfig.name}\n- Speicher: ${serverConfig.memory} MB\n- Server-ID: ${serverResponse.identifier}\n\nDu kannst dich nun mit deiner E-Mail und dem Passwort im Pterodactyl-Panel anmelden.`)
+160|      .setColor('#28a745');
+161|    await processingMsg.edit({ embeds: [successEmbed] });
+162|  } catch (error) {
+163|    console.error('[ServerCreation] Error during server creation:', error);
+164|    const errorEmbed = new EmbedBuilder()
+165|      .setTitle('Server-Erstellung fehlgeschlagen')
+166|      .setDescription(`Es gab einen Fehler: ${error.message || 'Unbekannter Fehler'}\n\nBitte versuche es später erneut oder kontaktiere einen Administrator.`)
+167|      .setColor('#dc3545');
+168|    await processingMsg.edit({ embeds: [errorEmbed] });
+169|  } finally {
+170|    userRegistrationState.delete(message.author.id);
+171|  }
+172|}
+173|
+174|async function registerCommands() {
+175|  const allCommands = [
+176|    { name: 'server', description: 'Server-Verwaltungsbefehle', options: [{ name: 'create', description: 'Erstelle einen neuen Server', type: 1 }] },
+177|    { name: 'setuptickets', description: 'Set up the ticket system in the current channel', type: 1 },
+178|    { name: 'addstaff', description: 'Add a staff member to the current ticket', type: 1, options: [{ name: 'user', description: 'The staff member to add', type: 6, required: true }] },
+179|    { name: 'removestaff', description: 'Remove a staff member from the current ticket', type: 1, options: [{ name: 'user', description: 'The staff member to remove', type: 6, required: true }] },
+180|    { name: 'ticketstats', description: 'View ticket statistics', type: 1 },
+181|    { name: 'serverstats', description: 'View your Minecraft server statistics', type: 1, options: [{ name: 'player', description: 'Player to check stats for (staff only)', type: 6, required: false }] },
+182|    { name: 'leaderboard', description: 'View server statistics leaderboard', type: 1, options: [{ name: 'category', description: 'Leaderboard category', type: 3, required: true, choices: [{ name: 'Players', value: 'players' }, { name: 'Uptime', value: 'uptime' }, { name: 'Playtime', value: 'playtime' }] }] },
+183|    { name: 'status', description: 'Server status commands', type: 1, options: [{ name: 'widget', description: 'Create a status widget', type: 1 }, { name: 'info', description: 'Show live server status', type: 1 }] },
+184|    { name: 'role', description: 'Role management commands', type: 1, options: [{ name: 'info', description: 'Show role hierarchy info', type: 1 }] },
+185|    { name: 'report', description: 'Report bot commands', type: 1, options: [{ name: 'send', description: 'Send a report to this channel', type: 1, options: [{ name: 'type', description: 'Report type', type: 3, required: false, choices: [{ name: 'Executive Summary', value: 'executive-summary' }, { name: 'Cost Report', value: 'cost' }, { name: 'Performance Report', value: 'performance' }, { name: 'Incident Report', value: 'incidents' }] }] }] },
+186|    ...VPSCommands.toSpec(),
+187|    ...Monitoring.toSpec(),
+188|    ...HealthChecks.toSpec(),
+189|    ...AlertManager.toSpec(),
+190|    ...TaskScheduler.toSpec(),
+191|    ...Maintenance.toSpec(),
+192|    ...TemplateManager.toSpec(),
+193|    ...ResourcePools.toSpec(),
+194|    ...DbManager.toSpec(),
+195|    ...LegacyCommands.toSpec(),
+196|    ...PetCommands.toSpec(),
+197|  ];
+198|  try {
+199|    await client.application.commands.set(allCommands);
+200|    console.log(`[Commands] ${allCommands.length} slash commands registered.`);
+201|  } catch (error) {
+202|    console.error('[Commands] Error registering commands:', error);
+203|  }
+204|}
+205|
+206|client.once('ready', async () => {
+207|  console.log(`[Discord] Bot online as ${client.user.tag}`);
+208|  await registerCommands();
+209|  vpsManager.ensureTables().catch(() => {});
+210|  serverStatus.initialize(client);
+211|  Monitoring.init(client);
+212|  HealthChecks.init(client);
+213|  BackupScheduler.init(client);
+214|  AlertManager.init(client);
+215|  TaskScheduler.init(client).catch((err) => console.error('[TaskScheduler] init failed:', err.message));
+216|  Monitoring.updatePresence().catch(() => {});
+217|});
+218|
+219|client.on('guildMemberAdd', async (member) => {
+220|  try {
+221|    serverStatus.handleMemberJoin?.(member);
+222|  } catch (error) {
+223|    console.error('[Discord] Error in guildMemberAdd handler:', error);
+224|  }
+225|});
+226|
+227|client.on('interactionCreate', async (interaction) => {
+228|  if (interaction.isCommand()) {
+229|    if (interaction.channelId === SERVER_CREATION_CHANNEL_ID && interaction.commandName === 'server') {
+230|      const serverLimits = await loadServerLimits();
+231|      const userServers = serverLimits[interaction.user.id] || [];
+232|      if (userServers.length >= MAX_SERVERS_PER_USER) {
+233|        return interaction.reply({ content: `Du hast bereits die maximale Anzahl von ${MAX_SERVERS_PER_USER} Servern erreicht.`, ephemeral: true });
+234|      }
+235|      const row = new ActionRowBuilder().addComponents(
+236|        Object.entries(SERVER_TYPES).map(([key, type]) =>
+237|          new ButtonBuilder().setCustomId(`servertype_${key}`).setLabel(type.name).setStyle(ButtonStyle.Primary)
+238|        )
+239|      );
+240|      const embed = new EmbedBuilder().setTitle('Server-Erstellung').setDescription('Wähle den Typ des Servers, den du erstellen möchtest:').setColor('#007bff');
+241|      return interaction.reply({ embeds: [embed], components: [row], ephemeral: true });
+242|    }
+243|    for (const entry of COMMAND_MODULES) {
+244|      if (entry.module.isParsed(interaction.commandName)) {
+245|        return entry.module.handle(interaction).catch(async (error) => {
+246|          console.error(`[${entry.name}] ${interaction.commandName} failed:`, error);
+247|          try {
+248|            if (interaction.deferred || interaction.replied) {
+249|              await interaction.editReply({ content: ERROR_TEXT });
+(more lines below)

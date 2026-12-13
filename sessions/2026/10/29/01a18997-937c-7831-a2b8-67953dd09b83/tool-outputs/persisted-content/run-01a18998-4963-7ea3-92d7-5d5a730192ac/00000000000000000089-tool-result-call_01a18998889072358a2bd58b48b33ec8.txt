@@ -1,0 +1,63 @@
+Read text file `docs/TRAUMALANG.md`.
+1|# TraumaLang-Port (v2.2)
+2|
+3|Teile von Infra Pilot liegen zusätzlich als [TraumaLang](https://github.com/drosemann/TraumaLang)-Programme (`.tl`, v2.2) vor.
+4|TraumaLang ist eine satirische Sprache („Jira-Ticket trifft Cloud-Postmortem trifft Change-Advisory-Board"), deren Compiler
+5|(`traumalang`, in C geschrieben) `.tl`-Dateien nach C (GCC) übersetzt.
+6|Sprachreferenz und Keyword-Tabelle stehen im [TraumaLang-Repo](https://github.com/drosemann/TraumaLang) unter
+7|`docs/LANGUAGE.md`, `docs/GRAMMAR.md`, `docs/KEYWORDS.md`; die Rewrite-Engine ist in `docs/REWRITER.md` beschrieben.
+8|
+9|## Regeln dieser Portierung
+10|
+11|- Jedes `.tl`-Programm beginnt mit `IT'S SHOWTIME` und endet mit `YOU HAVE BEEN TERMINATED`.
+12|- Ausgaben nutzen `TALK TO THE HAND "…"` (direkte String-Literale sind erlaubt).
+13|- Quellkommentare/Docstrings werden zu `PUT IT IN JIRA …`.
+14|- Nicht übersetzbare Konstrukte werden **niemals** stillschweigend als gleichwertig ausgegeben:
+15|  sie erzeugen Warnungen im Format `Zeile N: Konstrukt nicht vollständig unterstützt`.
+16|- `traumalang rewrite --from <lang> -i <datei> -o <datei.tl>` (optional `--roast`) wurde
+17|  **nicht ausgeführt**, sondern manuell nach dem Rewriter-Mapping nachgebildet.
+18|  Build/Test-Status aller `.tl`-Dateien: **nicht ausgeführt**.
+19|
+20|## Übersetzte Dateien (21)
+21|
+22|| Quelle | `.tl`-Datei | Abdeckung |
+23|| --- | --- | --- |
+24|| `tests/conftest.py` | `tests/conftest.tl` | vollständig gelesen |
+25|| `tests/scripts/test_update_flow.py` | `tests/scripts/test_update_flow.tl` | Zeilen 1–50 gelesen |
+26|| `cli/__init__.py` | `cli/__init__.tl` | vollständig |
+27|| `cli/ipilot/__init__.py` | `cli/ipilot/__init__.tl` | vollständig |
+28|| `cli/ipilot/config.py` (186 Zeilen) | `cli/ipilot/config.tl` | vollständig gelesen |
+29|| `cli/ipilot/main.py` | `cli/ipilot/main.tl` | Zeilen 1–120 gelesen |
+30|| `cli/ipilot/client.py` | `cli/ipilot/client.tl` | Zeilen 1–50 gelesen |
+31|| `cli/ipilot/core/exceptions.py` (45 Zeilen) | `cli/ipilot/core/exceptions.tl` | vollständig gelesen |
+32|| `cli/ipilot/core/__init__.py` | `cli/ipilot/core/__init__.tl` | Zeilen 1–30 gelesen |
+33|| `cli/ipilot/core/command_registry.py` (89 Zeilen) | `cli/ipilot/core/command_registry.tl` | vollständig gelesen |
+34|| `cli/ipilot/core/cli.py` | `cli/ipilot/core/cli.tl` | Zeilen 1–60 gelesen |
+35|| `cli/ipilot/output/__init__.py` | `cli/ipilot/output/__init__.tl` | Zeilen 1–30 gelesen |
+36|| `cli/ipilot/output/formatters.py` | `cli/ipilot/output/formatters.tl` | Zeilen 1–140 gelesen |
+37|| `cli/ipilot/output/styling.py` | `cli/ipilot/output/styling.tl` | Zeilen 1–60 gelesen |
+38|| `cli/ipilot/commands/__init__.py` | `cli/ipilot/commands/__init__.tl` | Zeilen 1–50 gelesen |
+39|| `cli/ipilot/commands/pet.py` | `cli/ipilot/commands/pet.tl` | Zeilen 1–60 gelesen |
+40|| `services/orchestrator-agent/rate_limiter.py` | `services/orchestrator-agent/rate_limiter.tl` | Zeilen 1–50 gelesen |
+41|| `services/orchestrator-agent/config.py` | `services/orchestrator-agent/config.tl` | Zeilen 1–50 gelesen |
+42|| `services/discord-service/index.js` | `services/discord-service/index.tl` | Zeilen 1–50 gelesen |
+43|| `scripts/generate-env.sh` | `scripts/generate-env.tl` | vollständig gelesen |
+44|| `scripts/update.sh` (177 Zeilen) | `scripts/update.tl` | vollständig gelesen |
+45|
+46|## Keyword-Mappings
+47|
+48|- Programmrahmen: `IT'S SHOWTIME` / `YOU HAVE BEEN TERMINATED`
+49|- `def` / Bash-Funktion / JS-Modulsetup / Test-Helper / Klasse: `WE NEED TO TAKE THIS OFFLINE <name>` / `THIS COULD HAVE BEEN AN EMAIL`
+50|- Command-Funktionen: je eigene Funktion + `TALK TO THE HAND`-Beschreibung
+51|- App-Erzeugung (`typer.Typer(…)`), Command-Registrierung (`register(…)(app)`), Registry-Dict: Funktionshüllen + `TALK TO THE HAND`
+52|- Variablendeklaration: `WE HAVE 240 EMPLOYEES AND 340 ACTIVE ACCOUNTS <var>`
+53|- Zuweisung: `I NEED YOUR CLOTHES YOUR BOOTS AND YOUR MOTORCYCLE <var> <wert>`
+54|- Null (`None`): `I LIKE TO SET VERY VAGUE GOALS`
+55|- Bedingung: `DO IT FOR THE METRICS` / `BLUE IS BROKEN GREEN IS WORSE` / `YOU HAVE BEEN TERMINATED`
+56|- Ausgabe: `TALK TO THE HAND "…"`; Kommentare: `PUT IT IN JIRA …`
+57|
+58|## Was noch fehlt
+59|
+60|Die vollständige, pro Datei aufgeschlüsselte Liste steht in [TRAUMALANG-GAPS](../TRAUMALANG-GAPS.md):
+61|offene Quelldateien, nur angerissene Module, nicht unterstützte Konstrukte und
+62|eine Arbeitsanleitung für den nächsten Portierungs-Agenten.

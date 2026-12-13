@@ -1,0 +1,105 @@
+Read text file `d5lang/spec/d5lang_spec.md`.
+1|# D5Lang v1 – Spezifikation
+2|
+3|D5Lang ist Daniels Sprache. Jedes Keyword ist eine Story aus seinem Leben
+4|(README). Ohne README kann kein LLM sie parsen. Das ist ein Feature.
+5|
+6|Ein `.d5`-File ist zeilenbasiert. Ein Keyword pro Zeile, Argumente dahinter.
+7|Unbekannte Zeilen werden zu C-Kommentaren – D5Lang kompiliert immer.
+8|`//`-Kommentare werden uebernommen.
+9|
+10|## Programm
+11|
+12|- `SHINE, LITTLE BOY, SHINE` – `int main() {` Start. Druckt beim Start den
+13|  Banner (340 Accounts, 240 Employees, Bank-Berater, DNS, Shine) und wartet
+14|  8 Sekunden. Shine Week.
+15|- `BOY, DU HAST KI-VERBOT` – `}` Ende, `return 0`. Hard Stop.
+16|- `WIR MÜSSEN DAS OFFLINE NEHMEN <name>` – `void <name>() {` Funktion Start.
+17|  Heisst die Funktion `main`, wird sie zu `d5_main` und automatisch aufgerufen.
+18|- `DAS HÄTTE EINE EMAIL SEIN KÖNNEN` – `}` Funktion Ende.
+19|
+20|## Variablen (D5 Lore)
+21|
+22|- `SHADOWUNITY-SEIT-2018-KEIN-RESET <var>` – `static`, nie loeschen, nie
+23|  resetten. Seit 2022 stabil.
+24|- `ONEDRIVE-ZWEI-EURO <var> [wert]` – `char *var`, 100GB reserviert,
+25|  2–3GB benutzt. Wert in `"..."`, Zahl oder Wort (wird String).
+26|- `ZEHN-TOTE-FOREN-EIN-NERD-FORUM <var>` – ein `char *var = NULL`. 10 tote
+27|  Vars, 1 Var. Wie die Foren.
+28|- `ICH-BRAUCHE-DEINE-KLEIDER-DEINE-STIEFEL-UND-DEIN-MOTORRAD <var> <wert>` –
+29|  Zuweisung `var = wert`.
+30|- `DU-BIST-NICHT-DU-DU-BIST-ICH <a> <b>` – `a = b`.
+31|- `WIR-MÜSSEN-SKALIEREN <var>` – `var++`.
+32|- `WIR-MÜSSEN-DOWNSIZEN <var>` – `var--`.
+33|- `ICH-HABE-KEIN-SAAS-ABER-JETZT-ZWEI <var>` – Kommentar. Erst keins, dann zwei.
+34|- `META-MACHT-FÜNF-DOLLAR-TIER <var>` – Kommentar. Daniel hat es im April 2026
+35|  predicted, Meta hat es gemacht.
+36|
+37|## Logik (Bank, KI, Edge)
+38|
+39|- `FRÜHER-WAR-ICH-BANK-BERATER-UND-MUSSTE-UM-8-DA-SEIN-IHR-HABT-ES-GUT-MIT-GLEITZEIT` –
+40|  `sleep(8)`. Boomer Rant als Delay.
+41|- `DANIEL-DU-HAST-KI-VERBOT` – `exit(1)`. Hard Stop nach 1–2 Fails. Keine
+42|  Subagents, keine Parallel Exploration, Tokens sparen.
+43|- `EDGE-GOBLIN` – Kommentar. Der Goblin in der Ecke. Windows wegen Anticheat.
+44|- `MACH-ES-FÜR-DIE-METRIKEN <cond>` – `if (cond) {`.
+45|- `BLAU-IST-KAPUTT-GRÜN-IST-SCHLIMMER` – `} else {`.
+46|- `BLEIB-BIS-ZUM-SPRINT-ENDE <cond>` – `while (cond) {`.
+47|- `LASS-UNS-SPÄTER-DRÜBER-SPRECHEN` – `continue`.
+48|- `BETRACHTE-DAS-ALS-SCHEIDUNG` – `break`.
+49|- `ES-IST-WAHRSCHEINLICH-DNS` – Kommentar. War immer DNS.
+50|- `ICH-HABE-DIR-GESAGT-NUR-CODE-KEIN-RUN` – Kommentar. Nur Code schreiben,
+51|  kein Run, kein Test, kein Install. Ausser Daniel sagt es explizit.
+52|- `DEIN-REGEX-WAR-SCHLAMPIG-MACH-ES-NEU` – Kommentar. Sloppy Regex weg,
+53|  echtes Parsing.
+54|- `EIN-SESSION-NUR-NIE-SUBAGENTS` – Kommentar. Single Thread, alles im
+55|  Main Thread verifizieren.
+56|
+57|## IO & DevOps (Hosting Trauma)
+58|
+59|- `TALK TO THE HAND <var|"text">` – `printf("%s\n", var)`. Print.
+60|- `SCHICK-ES-AN-SLACK <var>` – Slack-Print. Jeder liest es, keiner reagiert.
+61|- `PACK-ES-IN-JIRA <var>` – `// TODO`. Wird ignoriert.
+62|- `PACK-ES-IN-CONFLUENCE <var>` – Kommentar. 4000 Seiten, Search findet nichts.
+63|- `SCHICK-ES-AN-DATADOG <var>` – Print. SBOM ist 80MB.
+64|- `SCHICK-ES-IN-DIE-CLOUD <var>` – Print + 2s Sleep. Kostet 0.30 Euro.
+65|- `WISSEN-GEHT-REIN-KOMMT-NICHT-RAUS` – Kommentar. `/dev/null`.
+66|- `HAST-DU-ES-SCHON-MAL-AUS-UND-AN-GEMACHT` – Kommentar. Reboot-Energie.
+67|- `WIR-MÜSSEN-SYNCHEN` – `sleep(8)`. Java Delay Prinzip.
+68|- `BEI-MIR-GEHT-ES` – Kommentar. `try {} catch { ignorieren }`.
+69|- `DEPLOY-ES-AM-FREITAG-UM-16-59 <var>` – Print + `exit(1)`. Ab in Production.
+70|- `ICH-HATTE-DREI-VIER-SERVER-PARALLEL` – Kommentar. Fake Multithreading:
+71|  Dev, Failover, Main.
+72|
+73|## Management & Hosting History
+74|
+75|Alle Kommentar-Keywords (kompilieren immer, tun weh wie die Erinnerung):
+76|
+77|- `ATERNOS-BIS-INDEX-HOSTING` – for-Loop durch alle Hoster. Alle durch, alle gecancelt.
+78|- `HT-HOSTING-IST-PLEITE` – Panic. Migrieren unter Zeitdruck.
+79|- `ST-HOSTING-NACH-EINEM-MONAT-GECANCELT` – `free()`. LXC passte nicht.
+80|- `ICH-BIN-DOPPELT-GEBUCHT-AUF-ZWEI-OFFSITES` – Fake Threading, 2x gleiche Funktion.
+81|- `DINGE-DIE-GEMESSEN-WERDEN-WERDEN-VERBESSERT` – `metrics++`.
+82|- `WIR-HABEN-ANGEFANGEN-DIE-DINGE-ZU-MESSEN-DIE-VERBESSERT-WURDEN` – infinite metrics loop.
+83|- `ICH-MAG-SEHR-VAGE-ZIELE` – `var = NULL`.
+84|- `FOKUS-IST-WICHTIG-PRODUKT-WELCHES-PRODUKT` – Null Pointer.
+85|- `ICH-BRAUCHE-OWNER-KEINE-MIETER` – `&var`. Pointer.
+86|- `ES-IST-EIN-TEMPORÄRES-SKRIPT-SEIT-2018` – `while(true) {}`. Seit 2018 temporaer.
+87|- `WIR-HABEN-VIEL-GOVERNANCE` – useless Wrapper Funktion.
+88|- `GRIEFERPRINZ-BIS-SHADOWUNITY` – Rename. 6x umbenannt, jetzt stabil.
+89|
+90|## Rewrite Mapping (fremd -> D5Lang)
+91|
+92|- Rust `fn main()` -> `SHINE, LITTLE BOY, SHINE`
+93|- Rust `let mut` -> `ONEDRIVE-ZWEI-EURO`
+94|- Rust `println!` -> `TALK TO THE HAND`
+95|- Python `print` -> `TALK TO THE HAND`
+96|- Python `def` -> `WIR MÜSSEN DAS OFFLINE NEHMEN`
+97|- Go `fmt.Println` -> `SCHICK-ES-AN-SLACK` + `WIR-MÜSSEN-SYNCHEN`
+98|- JS `console.log` -> `SCHICK-ES-AN-SLACK`
+99|- Java `System.out.println` -> `TALK TO THE HAND` + Bank-Berater-Delay
+100|- C `printf` -> `TALK TO THE HAND`
+101|- Kommentare -> `PACK-ES-IN-JIRA`
+102|- Alle Variablen -> `ONEDRIVE-ZWEI-EURO`
+103|- Mit `--roast` -> zusaetzlich sarkastische `PACK-ES-IN-JIRA`-Kommentare
+104|  (`DEIN-REGEX-WAR-SCHLAMPIG...`, `DANIEL-DU-HAST-KI-VERBOT`).

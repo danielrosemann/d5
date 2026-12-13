@@ -1,0 +1,18 @@
+Invoke-Expression : In Zeile:1 Zeichen:58
++ command -v node; node --version; echo '---SYNTAX---'; for f in app/to ...
++                                                          ~
+ôffnende "(" fehlt nach dem SchlÅsselwort "for".
+In Zeile:1 Zeichen:144
++ ... mes.js app/apps.js app/apps2.js app/app.js app/catalog.js; do node -- ...
++                                                                  ~
+Anweisungstext fehlt in der "do"-Schleife.
+In Zeile:1 Zeichen:163
++ ... p/apps2.js app/app.js app/catalog.js; do node --check "$f" && echo "O ...
++                                                                ~~
+Das Token "&&" ist in dieser Version kein gÅltiges Anweisungstrennzeichen.
+In Zeile:1 Zeichen:492
++ ... tCode=$LASTEXITCODE';Invoke-Expression $__tbhProxyOnlyCommand;if($nul ...
++                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ParserError: (:) [Invoke-Expression], ParseException
+    + FullyQualifiedErrorId : MissingOpenParenthesisAfterKeyword,Microsoft.PowerShell.Commands.InvokeExpressionCommand
+ 

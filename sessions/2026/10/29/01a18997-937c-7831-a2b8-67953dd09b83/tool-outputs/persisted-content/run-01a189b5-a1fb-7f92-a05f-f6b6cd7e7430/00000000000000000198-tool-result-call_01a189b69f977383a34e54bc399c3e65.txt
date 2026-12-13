@@ -1,0 +1,190 @@
+Read text file `services/orchestrator-agent/rbac/models.py`.
+1|"""Data models for the multi-tenant RBAC system."""
+2|
+3|from dataclasses import dataclass, field
+4|from datetime import datetime
+5|from enum import Enum
+6|from typing import Any, Dict, List, Optional, Set
+7|
+8|
+9|# ---------------------------------------------------------------------------
+10|# Fine-grained permissions
+11|# ---------------------------------------------------------------------------
+12|class Permission(str, Enum):
+13|    """Every discrete action that can be permitted or denied."""
+14|
+15|    # Instance lifecycle
+16|    INSTANCE_CREATE = "instance:create"
+17|    INSTANCE_READ = "instance:read"
+18|    INSTANCE_UPDATE = "instance:update"
+19|    INSTANCE_DELETE = "instance:delete"
+20|    INSTANCE_START = "instance:start"
+21|    INSTANCE_STOP = "instance:stop"
+22|    INSTANCE_RESTART = "instance:restart"
+23|
+24|    # Snapshots & backups
+25|    SNAPSHOT_CREATE = "snapshot:create"
+26|    SNAPSHOT_RESTORE = "snapshot:restore"
+27|    BACKUP_CREATE = "backup:create"
+28|    BACKUP_RESTORE = "backup:restore"
+29|
+30|    # Networking
+31|    NETWORK_CREATE = "network:create"
+32|    NETWORK_READ = "network:read"
+33|    NETWORK_UPDATE = "network:update"
+34|    NETWORK_DELETE = "network:delete"
+35|
+36|    # DNS
+37|    DNS_CREATE = "dns:create"
+38|    DNS_UPDATE = "dns:update"
+39|    DNS_DELETE = "dns:delete"
+40|
+41|    # Billing & cost
+42|    BILLING_READ = "billing:read"
+43|    BILLING_MANAGE = "billing:manage"
+44|
+45|    # RBAC administration
+46|    ORG_MANAGE = "org:manage"
+47|    ORG_DELETE = "org:delete"
+48|    PROJECT_MANAGE = "project:manage"
+49|    PROJECT_DELETE = "project:delete"
+50|    ROLE_ASSIGN = "role:assign"
+51|    MEMBER_INVITE = "member:invite"
+52|    MEMBER_REMOVE = "member:remove"
+53|
+54|    # Audit
+55|    AUDIT_READ = "audit:read"
+56|    AUDIT_EXPORT = "audit:export"
+57|
+58|    # GitOps
+59|    MANIFEST_DEPLOY = "manifest:deploy"
+60|    MANIFEST_READ = "manifest:read"
+61|    DRIFT_VIEW = "drift:view"
+62|    DRIFT_OVERRIDE = "drift:override"
+63|
+64|
+65|ALL_PERMISSIONS: Set[Permission] = set(Permission)
+66|
+67|
+68|# ---------------------------------------------------------------------------
+69|# Built-in roles
+70|# ---------------------------------------------------------------------------
+71|BUILT_IN_ROLES: Dict[str, Set[Permission]] = {
+72|    "owner": set(Permission),
+73|    "admin": set(Permission) - {Permission.ORG_DELETE},
+74|    "operator": {
+75|        Permission.INSTANCE_CREATE,
+76|        Permission.INSTANCE_READ,
+77|        Permission.INSTANCE_UPDATE,
+78|        Permission.INSTANCE_DELETE,
+79|        Permission.INSTANCE_START,
+80|        Permission.INSTANCE_STOP,
+81|        Permission.INSTANCE_RESTART,
+82|        Permission.SNAPSHOT_CREATE,
+83|        Permission.SNAPSHOT_RESTORE,
+84|        Permission.BACKUP_CREATE,
+85|        Permission.BACKUP_RESTORE,
+86|        Permission.NETWORK_READ,
+87|        Permission.DNS_CREATE,
+88|        Permission.DNS_UPDATE,
+89|        Permission.DNS_DELETE,
+90|        Permission.MANIFEST_DEPLOY,
+91|        Permission.MANIFEST_READ,
+92|        Permission.DRIFT_VIEW,
+93|    },
+94|    "developer": {
+95|        Permission.INSTANCE_READ,
+96|        Permission.INSTANCE_START,
+97|        Permission.INSTANCE_STOP,
+98|        Permission.INSTANCE_RESTART,
+99|        Permission.INSTANCE_UPDATE,
+100|        Permission.SNAPSHOT_CREATE,
+101|        Permission.SNAPSHOT_RESTORE,
+102|        Permission.BACKUP_CREATE,
+103|        Permission.BACKUP_RESTORE,
+104|        Permission.NETWORK_READ,
+105|        Permission.MANIFEST_READ,
+106|        Permission.DRIFT_VIEW,
+107|    },
+108|    "viewer": {
+109|        Permission.INSTANCE_READ,
+110|        Permission.NETWORK_READ,
+111|        Permission.MANIFEST_READ,
+112|        Permission.DRIFT_VIEW,
+113|        Permission.BILLING_READ,
+114|        Permission.AUDIT_READ,
+115|    },
+116|    "billing": {
+117|        Permission.BILLING_READ,
+118|        Permission.BILLING_MANAGE,
+119|        Permission.INSTANCE_READ,
+120|        Permission.AUDIT_READ,
+121|        Permission.AUDIT_EXPORT,
+122|    },
+123|}
+124|
+125|
+126|# ---------------------------------------------------------------------------
+127|# Entities
+128|# ---------------------------------------------------------------------------
+129|@dataclass
+130|class Role:
+131|    """A named set of permissions."""
+132|
+133|    name: str
+134|    permissions: Set[Permission]
+135|    is_builtin: bool = False
+136|    description: str = ""
+137|
+138|
+139|@dataclass
+140|class Organization:
+141|    """Top-level tenant — owns projects, billing, and members."""
+142|
+143|    id: str
+144|    name: str
+145|    owner_user_id: str
+146|    created_at: datetime = field(default_factory=datetime.now)
+147|    updated_at: datetime = field(default_factory=datetime.now)
+148|    settings: Dict[str, Any] = field(default_factory=dict)
+149|    is_active: bool = True
+150|
+151|
+152|@dataclass
+153|class Project:
+154|    """A logical grouping of infrastructure within an organization."""
+155|
+156|    id: str
+157|    org_id: str
+158|    name: str
+159|    description: str = ""
+160|    created_at: datetime = field(default_factory=datetime.now)
+161|    updated_at: datetime = field(default_factory=datetime.now)
+162|    labels: Dict[str, str] = field(default_factory=dict)
+163|    is_active: bool = True
+164|
+165|
+166|@dataclass
+167|class Team:
+168|    """A group of users with a shared role within a project."""
+169|
+170|    id: str
+171|    org_id: str
+172|    project_id: str
+173|    name: str
+174|    role_name: str = "viewer"
+175|    created_at: datetime = field(default_factory=datetime.now)
+176|    member_ids: List[str] = field(default_factory=list)
+177|
+178|
+179|@dataclass
+180|class Membership:
+181|    """A user's role binding within an organization or project."""
+182|
+183|    user_id: str
+184|    org_id: str
+185|    project_id: str = ""
+186|    role_name: str = "viewer"
+187|    granted_by: str = ""
+188|    granted_at: datetime = field(default_factory=datetime.now)
+189|    expires_at: Optional[datetime] = None

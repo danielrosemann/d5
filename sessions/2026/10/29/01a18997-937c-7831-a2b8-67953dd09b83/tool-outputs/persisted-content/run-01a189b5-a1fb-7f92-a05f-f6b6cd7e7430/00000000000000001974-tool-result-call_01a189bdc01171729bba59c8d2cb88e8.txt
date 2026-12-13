@@ -1,0 +1,132 @@
+Read text file `services/orchestrator-agent/secrets_manager.py`.
+1|"""Vault secrets management integration for Infra Pilot.
+2|
+3|Provides secure storage and retrieval of secrets using HashiCorp Vault,
+4|AWS Secrets Manager, or Azure Key Vault as backends.
+5|"""
+6|
+7|import json
+8|import logging
+9|import os
+10|from abc import ABC, abstractmethod
+11|from typing import Any, Dict, List, Optional
+12|
+13|logger = logging.getLogger(__name__)
+14|
+15|
+16|class SecretsBackend(ABC):
+17|    @abstractmethod
+18|    def get_secret(self, path: str, key: Optional[str] = None) -> Any: ...
+19|    @abstractmethod
+20|    def set_secret(self, path: str, data: Dict) -> bool: ...
+21|    @abstractmethod
+22|    def delete_secret(self, path: str) -> bool: ...
+23|    @abstractmethod
+24|    def list_secrets(self, path: str) -> List[str]: ...
+25|
+26|
+27|class VaultBackend(SecretsBackend):
+28|    def __init__(
+29|        self,
+30|        url: Optional[str] = None,
+31|        token: Optional[str] = None,
+32|        role_id: Optional[str] = None,
+33|        secret_id: Optional[str] = None,
+34|        kubernetes_auth: bool = False,
+35|        mount_point: str = "secret",
+36|    ):
+37|        self.url = url or os.environ.get("VAULT_ADDR", "http://127.0.0.1:8200")
+38|        self.token = token or os.environ.get("VAULT_TOKEN")
+39|        self.role_id = role_id or os.environ.get("VAULT_ROLE_ID")
+40|        self.secret_id = secret_id or os.environ.get("VAULT_SECRET_ID")
+41|        self.kubernetes_auth = kubernetes_auth
+42|        self.mount_point = mount_point
+43|        self.client = None
+44|        self._connected = False
+45|        self._connect()
+46|
+47|    def _connect(self):
+48|        try:
+49|            import hvac
+50|
+51|            self.client = hvac.Client(url=self.url)
+52|            if self.token:
+53|                self.client.token = self.token
+54|            elif self.kubernetes_auth:
+55|                jwt_path = "/var/run/secrets/kubernetes.io/serviceaccount/token"
+56|                if os.path.exists(jwt_path):
+57|                    with open(jwt_path) as f:
+58|                        jwt = f.read().strip()
+59|                    self.client.auth_kubernetes(
+60|                        role=self.role_id or "infra-pilot", jwt=jwt
+61|                    )
+62|            elif self.role_id and self.secret_id:
+63|                self.client.auth_approle(role_id=self.role_id, secret_id=self.secret_id)
+64|            self._connected = self.client.is_authenticated()
+65|        except Exception as e:
+66|            logger.warning(f"Failed to connect to Vault: {e}")
+67|            self._connected = False
+68|
+69|    def check_connection(self) -> bool:
+70|        if not self._connected:
+71|            self._connect()
+72|        return self._connected
+73|
+74|    def get_secret(self, path: str, key: Optional[str] = None) -> Any:
+75|        if not self.check_connection():
+76|            raise RuntimeError("Not connected to Vault")
+77|        try:
+78|            secret = self.client.secrets.kv.v2.read_secret_version(
+79|                path=path, mount_point=self.mount_point
+80|            )
+81|            data = secret.get("data", {}).get("data", {})
+82|            if key:
+83|                return data.get(key)
+84|            return data
+85|        except Exception as e:
+86|            logger.error(f"Failed to get secret {path}: {e}")
+87|            raise
+88|
+89|    def set_secret(self, path: str, data: Dict) -> bool:
+90|        if not self.check_connection():
+91|            raise RuntimeError("Not connected to Vault")
+92|        try:
+93|            self.client.secrets.kv.v2.create_or_update_secret(
+94|                path=path, secret=data, mount_point=self.mount_point
+95|            )
+96|            return True
+97|        except Exception as e:
+98|            logger.error(f"Failed to set secret {path}: {e}")
+99|            return False
+100|
+101|    def delete_secret(self, path: str) -> bool:
+102|        if not self.check_connection():
+103|            raise RuntimeError("Not connected to Vault")
+104|        try:
+105|            self.client.secrets.kv.v2.delete_metadata_and_all_versions(
+106|                path=path, mount_point=self.mount_point
+107|            )
+108|            return True
+109|        except Exception as e:
+110|            logger.error(f"Failed to delete secret {path}: {e}")
+111|            return False
+112|
+113|    def list_secrets(self, path: str) -> List[str]:
+114|        if not self.check_connection():
+115|            raise RuntimeError("Not connected to Vault")
+116|        try:
+117|            result = self.client.secrets.kv.v2.list_secrets(
+118|                path=path, mount_point=self.mount_point
+119|            )
+120|            return result.get("data", {}).get("keys", [])
+121|        except Exception as e:
+122|            logger.error(f"Failed to list secrets at {path}: {e}")
+123|            return []
+124|
+125|    def create_token(self, policies: List[str], ttl: str = "24h") -> Dict:
+126|        if not self.check_connection():
+127|            raise RuntimeError("Not connected to Vault")
+128|        try:
+129|            result = self.client.auth_token.create(policies=policies, ttl=ttl)
+130|            return {
+(more lines below)

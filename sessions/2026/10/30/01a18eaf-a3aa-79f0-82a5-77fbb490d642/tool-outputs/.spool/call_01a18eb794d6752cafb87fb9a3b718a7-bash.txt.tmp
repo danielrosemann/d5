@@ -1,0 +1,33 @@
+Die Methode kann nicht aufgerufen werden. Der Methodenaufruf wird in diesem Sprachmodus nur fr Kerntypen untersttzt.
+In Zeile:1 Zeichen:124
++ ... = $t.IndexOf("app.get('/api/changes'"); [Math]::Max(0,$i-200); echo ' ...
++                                             ~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage
+ 
+---
+app.get('/api/changes', verifyAuth, async (req: Request, res: Response) => {
+  const userId = (req as any).user.id;
+  const { resource, limit } = req.query;
+  let query = supabase.from('change_history').select('*').eq('user_id', userId).order('created_at', { ascending: false }).limit(parseInt(limit as string || '20'));
+  if (resource) query = query.eq('resource_type', resource as string);
+  const { data, error } = await query;
+  if (error) return res.status(500).json({ error: error.message });
+  res.json({ changes: data || [] });
+});
+
+app.get('/api/changes/history', verifyAuth, async (req: Request, res: Response) => {
+  const userId = (req as any).user.id;
+  const { resource_type, resource_id } = req.query;
+  let query = supabase.from('change_history').select('*').eq('user_id', userId).order('created_at', { ascending: false });
+  if (resource_type) query = query.eq('resource_type', resource_type as string);
+  if (resource_id) query = query.eq('resource_id', resource_id as string);
+  const { data, error } = await query;
+  if (error) return res.status(500).json({ error: error.message });
+  res.json({ history: data || [] });
+});
+
+app.post('/api/changes/:id/undo', verifyAuth, async (req: Request, res: Response) => {
+  const userId = (req as any).user.id;
+  const { dry_run } = req.body;
+  const { data: change } = await supabase.from('change_history').select('

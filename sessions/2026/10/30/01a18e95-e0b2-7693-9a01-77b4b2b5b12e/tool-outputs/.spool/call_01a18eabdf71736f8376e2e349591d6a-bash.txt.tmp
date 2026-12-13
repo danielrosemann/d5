@@ -1,0 +1,4 @@
+Switched to a new branch 'ci/screenshots-main-only'
+M	.github/workflows/screenshots.yml
+branch 'ci/screenshots-main-only' set up to track 'origin/main'.
+ M .github/workflows/screenshots.yml

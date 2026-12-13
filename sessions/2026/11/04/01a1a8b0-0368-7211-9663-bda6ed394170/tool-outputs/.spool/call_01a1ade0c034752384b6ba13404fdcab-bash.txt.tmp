@@ -1,0 +1,35 @@
+# Infra Pilot Wiki
+
+- [Home](Home.md)
+- [Installation](01-Installation.md)
+- [First Deployment](02-First-Deployment.md)
+- [Configuration](03-Configuration.md)
+- [Usage Examples](04-Usage-Examples.md)
+- [CLI Reference](05-CLI-Reference.md)
+- [Architecture](06-Architecture.md)
+- [Contributing](07-Contributing.md)
+- [Security](08-Security.md)
+- [FAQ](09-FAQ.md)
+- [Troubleshooting](10-Troubleshooting.md)
+- [Auth Matrix](11-Auth-Matrix.md)
+- [Backup & Restore](12-Backup-Restore.md)
+- [Update Flow](13-Update-Flow.md)
+- [Two-Factor Auth](14-Two-Factor-Auth.md)
+===
+## Documentation map
+
+- [Installation](01-Installation.md) - ?" prerequisites, required secrets, Compose profiles, and shutdown.
+- [Configuration](03-Configuration.md) - ?" environment variables, CLI configuration, and authentication boundaries.
+- [First Deployment](02-First-Deployment.md) - ?" a minimal CLI workflow.
+- [Usage Examples](04-Usage-Examples.md) and [CLI Reference](05-CLI-Reference.md) - ?" user-facing command guidance.
+- [Architecture](06-Architecture.md) and [Auth Matrix](11-Auth-Matrix.md) - ?" service boundaries and protected interfaces.
+- [Backup & Restore](12-Backup-Restore.md),
+  [Troubleshooting](10-Troubleshooting.md), and [Security](08-Security.md) - ?"
+  operational guidance.
+===
+**Can I work offline?**
+Yes. Use a local AI (Ollama, LM Studio). Set `AI_API_ENDPOINT` in `.env`.
+
+---
+
+*[Issues](https://github.com/drosemann/infra-pilot/issues) ¶ú [Discussions](https://github.com/drosemann/infra-pilot/discussions)*

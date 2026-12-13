@@ -1,0 +1,31 @@
+
+Name             Length
+----             ------
+examples               
+spec                   
+d5lang.c         29094 
+d5lang.c.zimbu   30875 
+DOKUMENTATION.md 5543  
+Makefile         271   
+README.md        2852  
+
+
+---spec---
+
+Name           Length
+----           ------
+d5lang_spec.md   5729
+
+
+---examples---
+
+Name             Length
+----             ------
+hello.d5            446
+hello.d5.zimbu      883
+hosting.d5          583
+hosting.d5.zimbu   1036
+shine.d5            638
+shine.d5.zimbu     1083
+
+

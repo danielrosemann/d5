@@ -1,0 +1,58 @@
+
+1c0390e docs: remove URLs from project descriptions in README
+5854be7 Add forum-for-nerds merge
+14fafd9 Rewrite README in plain text style
+a79efb2 Update README to remove open source project details
+1598f44 Remove Minecraft Name History details
+
+=====1c0390e-diff-short=====
+commit 1c0390e49572fe90026aaf7e9b6cbb7efc75b284
+Author: Daniel Rosemann <daniel.rosemann10@gmail.com>
+Date:   Fri Oct 30 21:37:29 2026 +0100
+
+    docs: remove URLs from project descriptions in README
+
+ README.md | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+commit 1c0390e49572fe90026aaf7e9b6cbb7efc75b284
+Author: Daniel Rosemann <daniel.rosemann10@gmail.com>
+Date:   Fri Oct 30 21:37:29 2026 +0100
+
+    docs: remove URLs from project descriptions in README
+
+diff --git a/README.md b/README.md
+index 3668d4b..192076e 100644
+--- a/README.md
++++ b/README.md
+@@ -1,6 +1,6 @@
+ Hey, I'm Daniel, a dev by passion from near Frankfurt am Main, a hosting nerd and AI tinkerer, and currently in my second year of training as an IT specialist for system integration.
+ I live for technology, IT infrastructure and artificial intelligence, and learning by doing is my thing because I'd rather build servers than slide decks.
+-That AI tinkering includes ai-chat-webui, a privacy-focused chat UI for local Ollama models with no framework and pure JS, grown from a three-file start in March 2025 into a workspace with projects, tasks, memory, multiple chats and user accounts on self-hosted Supabase: https://github.com/drosemann/ai-chat-webui
++That AI tinkering includes ai-chat-webui, a privacy-focused chat UI for local Ollama models with no framework and pure JS, grown from a three-file start in March 2025 into a workspace with projects, tasks, memory, multiple chats and user accounts on self-hosted Supabase.
+ I've been active in the Minecraft and hosting community for years, and since 22 April 2018 I've been running my Minecraft server ShadowUnity.
+ For my own projects I use my private stack, while at work I use the stack required there.
+ My full stack work covers HTML, CSS, JavaScript, Java, PHP, Python and React and TUI development.
+@@ -8,10 +8,10 @@ My infrastructure work covers Docker, Linux, NGINX, Apache, Proxmox, Velocity an
+ I have a lot of experience with the Pterodactyl and Coolify panels, but for my own services I now prefer pure Docker because it means less overhead and more control.
+ I have a lot of productive experience with MariaDB and I've tested Supabase extensively, both in the cloud and self hosted.
+ I use Cloudflare for DNS, HetrixTools for monitoring, Trello and Notion for project management for ShadowUnity, and Vercel for automatic deployments.
+-My browser survival game stranded-horizons is the one project still on Vercel auto-deploys, a lightweight vanilla HTML, CSS and JavaScript wave survival game on HTML5 Canvas with WASD and mouse aim, coin-funded speed and damage upgrades and a localStorage highscore, with no backend and no build step: https://github.com/drosemann/stranded-horizons
++My browser survival game stranded-horizons is the one project still on Vercel auto-deploys, a lightweight vanilla HTML, CSS and JavaScript wave survival game on HTML5 Canvas with WASD and mouse aim, coin-funded speed and damage upgrades and a localStorage highscore, with no backend and no build step.
+ On the client side I use Windows, with a nod to the games industry, and I plan to switch to Linux as soon as anticheat support gets better.
+ My focus is on cybersecurity, AI, cloud and virtualization, and automation with Python.
+-For that Python side I built aktienwerk, which turns SEC EDGAR filings, stock prices and optional earnings-call transcripts for 100 US companies into plain German explanations with only the standard library and SQLite, served as server-rendered pages and a JSON API, with optional local Ollama explanations and no investment advice: https://github.com/drosemann/aktienwerk
++For that Python side I built aktienwerk, which turns SEC EDGAR filings, stock prices and optional earnings-call transcripts for 100 US companies into plain German explanations with only the standard library and SQLite, served as server-rendered pages and a JSON API, with optional local Ollama explanations and no investment advice.
+ My hosting path went from Aternos to Ploudos to Minehub, which later closed.
+ After that it went through DeinServerHost, Strato, Host-Unlimited, LuxVPS and Mine-Hoster.
+ I cancelled ST-Hosting after one month because their LXC setup didn't meet my expectations, and HT-Hosting went insolvent, which taught me to migrate under time pressure.
+@@ -21,24 +21,24 @@ At times I ran three or four servers in parallel as development, failover and ma
+ Before my training I did three helpdesk internships, two school internships and one voluntary one, all unpaid and all just because I enjoyed the work.
+ I produced over 2,000 YouTube videos and streamed live for hundreds of hours, which taught me community building, live technology, video production, consistency and dealing with feedback.
+ ShadowUnity runs at play.shadowunity.de and hasn't had a reset since 2022.
+-Its plot system is streuland, my open-source Paper 1.16.5 plugin for protected vanilla-style plots randomly scattered through a normal Minecraft world instead of a standard grid, automatically connected by paths and extended with districts, clans, a market, plot upgrades and YAML and SQLite storage: https://github.com/drosemann/streuland
++Its plot system is streuland, my open-source Paper 1.16.5 plugin for protected vanilla-style plots randomly scattered through a normal Minecraft world instead of a standard grid, automatically connected by paths and extended with districts, clans, a market, plot upgrades and YAML and SQLite storage.
+ Its name history is GrieferPrinz from the Pocket Edition days, inspired by GrieferKing and GrieferGames, then MelonenGames as my first Java server with only CityBuild, then DiamantSucht because that was my in game name, then DanielArmy during a personal brand phase, then MineRush, inspired by MineSucht by Abge and FloTastisch, and finally ShadowUnity, from ShadowFox plus community, which has been stable ever since.
+ From 24 January 2025 to 26 April 2025 I ran the DMH Network together with Matti and Henry.
+ Under my old alias MineHub I published SpigotMC plugins at https://www.spigotmc.org/resources/authors/minehub.1035036/
+
+

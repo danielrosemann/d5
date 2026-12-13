@@ -1,0 +1,143 @@
+Read text file `services/orchestrator-agent/secrets_manager.py`.
+(278 line(s) above)
+279|            raise RuntimeError("Not connected to AWS Secrets Manager")
+280|        try:
+281|            response = self.client.get_secret_value(SecretId=path)
+282|            secret = response.get("SecretString") or response.get("SecretBinary")
+283|            if isinstance(secret, bytes):
+284|                secret = secret.decode("utf-8")
+285|            data = json.loads(secret) if secret else {}
+286|            if key:
+287|                return data.get(key)
+288|            return data
+289|        except Exception as e:
+290|            logger.error(f"Failed to get secret {path}: {e}")
+291|            raise
+292|
+293|    def set_secret(self, path: str, data: Dict) -> bool:
+294|        if not self.client:
+295|            raise RuntimeError("Not connected to AWS Secrets Manager")
+296|        try:
+297|            self.client.create_secret(Name=path, SecretString=json.dumps(data))
+298|            return True
+299|        except self.client.exceptions.ResourceExistsException:
+300|            self.client.update_secret(SecretId=path, SecretString=json.dumps(data))
+301|            return True
+302|        except Exception as e:
+303|            logger.error(f"Failed to set secret {path}: {e}")
+304|            return False
+305|
+306|    def delete_secret(self, path: str) -> bool:
+307|        if not self.client:
+308|            raise RuntimeError("Not connected to AWS Secrets Manager")
+309|        try:
+310|            self.client.delete_secret(SecretId=path, ForceDeleteWithoutRecovery=True)
+311|            return True
+312|        except Exception as e:
+313|            logger.error(f"Failed to delete secret {path}: {e}")
+314|            return False
+315|
+316|    def list_secrets(self, path: str = "") -> List[str]:
+317|        if not self.client:
+318|            raise RuntimeError("Not connected to AWS Secrets Manager")
+319|        try:
+320|            secrets = []
+321|            paginator = self.client.get_paginator("list_secrets")
+322|            for page in paginator.paginate():
+323|                for secret in page.get("SecretList", []):
+324|                    secrets.append(secret.get("Name"))
+325|            return secrets
+326|        except Exception as e:
+327|            logger.error(f"Failed to list secrets: {e}")
+328|            return []
+329|
+330|    def rotate_secret(
+331|        self,
+332|        secret_id: str,
+333|        rotation_lambda_arn: str,
+334|        rotation_days: int = 30,
+335|        rotation_rules: Optional[Dict] = None,
+336|    ) -> Dict:
+337|        if not self.client:
+338|            raise RuntimeError("Not connected to AWS Secrets Manager")
+339|        try:
+340|            rules = rotation_rules or {"AutomaticallyAfterDays": rotation_days}
+341|            self.client.rotate_secret(
+342|                SecretId=secret_id,
+343|                RotationRules=rules,
+344|                RotationLambdaARN=rotation_lambda_arn,
+345|            )
+346|            return {
+347|                "secret_id": secret_id,
+348|                "rotation_enabled": True,
+349|                "interval_days": rotation_days,
+350|            }
+351|        except Exception as e:
+352|            logger.error(f"Failed to rotate secret: {e}")
+353|            raise
+354|
+355|    def get_secret_value(
+356|        self,
+357|        secret_id: str,
+358|        version_id: Optional[str] = None,
+359|        version_stage: Optional[str] = None,
+360|    ) -> Dict:
+361|        if not self.client:
+362|            raise RuntimeError("Not connected to AWS Secrets Manager")
+363|        try:
+364|            kwargs = {"SecretId": secret_id}
+365|            if version_id:
+366|                kwargs["VersionId"] = version_id
+367|            if version_stage:
+368|                kwargs["VersionStage"] = version_stage
+369|            response = self.client.get_secret_value(**kwargs)
+370|            return {
+371|                "arn": response.get("ARN"),
+372|                "name": response.get("Name"),
+373|                "version_id": response.get("VersionId"),
+374|                "version_stages": response.get("VersionStages", []),
+375|                "created": str(response.get("CreatedDate")),
+376|                "secret_string": response.get("SecretString"),
+377|            }
+378|        except Exception as e:
+379|            logger.error(f"Failed to get secret value: {e}")
+380|            raise
+381|
+382|    def restore_secret(self, secret_id: str) -> bool:
+383|        if not self.client:
+384|            raise RuntimeError("Not connected to AWS Secrets Manager")
+385|        try:
+386|            self.client.restore_secret(SecretId=secret_id)
+387|            return True
+388|        except Exception as e:
+389|            logger.error(f"Failed to restore secret: {e}")
+390|            return False
+391|
+392|
+393|class AzureKeyVaultBackend(SecretsBackend):
+394|    def __init__(
+395|        self,
+396|        vault_url: Optional[str] = None,
+397|        tenant_id: Optional[str] = None,
+398|        client_id: Optional[str] = None,
+399|        client_secret: Optional[str] = None,
+400|    ):
+401|        self.vault_url = vault_url or os.environ.get("AZURE_KEY_VAULT_URL")
+402|        self.tenant_id = tenant_id or os.environ.get("AZURE_TENANT_ID")
+403|        self.client_id = client_id or os.environ.get("AZURE_CLIENT_ID")
+404|        self.client_secret = client_secret or os.environ.get("AZURE_CLIENT_SECRET")
+405|        self.client = None
+406|        self._connect()
+407|
+408|    def _connect(self):
+409|        try:
+410|            from azure.identity import ClientSecretCredential, DefaultAzureCredential
+411|            from azure.keyvault.secrets import SecretClient
+412|
+413|            if self.client_id and self.client_secret:
+414|                credential = ClientSecretCredential(
+415|                    tenant_id=self.tenant_id,
+416|                    client_id=self.client_id,
+417|                    client_secret=self.client_secret,
+418|                )
+(more lines below)

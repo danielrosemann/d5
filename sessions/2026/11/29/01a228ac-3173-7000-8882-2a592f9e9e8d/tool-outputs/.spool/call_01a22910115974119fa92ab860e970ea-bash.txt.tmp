@@ -1,0 +1,30 @@
+bin={"tsc":"bin/tsc","tsserver":"bin/tsserver"}
+engines={"node":"\u003e=14.17"}
+license=Apache-2.0
+=== lockfileVersion ===
+
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\services\management-panel\package-lock.js
+on:4:  "lockfileVersion": 3,
+=== all typescript keys ===
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\services\management-panel\package-lock.js
+on:1885:    "node_modules/@typescript-eslint/scope-manager": {
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\services\management-panel\package-lock.js
+on:1903:    "node_modules/@typescript-eslint/types": {
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\services\management-panel\package-lock.js
+on:1917:    "node_modules/@typescript-eslint/visitor-keys": {
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\services\management-panel\package-lock.js
+on:1935:    "node_modules/@typescript/typescript-aix-ppc64": {
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\services\management-panel\package-lock.js
+on:1952:    "node_modules/@typescript/typescript-darwin-arm64": {
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\services\management-panel\package-lock.js
+on:1969:    "node_modules/@typescript/typescript-darwin-x64": {
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\services\management-panel\package-lock.js
+on:1986:    "node_modules/@typescript/typescript-freebsd-arm64": {
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\services\management-panel\package-lock.js
+on:2003:    "node_modules/@typescript/typescript-freebsd-x64": {
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\services\management-panel\package-lock.js
+on:2020:    "node_modules/@typescript/typescript-linux-arm": {
+C:\Users\danie\OneDrive\Documents\d5-fix-main\app\segments\github\infra-pilot\services\management-panel\package-lock.js
+on:2037:    "node_modules/@typescript/typescript-linux-arm64": {
+
+

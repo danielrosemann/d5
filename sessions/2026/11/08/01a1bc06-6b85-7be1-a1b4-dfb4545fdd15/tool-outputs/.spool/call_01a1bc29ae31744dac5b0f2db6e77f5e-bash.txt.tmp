@@ -1,0 +1,48 @@
+MERGING: !Coding-Enviroment\Productivity & Sharing Apps\Shortify -> projects/productivity-&-sharing-apps-shortify (1 commits)
+ * branch              HEAD       -> FETCH_HEAD
+Added dir 'projects/productivity-&-sharing-apps-shortify'
+MERGING: !Coding-Enviroment\Startup & Business Concepts\OLD-party-planner -> projects/startup-&-business-concepts-old-party-planner (1 commits)
+ * branch              HEAD       -> FETCH_HEAD
+Added dir 'projects/startup-&-business-concepts-old-party-planner'
+MERGING: !Coding-Enviroment\Startup & Business Concepts\online-game-backend -> projects/startup-&-business-concepts-online-game-backend (2 commits)
+ * branch              HEAD       -> FETCH_HEAD
+Added dir 'projects/startup-&-business-concepts-online-game-backend'
+MERGING: !Coding-Enviroment\Startup & Business Concepts\online-game-frontend -> projects/startup-&-business-concepts-online-game-frontend (49 commits)
+ * branch              HEAD       -> FETCH_HEAD
+Added dir 'projects/startup-&-business-concepts-online-game-frontend'
+MERGING: !Coding-Enviroment\Startup & Business Concepts\Party Planner -> projects/startup-&-business-concepts-party-planner (1 commits)
+ * branch              HEAD       -> FETCH_HEAD
+Added dir 'projects/startup-&-business-concepts-party-planner'
+MERGING: !Coding-Enviroment\Startup & Business Concepts\Party Planner\party-planner -> projects/startup-&-business-concepts-party-planner-party-planner (1 commits)
+ * branch              HEAD       -> FETCH_HEAD
+Added dir 'projects/startup-&-business-concepts-party-planner-party-planner'
+MERGING: !Coding-Enviroment\Startup & Business Concepts\scalable-ArnoldC-ecommerce -> projects/startup-&-business-concepts-scalable-arnoldc-ecommerce (3 commits)
+ * branch              HEAD       -> FETCH_HEAD
+Added dir 'projects/startup-&-business-concepts-scalable-arnoldc-ecommerce'
+MERGING: !Coding-Enviroment\Utilities & Desktop Tools\audio_visualizer -> projects/utilities-&-desktop-tools-audio_visualizer (1 commits)
+ * branch              HEAD       -> FETCH_HEAD
+Added dir 'projects/utilities-&-desktop-tools-audio_visualizer'
+SKIP (no readable history): !Coding-Enviroment\Utilities & Desktop Tools\ClearCall
+MERGING: !Coding-Enviroment\Utilities & Desktop Tools\data-optimization -> projects/utilities-&-desktop-tools-data-optimization (8 commits)
+ * branch              HEAD       -> FETCH_HEAD
+Added dir 'projects/utilities-&-desktop-tools-data-optimization'
+MERGING: !Coding-Enviroment\Utilities & Desktop Tools\ui-optimization -> projects/utilities-&-desktop-tools-ui-optimization (1 commits)
+ * branch              HEAD       -> FETCH_HEAD
+Added dir 'projects/utilities-&-desktop-tools-ui-optimization'
+MERGING: !Coding-Enviroment\Utilities & Desktop Tools\youtube-downloader -> projects/utilities-&-desktop-tools-youtube-downloader (5 commits)
+ * branch              HEAD       -> FETCH_HEAD
+Added dir 'projects/utilities-&-desktop-tools-youtube-downloader'
+MERGED_OK=72
+SKIPPED=4
+SKIPPED: !Coding-Enviroment\AI & LLM Projects\ai assistant html, css, javascript, python (flask) for openai api
+SKIPPED: !Coding-Enviroment\AI & LLM Projects\ai chat website\chat
+SKIPPED: !Coding-Enviroment\Archive - Unsorted\chat app
+SKIPPED: !Coding-Enviroment\Utilities & Desktop Tools\ClearCall
+===PROJECT DIRS===
+72
+===LOG COUNT===
+1444
+===STATUS===
+?? _build_docs.ps1
+?? _merge_shadowcore.ps1
+?? app/

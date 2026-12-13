@@ -1,0 +1,118 @@
+Read text file `services/discord-service/modules/statsCommands.js`.
+(114 line(s) above)
+115|                    ephemeral: true
+116|                });
+117|            }
+118|
+119|            const stats = result.rows[0];
+120|            const embed = new EmbedBuilder()
+121|                .setTitle(`${targetUser ? targetUser.username + '\'s' : 'Your'} Server Statistics`)
+122|                .setColor('#00ff00')
+123|                .setTimestamp();
+124|
+125|            embed.addFields([
+126|                {
+127|                    name: '📊 Current Status',
+128|                    value: `Server: ${stats.current_status}\nPlayers: ${stats.current_players}\nTPS: ${stats.current_tps.toFixed(2)}`,
+129|                    inline: false
+130|                },
+131|                {
+132|                    name: '⚡ Peak Statistics',
+133|                    value: `Players: ${stats.peak_players}\nMemory: ${this.formatBytes(stats.peak_memory_usage)}\nCPU: ${stats.peak_cpu_usage.toFixed(1)}%`,
+134|                    inline: true
+135|                },
+136|                {
+137|                    name: '⏰ Time Statistics',
+138|                    value: `Total Playtime: ${this.formatTime(stats.total_playtime)}\nUptime: ${stats.uptime_percentage.toFixed(1)}%`,
+139|                    inline: true
+140|                },
+141|                {
+142|                    name: '🔄 Server Events',
+143|                    value: `Total Restarts: ${stats.total_restarts}`,
+144|                    inline: true
+145|                }
+146|            ]);
+147|
+148|            await interaction.editReply({ embeds: [embed] });
+149|        } catch (error) {
+150|            console.error('[StatsCommands] Error fetching server statistics:', error);
+151|            await interaction.editReply({
+152|                content: '❌ An error occurred while fetching server statistics.',
+153|                ephemeral: true
+154|            });
+155|        }
+156|    }
+157|
+158|    /**
+159|     * Handle the /leaderboard command.
+160|     * @param {import('discord.js').CommandInteraction} interaction
+161|     * @returns {Promise<void>}
+162|     */
+163|    async handleLeaderboard(interaction) {
+164|        await interaction.deferReply();
+165|
+166|        const category = interaction.options.getString('category');
+167|        const queries = {
+168|            players: { query: 'SELECT uuid, peak_players FROM player_statistics ORDER BY peak_players DESC LIMIT ?', title: '👥 Top Servers by Peak Players' },
+169|            uptime: { query: 'SELECT uuid, uptime_percentage FROM player_statistics ORDER BY uptime_percentage DESC LIMIT ?', title: '⚡ Top Servers by Uptime' },
+170|            playtime: { query: 'SELECT uuid, total_playtime FROM player_statistics ORDER BY total_playtime DESC LIMIT ?', title: '⏰ Top Servers by Playtime' },
+171|        };
+172|
+173|        const config = queries[category];
+174|        if (!config) {
+175|            return interaction.editReply({ content: '❌ Invalid category.', ephemeral: true });
+176|        }
+177|
+178|        try {
+179|            if (!this.db) {
+180|                return interaction.editReply({ content: '❌ Database not available.', ephemeral: true });
+181|            }
+182|
+183|            const result = await this.db.query(config.query, [LEADERBOARD_LIMIT]);
+184|
+185|            if (result.rows.length === 0) {
+186|                return interaction.editReply('No statistics available for the leaderboard.');
+187|            }
+188|
+189|            const embed = new EmbedBuilder()
+190|                .setTitle(config.title)
+191|                .setColor('#ffd700')
+192|                .setTimestamp();
+193|
+194|            let description = '';
+195|            for (let i = 0; i < result.rows.length; i++) {
+196|                const user = await this.client.users.fetch(result.rows[i].uuid).catch(() => null);
+197|                const username = user ? user.username : 'Unknown User';
+198|
+199|                let value = '';
+200|                switch (category) {
+201|                    case 'players':
+202|                        value = `${result.rows[i].peak_players} players`;
+203|                        break;
+204|                    case 'uptime':
+205|                        value = `${result.rows[i].uptime_percentage.toFixed(1)}% uptime`;
+206|                        break;
+207|                    case 'playtime':
+208|                        value = this.formatTime(result.rows[i].total_playtime);
+209|                        break;
+210|                }
+211|
+212|                description += `${i + 1}. ${username} - ${value}\n`;
+213|            }
+214|
+215|            embed.setDescription(description);
+216|            await interaction.editReply({ embeds: [embed] });
+217|        } catch (error) {
+218|            console.error('[StatsCommands] Error fetching leaderboard:', error);
+219|            await interaction.editReply({
+220|                content: '❌ An error occurred while fetching the leaderboard.',
+221|                ephemeral: true
+222|            });
+223|        }
+224|    }
+225|
+226|    /**
+227|     * Format bytes into a human-readable string.
+228|     * @param {number} bytes
+229|     * @returns {string}
+(more lines below)

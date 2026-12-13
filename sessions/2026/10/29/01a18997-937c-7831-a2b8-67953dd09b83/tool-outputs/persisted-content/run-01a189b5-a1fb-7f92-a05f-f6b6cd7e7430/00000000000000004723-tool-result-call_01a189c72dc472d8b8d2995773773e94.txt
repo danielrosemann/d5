@@ -1,0 +1,132 @@
+Read text file `services/discord-service/modules/ticketSystem.js`.
+1|/**
+2| * @file Ticket system for Discord support tickets
+3| */
+4|
+5|const { EmbedBuilder, ButtonBuilder, ActionRowBuilder, ButtonStyle, PermissionsBitField } = require('discord.js');
+6|
+7|/** @constant {number} */
+8|const MAX_TRANSCRIPT_MESSAGES = 1000;
+9|
+10|class TicketSystem {
+11|    /**
+12|     * @param {import('discord.js').Client} client - Discord client instance
+13|     */
+14|    constructor(client) {
+15|        this.client = client;
+16|        /** @type {Map<string, Object>} */
+17|        this.tickets = new Map();
+18|        this.ticketCounter = 0;
+19|    }
+20|
+21|    /**
+22|     * Create a ticket panel with a button in the given channel.
+23|     * @param {import('discord.js').TextChannel} channel - Channel to post the panel in
+24|     * @param {Object} [options] - Panel configuration options
+25|     * @param {string} [options.title] - Panel title
+26|     * @param {string} [options.description] - Panel description
+27|     * @param {string} [options.color] - Embed color (hex)
+28|     * @param {string} [options.buttonLabel] - Button label text
+29|     * @returns {Promise<import('discord.js').Message>} The sent panel message
+30|     */
+31|    async createTicketPanel(channel, options = {}) {
+32|        const embed = new EmbedBuilder()
+33|            .setTitle(options.title || '📝 Support Tickets')
+34|            .setDescription(options.description || 'Click the button below to create a support ticket')
+35|            .setColor(options.color || '#00ff00')
+36|            .setTimestamp();
+37|
+38|        const button = new ButtonBuilder()
+39|            .setCustomId('create_ticket')
+40|            .setLabel(options.buttonLabel || 'Create Ticket')
+41|            .setStyle(ButtonStyle.Primary)
+42|            .setEmoji('🎫');
+43|
+44|        const row = new ActionRowBuilder().addComponents(button);
+45|
+46|        return await channel.send({
+47|            embeds: [embed],
+48|            components: [row]
+49|        });
+50|    }
+51|
+52|    /**
+53|     * Handle a 'create_ticket' button interaction.
+54|     * @param {import('discord.js').ButtonInteraction} interaction
+55|     * @returns {Promise<void>}
+56|     */
+57|    async handleTicketCreate(interaction) {
+58|        if (interaction.customId !== 'create_ticket') return;
+59|
+60|        const ticketId = ++this.ticketCounter;
+61|        const ticketChannel = await this.createTicketChannel(interaction, ticketId);
+62|
+63|        if (!ticketChannel) {
+64|            await interaction.reply({
+65|                content: '❌ Failed to create ticket channel. Please contact an administrator.',
+66|                ephemeral: true
+67|            });
+68|            return;
+69|        }
+70|
+71|        this.tickets.set(ticketChannel.id, {
+72|            id: ticketId,
+73|            userId: interaction.user.id,
+74|            status: 'open',
+75|            createdAt: new Date(),
+76|            messages: []
+77|        });
+78|
+79|        await interaction.reply({
+80|            content: `✅ Ticket created! Please check ${ticketChannel}`,
+81|            ephemeral: true
+82|        });
+83|
+84|        await this.sendTicketWelcomeMessage(ticketChannel, interaction.user);
+85|    }
+86|
+87|    /**
+88|     * Create a private ticket channel for the user.
+89|     * @param {import('discord.js').ButtonInteraction} interaction
+90|     * @param {number} ticketId
+91|     * @returns {Promise<import('discord.js').TextChannel|null>}
+92|     */
+93|    async createTicketChannel(interaction, ticketId) {
+94|        if (!interaction.guild) return null;
+95|
+96|        const guild = interaction.guild;
+97|        const category = await this.getTicketCategory(guild);
+98|        const channelName = `ticket-${ticketId}`;
+99|
+100|        try {
+101|            return await guild.channels.create({
+102|                name: channelName,
+103|                type: 0,
+104|                parent: category?.id,
+105|                permissionOverwrites: [
+106|                    {
+107|                        id: guild.id,
+108|                        deny: [PermissionsBitField.Flags.ViewChannel]
+109|                    },
+110|                    {
+111|                        id: interaction.user.id,
+112|                        allow: [
+113|                            PermissionsBitField.Flags.ViewChannel,
+114|                            PermissionsBitField.Flags.SendMessages,
+115|                            PermissionsBitField.Flags.ReadMessageHistory
+116|                        ]
+117|                    },
+118|                    {
+119|                        id: this.client.user.id,
+120|                        allow: [
+121|                            PermissionsBitField.Flags.ViewChannel,
+122|                            PermissionsBitField.Flags.SendMessages,
+123|                            PermissionsBitField.Flags.ReadMessageHistory,
+124|                            PermissionsBitField.Flags.ManageChannels
+125|                        ]
+126|                    }
+127|                ]
+128|            });
+129|        } catch (error) {
+130|            console.error(`[TicketSystem] Error creating channel ${channelName}:`, error);
+(more lines below)

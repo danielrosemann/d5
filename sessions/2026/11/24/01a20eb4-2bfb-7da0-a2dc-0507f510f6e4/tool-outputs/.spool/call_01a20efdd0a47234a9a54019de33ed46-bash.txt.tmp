@@ -1,0 +1,45 @@
+braces: 155 vs 155, parens 387 vs 387
+
+LineNumber Line                                                                                                        
+---------- ----                                                                                                        
+        24   { id: 'todo', title: 'ToDo' }, { id: 'notes', title: 'NoteNest' },                                        
+        53 // ---------- Persistenter Mini-State (Todos + Feed je Discord-User) ----------                             
+        54 function blankUser() { return { todos: [], feed: [], notes: [], reminders: 0, chats: 0 }; }                 
+        65         if (!Array.isArray(s.users[uid].todos)) s.users[uid].todos = [];                                    
+        83 function addTodo(state, userId, text) {                                                                     
+        85   u.todos.push({ text: text.slice(0, 200), done: false, ts: Date.now() });                                  
+        86   return u.todos.length;                                                                                    
+        88 function listTodos(state, userId) { return getUser(state, userId).todos; }                                  
+        89 function completeTodo(state, userId, n) {                                                                   
+        90   const todos = getUser(state, userId).todos;                                                               
+        91   if (!Number.isInteger(n) || n < 1 || n > todos.length) return null;                                       
+        92   todos[n - 1].done = true;                                                                                 
+        93   return todos[n - 1];                                                                                      
+        95 function clearTodos(state, userId) {                                                                        
+        97   const done = u.todos.filter((t) => t.done).length;                                                        
+        98   u.todos = u.todos.filter((t) => !t.done);                                                                 
+        99   return { done: done, open: u.todos.length };                                                              
+       110     open: u.todos.filter((t) => !t.done).length,                                                            
+       111     done: u.todos.filter((t) => t.done).length,                                                             
+       190     '!d5 todo add <Text> | list | done <Nr> | clear - deine Todos\n' +                                      
+       197     'Alles andere geht an die KI (Ollama) - sie kennt deine Todos/deinen Feed.';                            
+       218     'Kontext zum User: ' + stats.open + ' offene Todos, ' + stats.done + ' erledigte, ' + stats.notes + '...
+       233   if (cmd === 'todo') {                                                                                     
+       238       if (!text) return reply('Bitte Text angeben: !d5 todo add <Text>');                                   
+       239       const n = addTodo(state, userId, text);                                                               
+       241       return reply('Todo #' + n + ' gespeichert: ' + text.slice(0, 200));                                   
+       244       const todos = listTodos(state, userId);                                                               
+       245       if (!todos.length) return reply('Keine Todos. Neu: !d5 todo add <Text>');                             
+       246       return reply(todos.map((t, i) => (i + 1) + '. [' + (t.done ? 'x' : ' ') + '] ' + t.text).join('\n')); 
+       249       const t = completeTodo(state, userId, parseInt(parts[1], 10));                                        
+       250       if (!t) return reply('Ungueltige Nummer. !d5 todo list zeigt die Nummern.');                          
+       255       const r = clearTodos(state, userId);                                                                  
+       259     return reply('Unbekannt. !d5 todo add|list|done|clear');                                                
+       329     return reply('Deine d5-Uebersicht: ' + s.open + ' offene Todos, ' + s.done + ' erledigt, ' +            
+       387     const known = ['help', 'tools', 'find', 'todo', 'note', 'feed', 'link', 'poll', 'remind', 'stats'];     
+       420   addTodo: addTodo,                                                                                         
+       421   listTodos: listTodos,                                                                                     
+       422   completeTodo: completeTodo,                                                                               
+       423   clearTodos: clearTodos,                                                                                   
+
+

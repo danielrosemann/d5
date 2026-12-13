@@ -1,0 +1,308 @@
+Muse Code | Meta
+
+[Skip to content](#kadabra-shell-main)
+
+[![Meta](/logo/meta-logo-with-text.svg)![](/logo/meta-logo-with-text-dark.svg)](/ai/)
+
+[Get started](/api/auth/login)
+
+# Muse Code
+
+A coding agent for your most complex coding workstreams. Build, debug and ship with Muse Code. 
+
+macOS and LinuxWindows
+
+`curl -fsSL https://dev.meta.ai/install.sh | bash`
+
+Available for MacOS and Windows. [Learn more](/docs/muse-code/).
+
+[Start building](/api/auth/login)
+
+## Muse Code in action
+
+Muse Code and Muse Spark real world examples.
+
+Game developmentGame developmentWeb developmentWeb developmentMultimodal visual codingMultimodal visual coding
+
+## Muse Code subscription
+
+Pricing that's matched to how you build.
+
+[Sign up now](/api/auth/login)
+
+## Everyday Usage
+
+Best for shipping your first projects
+
+$5.00/month
+
+Access to Muse Spark, Muse Wonder and Muse Image 
+
+Send 10-50 prompts every 5 hours, including image and video uploads
+
+Use voice mode
+
+Get access to web search
+
+## High Usage
+
+Best for bigger projects that need serious coding power
+
+$15.00/month
+
+Everything from the Everyday Usage plan
+
+5x more usage than the Everyday Usage plan
+
+More multimodal inputs
+
+## Power Usage
+
+Best for ambitious work with intense coding workflows
+
+$50.00/month
+
+Everything from the High Usage plan
+
+Access to the most powerful Muse models, including Muse Wonder Full
+
+20x more usage than the Everyday Usage plan
+
+Early access to new features
+
+Higher file uploads
+
+## Maximum Usage
+
+Best for the most demanding coding use cases
+
+$200.00/month
+
+Everything from the Power Usage plan
+
+80x more usage than the Everyday Usage plan
+
+## Accelerate your build
+
+Muse Code is a fast and accessible coding agent powered by Muse Spark. 
+
+Multi-agent by default
+
+Multiple agents coordinate on every task. Workers in parallel, reviewers in the background, so you ship faster without sacrificing quality.
+
+Fully auditable
+
+Every action is transparent and traceable. Review generated code, understand AI decisions and maintain confidence with built-in visibility across your workflows.
+
+Built for Muse Spark
+
+Co-trained for tight integration. Better tool use, fewer retries and higher-quality output than a generic wrapper.
+
+## Models and pricing
+
+Model
+
+Context window
+
+Input (Mtok)
+
+Cached input (Mtok)
+
+Output (Mtok)
+
+muse-spark-1.3-contributorUsed to improve our products.
+
+1M
+
+$0.10
+
+$0.002
+
+$0.20
+
+muse-spark-1.3Not used to improve our products.
+
+1M
+
+$1.25
+
+$0.15
+
+$4.25
+
+muse-spark-1.2-contributorUsed to improve our products.
+
+1M
+
+$0.10
+
+$0.002
+
+$0.20
+
+muse-spark-1.2Not used to improve our products.
+
+1M
+
+$1.25
+
+$0.15
+
+$4.25
+
+muse-ember-1.1
+
+1M
+
+$0.07
+
+$0.002
+
+$0.35
+
+muse-ember-1.0<200k context
+
+1M
+
+$0.10
+
+$0.004
+
+$0.50
+
+muse-ember-1.0\>200k context
+
+1M
+
+$0.30
+
+$0.012
+
+$1.50
+
+## Muse Code in your CLI
+
+A coding agent for your most complex coding workstreams. Build, debug and ship with Muse Code.
+
+## One command to install
+
+macOS and LinuxWindows
+
+`curl -fsSL https://dev.meta.ai/install.sh | bash`
+
+## One command to install
+
+macOS and LinuxWindows
+
+`curl -fsSL https://dev.meta.ai/install.sh | bash`
+
+Available for MacOS and Windows. [Learn more](/docs/muse-code/). 
+
+*   [](https://www.facebook.com/AIatMeta/)
+*   [](https://twitter.com/aiatmeta/)
+*   [](https://www.youtube.com/@aiatmeta)
+*   [](https://www.linkedin.com/showcase/aiatmeta)
+
+## Products
+
+*   [Muse Code](/products/muse-code)
+*   [Meta Model API](/products/meta-model-api)
+*   [Meta AI Connectors](/products/connectors)
+*   [Muse Connectors](https://muse.ai/platform)
+
+## Models
+
+*   [Muse Wonder](/models/muse-wonder)
+*   [Muse Spark 1.3](/models/muse-spark)
+*   [Muse Spark 1.2](/models/muse-spark-1-2)
+*   [Muse Spark 1.1](/models/muse-spark-1-1)
+*   [Muse Ember 1.1](/models/muse-ember)
+*   [Muse Ember 1.0](/models/muse-ember-1-0)
+*   [Muse Spark Open](/models/muse-spark-open)
+*   [Muse Glimmer](/models/muse-glimmer)
+*   [Muse Image](/models/muse-image)
+*   [Muse Voice Transcribe](/models/muse-voice-transcribe)
+*   [SAM 3.1](/models/sam-3-1)
+
+## Documentation
+
+*   [Meta Model API Docs](/docs)
+*   [Muse Spark Open Docs](/docs/overview#muse-spark-open)
+*   [Muse Glimmer Docs](/docs/muse-glimmer)
+*   [Llama Docs](/llama)
+
+## Resources
+
+*   [Cookbook](/docs/cookbook)
+*   [Blog](/resources/blog)
+*   [Videos](/resources/videos)
+*   [Help Center](/help)
+*   [Contact Support](/support)
+*   [Contact Sales](/contact-sales)
+*   [Status](/status)
+
+## Community
+
+*   [Meta-Models Github](https://github.com/meta-models)
+*   [Llama GitHub](https://github.com/meta-llama/llama)
+*   [Hugging Face](https://huggingface.co/meta-models)
+
+## Terms & policies
+
+*   [Terms of Service](https://www.facebook.com/policies_center/)
+*   [Privacy Policy](https://www.facebook.com/privacy/policy/)
+*   [Cookie Policy](https://www.facebook.com/privacy/policies/cookies/)
+*   [Acceptable Use Policy](/legal/acceptable-use-policy)
+*   [Cookie Settings](/privacy/cookie_settings)
+
+## Products
+
+*   [Muse Code](/products/muse-code)
+*   [Meta Model API](/products/meta-model-api)
+*   [Meta AI Connectors](/products/connectors)
+*   [Muse Connectors](https://muse.ai/platform)
+
+## Models
+
+*   [Muse Wonder](/models/muse-wonder)
+*   [Muse Spark 1.3](/models/muse-spark)
+*   [Muse Spark 1.2](/models/muse-spark-1-2)
+*   [Muse Spark 1.1](/models/muse-spark-1-1)
+*   [Muse Ember 1.1](/models/muse-ember)
+*   [Muse Ember 1.0](/models/muse-ember-1-0)
+*   [Muse Spark Open](/models/muse-spark-open)
+*   [Muse Glimmer](/models/muse-glimmer)
+*   [Muse Image](/models/muse-image)
+*   [Muse Voice Transcribe](/models/muse-voice-transcribe)
+*   [SAM 3.1](/models/sam-3-1)
+
+## Documentation
+
+*   [Meta Model API Docs](/docs)
+*   [Muse Spark Open Docs](/docs/overview#muse-spark-open)
+*   [Muse Glimmer Docs](/docs/muse-glimmer)
+*   [Llama Docs](/llama)
+
+## Resources
+
+*   [Cookbook](/docs/cookbook)
+*   [Blog](/resources/blog)
+*   [Videos](/resources/videos)
+*   [Help Center](/help)
+*   [Contact Support](/support)
+*   [Contact Sales](/contact-sales)
+*   [Status](/status)
+
+## Community
+
+*   [Meta-Models Github](https://github.com/meta-models)
+*   [Llama GitHub](https://github.com/meta-llama/llama)
+*   [Hugging Face](https://huggingface.co/meta-models)
+
+## Terms & policies
+
+*   [Terms of Service](https://www.facebook.com/policies_center/)
+*   [Privacy Policy](https://www.facebook.com/privacy/policy/)
+*   [Cookie Policy](https://www.facebook.com/privacy/policies/cookies/)
+*   [Acceptable Use Policy](/legal/acceptable-use-policy)
+*   [Cookie Settings](/privacy/cookie_settings)

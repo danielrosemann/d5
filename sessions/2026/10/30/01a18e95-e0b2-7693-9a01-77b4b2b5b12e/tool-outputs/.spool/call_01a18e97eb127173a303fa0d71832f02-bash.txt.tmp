@@ -1,0 +1,10 @@
+A  cli/ipilot/commands/fun_wave1.py
+A  docs/screenshots/01-dashboard.png
+A  docs/screenshots/02-monitoring.png
+A  docs/screenshots/tour.gif
+A  services/management-panel/src/fun/wave1.ts
+A  services/orchestrator-agent/fun_wave1.py
+[fun/welle-2 1b9035b] Merge remote-tracking branch 'origin/main' into fun/welle-2
+1b9035b Merge remote-tracking branch 'origin/main' into fun/welle-2
+6330d16 fixed merge issue
+0d99e5d fun(welle-1): Sofort-Spass mit Nutzen (10 Features, neue Dateien only) (#469)

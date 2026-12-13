@@ -1,0 +1,25 @@
+
+Name                    Count
+----                    -----
+bg-slate-700               35
+bg-slate-800               27
+border-slate-600           24
+bg-slate-900               18
+dark:bg-slate-800           8
+text-slate-600              7
+bg-slate-700/50             7
+hover:bg-slate-600          5
+hover:bg-slate-800          5
+disabled:bg-slate-600       5
+dark:bg-slate-700           4
+text-slate-900              3
+text-slate-700              3
+hover:border-slate-600      3
+hover:bg-slate-600/30       2
+bg-slate-800/50             2
+bg-slate-600                2
+dark:hover:bg-slate-600     2
+bg-slate-600/20             2
+bg-slate-900/50             1
+
+

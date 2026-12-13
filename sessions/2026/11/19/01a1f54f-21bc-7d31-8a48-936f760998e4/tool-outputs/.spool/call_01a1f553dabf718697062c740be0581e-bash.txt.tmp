@@ -1,0 +1,4 @@
+          <a class={t[0] === active ? "on" : ""} href={"/#/tool/trip/" + t[0]}>{T(t[0])}</a>
+                <a href={"/#/tool/trip/" + d.id}>{T("open")}</a>
+            <a class={l === lv ? "on" : ""} href={"/#/tool/trip/budget-" + l}>{names[i()]}</a>
+            <p><a href={v.url}>{v.title}</a></p>

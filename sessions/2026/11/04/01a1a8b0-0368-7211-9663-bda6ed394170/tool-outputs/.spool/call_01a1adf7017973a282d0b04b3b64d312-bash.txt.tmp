@@ -1,0 +1,13 @@
+fatal: Unable to persist credentials with the 'wincredman' credential store.
+See https://aka.ms/gcm/credstores for more information.
+bash: line 1: /dev/tty: No such device or address
+error: failed to execute prompt script (exit code 1)
+fatal: could not read Username for 'https://github.com': No such file or directory
+912f86a redesign(cli,docs): calm output theme, tone, and wiki IA
+1d83f25 redesign(panel): calm secondary screens
+c7f2496 redesign(panel): calm data screens with honest metrics
+02e8b34 redesign(panel): five-destination nav and calm shared components
+b707ab8 redesign(panel): Liquid Glass material system and calm design tokens
+527a46b Add deployment freeze gate (moon-phase-deployment-gate) (#488)
+?? local
+?? remote

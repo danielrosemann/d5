@@ -1,0 +1,82 @@
+Read text file `scripts/pr_voting.py`.
+1|#!/usr/bin/env python3
+2|"""Weekly community-vote PR merger.
+3|
+4|Every Saturday at 19:00 UTC, .github/workflows/pr-vote-merge.yml runs this
+5|script: it scores every open pull request by its 👍 (+1) and 👎 (-1)
+6|reactions and merges the winner.
+7|
+8|Rules:
+9|- Each user votes once per PR (a user who reacts both 👍 and 👎 cancels out).
+10|- The PR author's own reactions do not count.
+11|- Draft PRs, PRs with a non-positive net score, PRs with too few voters, and
+12|  PRs whose CI is not green are ineligible.
+13|- Ties are broken in favour of the oldest PR.
+14|
+15|Interfaces with GitHub through the ``gh`` CLI, which is preinstalled on
+16|GitHub Actions runners.  Use ``--dry-run`` to preview the winner.
+17|"""
+18|
+19|from __future__ import annotations
+20|
+21|import argparse
+22|import json
+23|import subprocess
+24|import sys
+25|import urllib.parse
+26|from dataclasses import dataclass
+27|from typing import Any, Dict, List, Optional, Sequence, Tuple
+28|
+29|THUMBS_UP = "+1"
+30|THUMBS_DOWN = "-1"
+31|GREEN_CONCLUSIONS = ("SUCCESS", "SKIPPED", "NEUTRAL")
+32|GH_TIMEOUT_SECONDS = 120
+33|
+34|
+35|@dataclass
+36|class Candidate:
+37|    """One open PR with its vote tallies."""
+38|
+39|    number: int
+40|    title: str
+41|    author: str
+42|    created_at: str
+43|    up: int = 0
+44|    down: int = 0
+45|    eligible: bool = True
+46|    reason: str = ""
+47|
+48|    @property
+49|    def score(self) -> int:
+50|        return self.up - self.down
+51|
+52|    @property
+53|    def voters(self) -> int:
+54|        return self.up + self.down
+55|
+56|
+57|def run_gh(args: Sequence[str], check: bool = True) -> subprocess.CompletedProcess:
+58|    """Run ``gh`` with the given arguments and return the completed process."""
+59|    return subprocess.run(
+60|        ["gh", *args],
+61|        capture_output=True,
+62|        text=True,
+63|        check=check,
+64|        timeout=GH_TIMEOUT_SECONDS,
+65|    )
+66|
+67|
+68|def fetch_open_prs(repo: str) -> List[Dict[str, Any]]:
+69|    """Return JSON metadata for every open PR in ``repo``."""
+70|    proc = run_gh(
+71|        [
+72|            "pr",
+73|            "list",
+74|            "--repo",
+75|            repo,
+76|            "--state",
+77|            "open",
+78|            "--json",
+79|            "number,title,author,isDraft,createdAt",
+80|            "--limit",
+(more lines below)

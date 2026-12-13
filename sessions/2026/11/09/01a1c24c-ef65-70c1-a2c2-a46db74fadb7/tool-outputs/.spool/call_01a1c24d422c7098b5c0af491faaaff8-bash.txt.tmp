@@ -1,0 +1,31 @@
+
+Mode   Name               Length
+----   ----               ------
+dar--l !Coding-Enviroment       
+dar--l .agents                  
+dar--l .eden                    
+darh-l .git                     
+dar--l .hg                      
+dar--l .muse                    
+dar--l .sl                      
+dar--l app                      
+dar--l docs                     
+dar--l projects                 
+dar--l tools                    
+-a---l .gitignore         278   
+-a---l ALL-LICENSES.md    153694
+-a---l README.MD          272758
+
+
+---
+!Coding-Enviroment: 12 items
+.agents: 0 items
+.eden: 0 items
+.git: 13 items
+.hg: 0 items
+.muse: 0 items
+.sl: 0 items
+app: 5 items
+docs: 1 items
+projects: 76 items
+tools: 2 items

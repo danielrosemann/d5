@@ -1,0 +1,1 @@
+{"files":[{"path":"\\\\?\\C:\\Users\\danie\\OneDrive\\Documents\\d5\\d5stack\\src\\index.js","hunks":[{"oldStart":1,"oldLines":0,"newStart":1,"newLines":4,"lines":["+/* d5stack entry — no framework, no build step. Served by server.py. */","+import { mountApp } from \"./app.js\";","+","+mountApp(document.getElementById(\"root\"));"]}]}]}

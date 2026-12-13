@@ -1,0 +1,8 @@
+warning: in the working copy of 'services/orchestrator-agent/resource_monitor.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/PERFORMANCE.md', LF will be replaced by CRLF the next time Git touches it
+[perf/resource-monitor 0dfab8d] perf(agent): non-blocking resource samples, lazy connections
+ 3 files changed, 62 insertions(+), 6 deletions(-)
+ create mode 100644 docs/PERFORMANCE.md
+0dfab8d perf(agent): non-blocking resource samples, lazy connections
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.

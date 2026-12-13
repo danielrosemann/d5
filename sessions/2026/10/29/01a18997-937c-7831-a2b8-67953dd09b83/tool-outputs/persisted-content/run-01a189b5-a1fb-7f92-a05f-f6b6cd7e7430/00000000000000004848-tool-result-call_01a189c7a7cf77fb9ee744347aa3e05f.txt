@@ -1,0 +1,117 @@
+Read text file `services/discord-service/modules/roleManager.js`.
+1|/**
+2| * @file Reaction-based role management for the Discord bot.
+3| */
+4|
+5|const { EmbedBuilder, PermissionsBitField } = require('discord.js');
+6|
+7|/** @constant {string} */
+8|const DEFAULT_ROLE_COLOR = '#000000';
+9|
+10|class RoleManager {
+11|    /**
+12|     * @param {import('discord.js').Client} client
+13|     */
+14|    constructor(client) {
+15|        this.client = client;
+16|        /** @type {Map<string, Object>} */
+17|        this.roleMenus = new Map();
+18|    }
+19|
+20|    /**
+21|     * Create a reaction-based role menu in a channel.
+22|     * @param {import('discord.js').TextChannel} channel
+23|     * @param {Array<{emoji: string, role: import('discord.js').Role, description?: string}>} options
+24|     * @returns {Promise<import('discord.js').Message>}
+25|     */
+26|    async createRoleMenu(channel, options) {
+27|        if (!channel || !options || options.length === 0) {
+28|            throw new Error('Channel and at least one option are required');
+29|        }
+30|
+31|        const embed = new EmbedBuilder()
+32|            .setTitle('Role Selection Menu')
+33|            .setDescription('React with the emojis below to get or remove roles!')
+34|            .setColor('#00ff00')
+35|            .setTimestamp();
+36|
+37|        const roleFields = options.map((option) => ({
+38|            name: `${option.emoji} ${option.role.name}`,
+39|            value: option.description || 'Click the reaction to toggle this role',
+40|            inline: true
+41|        }));
+42|
+43|        embed.addFields(roleFields);
+44|
+45|        const message = await channel.send({ embeds: [embed] });
+46|
+47|        for (const option of options) {
+48|            await message.react(option.emoji);
+49|        }
+50|
+51|        this.roleMenus.set(message.id, {
+52|            roles: options.map(opt => ({
+53|                emoji: opt.emoji,
+54|                roleId: opt.role.id
+55|            }))
+56|        });
+57|
+58|        return message;
+59|    }
+60|
+61|    /**
+62|     * Handle a reaction add/remove event for role menus.
+63|     * @param {import('discord.js').MessageReaction} reaction
+64|     * @param {import('discord.js').User} user
+65|     * @param {boolean} added - Whether the reaction was added (true) or removed (false)
+66|     * @returns {Promise<void>}
+67|     */
+68|    async handleReaction(reaction, user, added) {
+69|        if (user.bot) return;
+70|
+71|        const menuConfig = this.roleMenus.get(reaction.message.id);
+72|        if (!menuConfig) return;
+73|
+74|        const roleConfig = menuConfig.roles.find(r => r.emoji === reaction.emoji.name);
+75|        if (!roleConfig) return;
+76|
+77|        const guild = reaction.message.guild;
+78|        if (!guild) return;
+79|
+80|        try {
+81|            const member = await guild.members.fetch(user.id);
+82|            const role = guild.roles.cache.get(roleConfig.roleId);
+83|
+84|            if (!role) {
+85|                console.error(`[RoleManager] Role ${roleConfig.roleId} not found in guild ${guild.id}`);
+86|                return;
+87|            }
+88|
+89|            if (added) {
+90|                if (!member.roles.cache.has(role.id)) {
+91|                    await member.roles.add(role);
+92|                    await this.sendRoleUpdateMessage(member, role, true);
+93|                }
+94|            } else {
+95|                if (member.roles.cache.has(role.id)) {
+96|                    await member.roles.remove(role);
+97|                    await this.sendRoleUpdateMessage(member, role, false);
+98|                }
+99|            }
+100|        } catch (error) {
+101|            console.error('[RoleManager] Error updating roles:', error);
+102|            await user.send('There was an error updating your roles. Please contact an administrator.').catch(() => {});
+103|        }
+104|    }
+105|
+106|    /**
+107|     * Send a DM to the user about a role change.
+108|     * @param {import('discord.js').GuildMember} member
+109|     * @param {import('discord.js').Role} role
+110|     * @param {boolean} added - Whether the role was added (true) or removed (false)
+111|     * @returns {Promise<void>}
+112|     */
+113|    async sendRoleUpdateMessage(member, role, added) {
+114|        const embed = new EmbedBuilder()
+115|            .setTitle('Role Update')
+(more lines below)

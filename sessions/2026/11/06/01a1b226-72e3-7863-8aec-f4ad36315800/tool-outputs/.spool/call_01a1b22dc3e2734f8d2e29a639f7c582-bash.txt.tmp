@@ -1,0 +1,20 @@
+---
+Fehler beim Ausfhren des Programms "py.exe": Das System kann auf die Datei nicht zugreifenIn Zeile:1 Zeichen:27
++ where python; echo "---"; py -3 --version 2>&1 | Select-Object -First ...
++                           ~~~~~~~~~~~~~~~~~~~~.
+In Zeile:1 Zeichen:27
++ ... on; echo "---"; py -3 --version 2>&1 | Select-Object -First 2; echo " ...
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+---
+Fehler beim Ausfhren des Programms "python.exe": Das System kann auf die Datei nicht zugreifenIn Zeile:1 Zeichen:86
++ ... 1 | Select-Object -First 2; echo "---"; python --version 2>&1 | Selec ...
++                                             ~~~~~~~~~~~~~~~~~~~~~.
+In Zeile:1 Zeichen:86
++ ...  -First 2; echo "---"; python --version 2>&1 | Select-Object -First 2
++                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 

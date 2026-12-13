@@ -1,0 +1,133 @@
+Read text file `services/orchestrator-agent/webhook_server.py`.
+(645 line(s) above)
+646|    return await handler(request)
+647|
+648|
+649|async def start_webhook_server(bot_instance=None):
+650|    """Start the aiohttp webhook server for GitOps and health endpoints.
+651|
+652|    Args:
+653|        bot_instance: Optional for backwards compatibility; no longer used.
+654|    """
+655|    await rbac_store.load_rbac_state(rbac_engine)
+656|    app = await build_webhook_app(bot_instance)
+657|    runner = web.AppRunner(app)
+658|    await runner.setup()
+659|    port = int(os.getenv("GITOPS_WEBHOOK_PORT", "8500"))
+660|    site = web.TCPSite(runner, "0.0.0.0", port)
+661|    await site.start()
+662|    logger.info("Webhook server listening on port %d", port)
+663|
+664|
+665|async def build_webhook_app(bot_instance=None) -> web.Application:
+666|    """Build the aiohttp application with all webhook and API routes.
+667|
+668|    Extracted from start_webhook_server so the route table can be tested
+669|    with aiohttp's TestClient without binding a real port.
+670|    """
+671|    app = web.Application(client_max_size=MAX_BODY_BYTES)
+672|
+673|    # Per-app rate-limit state (fresh per build, so tests stay isolated).
+674|    # Default rules cover /api/v1/deployments (30/min) etc.; the GitOps
+675|    # webhook gets its own rule since it is HMAC-authenticated and
+676|    # internet-reachable by design.
+677|    rate_registry = RateLimitRegistry()
+678|    rate_registry.add_rules(rate_registry.get_default_rules())
+679|    rate_registry.add_rule(RateLimitRule("/webhook/*", 60, 60, methods=["POST"]))
+680|
+681|    @web.middleware
+682|    async def rate_limit_middleware(request: web.Request, handler):
+683|        """Reject over-limit clients with 429 before auth/handlers run."""
+684|        client_key = f"ip:{request.remote or 'unknown'}"
+685|        allowed, _remaining, reset, _strategy = rate_registry.check_request(
+686|            request.path, request.method, client_key
+687|        )
+688|        if not allowed:
+689|            retry_after = max(1, int(reset - time.time()) + 1)
+690|            return web.json_response(
+691|                {
+692|                    "error": "rate_limit_exceeded",
+693|                    "message": "Too many requests",
+694|                },
+695|                status=429,
+696|                headers={"Retry-After": str(retry_after)},
+697|            )
+698|        return await handler(request)
+699|
+700|    app.middlewares.append(rate_limit_middleware)
+701|
+702|    async def verify_federation_token(request: web.Request) -> Optional[web.Response]:
+703|        """Check Bearer [REDACTED] on federation API routes (fail-closed).
+704|
+705|        In all environments a missing ``FEDERATION_API_TOKEN`` fails closed
+706|        (503) unless ``ALLOW_INSECURE_FEDERATION=true`` is explicitly set – an
+707|        opt-in for local development. This prevents the previous implicit
+708|        dev bypass from accidentally reaching production.
+709|
+710|        The federation token is a shared platform-admin credential: any
+711|        holder can assert any ``user_id``/``actor_user_id`` or set
+712|        ``as_platform_admin=true``. Per-user / per-actor checks below are
+713|        scoping and audit, not independent authentication.
+714|        """
+715|        api_token = os.getenv("FEDERATION_API_TOKEN", "").strip()
+716|        if not api_token:
+717|            allow_insecure = (
+718|                os.getenv("ALLOW_INSECURE_FEDERATION", "").strip().lower() == "true"
+719|            )
+720|            if allow_insecure:
+721|                node_environment = os.getenv("NODE_ENV", "").strip()
+722|                environment = (
+723|                    node_environment or os.getenv("ENVIRONMENT", "").strip()
+724|                ).lower()
+725|                if environment not in LOCAL_DEVELOPMENT_ENVIRONMENTS:
+726|                    logger.error(
+727|                        "ALLOW_INSECURE_FEDERATION=true is rejected outside local development "
+728|                        "(resolved environment: %r)",
+729|                        environment,
+730|                    )
+731|                    _count_auth_failure("federation_503")
+732|                    return web.json_response(
+733|                        {
+734|                            "error": "auth not configured",
+735|                            "message": "FEDERATION_API_TOKEN is required outside explicit local development",
+736|                        },
+737|                        status=503,
+738|                    )
+739|                logger.warning(
+740|                    "FEDERATION_API_TOKEN is not set but ALLOW_INSECURE_FEDERATION=true; "
+741|                    "/api/ routes are unauthenticated in %s environment. "
+742|                    "Do not use this outside local development.",
+743|                    environment,
+744|                )
+745|                return None
+746|            _count_auth_failure("federation_503")
+747|            return web.json_response(
+748|                {
+749|                    "error": "auth not configured",
+750|                    "message": "FEDERATION_API_TOKEN is required (or set ALLOW_INSECURE_FEDERATION=true for local dev)",
+751|                },
+752|                status=503,
+753|            )
+754|        auth = request.headers.get("Authorization", "")
+755|        if auth.startswith("Bearer ") and hmac.compare_digest(auth[7:], api_token):
+756|            return None
+757|        _count_auth_failure("federation_401")
+758|        return web.json_response(
+759|            {
+760|                "error": "unauthorized",
+761|                "message": "Invalid or missing federation API token",
+762|            },
+763|            status=401,
+764|        )
+765|
+766|    @web.middleware
+767|    async def federation_auth_middleware(request: web.Request, handler):
+768|        """Apply token verification to /api/ paths."""
+769|        if request.path.startswith("/api/"):
+770|            response = await verify_federation_token(request)
+771|            if response:
+772|                return response
+773|        return await handler(request)
+774|
+775|    app.middlewares.append(federation_auth_middleware)
+(more lines below)

@@ -1,0 +1,11 @@
+In Zeile:1 Zeichen:69
++ ... h -a; echo '---'; git log --oneline -3 origin/main 2>$null || git log ...
++                                                                ~~
+Das Token "||" ist in dieser Version kein gÅltiges Anweisungstrennzeichen.
+In Zeile:1 Zeichen:166
++ ... echo '---BASE---'; git merge-base HEAD origin/main 2>$null || git mer ...
++                                                                ~~
+Das Token "||" ist in dieser Version kein gÅltiges Anweisungstrennzeichen.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : InvalidEndOfLine
+ 

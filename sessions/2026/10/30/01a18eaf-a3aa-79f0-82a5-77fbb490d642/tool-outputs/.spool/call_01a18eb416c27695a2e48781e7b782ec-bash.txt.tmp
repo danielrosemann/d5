@@ -1,0 +1,16 @@
+  --coverage  Include coverage reports
+  "node:services/management-panel"
+SHOW_COVERAGE=false
+    --coverage) SHOW_COVERAGE=true; shift ;;
+run_pytest_suite() {
+  pytest "$test_target" -v --tb=short
+    if ! command -v pytest &> /dev/null; then
+      warn "pytest not installed, skipping $SUITE_PATH"
+    if [ "$SHOW_COVERAGE" = true ]; then
+      pytest tests/ -q --cov=cli/ipilot --cov-report=xml:coverage.xml --cov-report=html:coverage_html --cov-report=term-missing --cov-fail-under=100
+      pytest tests/ -q
+    if [ "$SHOW_COVERAGE" = true ] && node -e "const p=require('./package.json'); process.exit(p.scripts && p.scripts['test:coverage'] ? 0 : 1)" 2>/dev/null; then
+      npm run test:coverage
+===OPENAPI-FF===
+spec.paths['/feature-flags/evaluate'] = {
+spec.paths['/feature-flags'] = {

@@ -1,0 +1,1 @@
+{"files":[{"path":"\\\\?\\C:\\Users\\danie\\OneDrive\\Documents\\a34-to-ios-project\\discordbot.py","hunks":[{"oldStart":41,"oldLines":6,"newStart":41,"newLines":7,"lines":[" @client.event"," async def on_ready():","     print(f\"logged in as {client.user}\")","+    rotate_status.start()"," "," "," @client.event"]}]}]}

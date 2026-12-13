@@ -1,0 +1,121 @@
+Read text file `scripts/setup.sh`.
+1|#!/usr/bin/env bash
+2|set -euo pipefail
+3|
+4|SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+5|ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+6|
+7|GREEN='\033[0;32m'
+8|BLUE='\033[0;34m'
+9|YELLOW='\033[1;33m'
+10|RED='\033[0;31m'
+11|NC='\033[0m'
+12|
+13|info()    { echo -e "${BLUE}${1}${NC}"; }
+14|success() { echo -e "${GREEN}${1}${NC}"; }
+15|warn()    { echo -e "${YELLOW}${1}${NC}"; }
+16|error()   { echo -e "${RED}${1}${NC}" >&2; }
+17|
+18|usage() {
+19|  cat <<EOF
+20|Set up the Infra Pilot development environment.
+21|
+22|Usage: $(basename "$0") [OPTIONS]
+23|
+24|Options:
+25|  --offline  Skip package downloads (use cached artifacts only)
+26|  --help     Show this help message
+27|EOF
+28|  exit 0
+29|}
+30|
+31|OFFLINE=false
+32|while [[ $# -gt 0 ]]; do
+33|  case "$1" in
+34|    --offline) OFFLINE=true; shift ;;
+35|    --help) usage ;;
+36|    *) echo "Unknown option: $1" >&2; usage ;;
+37|  esac
+38|done
+39|
+40|cd "$ROOT_DIR"
+41|
+42|SERVICES=(
+43|  "services/orchestrator-agent"
+44|  "services/discord-service"
+45|  "services/management-panel"
+46|)
+47|
+48|check_command() {
+49|  if ! command -v "$1" &> /dev/null; then
+50|    error "$1 is not installed"
+51|    return 1
+52|  fi
+53|  return 0
+54|}
+55|
+56|info "Checking prerequisites..."
+57|if [ "$OFFLINE" = true ]; then
+58|  info "Offline mode enabled: package installation steps are skipped"
+59|fi
+60|
+61|MISSING_DEPS=0
+62|
+63|check_command git || MISSING_DEPS=1
+64|if ! check_command docker; then warn "Docker not found - using local setup"; fi
+65|
+66|if ! check_command python3; then warn "Python 3 not found - skipping orchestrator-agent setup"; fi
+67|if ! check_command node; then warn "Node.js not found - skipping Node.js services setup"; fi
+68|if ! check_command npm; then warn "npm not found - skipping Node.js services setup"; fi
+69|
+70|if [ "$MISSING_DEPS" -eq 1 ]; then
+71|  error "Missing critical dependencies"
+72|  exit 1
+73|fi
+74|
+75|success "Prerequisites check passed"
+76|
+77|info "Validating infrastructure files..."
+78|INFRA_FILES=(
+79|  "docker-compose.yml"
+80|  ".env.example"
+81|  "infra/monitoring/prometheus/prometheus.yml"
+82|  "infra/monitoring/grafana/provisioning/datasources/prometheus.yml"
+83|)
+84|for file in "${INFRA_FILES[@]}"; do
+85|  if [ -f "$file" ]; then
+86|    success "Found $file"
+87|  else
+88|    warn "Missing $file - some features may not work"
+89|  fi
+90|done
+91|
+92|for service in "${SERVICES[@]}"; do
+93|  if [ ! -d "$service" ]; then
+94|    warn "Service directory not found: $service"
+95|    continue
+96|  fi
+97|
+98|  SERVICE_NAME=$(basename "$service")
+99|
+100|  if [ -f "$service/Dockerfile" ] && [ -f "$service/.dockerignore" ]; then
+101|    info "$SERVICE_NAME is Docker-ready"
+102|  fi
+103|done
+104|
+105|if [ -f ".env.example" ] && [ ! -f ".env" ]; then
+106|  cp .env.example .env
+107|  warn "Created .env from .env.example - please configure with your settings"
+108|elif [ -f ".env" ]; then
+109|  success ".env already exists"
+110|else
+111|  warn "No .env.example found - you may need to create .env manually"
+112|fi
+113|
+114|success "Setup complete!"
+115|info "Next steps:"
+116|echo "  1. Configure .env if needed"
+117|echo "  2. Run tests: ./scripts/test.sh"
+118|echo "  3. Start services: docker compose up -d"
+119|echo "  4. Or run individually from services/ directories"
+120|info "For more info, see: README.md"

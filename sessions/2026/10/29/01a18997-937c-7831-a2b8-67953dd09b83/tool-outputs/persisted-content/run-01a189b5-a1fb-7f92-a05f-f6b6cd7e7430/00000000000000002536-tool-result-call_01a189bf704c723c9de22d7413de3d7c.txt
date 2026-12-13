@@ -1,0 +1,133 @@
+Read text file `services/orchestrator-agent/webhook_server.py`.
+(774 line(s) above)
+775|    app.middlewares.append(federation_auth_middleware)
+776|
+777|    async def health(request: web.Request) -> web.Response:
+778|        from db import get_pool as _get_pool
+779|
+780|        db_ok = False
+781|        try:
+782|            pool = await _get_pool()
+783|            conn = await pool.acquire()
+784|            await conn.execute("SELECT 1")
+785|            await pool.release(conn)
+786|            db_ok = True
+787|        except Exception:
+788|            pass
+789|
+790|        return web.json_response(
+791|            {
+792|                "status": "ok" if db_ok else "degraded",
+793|                "service": "orchestrator-agent",
+794|                "postgresql": "up" if db_ok else "down",
+795|            }
+796|        )
+797|
+798|    async def metrics(request: web.Request) -> web.Response:
+799|        """Prometheus /metrics endpoint."""
+800|        pyver = f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}"
+801|        lines = [
+802|            "# HELP orchestrator_agent_info Static info about the agent",
+803|            "# TYPE orchestrator_agent_info gauge",
+804|            f'orchestrator_agent_info{{service="orchestrator-agent"}} 1',
+805|            "",
+806|            "# HELP rbac_persist_failures_total RBAC persistence failures",
+807|            "# TYPE rbac_persist_failures_total counter",
+808|            f"rbac_persist_failures_total {rbac_store.rbac_persist_failures}",
+809|            "",
+810|            "# HELP orchestrator_auth_failures_total Security rejections by outcome",
+811|            "# TYPE orchestrator_auth_failures_total counter",
+812|            *(
+813|                f'orchestrator_auth_failures_total{{outcome="{outcome}"}} {count}'
+814|                for outcome, count in sorted(_auth_failure_counters.items())
+815|            ),
+816|            "",
+817|            "# HELP python_info Python runtime info",
+818|            "# TYPE python_info gauge",
+819|            f'python_info{{version="{pyver}"}} 1',
+820|            "",
+821|        ]
+822|
+823|        # Process metrics (psutil field names differ per OS: Linux exposes
+824|        # vms/rss, macOS vss/rss – fall back so /metrics never 500s).
+825|        proc = psutil.Process()
+826|        with proc.oneshot():
+827|            mem = proc.memory_info()
+828|            vsize = getattr(mem, "vms", getattr(mem, "vss", 0))
+829|            lines.append(
+830|                "# HELP process_virtual_memory_bytes Virtual memory size in bytes"
+831|            )
+832|            lines.append("# TYPE process_virtual_memory_bytes gauge")
+833|            lines.append(f"process_virtual_memory_bytes {vsize}")
+834|            lines.append(
+835|                "# HELP process_resident_memory_bytes Resident memory size in bytes"
+836|            )
+837|            lines.append("# TYPE process_resident_memory_bytes gauge")
+838|            lines.append(f"process_resident_memory_bytes {mem.rss}")
+839|            cpu_percent = proc.cpu_percent(interval=0)
+840|            lines.append("# HELP process_cpu_percent CPU usage percentage")
+841|            lines.append("# TYPE process_cpu_percent gauge")
+842|            lines.append(f"process_cpu_percent {cpu_percent}")
+843|            lines.append("")
+844|
+845|        # VPS instance metrics (from VPSManager, no Discord dependency)
+846|        try:
+847|            from vps_manager import VPSManager
+848|
+849|            vm = VPSManager()
+850|            instances = getattr(vm, "vps_instances", {})
+851|            total = len(instances)
+852|            running = sum(1 for i in instances.values() if i.get("status") == "running")
+853|            stopped = sum(1 for i in instances.values() if i.get("status") == "stopped")
+854|            lines.append("# HELP orchestrator_vps_instances_total Total VPS instances")
+855|            lines.append("# TYPE orchestrator_vps_instances_total gauge")
+856|            lines.append(f"orchestrator_vps_instances_total {total}")
+857|            lines.append(
+858|                "# HELP orchestrator_vps_instances_running Running VPS instances"
+859|            )
+860|            lines.append("# TYPE orchestrator_vps_instances_running gauge")
+861|            lines.append(f"orchestrator_vps_instances_running {running}")
+862|            lines.append(
+863|                "# HELP orchestrator_vps_instances_stopped Stopped VPS instances"
+864|            )
+865|            lines.append("# TYPE orchestrator_vps_instances_stopped gauge")
+866|            lines.append(f"orchestrator_vps_instances_stopped {stopped}")
+867|            lines.append("")
+868|        except Exception as exc:
+869|            logger.warning("VPS metrics unavailable: %s", exc)
+870|
+871|        return web.Response(
+872|            text="\n".join(lines),
+873|            content_type="text/plain",
+874|            charset="utf-8",
+875|        )
+876|
+877|    async def federation_status(request: web.Request) -> web.Response:
+878|        """Federation peer status endpoint (requires valid token)."""
+879|        return web.json_response(
+880|            {
+881|                "status": "ok",
+882|                "service": "orchestrator-agent",
+883|                "federation": {"enabled": bool(os.getenv("FEDERATION_API_TOKEN", ""))},
+884|                "version": "1.0.0",
+885|            }
+886|        )
+887|
+888|    async def ready(request: web.Request) -> web.Response:
+889|        """Readiness probe – requires DB connectivity (distinct from liveness /health)."""
+890|        from db import get_pool as _get_pool
+891|
+892|        pool = None
+893|        conn = None
+894|        try:
+895|            pool = await _get_pool()
+896|            conn = await pool.acquire()
+897|            await conn.execute("SELECT 1")
+898|            return web.json_response(
+899|                {"status": "ready", "service": "orchestrator-agent"}
+900|            )
+901|        except Exception as exc:
+902|            # Log full exception server-side, return fixed message to avoid leaking driver details
+903|            logger.warning("readiness check failed: %s", exc, exc_info=True)
+904|            return web.json_response(
+(more lines below)

@@ -1,0 +1,2685 @@
+
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\AI
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai assistant html, css, 
+           javascript, python (flask) for openai api
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai chat website
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai-discord-chatbot
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai-productivity-dashboard
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\chatbot html, css, javascript and 
+           python
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\gpt-5-mini-game
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\llama coder
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\web-scraping-chatbot
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\AI\main
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai assistant html, css, 
+           javascript, python (flask) for openai api\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai assistant html, css, 
+           javascript, python (flask) for openai api\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai assistant html, css, 
+           javascript, python (flask) for openai api\venv
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai assistant html, css, 
+           javascript, python (flask) for openai api\.env.example
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai assistant html, css, 
+           javascript, python (flask) for openai api\.gitattributes
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai assistant html, css, 
+           javascript, python (flask) for openai api\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai assistant html, css, 
+           javascript, python (flask) for openai api\AI.iml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai assistant html, css, 
+           javascript, python (flask) for openai api\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai assistant html, css, 
+           javascript, python (flask) for openai api\pyproject.toml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai assistant html, css, 
+           javascript, python (flask) for openai api\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai assistant html, css, 
+           javascript, python (flask) for openai api\requirements.txt
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai chat website\AI
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai chat website\chat
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai chat website\chatbot html, 
+           css, javascript and python
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai chat website\deep-research
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai chat website\super-fast-ai-chat
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai chat website\talkativecloud
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai-discord-chatbot\discord-chatbot
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai-discord-chatbot\scraper
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai-discord-chatbot\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai-productivity-dashboard\app
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM 
+           Projects\ai-productivity-dashboard\components
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai-productivity-dashboard\hooks
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai-productivity-dashboard\lib
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai-productivity-dashboard\public
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai-productivity-dashboard\stores
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai-productivity-dashboard\styles
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai-productivity-dashboard\supabase
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\ai-productivity-dashboard\types
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM 
+           Projects\ai-productivity-dashboard\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM 
+           Projects\ai-productivity-dashboard\components.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM 
+           Projects\ai-productivity-dashboard\middleware.ts
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM 
+           Projects\ai-productivity-dashboard\next-env.d.ts
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM 
+           Projects\ai-productivity-dashboard\next.config.mjs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM 
+           Projects\ai-productivity-dashboard\package.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM 
+           Projects\ai-productivity-dashboard\pnpm-lock.yaml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM 
+           Projects\ai-productivity-dashboard\postcss.config.mjs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM 
+           Projects\ai-productivity-dashboard\tsconfig.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\chatbot html, css, javascript and 
+           python\static
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\chatbot html, css, javascript and 
+           python\templates
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\chatbot html, css, javascript and 
+           python\app.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\chatbot html, css, javascript and 
+           python\LICENSE.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\chatbot html, css, javascript and 
+           python\main.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\chatbot html, css, javascript and 
+           python\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\gpt-5-mini-game\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\gpt-5-mini-game\index.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\gpt-5-mini-game\main.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\web-scraping-chatbot\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\web-scraping-chatbot\static
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\web-scraping-chatbot\templates
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\web-scraping-chatbot\app.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\web-scraping-chatbot\LICENSE.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\web-scraping-chatbot\main.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\AI & LLM Projects\web-scraping-chatbot\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\10billionvaluation
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\bodymassindex
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\calculator
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\CascadeProjects
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\chat app
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\die_klasse_bruch
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\drachen-im-asphalt
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\goose-desktop-companion
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\guestbook html,css,javascript
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\HelloWorld
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\Kilometerz-hler
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\Kilometerz„hler
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\landing-page-revamp
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\modernize-website-design
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\php-signin
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\pillars-of-fortune
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\python-spammer
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\Rebioot
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\tokyo-metro-pricing
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\WebScrapeMaster
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\wetter-daten-analyse
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\10billionvaluation\index.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\10billionvaluation\script.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\10billionvaluation\styles.css
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\bodymassindex\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\bodymassindex\main.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\calculator\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\calculator\main.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\calculator\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\CascadeProjects\windsurf-project
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\chat app\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\chat app\client
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\chat app\server
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\chat app\webapp
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\chat app\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\die_klasse_bruch\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\die_klasse_bruch\main.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\drachen-im-asphalt\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\drachen-im-asphalt\client
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\drachen-im-asphalt\data
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\drachen-im-asphalt\server
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\drachen-im-asphalt\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\drachen-im-asphalt\tests
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\drachen-im-asphalt\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\drachen-im-asphalt\CODE_OF_CONDUCT.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\drachen-im-asphalt\CONTRIBUTING.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\drachen-im-asphalt\docker-compose.yml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\drachen-im-asphalt\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\drachen-im-asphalt\otel-collector-config.yaml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\drachen-im-asphalt\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\drachen-im-asphalt\requirements-telemetry.txt
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\goose-desktop-companion\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\goose-desktop-companion\Analytics
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\goose-desktop-companion\Assets
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\goose-desktop-companion\Core
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\goose-desktop-companion\docs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\goose-desktop-companion\Features
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\goose-desktop-companion\Fun
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\goose-desktop-companion\goose-ui-python
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\goose-desktop-companion\Health
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\goose-desktop-companion\Media
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\goose-desktop-companion\Notifications
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\goose-desktop-companion\Office
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\goose-desktop-companion\Productivity
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\goose-desktop-companion\Security
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\goose-desktop-companion\Social
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\goose-desktop-companion\Special
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\goose-desktop-companion\Status
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\goose-desktop-companion\System
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\goose-desktop-companion\Tools
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\goose-desktop-companion\UI
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\goose-desktop-companion\Widgets
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\goose-desktop-companion\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\goose-desktop-companion\CODE_OF_CONDUCT.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\goose-desktop-companion\config.ini
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\goose-desktop-companion\CONTRIBUTING.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\goose-desktop-companion\DOCUMENTATION_MAP.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\goose-desktop-companion\DOCUMENTATION_UPDATES.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\goose-desktop-companion\goose-ui.bat
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\goose-desktop-companion\goose-ui.vbs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\goose-desktop-companion\IMPLEMENTATION_SUMMARY.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\goose-desktop-companion\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\goose-desktop-companion\QUICK_START.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\goose-desktop-companion\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\goose-desktop-companion\run-all.bat
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\goose-desktop-companion\run-all.ps1
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\goose-desktop-companion\supabase-setup.sql
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\goose-desktop-companion\test-goose-features.ps1
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\guestbook html,css,javascript\css
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\guestbook 
+           html,css,javascript\html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\guestbook html,css,javascript\js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\guestbook html,css,javascript\php
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\guestbook 
+           html,css,javascript\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\HelloWorld\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\HelloWorld\HelloWorld.iml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\Kilometerz-hler\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\Kilometerz-hler\main.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\Kilometerz„hler\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\Kilometerz„hler\main.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\landing-page-revamp\index.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\landing-page-revamp\package.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\landing-page-revamp\script.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\landing-page-revamp\styles.css
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\modernize-website-design\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\modernize-website-design\app
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\modernize-website-design\components
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\modernize-website-design\hooks
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\modernize-website-design\lib
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\modernize-website-design\public
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\modernize-website-design\styles
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\modernize-website-design\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\modernize-website-design\components.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\modernize-website-design\next.config.mjs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\modernize-website-design\package.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\modernize-website-design\pnpm-lock.yaml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\modernize-website-design\postcss.config.mjs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\modernize-website-design\tailwind.config.ts
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\modernize-website-design\tsconfig.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\php-signin\index.php
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\php-signin\login.php
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\php-signin\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\pillars-of-fortune\main
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\pillars-of-fortune\target
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\pillars-of-fortune\config.yml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\pillars-of-fortune\plugin.yml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\pillars-of-fortune\pom.xml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\pillars-of-fortune\Readme.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\python-spammer\main.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\python-spammer\spammer_20250322_234947.log
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\python-spammer\spammer_20250417_180113.log
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\python-spammer\spammer_20250417_180139.log
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\python-spammer\spammer_20250607_215422.log
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\python-spammer\spammer_20250607_215447.log
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\python-spammer\spammer_20250607_215638.log
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\python-spammer\spammer_20250607_215924.log
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\python-spammer\spammer_20250607_220050.log
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\python-spammer\spammer_20250607_220113.log
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\python-spammer\spammer_20250703_151442.log
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\Rebioot\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\Rebioot\notebook-renderer-react-sample
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\Rebioot\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\tokyo-metro-pricing\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\tokyo-metro-pricing\calculator.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\WebScrapeMaster\static
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\WebScrapeMaster\templates
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\WebScrapeMaster\api_integration.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\WebScrapeMaster\app.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\WebScrapeMaster\authentication.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\WebScrapeMaster\dashboard.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\WebScrapeMaster\data_cleaning.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\WebScrapeMaster\data_export.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\WebScrapeMaster\data_visualization.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\WebScrapeMaster\error_logging.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - 
+           Unsorted\WebScrapeMaster\notification_system.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\WebScrapeMaster\proxy_support.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\WebScrapeMaster\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\WebScrapeMaster\requirements.txt
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\WebScrapeMaster\scheduler.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\wetter-daten-analyse\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\wetter-daten-analyse\analyse.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Archive - Unsorted\wetter-daten-analyse\old-code.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\2048
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\browser game
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\color cascade (browser video game)
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\guess the number
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\Hangmen
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\ping pong
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\shooter html,css,javascript and python
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\snake
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\tamagotchi-game
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\tank shooter (browser)
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\tic tac toe
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\2048\game.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\2048\index.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\2048\styles.css
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\browser game\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\browser game\devlog
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\browser game\enemy
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\browser game\online-game-backend
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\browser game\open world minigame
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\browser game\game.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\browser game\game.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\browser game\index.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\browser game\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\browser game\Readme.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\browser game\rules.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\color cascade (browser video 
+           game)\color-cascade
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\guess the number\index.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\guess the number\main.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\guess the number\main.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\guess the number\style.css
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\Hangmen\index.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\Hangmen\main.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\Hangmen\script.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\Hangmen\styles.css
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\ping pong\main.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\shooter html,css,javascript and 
+           python\BetterShooter.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\shooter html,css,javascript and 
+           python\game.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\shooter html,css,javascript and 
+           python\index.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\shooter html,css,javascript and 
+           python\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\shooter html,css,javascript and 
+           python\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\shooter html,css,javascript and 
+           python\Shooter.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\shooter html,css,javascript and 
+           python\style.css
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\snake\main.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\tamagotchi-game\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\tamagotchi-game\backend
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\tamagotchi-game\frontend
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\tamagotchi-game\.env
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\tamagotchi-game\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\tank shooter (browser)\game.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\tank shooter (browser)\index.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\tank shooter (browser)\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\tank shooter (browser)\styles.css
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\tic tac toe\Tic-Tac-Toe-Bot.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Browser Games\tic tac toe\Tic-Tac-Toe.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\aktienwerk
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-discord-bot
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-redesign
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-site
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-software
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\minisaas
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\netip.cloud
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\secure-vps-setup
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\uptime-site
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\vercel-clone
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\Vercel-Like LXC Container 
+           Platform
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\aktienwerk\.agents
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\aktienwerk\.eden
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\aktienwerk\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\aktienwerk\.github
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\aktienwerk\.hg
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\aktienwerk\.muse
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\aktienwerk\.sl
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\aktienwerk\app
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\aktienwerk\.dockerignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\aktienwerk\.env.example
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\aktienwerk\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\aktienwerk\aktienwerk.png
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\aktienwerk\docker-compose.yml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\aktienwerk\Dockerfile
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\aktienwerk\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\aktienwerk\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-discord-bot\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-discord-bot\.env
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & 
+           SaaS\hosting-club-discord-bot\index.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & 
+           SaaS\hosting-club-discord-bot\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & 
+           SaaS\hosting-club-discord-bot\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-redesign\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-redesign\app
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & 
+           SaaS\hosting-club-redesign\components
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-redesign\hooks
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-redesign\lib
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-redesign\public
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-redesign\styles
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & 
+           SaaS\hosting-club-redesign\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & 
+           SaaS\hosting-club-redesign\components.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-redesign\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & 
+           SaaS\hosting-club-redesign\next.config.mjs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & 
+           SaaS\hosting-club-redesign\package.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & 
+           SaaS\hosting-club-redesign\pnpm-lock.yaml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & 
+           SaaS\hosting-club-redesign\postcss.config.mjs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & 
+           SaaS\hosting-club-redesign\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & 
+           SaaS\hosting-club-redesign\tailwind.config.ts
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & 
+           SaaS\hosting-club-redesign\tsconfig.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-site\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-site\index.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & 
+           SaaS\hosting-software\hosting-club-redesign
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & 
+           SaaS\hosting-software\hosting-club-site
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\minisaas\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\minisaas\pages
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\minisaas\Dockerfile
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\minisaas\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\minisaas\package.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\minisaas\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\netip.cloud\index.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\netip.cloud\package.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\netip.cloud\server.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\secure-vps-setup\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\secure-vps-setup\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\secure-vps-setup\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\secure-vps-setup\setup.sh
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\uptime-site\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\uptime-site\public
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\uptime-site\index.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\vercel-clone\api-server
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\vercel-clone\build-server
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\vercel-clone\frontend-nextjs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\vercel-clone\s3-reverse-proxy
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\vercel-clone\.env
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\vercel-clone\.env.example
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\vercel-clone\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\vercel-clone\package.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\vercel-clone\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\vercel-clone\requirements.txt
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Cloud, Hosting & SaaS\Vercel-Like LXC Container 
+           Platform\vercel-clone
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\cooperating-screen
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\drosemann
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ed-docs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forgecms
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forum-for-nerds
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\streuland
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\.agents
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\.eden
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\.hg
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\.muse
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\.sl
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\docs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\supabase
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\.env.example
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\ai-chat-webui.png
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\app.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\auth.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\bootstrap.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\CODE_OF_CONDUCT.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\CONTRIBUTING.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\data.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\home.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\index.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\memory.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\models.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\package-lock.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\package.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\projects.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\SECURITY_REVIEW.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\server.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\settings.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\styles.css
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\supabaseClient.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\tasks.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\utils.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ai-chat-webui\workspace.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\cooperating-screen\.agents
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\cooperating-screen\.eden
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\cooperating-screen\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\cooperating-screen\.hg
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\cooperating-screen\.muse
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\cooperating-screen\.sl
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\cooperating-screen\cosc
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\cooperating-screen\docs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\cooperating-screen\signaling_server
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\cooperating-screen\web_client
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\cooperating-screen\.env.example
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\cooperating-screen\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\cooperating-screen\CODE_OF_CONDUCT.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\cooperating-screen\CONTRIBUTING.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\cooperating-screen\cooperatingscreen.pn
+           g
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\cooperating-screen\docker-compose.yml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\cooperating-screen\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\cooperating-screen\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\cooperating-screen\supabase_schema.sql
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\drosemann\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\drosemann\!profile-picture.jpg
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\drosemann\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ed-docs\.agents
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ed-docs\.eden
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ed-docs\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ed-docs\.hg
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ed-docs\.muse
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ed-docs\.sl
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ed-docs\docs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ed-docs\web
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ed-docs\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ed-docs\COPYING
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ed-docs\ed-docs.png
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\ed-docs\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forgecms\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forgecms\.github
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forgecms\app
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forgecms\docker
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forgecms\migrations
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forgecms\static
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forgecms\templates
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forgecms\.env
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forgecms\.env.example
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forgecms\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forgecms\CODE_OF_CONDUCT.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forgecms\CONTRIBUTING.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forgecms\docker-compose.enterprise.yml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forgecms\docker-compose.yml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forgecms\Dockerfile
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forgecms\forgecms.png
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forgecms\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forgecms\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forgecms\requirements.txt
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forgecms\run.bat
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forgecms\setup.bat
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forgecms\wsgi.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forum-for-nerds\.agents
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forum-for-nerds\.eden
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forum-for-nerds\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forum-for-nerds\.hg
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forum-for-nerds\.muse
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forum-for-nerds\.sl
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forum-for-nerds\Blog, CMS & Community 
+           Platforms
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forum-for-nerds\docs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forum-for-nerds\prisma
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forum-for-nerds\.env.example
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forum-for-nerds\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forum-for-nerds\docker-compose.yml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forum-for-nerds\forum-for-nerds.png
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forum-for-nerds\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forum-for-nerds\package.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\forum-for-nerds\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\.agents
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\.eden
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\.github
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\.hg
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\.muse
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\.sl
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\cli
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\docs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\helm
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\infra
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\scripts
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\services
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\tests
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\traumalang-wild
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\traumalang-wild-go
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\wiki
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\.editorconfig
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\.env.example
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\.eslintrc.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\.isort.cfg
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\.markdownlint.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\.npmrc
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\.pre-commit-config.yaml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\AGENTS.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\bandit.yaml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\CHANGELOG.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\CODE_OF_CONDUCT.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\compose.override.yml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\CONTRIBUTING.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\docker-compose.yml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\IDEEN-UND-TO-DOS.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\infra-pilot.code-workspace
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\infra-pilot.png
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\local
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\Makefile
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\pytest.ini
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\python.exe
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\remote
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\requirements.txt
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\REVIEW.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\SECURITY.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\setup.sh
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot\SUPPORT.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\.agents
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\.eden
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\.hg
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\.muse
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\.sl
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\admin
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\api
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\assets
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\db
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\devlog
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\docs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\infra
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\server
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\shared
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\tests
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\tools
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\.env.example
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\CODE_OF_CONDUCT.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\CONTRIBUTING.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\docker-compose.yml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\game-v2.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\game.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\game.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\index.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\package.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\rules.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\SECURITY_REVIEW.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\stranded-horizons.png
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\stranded-horizons\vercel.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\streuland\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\streuland\.github
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\streuland\docs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\streuland\locales
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\streuland\plugins
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\streuland\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\streuland\tests
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\streuland\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\streuland\CODE_OF_CONDUCT.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\streuland\CONTRIBUTING.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\streuland\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\streuland\MILESTONES.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\streuland\pom.xml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\streuland\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\streuland\SECURITY_REVIEW.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\streuland\signup.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\streuland\signup_de.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\streuland\streuland.png
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\streuland\THIRD_PARTY_NOTICES.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\CSSundHTML
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\fun_ccna_learning
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\it-security-learning-platform
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\katzen_python
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\Programmierenlernen01
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\pseudocode
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\python
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\python-code
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\Python-Programming
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\TraumaLang
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\CSSundHTML\CSSundHTML 2.0
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\CSSundHTML\index.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\CSSundHTML\styles.css
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\fun_ccna_learning\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\fun_ccna_learning\app.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\fun_ccna_learning\index.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\fun_ccna_learning\quiz-data.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\fun_ccna_learning\styles.css
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\it-security-learning-platform\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\it-security-learning-platform\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning 
+           Projects\it-security-learning-platform\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning 
+           Projects\it-security-learning-platform\eslint.config.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning 
+           Projects\it-security-learning-platform\index.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning 
+           Projects\it-security-learning-platform\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning 
+           Projects\it-security-learning-platform\main.tsx
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning 
+           Projects\it-security-learning-platform\package-lock.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning 
+           Projects\it-security-learning-platform\package.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning 
+           Projects\it-security-learning-platform\postcss.config.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning 
+           Projects\it-security-learning-platform\PROJECT-GOAL
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning 
+           Projects\it-security-learning-platform\Readme.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning 
+           Projects\it-security-learning-platform\tailwind.config.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning 
+           Projects\it-security-learning-platform\tsconfig.app.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning 
+           Projects\it-security-learning-platform\tsconfig.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning 
+           Projects\it-security-learning-platform\tsconfig.node.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning 
+           Projects\it-security-learning-platform\vite.config.ts
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\katzen_python\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\katzen_python\main.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning 
+           Projects\Programmierenlernen01\print('Hello World').py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning 
+           Projects\Programmierenlernen01\print(_Hello World_).py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\pseudocode\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\pseudocode\.github
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\pseudocode\main.java
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\pseudocode\main.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\pseudocode\main.txt
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\pseudocode\pseudocode.txt
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\python\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\python\main.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\python-code\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\python-code\main.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\Python-Programming\.ruff_cache
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\Python-Programming\old
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\Python-Programming\chat.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning 
+           Projects\Python-Programming\split_by_size.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\Python-Programming\split_files.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\Python-Programming\teil1.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\Python-Programming\teil2.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\TraumaLang\.agents
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\TraumaLang\.eden
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\TraumaLang\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\TraumaLang\.hg
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\TraumaLang\.muse
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\TraumaLang\.sl
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\TraumaLang\docs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\TraumaLang\examples
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\TraumaLang\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\TraumaLang\tests
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\TraumaLang\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning 
+           Projects\TraumaLang\examples_error_handling.tl
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\TraumaLang\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\TraumaLang\Makefile
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\TraumaLang\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Learning Projects\TraumaLang\TraumaLang.png
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\ApocalypseUnleashed
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\Challenges_Source
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\NexArena
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\old-python-openworldminigame
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\open world minigame
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\ApocalypseUnleashed\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\ApocalypseUnleashed\target
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game 
+           Concepts\ApocalypseUnleashed\copilot_rules.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\ApocalypseUnleashed\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\ApocalypseUnleashed\pom.xml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game 
+           Concepts\ApocalypseUnleashed\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\Challenges_Source\META-INF
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\Challenges_Source\net
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\Challenges_Source\config.yml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game 
+           Concepts\Challenges_Source\hotbar-items.yml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\Challenges_Source\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\Challenges_Source\plugin.yml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\NexArena\ReadME.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game 
+           Concepts\old-python-openworldminigame\chat
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game 
+           Concepts\old-python-openworldminigame\combat
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game 
+           Concepts\old-python-openworldminigame\crafting
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game 
+           Concepts\old-python-openworldminigame\inventory
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game 
+           Concepts\old-python-openworldminigame\leaderboard
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game 
+           Concepts\old-python-openworldminigame\multiplayer
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game 
+           Concepts\old-python-openworldminigame\npc
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game 
+           Concepts\old-python-openworldminigame\open_world
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game 
+           Concepts\old-python-openworldminigame\quests
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game 
+           Concepts\old-python-openworldminigame\save_load
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game 
+           Concepts\old-python-openworldminigame\settings
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game 
+           Concepts\old-python-openworldminigame\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game 
+           Concepts\old-python-openworldminigame\weather
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game 
+           Concepts\old-python-openworldminigame\README
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\open world 
+           minigame\achievements
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\open world minigame\chat
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\open world minigame\combat
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\open world minigame\crafting
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\open world 
+           minigame\inventory
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\open world 
+           minigame\leaderboard
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\open world 
+           minigame\multiplayer
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\open world minigame\npc
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\open world 
+           minigame\open_world
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\open world minigame\quests
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\open world 
+           minigame\save_load
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\open world minigame\settings
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\open world minigame\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\open world minigame\weather
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Game Concepts\open world minigame\README
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\arena-auto-reset
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\automatic-login-plugin
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\autosaver 
+           minecraft
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\bedwars
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\broadcast-restart-plugin
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\buildffa-revamp
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\chestspawner
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\clan-wars
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\connecthub java 
+           (mc plugin)
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\DirectServerConnect
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\elytra-plugin
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\horden-plugin
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\lobby system 
+           minecraft
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\locate-structure-minecraft
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\minecraft 
+           minigame template
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\minecraft-anticheat
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\minigametemplate 
+           java
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\questsystem
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\RandomItem
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\rolesync
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\sandstone-remover-pocketmine
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\SessionLockPlugin
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\Tablist
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\tnt-remover
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\voicechat
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\arena-auto-reset\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\arena-auto-reset\.gradle
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\arena-auto-reset\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\arena-auto-reset\target
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\arena-auto-reset\build.gradle
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\arena-auto-reset\pom.xml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\arena-auto-reset\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\arena-auto-reset\settings.gradle
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\automatic-login-plugin\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\automatic-login-plugin\target
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\automatic-login-plugin\plan.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\automatic-login-plugin\pom.xml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\autosaver 
+           minecraft\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\autosaver 
+           minecraft\target
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\autosaver 
+           minecraft\pom.xml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\bedwars\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\bedwars\.idea
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\bedwars\BedWars-0.2.35_decompiled_source
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\bedwars\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\bedwars\target
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\bedwars\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\bedwars\bedwars.iml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\bedwars\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\bedwars\pom.xml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\bedwars\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\bedwars\version.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\broadcast-restart-plugin\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\broadcast-restart-plugin\target
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\broadcast-restart-plugin\pom.xml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\buildffa-revamp\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\buildffa-revamp\Private - BuildFFA
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\buildffa-revamp\pom.xml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\buildffa-revamp\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\chestspawner\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\chestspawner\target
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\chestspawner\pom.xml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\clan-wars\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\clan-wars\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\clan-wars\target
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\clan-wars\dependency-reduced-pom.xml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\clan-wars\pom.xml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\clan-wars\Readme.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\connecthub java 
+           (mc plugin)\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\connecthub java 
+           (mc plugin)\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\connecthub java 
+           (mc plugin)\pom.xml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\connecthub java 
+           (mc plugin)\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\DirectServerConnect\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\DirectServerConnect\build.gradle
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\DirectServerConnect\pom.xml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\DirectServerConnect\settings.gradle
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\elytra-plugin\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\elytra-plugin\target
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\elytra-plugin\pom.xml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\horden-plugin\build
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\horden-plugin\docs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\horden-plugin\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\lobby system 
+           minecraft\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\lobby system 
+           minecraft\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\lobby system 
+           minecraft\pom.xml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\lobby system 
+           minecraft\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\locate-structure-minecraft\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\locate-structure-minecraft\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\locate-structure-minecraft\CommandManagerJava.java
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\locate-structure-minecraft\pom.xml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\minecraft 
+           minigame template\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\minecraft 
+           minigame template\target
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\minecraft 
+           minigame template\commands
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\minecraft 
+           minigame template\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\minecraft 
+           minigame template\minigametemplate.iml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\minecraft 
+           minigame template\pom.xml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\minecraft 
+           minigame template\README
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\minecraft-anticheat\jinky
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\minecraft-anticheat\META-INF
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\minecraft-anticheat\.classpath
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\minecraft-anticheat\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\minecraft-anticheat\.project
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\minecraft-anticheat\config.yml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\minecraft-anticheat\plugin.yml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\minecraft-anticheat\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\minigametemplate 
+           java\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\minigametemplate 
+           java\target
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\minigametemplate 
+           java\commands
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\minigametemplate 
+           java\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\minigametemplate 
+           java\minigametemplate.iml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\minigametemplate 
+           java\pom.xml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\minigametemplate 
+           java\README
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\questsystem\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\questsystem\target
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\questsystem\pom.xml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\questsystem\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\RandomItem\output
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\rolesync\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\rolesync\target
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\rolesync\pom.xml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\sandstone-remover-pocketmine\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\sandstone-remover-pocketmine\build.php
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\sandstone-remover-pocketmine\config.yml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\sandstone-remover-pocketmine\plugin.yml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\SessionLockPlugin\LoginCommandExecutor.java
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\SessionLockPlugin\PlayerJoinListener.java
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\SessionLockPlugin\plugin.yml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\SessionLockPlugin\SessionLockPlugin.java
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\Tablist\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\Tablist\pom.xml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\Tablist\Tablist.iml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\tnt-remover\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\tnt-remover\main
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\tnt-remover\target
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\tnt-remover\plugin.yml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\tnt-remover\pom.xml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\voicechat\.idea
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\voicechat\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\voicechat\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server Systems\voicechat\pom.xml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Minecraft Plugins & Server 
+           Systems\voicechat\voicechat.iml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\d5niel
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\Internetwebsite
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\jonathan-site
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\MinecraftSeite
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\personal-website
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\portfolio
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\ShadowUnity Website
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\Website
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\d5niel\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\d5niel\blog-admin-panel
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\d5niel\public
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\d5niel\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\d5niel\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\d5niel\bun.lockb
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\d5niel\components.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\d5niel\eslint.config.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\d5niel\index.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\d5niel\package-lock.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\d5niel\package.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\d5niel\postcss.config.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\d5niel\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\d5niel\tailwind.config.ts
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\d5niel\tsconfig.app.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\d5niel\tsconfig.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\d5niel\tsconfig.node.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\d5niel\vite.config.ts
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client 
+           Websites\Internetwebsite\Internetwebsite 2.0
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client 
+           Websites\Internetwebsite\header.jpg
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client 
+           Websites\Internetwebsite\index.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\jonathan-site\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\jonathan-site\index.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client 
+           Websites\jonathan-site\photography-portfolio.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client 
+           Websites\MinecraftSeite\MinecraftSeite 2.0
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\MinecraftSeite\index.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client 
+           Websites\MinecraftSeite\minecraft-overview.jpg
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client 
+           Websites\MinecraftSeite\multiplayer.jpg
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client 
+           Websites\MinecraftSeite\resource-gathering.jpg
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client 
+           Websites\MinecraftSeite\survival.jpg
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client 
+           Websites\MinecraftSeite\world-building.jpg
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client 
+           Websites\personal-website\index.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client 
+           Websites\personal-website\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client 
+           Websites\personal-website\script.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client 
+           Websites\personal-website\styles.css
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\portfolio\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\portfolio\app
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\portfolio\components
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\portfolio\hooks
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\portfolio\lib
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\portfolio\public
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\portfolio\styles
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\portfolio\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\portfolio\components.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\portfolio\next.config.mjs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\portfolio\package.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\portfolio\pnpm-lock.yaml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client 
+           Websites\portfolio\postcss.config.mjs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client 
+           Websites\portfolio\tailwind.config.ts
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\portfolio\tsconfig.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\ShadowUnity Website\css
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\ShadowUnity Website\img
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\ShadowUnity Website\js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\ShadowUnity 
+           Website\ShadowUnity Website 2.0
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\ShadowUnity 
+           Website\favicon.ico
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\ShadowUnity 
+           Website\index.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\Website\Website 2.0
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\Website\header.jpg
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Personal & Client Websites\Website\index.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\document-recovery
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\link shortener
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\NoteNest
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\PhotoShare
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\picHosty
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\react-todo
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\ShareBox
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\Shortify
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\splitwise
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\ToDo
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing 
+           Apps\document-recovery\recover.ps1
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\link shortener\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\link shortener\.github
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\link shortener\config
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\link shortener\database
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\link shortener\docker
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\link shortener\public
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\link shortener\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\link 
+           shortener\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\link 
+           shortener\composer.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\link 
+           shortener\docker-compose.yml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\link shortener\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\NoteNest\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\NoteNest\config
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\NoteNest\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\NoteNest\.env
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\NoteNest\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\PhotoShare\.cursor
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\PhotoShare\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\PhotoShare\convex
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\PhotoShare\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\PhotoShare\.env.local
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\PhotoShare\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing 
+           Apps\PhotoShare\components.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing 
+           Apps\PhotoShare\eslint.config.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\PhotoShare\index.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing 
+           Apps\PhotoShare\package-lock.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\PhotoShare\package.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing 
+           Apps\PhotoShare\postcss.config.cjs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\PhotoShare\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\PhotoShare\setup.mjs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing 
+           Apps\PhotoShare\tailwind.config.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing 
+           Apps\PhotoShare\tsconfig.app.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\PhotoShare\tsconfig.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing 
+           Apps\PhotoShare\tsconfig.node.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing 
+           Apps\PhotoShare\vite.config.ts
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\picHosty\templates
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\picHosty\uploads
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\picHosty\.env
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\picHosty\app.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\picHosty\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing 
+           Apps\picHosty\requirements.txt
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\react-todo\index.jsx
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\react-todo\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\ShareBox\.cursor
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\ShareBox\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\ShareBox\convex
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\ShareBox\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\ShareBox\.env.local
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\ShareBox\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\ShareBox\components.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing 
+           Apps\ShareBox\eslint.config.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\ShareBox\index.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing 
+           Apps\ShareBox\package-lock.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\ShareBox\package.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing 
+           Apps\ShareBox\postcss.config.cjs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\ShareBox\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\ShareBox\setup.mjs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing 
+           Apps\ShareBox\tailwind.config.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing 
+           Apps\ShareBox\tsconfig.app.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\ShareBox\tsconfig.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing 
+           Apps\ShareBox\tsconfig.node.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\ShareBox\vite.config.ts
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\Shortify\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\Shortify\.github
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\Shortify\config
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\Shortify\database
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\Shortify\docker
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\Shortify\public
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\Shortify\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\Shortify\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\Shortify\composer.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing 
+           Apps\Shortify\docker-compose.yml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\Shortify\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\splitwise\app
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\splitwise\tests
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\splitwise\.env
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\splitwise\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing 
+           Apps\splitwise\requirements.txt
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\splitwise\run.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\ToDo\venv
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\ToDo\main.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\ToDo\tasks.pkl
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Productivity & Sharing Apps\ToDo\ToDo.iml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Agentenplattform
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Hearthrift
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\OLD-party-planner
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\online-game-backend
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\online-game-frontend
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Party Planner
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\scalable-ArnoldC-ecommerce
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\SecureStream VPN
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\video platform
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\zapfile 
+           html,css,javascript
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Agentenplattform\apps
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Agentenplattform\config
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Agentenplattform\docs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Agentenplattform\infra
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Agentenplattform\workers
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\Agentenplattform\.env.example
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\Agentenplattform\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\Agentenplattform\Agentenplattform.png
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\Agentenplattform\compose.monitoring.yaml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\Agentenplattform\compose.production.yaml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\Agentenplattform\compose.yaml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\Agentenplattform\IMPLEMENTATION_STATUS.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Agentenplattform\plan.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\Agentenplattform\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Hearthrift\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Hearthrift\target
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Hearthrift\pom.xml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\OLD-party-planner\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\OLD-party-planner\backend
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\OLD-party-planner\frontend
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\OLD-party-planner\Readme.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\online-game-backend\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\online-game-backend\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\online-game-backend\Readme.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\online-game-frontend\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\online-game-frontend\devlog
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\online-game-frontend\enemy
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\online-game-frontend\game.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\online-game-frontend\game.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\online-game-frontend\index.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\online-game-frontend\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\online-game-frontend\Readme.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\online-game-frontend\rules.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Party Planner\.cursor
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Party Planner\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Party Planner\convex
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Party 
+           Planner\party-planner
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Party Planner\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Party Planner\.env.local
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Party Planner\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Party 
+           Planner\components.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Party 
+           Planner\eslint.config.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Party Planner\index.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Party 
+           Planner\package-lock.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Party 
+           Planner\package.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Party 
+           Planner\postcss.config.cjs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Party Planner\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Party Planner\setup.mjs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Party 
+           Planner\tailwind.config.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Party 
+           Planner\tsconfig.app.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Party 
+           Planner\tsconfig.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Party 
+           Planner\tsconfig.node.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\Party 
+           Planner\vite.config.ts
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\scalable-ArnoldC-ecommerce\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\scalable-ArnoldC-ecommerce\arnold-commerce
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\scalable-ArnoldC-ecommerce\docs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\scalable-ArnoldC-ecommerce\public
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\scalable-ArnoldC-ecommerce\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\scalable-ArnoldC-ecommerce\Makefile
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business 
+           Concepts\scalable-ArnoldC-ecommerce\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\SecureStream VPN\api
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\SecureStream VPN\client
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\SecureStream 
+           VPN\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\SecureStream 
+           VPN\server-setup.sh
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\video platform\static
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\video platform\templates
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\video platform\app.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\video platform\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\video 
+           platform\requirements.txt
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\zapfile 
+           html,css,javascript\assets
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\zapfile 
+           html,css,javascript\includes
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\zapfile 
+           html,css,javascript\indexs.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\zapfile 
+           html,css,javascript\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\zapfile 
+           html,css,javascript\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Startup & Business Concepts\zapfile 
+           html,css,javascript\upload.php
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\audio_visualizer
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\ClearCall
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\data-optimization
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\keyboard automation tool 
+           python
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\SessionLock
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\sorting-script
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\SpeedSnap
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\speedtest
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\ui-optimization
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\youtube-downloader
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\audio_visualizer\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop 
+           Tools\audio_visualizer\index.html
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\audio_visualizer\script.js
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\audio_visualizer\style.css
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\ClearCall\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\ClearCall\client
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\ClearCall\server
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\ClearCall\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\ClearCall\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\data-optimization\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop 
+           Tools\data-optimization\data.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\data-optimization\LICENSE
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop 
+           Tools\data-optimization\Readme.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\keyboard automation tool 
+           python\keyboard_automation
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\SessionLock\.idea
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop 
+           Tools\SessionLock\SessionLockPlugin
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\SessionLock\src
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\SessionLock\build.gradle
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop 
+           Tools\SessionLock\gradle.properties
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\SessionLock\pom.xml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop 
+           Tools\SessionLock\SessionLock.iml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop 
+           Tools\SessionLock\settings.gradle
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop 
+           Tools\sorting-script\cutdown-to-15-file-formats.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\sorting-script\sort.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\SpeedSnap\speedsnap
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\SpeedSnap\static
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\SpeedSnap\templates
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\SpeedSnap\app.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\SpeedSnap\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\SpeedSnap\requirements.txt
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\speedtest\speedsnap
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\speedtest\static
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\speedtest\templates
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\speedtest\app.py
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\speedtest\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\speedtest\requirements.txt
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\ui-optimization\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\ui-optimization\app
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\ui-optimization\components
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\ui-optimization\hooks
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\ui-optimization\lib
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\ui-optimization\public
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\ui-optimization\styles
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\ui-optimization\.gitignore
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop 
+           Tools\ui-optimization\components.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop 
+           Tools\ui-optimization\game-character.tsx
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop 
+           Tools\ui-optimization\game-ui.tsx
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop 
+           Tools\ui-optimization\next.config.mjs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop 
+           Tools\ui-optimization\package.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop 
+           Tools\ui-optimization\pnpm-lock.yaml
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop 
+           Tools\ui-optimization\postcss.config.mjs
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop 
+           Tools\ui-optimization\tailwind.config.ts
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop 
+           Tools\ui-optimization\tsconfig.json
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop Tools\youtube-downloader\.git
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop 
+           Tools\youtube-downloader\downloads
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop 
+           Tools\youtube-downloader\average-size-in-hours.png
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop 
+           Tools\youtube-downloader\downloaded.txt
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop 
+           Tools\youtube-downloader\README.md
+
+FullName : C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\Utilities & Desktop 
+           Tools\youtube-downloader\yt_channel_downloader.py
+
+
+

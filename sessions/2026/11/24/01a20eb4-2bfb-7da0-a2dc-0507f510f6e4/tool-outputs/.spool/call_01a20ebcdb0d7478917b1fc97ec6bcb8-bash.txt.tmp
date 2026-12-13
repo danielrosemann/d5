@@ -1,0 +1,19 @@
+Fehler beim Ausfhren des Programms "python.exe": Das System kann auf die Datei nicht zugreifenIn Zeile:1 Zeichen:1
++ python --version 2>&1; Write-Output '---'; py -3 --version 2>&1 | Sel ...
++ ~~~~~~~~~~~~~~~~~~~~~.
+In Zeile:1 Zeichen:1
++ python --version 2>&1; Write-Output '---'; py -3 --version 2>&1 | Sel ...
++ ~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+---
+Fehler beim Ausfhren des Programms "py.exe": Das System kann auf die Datei nicht zugreifenIn Zeile:1 Zeichen:44
++ ... thon --version 2>&1; Write-Output '---'; py -3 --version 2>&1 | Selec ...
++                                              ~~~~~~~~~~~~~~~~~~~~.
+In Zeile:1 Zeichen:44
++ ... &1; Write-Output '---'; py -3 --version 2>&1 | Select-Object -First 2
++                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 

@@ -1,0 +1,13 @@
+[feature/resolve-dependabot-pr9 dfa8dba] Remove missing labels from dependabot config
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+---SHOW---
+commit dfa8dba806b41cae0ef08ab9b29262a1b8d606b9
+Author: Daniel Rosemann <daniel.rosemann10@gmail.com>
+Date:   Sun Nov 29 19:53:05 2026 +0100
+
+    Remove missing labels from dependabot config
+    
+    Dependabot warns on every PR that the labels dependencies, javascript, python and github-actions do not exist in this repo. Drop the labels entries so future update PRs stay clean. To get labels back, create them under Issues > Labels and revert this.
+
+ .github/dependabot.yml | Bin 2896 -> 2564 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)

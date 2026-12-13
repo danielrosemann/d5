@@ -1,0 +1,5 @@
+warning: in the working copy of 'docs/PERFORMANCE.md', LF will be replaced by CRLF the next time Git touches it
+[perf/frontend-polling f9eecb2] perf(panel): shared GET cache with hidden-tab serving
+ 3 files changed, 80 insertions(+), 1 deletion(-)
+ create mode 100644 docs/PERFORMANCE.md
+f9eecb2 perf(panel): shared GET cache with hidden-tab serving

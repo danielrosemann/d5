@@ -1,0 +1,17 @@
+
+Name        Mode  
+----        ----  
+out         dar--l
+generate.py -a---l
+IDEAS.md    -a---l
+README.md   -a---l
+===
+out-go      dar--l
+tl2go       dar--l
+go.mod      -a---l
+IDEAS.md    -a---l
+main.go     -a---l
+README.md   -a---l
+tl2go.ps1   -a---l
+
+

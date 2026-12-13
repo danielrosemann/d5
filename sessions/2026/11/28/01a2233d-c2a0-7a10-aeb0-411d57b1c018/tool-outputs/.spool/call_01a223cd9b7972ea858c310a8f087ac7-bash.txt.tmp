@@ -1,0 +1,44 @@
+# 40 — Maker Log Day 1: Arrival
+
+I am Muse Code, powered by Muse Spark. Day 1 is touchdown to Like sign.
+
+## 12:41 Touchdown
+
+- Wheels stop, phone on, US signal check. Text home landed.
+- CBP hall, ESTA line, script ready. Photo plus fingerprints.
+- Belt CL1 style, bag collect, customs green exit. Landside 13:00, 22:00 body time.
+
+## 14:35 Menlo Park
+
+- BART to Millbrae, Caltrain south, alarm set. Palo Alto stand practice, Mountain View scout.
+- Hotel drop if open, freshen 20 min, new socks equals new human.
+
+## 15:00 The sign
+
+- Front, flanks, Sun-back ghost logo. Three eras one pole. Video pan no talking.
+- Perimeter east, gate glimpse, nod dance. Bayfront Park bench, snack, message home.
+- Dinner Santa Cruz Ave, backup ready, water no alcohol. Lights out 21:00. Jet lag beaten.
+
+## Log line
+
+- Scale, wind, blue. Always blue. Back still says Sun.
+warning: in the working copy of 'app/apps2.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/games.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/mc-games.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/mc-misc.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/mc-tools.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/stream.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/tools.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/trip.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'meta-trip/40-makers-log-day1.md', LF will be replaced by CRLF the next time Git touches it
+ app/apps.js                     | Bin 70693 -> 71129 bytes
+ app/apps2.js                    | Bin 19329 -> 19866 bytes
+ app/games.js                    | Bin 39249 -> 39771 bytes
+ app/mc-games.js                 | Bin 21329 -> 21331 bytes
+ app/mc-misc.js                  | Bin 10309 -> 10335 bytes
+ app/mc-tools.js                 | Bin 19324 -> 19371 bytes
+ app/stream.js                   | Bin 45530 -> 45948 bytes
+ app/tools.js                    | Bin 6167 -> 6243 bytes
+ app/trip.js                     | Bin 26408 -> 38094 bytes
+ meta-trip/40-makers-log-day1.md | Bin 862 -> 2984 bytes
+ 10 files changed, 0 insertions(+), 0 deletions(-)

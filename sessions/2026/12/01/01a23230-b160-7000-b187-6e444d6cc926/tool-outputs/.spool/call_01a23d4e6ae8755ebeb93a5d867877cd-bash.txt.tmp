@@ -1,0 +1,13 @@
+git : error: pathspec '-m' did not match any file(s) known to git
+In Zeile:1 Zeichen:1
++ git commit --only -- d5stack archive/app-pre-d5stack PORT-TO-D5STACK. ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error: pathspec...s) known to git:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+error: pathspec 'Port the d5 app from app/ to d5stack/' did not match any file(s) known to git
+error: pathspec '-m' did not match any file(s) known to git
+error: pathspec 'd5stack/ is now the single home of the app: shell, registry, all 140 segments, d5lang, and tooling, 
+plus the new-segment scaffolder. The retired tree is preserved at archive/app-pre-d5stack/. Live references in CI, 
+root docs, SHELL.md, and INTEGRATION.md point at the new home. Every decision is logged in PORT-TO-D5STACK.md.' did 
+not match any file(s) known to git

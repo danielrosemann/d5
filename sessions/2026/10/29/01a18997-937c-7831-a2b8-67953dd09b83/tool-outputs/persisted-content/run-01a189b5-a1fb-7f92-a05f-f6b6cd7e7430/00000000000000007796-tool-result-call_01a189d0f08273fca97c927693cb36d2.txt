@@ -1,0 +1,133 @@
+Read text file `cli/ipilot/client.py`.
+(526 line(s) above)
+527|        """Delete a webhook."""
+528|        return self._request("DELETE", f"/webhooks/{webhook_id}")
+529|
+530|    def test_webhook(
+531|        self, webhook_id: Optional[str] = None, event: str = "test"
+532|    ) -> Any:
+533|        """Test a webhook."""
+534|        path = f"/webhooks/{webhook_id}/test" if webhook_id else "/webhooks/test"
+535|        return self._request("POST", path, {"event": event})
+536|
+537|    def get_webhook_logs(self, webhook_id: Optional[str] = None) -> Any:
+538|        """Get webhook delivery logs."""
+539|        path = f"/webhooks/{webhook_id}/logs" if webhook_id else "/webhooks/logs"
+540|        return self._request("GET", path)
+541|
+542|    # ------------------------------------------------------------------
+543|    # API Key Management
+544|    # ------------------------------------------------------------------
+545|
+546|    def list_api_keys(self) -> Any:
+547|        """List API keys."""
+548|        return self._request("GET", "/api-keys")
+549|
+550|    def create_api_key(
+551|        self, name: str, role: str = "user", expire_days: Optional[int] = None
+552|    ) -> Any:
+553|        """Create an API key."""
+554|        data = {"name": name, "role": role}
+555|        if expire_days:
+556|            data["expire_days"] = expire_days
+557|        return self._request("POST", "/api-keys", data)
+558|
+559|    def revoke_api_key(self, key_id: str) -> Any:
+560|        """Revoke an API key."""
+561|        return self._request("DELETE", f"/api-keys/{key_id}")
+562|
+563|    # ------------------------------------------------------------------
+564|    # Plugin Management
+565|    # ------------------------------------------------------------------
+566|
+567|    def list_plugins(self, installed_only: bool = False) -> Any:
+568|        """List plugins."""
+569|        path = "/plugins?installed=true" if installed_only else "/plugins"
+570|        return self._request("GET", path)
+571|
+572|    def install_plugin(
+573|        self, name: str, source: Optional[str] = None, version: Optional[str] = None
+574|    ) -> Any:
+575|        """Install a plugin."""
+576|        data = {"name": name}
+577|        if source:
+578|            data["source"] = source
+579|        if version:
+580|            data["version"] = version
+581|        return self._request("POST", "/plugins/install", data)
+582|
+583|    def uninstall_plugin(self, name: str) -> Any:
+584|        """Uninstall a plugin."""
+585|        return self._request("POST", f"/plugins/{name}/uninstall")
+586|
+587|    def update_plugin(self, name: str) -> Any:
+588|        """Update a plugin."""
+589|        return self._request("POST", f"/plugins/{name}/update")
+590|
+591|    def update_all_plugins(self) -> Any:
+592|        """Update all plugins."""
+593|        return self._request("POST", "/plugins/update-all")
+594|
+595|    def list_plugin_updates(self) -> Any:
+596|        """List available plugin updates."""
+597|        return self._request("GET", "/plugins/updates")
+598|
+599|    def get_plugin_info(self, name: str) -> Any:
+600|        """Get plugin info."""
+601|        return self._request("GET", f"/plugins/{name}")
+602|
+603|    # ------------------------------------------------------------------
+604|    # Deployment Templates
+605|    # ------------------------------------------------------------------
+606|
+607|    def list_templates(self, template_type: Optional[str] = None) -> Any:
+608|        """List deployment templates."""
+609|        path = f"/templates?type={template_type}" if template_type else "/templates"
+610|        return self._request("GET", path)
+611|
+612|    def get_template(self, template: str) -> Any:
+613|        """Get template details."""
+614|        return self._request("GET", f"/templates/{template}")
+615|
+616|    def deploy_template(
+617|        self,
+618|        template: str,
+619|        name: str,
+620|        server: Optional[str] = None,
+621|        variables: Optional[Dict[str, Any]] = None,
+622|        dry_run: bool = False,
+623|    ) -> Any:
+624|        """Deploy a template."""
+625|        data = {"template": template, "name": name}
+626|        if server:
+627|            data["server"] = server
+628|        if variables:
+629|            data["variables"] = variables
+630|        if dry_run:
+631|            data["dry_run"] = True
+632|        return self._request("POST", "/templates/deploy", data)
+633|
+634|    def init_template(self, template: str, name: str, output_dir: str = ".") -> Any:
+635|        """Initialize a project from a template."""
+636|        return self._request(
+637|            "POST",
+638|            "/templates/init",
+639|            {"template": template, "name": name, "output_dir": output_dir},
+640|        )
+641|
+642|    # ------------------------------------------------------------------
+643|    # Doctor / Benchmark / Diagnose
+644|    # ------------------------------------------------------------------
+645|
+646|    def benchmark_server(self, server: str, duration: int = 10) -> Any:
+647|        """Benchmark a server."""
+648|        return self._request(
+649|            "POST", f"/doctor/benchmark/{server}", {"duration": duration}
+650|        )
+651|
+652|    def benchmark_system(self, duration: int = 10) -> Any:
+653|        """Benchmark the local system."""
+654|        return self._request("POST", "/doctor/benchmark", {"duration": duration})
+655|
+656|    def diagnose_server(self, server: str, issue: Optional[str] = None) -> Any:
+(more lines below)

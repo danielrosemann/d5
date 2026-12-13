@@ -1,0 +1,13 @@
+is_at_spawn true: True
+is_at_spawn false conn: False
+is_at_spawn wrong pos: False
+check_players 1: True
+check_players 2: False
+check after remove: True ['a']
+best: ('Daniel', 100)
+sorted: [('Daniel', 100), ('Alex', 80)]
+messages: ['hi']
+winner: You are the Winner, Daniel! ['hi', 'You are the Winner, Daniel!']
+create_for_spawn ok: True
+create_for_spawn blocked: None
+create_for_spawn full: True

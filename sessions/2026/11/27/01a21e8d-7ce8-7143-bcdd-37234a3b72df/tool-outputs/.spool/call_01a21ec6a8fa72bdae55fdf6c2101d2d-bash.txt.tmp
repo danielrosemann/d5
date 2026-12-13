@@ -1,0 +1,18 @@
+Fehler beim AusfÅhren des Programms "python.exe": Das System kann auf die Datei nicht zugreifenIn Zeile:1 Zeichen:1
++ python --version 2>&1; Get-Command magick -ErrorAction SilentlyContin ...
++ ~~~~~~~~~~~~~~~~~~~~~.
+In Zeile:1 Zeichen:1
++ python --version 2>&1; Get-Command magick -ErrorAction SilentlyContin ...
++ ~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+Add-Type : Der Typ kann nicht hinzugefÅgt werden. Die Definition neuer Typen wird in diesem Sprachmodus nicht 
+unterstÅtzt.
+In Zeile:1 Zeichen:97
++ ... | Select-Object Source; Add-Type -AssemblyName System.Drawing; echo o ...
++                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (:) [Add-Type], PSNotSupportedException
+    + FullyQualifiedErrorId : CannotDefineNewType,Microsoft.PowerShell.Commands.AddTypeCommand
+ 
+ok

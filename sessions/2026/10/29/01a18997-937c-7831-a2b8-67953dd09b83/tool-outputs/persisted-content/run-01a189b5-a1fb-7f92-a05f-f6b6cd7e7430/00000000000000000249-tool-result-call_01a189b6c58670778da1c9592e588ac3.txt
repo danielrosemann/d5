@@ -1,0 +1,86 @@
+Read text file `cli/ipilot/commands/rollback/__init__.py`.
+1|"""Undo/Rollback - Revert infrastructure changes."""
+2|
+3|import builtins
+4|from typing import Optional
+5|
+6|import typer
+7|
+8|from ...client import ApiClient
+9|from ...config import DEFAULT_API_URL, load_config
+10|from ...output.formatters import print_output
+11|
+12|app = typer.Typer(help="Undo/rollback infrastructure changes")
+13|
+14|
+15|# Rollback: the elegant admission that the previous plan was ambitious.
+16|def _get_client(ctx: typer.Context) -> ApiClient:
+17|    config = load_config(profile=ctx.obj.get("profile"))
+18|    return ApiClient(config.get("api_url", DEFAULT_API_URL), config.get("token"))
+19|
+20|
+21|@app.command()
+22|def list(
+23|    ctx: typer.Context,
+24|    resource: Optional[str] = typer.Option(
+25|        None, "--resource", "-r", help="Resource type (server, deploy, config)"
+26|    ),
+27|    limit: int = typer.Option(20, "--limit", "-l", help="Number of changes to show"),
+28|):
+29|    """List recent changes available for rollback."""
+30|    client = _get_client(ctx)
+31|    result = client.list_changes(resource=resource, limit=limit)
+32|    data = (
+33|        result if isinstance(result, builtins.list) else result.get("changes", result)
+34|    )
+35|    print_output(data, ctx.obj.get("output", "table"))
+36|
+37|
+38|@app.command()
+39|def undo(
+40|    ctx: typer.Context,
+41|    change_id: str = typer.Argument(..., help="Change ID to undo"),
+42|    dry_run: bool = typer.Option(
+43|        False, "--dry-run", help="Show what would be undone without executing"
+44|    ),
+45|):
+46|    """Undo a specific change."""
+47|    client = _get_client(ctx)
+48|    result = client.undo_change(change_id, dry_run=dry_run)
+49|    print_output(result, ctx.obj.get("output", "table"))
+50|
+51|
+52|@app.command()
+53|def rollback(
+54|    ctx: typer.Context,
+55|    resource_type: str = typer.Argument(
+56|        ..., help="Resource type to rollback (server, deploy, config)"
+57|    ),
+58|    resource_id: str = typer.Argument(..., help="Resource ID"),
+59|    version: Optional[str] = typer.Option(
+60|        None, "--version", "-v", help="Version/timestamp to rollback to"
+61|    ),
+62|):
+63|    """Rollback a resource to a previous version."""
+64|    client = _get_client(ctx)
+65|    result = client.rollback_resource(resource_type, resource_id, version=version)
+66|    print_output(result, ctx.obj.get("output", "table"))
+67|
+68|
+69|@app.command()
+70|def history(
+71|    ctx: typer.Context,
+72|    resource_type: Optional[str] = typer.Option(
+73|        None, "--resource", "-r", help="Resource type"
+74|    ),
+75|    resource_id: Optional[str] = typer.Option(None, "--id", help="Resource ID"),
+76|):
+77|    """View change history."""
+78|    client = _get_client(ctx)
+79|    result = client.get_change_history(
+80|        resource_type=resource_type, resource_id=resource_id
+81|    )
+82|    data = (
+83|        result if isinstance(result, builtins.list) else result.get("history", result)
+84|    )
+85|    print_output(data, ctx.obj.get("output", "table"))

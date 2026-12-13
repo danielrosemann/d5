@@ -1,0 +1,111 @@
+edited
+changed lines: lines 123-125
+--- original
++++ updated
+@@
+-    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/archive-unsorted-goose-desktop-companion",
+-    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": true,
+-    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": true
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/archive-unsorted-goose-desktop-companion",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": true,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": true
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "archive-unsorted-kilometerzähler",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "Kilometerzähler",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Archive - Unsorted",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Python",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Standalone for now: Python app. Planned port into the ShadowCore app.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/archive-unsorted-kilometerzähler",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": false,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": false
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "archive-unsorted-kilometerz-hler",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "Kilometerz-hler",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Archive - Unsorted",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Python",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Standalone for now: Python app. Planned port into the ShadowCore app.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/archive-unsorted-kilometerz-hler",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": false,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": false
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "archive-unsorted-modernize-website-design",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "modernize-website-design",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Archive - Unsorted",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Web/JS",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Web project: candidate to integrate into the ShadowCore web app.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/archive-unsorted-modernize-website-design",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": false,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": false
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "archive-unsorted-rebioot",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "Rebioot",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Archive - Unsorted",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Web/JS",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Web project: candidate to integrate into the ShadowCore web app.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/archive-unsorted-rebioot",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": true,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": false
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "archive-unsorted-tokyo-metro-pricing",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "tokyo-metro-pricing",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Archive - Unsorted",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Python",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Standalone for now: Python app. Planned port into the ShadowCore app.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/archive-unsorted-tokyo-metro-pricing",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": false,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": false
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "archive-unsorted-wetter-daten-analyse",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "wetter-daten-analyse",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Archive - Unsorted",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Python",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Standalone for now: Python app. Planned port into the ShadowCore app.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/archive-unsorted-wetter-daten-analyse",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": false,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": false
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "browser-games-browser-game",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "browser game",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Browser Games",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Java, Web/JS",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/browser-games-browser-game",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": true,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": true
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "browser-games-browser-game-online-game-backend",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "online-game-backend",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Browser Games\\browser game",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Other",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Standalone module: kept as-is, integration not yet planned in detail.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/browser-games-browser-game-online-game-backend",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": true,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": true
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "browser-games-tamagotchi-game",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "tamagotchi-game",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Browser Games",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Web/JS",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Web project: candidate to integrate into the ShadowCore web app.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/browser-games-tamagotchi-game",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": true,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": false
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "cloud,-hosting-\u0026-saas-aktienwerk",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "aktienwerk",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Cloud, Hosting \u0026 SaaS",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Python",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Standalone for now: Python app. Planned port into the ShadowCore app.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/cloud,-hosting-\u0026-saas-aktienwerk",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": true,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": true

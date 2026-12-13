@@ -1,0 +1,74 @@
+ .github/workflows/ci.yml                           | Bin 28207 -> 28150 bytes
+ .../github/infra-pilot/cli/ipilot/client.py        | Bin 28756 -> 28909 bytes
+ .../infra-pilot/cli/ipilot/commands/__init__.py    | Bin 2255 -> 2255 bytes
+ .../cli/ipilot/commands/feature_flags/__init__.py  | Bin 2391 -> 2433 bytes
+ .../infra-pilot/cli/ipilot/commands/fun_wave1.py   | Bin 1036 -> 0 bytes
+ .../infra-pilot/cli/ipilot/commands/fun_wave2.py   | Bin 1124 -> 0 bytes
+ .../infra-pilot/cli/ipilot/commands/fun_wave3.py   | Bin 1328 -> 0 bytes
+ .../infra-pilot/cli/ipilot/commands/fun_wave4.py   | Bin 1254 -> 0 bytes
+ .../infra-pilot/cli/ipilot/commands/fun_wave5.py   | Bin 1494 -> 0 bytes
+ .../cli/ipilot/commands/incidents/__init__.py      | Bin 5625 -> 5748 bytes
+ .../cli/ipilot/commands/infrastructure/backup.py   | Bin 12357 -> 12377 bytes
+ .../cli/ipilot/commands/infrastructure/server.py   | Bin 4130 -> 4116 bytes
+ .../github/infra-pilot/cli/ipilot/core/cli.py      | Bin 1863 -> 1862 bytes
+ .../segments/github/infra-pilot/cli/ipilot/main.py | Bin 6053 -> 6052 bytes
+ .../infra-pilot/cli/ipilot/output/formatters.py    | Bin 5514 -> 5513 bytes
+ .../infra-pilot/cli/ipilot/output/styling.py       | Bin 3049 -> 3049 bytes
+ .../infra-pilot/docs/screenshots/01-dashboard.png  | Bin 325644 -> 93747 bytes
+ .../infra-pilot/docs/screenshots/02-monitoring.png | Bin 314836 -> 24250 bytes
+ .../docs/screenshots/03-applications.png           | Bin 245370 -> 88476 bytes
+ .../infra-pilot/docs/screenshots/04-backups.png    | Bin 274966 -> 88476 bytes
+ .../infra-pilot/docs/screenshots/05-cli-gitops.png | Bin 235725 -> 88476 bytes
+ .../docs/screenshots/06-deployments.png            | Bin 260425 -> 88476 bytes
+ .../github/infra-pilot/docs/screenshots/tour.gif   | Bin 517002 -> 86375 bytes
+ .../segments/github/infra-pilot/requirements.txt   | Bin 93 -> 93 bytes
+ .../github/infra-pilot/scripts/flag-hygiene.py     | Bin 3659 -> 3625 bytes
+ .../services/discord-service/package-lock.json     | Bin 50153 -> 50155 bytes
+ .../services/discord-service/package.json          | Bin 925 -> 927 bytes
+ .../services/management-panel/package-lock.json    | Bin 207227 -> 189018 bytes
+ .../services/management-panel/package.json         | Bin 2970 -> 2972 bytes
+ .../management-panel/server/deploy-freeze.ts       | Bin 7337 -> 7338 bytes
+ .../management-panel/server/feature-flags.ts       | Bin 3822 -> 3976 bytes
+ .../services/management-panel/server/index.ts      | Bin 202861 -> 202879 bytes
+ .../src/components/DatabaseManager.tsx             | Bin 8227 -> 8218 bytes
+ .../management-panel/src/pages/DeployFreeze.tsx    | Bin 9473 -> 9413 bytes
+ .../services/management-panel/src/pages/Setup.tsx  | Bin 24887 -> 24880 bytes
+ .../tests/helpers/supabase-mock.ts                 | Bin 3778 -> 4006 bytes
+ .../services/orchestrator-agent/alembic/env.py     | Bin 2093 -> 2253 bytes
+ .../orchestrator-agent/api_docs/openapi.yaml       | Bin 22726 -> 24207 bytes
+ .../services/orchestrator-agent/config.py          | Bin 10598 -> 10628 bytes
+ .../services/orchestrator-agent/deploy_freeze.py   | Bin 4024 -> 4022 bytes
+ .../services/orchestrator-agent/feature_flags.py   | Bin 4955 -> 5281 bytes
+ .../services/orchestrator-agent/fleet_collect.py   | Bin 7000 -> 7068 bytes
+ .../services/orchestrator-agent/fun_wave1.py       | Bin 4670 -> 4853 bytes
+ .../services/orchestrator-agent/fun_wave2.py       | Bin 3270 -> 3606 bytes
+ .../services/orchestrator-agent/fun_wave3.py       | Bin 3779 -> 4087 bytes
+ .../services/orchestrator-agent/fun_wave4.py       | Bin 3239 -> 3399 bytes
+ .../services/orchestrator-agent/fun_wave5.py       | Bin 3734 -> 3981 bytes
+ .../services/orchestrator-agent/incidents.py       | Bin 17931 -> 18193 bytes
+ .../services/orchestrator-agent/living_fleet.py    | Bin 11480 -> 11752 bytes
+ .../services/orchestrator-agent/rbac/models.py     | Bin 5614 -> 5611 bytes
+ .../orchestrator-agent/requirements-dev.txt        | Bin 57 -> 57 bytes
+ .../services/orchestrator-agent/requirements.txt   | Bin 160 -> 160 bytes
+ .../tests/unit/test_auth_observability.py          | Bin 3002 -> 3001 bytes
+ .../tests/unit/test_living_fleet.py                | Bin 4006 -> 4148 bytes
+ .../tests/unit/test_vps_manager.py                 | Bin 13280 -> 13274 bytes
+ .../orchestrator-agent/vps_instance_persistence.py | Bin 9419 -> 9502 bytes
+ .../services/orchestrator-agent/vps_manager.py     | Bin 2431 -> 2430 bytes
+ .../services/orchestrator-agent/webhook_server.py  | Bin 41556 -> 41894 bytes
+ .../github/infra-pilot/tests/cli/test_client.py    | Bin 17048 -> 18647 bytes
+ .../infra-pilot/tests/cli/test_feature_flags.py    | Bin 4048 -> 4626 bytes
+ .../tests/cli/test_incidents_commands.py           | Bin 0 -> 4470 bytes
+ docs/25-more-open-ideas.md                         | 324 +++++++++++++++++++++
+ 62 files changed, 324 insertions(+)
+===APP-REMAINS===
+===VISION===
+
+vision.md:24:## Open ideas nobody else can build
+# d5 ƒ?" 25 more open ideas nobody else can build
+
+This follows the 12 ideas in `vision.md`. These 25 are new. None of them
+needs a new project imported first. Every one is built only from pieces d5
+already has: 140 segments in the catalog, 57 native tools, the shared `d5:`
+
+

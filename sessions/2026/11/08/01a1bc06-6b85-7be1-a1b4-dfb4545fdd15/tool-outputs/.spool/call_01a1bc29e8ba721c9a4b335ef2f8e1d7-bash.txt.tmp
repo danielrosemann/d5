@@ -1,0 +1,47 @@
+SNAPSHOT: !Coding-Enviroment\AI & LLM Projects\ai assistant html, css, javascript, python (flask) for openai api -> projects/ai-&-llm-projects-ai-assistant-html,-css,-javascript,-python-(flask)-for-openai-api
+git : warning: in the working copy of 
+'projects/ai-&-llm-projects-ai-assistant-html,-css,-javascript,-python-(flask)-for-openai-api/.env.example', LF will 
+be replaced by CRLF the next time Git touches it
+In Zeile:10 Zeichen:3
++   git -c safe.directory=* add -- "projects/$slug" 2>&1 | Select-Objec ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+warning: in the working copy of 
+'projects/ai-&-llm-projects-ai-assistant-html,-css,-javascript,-python-(flask)-for-openai-api/.gitattributes', LF will 
+be replaced by CRLF the next time Git touches it
+[main 15adcb4e] Import snapshot of ai-&-llm-projects-ai-assistant-html,-css,-javascript,-python-(flask)-for-openai-api (no readable git history in source)
+ 13 files changed, 569 insertions(+)
+ create mode 100644 projects/ai-&-llm-projects-ai-assistant-html,-css,-javascript,-python-(flask)-for-openai-api/.env.example
+SNAPSHOT: !Coding-Enviroment\AI & LLM Projects\ai chat website\chat -> projects/ai-&-llm-projects-ai-chat-website-chat
+git : warning: in the working copy of 'projects/ai-&-llm-projects-ai-chat-website-chat/.env.example', LF will be 
+replaced by CRLF the next time Git touches it
+In Zeile:10 Zeichen:3
++   git -c safe.directory=* add -- "projects/$slug" 2>&1 | Select-Objec ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+warning: in the working copy of 'projects/ai-&-llm-projects-ai-chat-website-chat/.gitattributes', LF will be replaced 
+by CRLF the next time Git touches it
+[main af74096d] Import snapshot of ai-&-llm-projects-ai-chat-website-chat (no readable git history in source)
+ 13 files changed, 569 insertions(+)
+ create mode 100644 projects/ai-&-llm-projects-ai-chat-website-chat/.env.example
+SNAPSHOT: !Coding-Enviroment\Archive - Unsorted\chat app -> projects/archive-unsorted-chat-app
+warning: in the working copy of 'projects/archive-unsorted-chat-app/client/index.html', LF will be replaced by CRLF 
+the next time Git touches it
+warning: in the working copy of 'projects/archive-unsorted-chat-app/server/app.js', LF will be replaced by CRLF the 
+next time Git touches it
+[main 967cd613] Import snapshot of archive-unsorted-chat-app (no readable git history in source)
+ 27 files changed, 1662 insertions(+)
+ create mode 100644 projects/archive-unsorted-chat-app/README.md
+SNAPSHOT: !Coding-Enviroment\Utilities & Desktop Tools\ClearCall -> projects/utilities-&-desktop-tools-clearcall
+warning: in the working copy of 'projects/utilities-&-desktop-tools-clearcall/client/index.html', LF will be replaced 
+by CRLF the next time Git touches it
+warning: in the working copy of 'projects/utilities-&-desktop-tools-clearcall/server/app.js', LF will be replaced by 
+CRLF the next time Git touches it
+[main 673cd8bc] Import snapshot of utilities-&-desktop-tools-clearcall (no readable git history in source)
+ 4 files changed, 190 insertions(+)
+ create mode 100644 projects/utilities-&-desktop-tools-clearcall/.gitignore
+PROJECT_DIRS=76

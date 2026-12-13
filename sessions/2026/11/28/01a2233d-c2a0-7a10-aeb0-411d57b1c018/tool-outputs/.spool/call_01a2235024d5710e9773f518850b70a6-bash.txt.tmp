@@ -1,0 +1,14 @@
+
+Name                      Length
+----                      ------
+build-docs.d5              16889
+build-docs.d5.goose        17936
+build-docs.d5.zimbu        17694
+merge-shadowcore.d5         3214
+merge-shadowcore.d5.goose   3871
+merge-shadowcore.d5.zimbu   3771
+port-to-d5lang.d5           7557
+port-to-d5lang.d5.goose     8310
+port-to-d5lang.d5.zimbu     8174
+
+

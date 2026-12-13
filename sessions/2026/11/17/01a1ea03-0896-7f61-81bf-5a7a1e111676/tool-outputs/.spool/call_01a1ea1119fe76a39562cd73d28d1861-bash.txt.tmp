@@ -1,0 +1,18 @@
+Set-Content : Der Zugriff auf den Pfad "C:\Users\danie\AppData\Local\Temp\inv.java" wurde verweigert.
+In Zeile:1 Zeichen:187
++ ... ava" -Raw | Set-Content -Path "$env:TEMP\inv.java" -Encoding utf8; Ge ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (C:\Users\danie\...l\Temp\inv.java:String) [Set-Content], Unauthorized 
+   AccessException
+    + FullyQualifiedErrorId : GetContentWriterUnauthorizedAccessError,Microsoft.PowerShell.Commands.SetContentCommand
+ 
+Get-Content : Der Pfad "C:\Users\danie\AppData\Local\Temp\inv.java" kann nicht gefunden werden, da er nicht vorhanden 
+ist.
+In Zeile:1 Zeichen:242
++ ... oding utf8; Get-Content -Path "$env:TEMP\inv.java" -TotalCount 80 | O ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\danie\...l\Temp\inv.java:String) [Get-Content], ItemNotFoundEx 
+   ception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+ 
+

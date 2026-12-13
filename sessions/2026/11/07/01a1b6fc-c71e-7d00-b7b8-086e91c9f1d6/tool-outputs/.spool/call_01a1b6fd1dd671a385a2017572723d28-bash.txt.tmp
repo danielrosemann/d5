@@ -1,0 +1,448 @@
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\services
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+dar--l        02.11.2026     17:30                discord-service                                                      
+dar--l        02.11.2026     17:30                management-panel                                                     
+dar--l        06.11.2026     20:04                orchestrator-agent                                                   
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\cli
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+dar--l        06.11.2026     20:04                ipilot                                                               
+-a---l        10.10.2026     17:51             51 .dockerignore                                                        
+-a---l        10.10.2026     17:51            755 Dockerfile                                                           
+-a---l        10.10.2026     17:51            537 pyproject.toml                                                       
+-a---l        06.11.2026     20:04           2923 README.md                                                            
+-a---l        10.10.2026     17:51            238 __init__.py                                                          
+-a---l        01.11.2026     00:53            216 __init__.tl                                                          
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\data
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\db
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\docs
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\public
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\scripts
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\seeds
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\server
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\src
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\tests
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\.dockerignore
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\.env.example
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\.gitignore
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\components.json
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\Dockerfile
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\eslint.config.js
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\implementation-summary.md
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\index.html
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\package-lock.json
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\package.json
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\playwright.config.ts
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\postcss.config.cjs
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\README.docker-panel.md
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\README.md
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\setup.sh
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\tailwind.config.js
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\tsconfig.app.json
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\tsconfig.eslint.json
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\tsconfig.json
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\tsconfig.node.json
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\vite.config.ts
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\data\knowledge-base
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\data\activity-feed.json
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\data\dashboards.json
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\data\knowledge-base\_categories.j
+           son
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\data\knowledge-base\_meta.json
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\db\migrations
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\db\schema.sql
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\db\migrations\001_feature_flags.s
+           ql
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\docs\ARCHITECTURE.md
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\docs\DATABASE_SETUP.md
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\docs\PERSONAL_MODE.md
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\public\manifest.json
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\public\sw.js
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\scripts\seed-customers.mjs
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\seeds\customers.sample.json
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\server\assistant.ts
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\server\audit-sanitize.ts
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\server\benchmark.ts
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\server\cli-bridge-middleware.ts
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\server\cli-bridge.ts
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\server\config-advice-engine.ts
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\server\deploy-freeze.ts
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\server\doctor.ts
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\server\feature-flags.ts
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\server\git-blame.ts
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\server\graphql.ts
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\server\index.ts
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\server\openapi.ts
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\server\presets.ts
+
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\server\reports.ts
+
+
+Name   : alembic
+Length : 
+
+
+Name   : api_docs
+Length : 
+
+
+Name   : compute
+Length : 
+
+
+Name   : manifest
+Length : 
+
+
+Name   : rbac
+Length : 
+
+
+Name   : tests
+Length : 
+
+
+Name   : .dockerignore
+Length : 104
+
+
+Name   : .env.example
+Length : 1498
+
+
+Name   : alembic.ini
+Length : 879
+
+
+Name   : config.py
+Length : 10927
+
+
+Name   : config.tl
+Length : 1270
+
+
+Name   : db.py
+Length : 4564
+
+
+Name   : db.tl
+Length : 877
+
+
+Name   : deploy_freeze.py
+Length : 4121
+
+
+Name   : discord_auth.py
+Length : 1497
+
+
+Name   : discord_auth.tl
+Length : 503
+
+
+Name   : Dockerfile
+Length : 1110
+
+
+Name   : feature_flags.py
+Length : 5088
+
+
+Name   : fleet_collect.py
+Length : 7178
+
+
+Name   : fleet_collect.tl
+Length : 1266
+
+
+Name   : fun_wave1.py
+Length : 4796
+
+
+Name   : fun_wave2.py
+Length : 3364
+
+
+Name   : fun_wave3.py
+Length : 3872
+
+
+Name   : fun_wave4.py
+Length : 3334
+
+
+Name   : fun_wave5.py
+Length : 3822
+
+
+Name   : incidents.py
+Length : 18441
+
+
+Name   : install.sh
+Length : 1922
+
+
+Name   : install.tl
+Length : 370
+
+
+Name   : integration.py
+Length : 6676
+
+
+Name   : integration.tl
+Length : 1314
+
+
+Name   : living_fleet.py
+Length : 11832
+
+
+Name   : living_fleet.tl
+Length : 2375
+
+
+Name   : main.py
+Length : 1057
+
+
+Name   : main.tl
+Length : 603
+
+
+Name   : pytest.ini
+Length : 645
+
+
+Name   : rate_limiter.py
+Length : 19161
+
+
+Name   : rate_limiter.tl
+Length : 1168
+
+
+Name   : rbac_store.py
+Length : 8600
+
+
+Name   : rbac_store.tl
+Length : 1277
+
+
+Name   : README.md
+Length : 4225
+
+
+Name   : requirements-dev.txt
+Length : 60
+
+
+Name   : requirements.txt
+Length : 291
+
+
+Name   : resource_monitor.py
+Length : 8936
+
+
+Name   : resource_monitor.tl
+Length : 1119
+
+
+Name   : secrets_manager.py
+Length : 22182
+
+
+Name   : secrets_manager.tl
+Length : 1846
+
+
+Name   : vps_backup_snapshots.py
+Length : 10404
+
+
+Name   : vps_backup_snapshots.tl
+Length : 1454
+
+
+Name   : vps_container_lifecycle.py
+Length : 11108
+
+
+Name   : vps_container_lifecycle.tl
+Length : 1435
+
+
+Name   : vps_docker_support.py
+Length : 9027
+
+
+Name   : vps_docker_support.tl
+Length : 1869
+
+
+Name   : vps_health_monitoring.py
+Length : 15433
+
+
+Name   : vps_health_monitoring.tl
+Length : 1652
+
+
+Name   : vps_instance_persistence.py
+Length : 9673
+
+
+Name   : vps_instance_persistence.tl
+Length : 1438
+
+
+Name   : vps_manager.py
+Length : 2525
+
+
+Name   : vps_manager.tl
+Length : 505
+
+
+Name   : webhook_server.py
+Length : 42525
+
+
+Name   : webhook_server.tl
+Length : 2665
+
+
+

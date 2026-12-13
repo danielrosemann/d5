@@ -1,0 +1,69 @@
+Read text file `projects/browser-games-tic-tac-toe/Tic-Tac-Toe-Bot.py`. Line endings: CRLF (rendered as LF).
+1|import random
+2|
+3|def tictactoe():
+4|    board = [" " for _ in range(9)]
+5|    spieler = "X"
+6|    spielende = False
+7|
+8|    def zeige_brett():
+9|        print("---------")
+10|        for i in range(3):
+11|            print(f"| {board[i*3]} | {board[i*3+1]} | {board[i*3+2]} |")
+12|            print("---------")
+13|
+14|    def gültiger_zug(position):
+15|        if position >= 0 and position <= 8 and board[position] == " ":
+16|            return True
+17|        return False
+18|
+19|    def gewonnen():
+20|        gewinnmöglichkeiten = [
+21|            [0, 1, 2], [3, 4, 5], [6, 7, 8],  # Horizontale
+22|            [0, 3, 6], [1, 4, 7], [2, 5, 8],  # Vertikale
+23|            [0, 4, 8], [2, 4, 6]  # Diagonale
+24|        ]
+25|
+26|        for möglichkeit in gewinnmöglichkeiten:
+27|            if board[möglichkeit[0]] == board[möglichkeit[1]] == board[möglichkeit[2]] != " ":
+28|                return True
+29|        return False
+30|
+31|    def unentschieden():
+32|        return " " not in board
+33|
+34|    def zug_spiel(spieler):
+35|        if spieler == "X":
+36|            position = int(input(f"Spieler {spieler}, wähle eine Position (0-8): "))
+37|        else:
+38|            position = bot_zug()
+39|
+40|        if gültiger_zug(position):
+41|            board[position] = spieler
+42|            zeige_brett()
+43|            if gewonnen():
+44|                print(f"Spieler {spieler} hat gewonnen!")
+45|                return True
+46|            if unentschieden():
+47|                print("Unentschieden!")
+48|                return True
+49|            return False
+50|        else:
+51|            print("Ungültiger Zug!")
+52|            return zug_spiel(spieler)
+53|
+54|    def bot_zug():
+55|        # Einfacher Bot: Wählt eine zufällige Position
+56|        freie_positionen = [i for i in range(9) if board[i] == " "]
+57|        return random.choice(freie_positionen)
+58|
+59|    zeige_brett()
+60|
+61|    while not spielende:
+62|        spielende = zug_spiel(spieler)
+63|        if spieler == "X":
+64|            spieler = "O"
+65|        else:
+66|            spieler = "X"
+67|
+68|tictactoe()

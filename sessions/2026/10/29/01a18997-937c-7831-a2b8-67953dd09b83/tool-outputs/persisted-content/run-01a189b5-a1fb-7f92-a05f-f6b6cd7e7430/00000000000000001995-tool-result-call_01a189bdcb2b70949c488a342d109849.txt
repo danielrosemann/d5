@@ -1,0 +1,153 @@
+Read text file `services/orchestrator-agent/secrets_manager.py`.
+(129 line(s) above)
+130|            return {
+131|                "token": result.get("auth", {}).get("client_token"),
+132|                "policies": policies,
+133|                "ttl": ttl,
+134|            }
+135|        except Exception as e:
+136|            logger.error(f"Failed to create token: {e}")
+137|            raise
+138|
+139|    def renew_token(self, token: str, increment: str = "24h") -> Dict:
+140|        if not self.check_connection():
+141|            raise RuntimeError("Not connected to Vault")
+142|        try:
+143|            result = self.client.auth_token.renew(token=token, increment=increment)
+144|            return {"token": token, "ttl": result.get("auth", {}).get("lease_duration")}
+145|        except Exception as e:
+146|            logger.error(f"Failed to renew token: {e}")
+147|            raise
+148|
+149|    def revoke_token(self, token: str) -> bool:
+150|        if not self.check_connection():
+151|            raise RuntimeError("Not connected to Vault")
+152|        try:
+153|            self.client.auth_token.revoke_self(token=token)
+154|            return True
+155|        except Exception as e:
+156|            logger.error(f"Failed to revoke token: {e}")
+157|            return False
+158|
+159|    def list_policies(self) -> List[str]:
+160|        if not self.check_connection():
+161|            raise RuntimeError("Not connected to Vault")
+162|        try:
+163|            result = self.client.sys.list_policies()
+164|            return result.get("policies", [])
+165|        except Exception as e:
+166|            logger.error(f"Failed to list policies: {e}")
+167|            return []
+168|
+169|    def write_policy(self, name: str, policy: str) -> bool:
+170|        if not self.check_connection():
+171|            raise RuntimeError("Not connected to Vault")
+172|        try:
+173|            self.client.sys.create_or_update_policy(name=name, policy=policy)
+174|            return True
+175|        except Exception as e:
+176|            logger.error(f"Failed to write policy {name}: {e}")
+177|            return False
+178|
+179|    def delete_policy(self, name: str) -> bool:
+180|        if not self.check_connection():
+181|            raise RuntimeError("Not connected to Vault")
+182|        try:
+183|            self.client.sys.delete_policy(name=name)
+184|            return True
+185|        except Exception as e:
+186|            logger.error(f"Failed to delete policy {name}: {e}")
+187|            return False
+188|
+189|    def enable_secret_engine(
+190|        self, engine_type: str, path: str, description: str = ""
+191|    ) -> bool:
+192|        if not self.check_connection():
+193|            raise RuntimeError("Not connected to Vault")
+194|        try:
+195|            self.client.sys.enable_secrets_engine(
+196|                backend_type=engine_type, path=path, description=description
+197|            )
+198|            return True
+199|        except Exception as e:
+200|            logger.error(f"Failed to enable engine {engine_type} at {path}: {e}")
+201|            return False
+202|
+203|    def disable_secret_engine(self, path: str) -> bool:
+204|        if not self.check_connection():
+205|            raise RuntimeError("Not connected to Vault")
+206|        try:
+207|            self.client.sys.disable_secrets_engine(path=path)
+208|            return True
+209|        except Exception as e:
+210|            logger.error(f"Failed to disable engine at {path}: {e}")
+211|            return False
+212|
+213|    def generate_database_credentials(
+214|        self, mount_point: str = "database", role: str = "infra-pilot"
+215|    ) -> Dict:
+216|        if not self.check_connection():
+217|            raise RuntimeError("Not connected to Vault")
+218|        try:
+219|            result = self.client.secrets.database.generate_credentials(
+220|                mount_point=mount_point, role_name=role
+221|            )
+222|            return {
+223|                "username": result.get("data", {}).get("username"),
+224|                "password": result.get("data", {}).get("password"),
+225|                "lease_id": result.get("lease_id"),
+226|                "lease_duration": result.get("lease_duration"),
+227|            }
+228|        except Exception as e:
+229|            logger.error(f"Failed to generate DB credentials: {e}")
+230|            raise
+231|
+232|    def transit_encrypt(self, mount_point: str, key_name: str, plaintext: str) -> str:
+233|        if not self.check_connection():
+234|            raise RuntimeError("Not connected to Vault")
+235|        try:
+236|            result = self.client.secrets.transit.encrypt_data(
+237|                mount_point=mount_point, name=key_name, plaintext=plaintext
+238|            )
+239|            return result.get("data", {}).get("ciphertext")
+240|        except Exception as e:
+241|            logger.error(f"Failed to encrypt: {e}")
+242|            raise
+243|
+244|    def transit_decrypt(self, mount_point: str, key_name: str, ciphertext: str) -> str:
+245|        if not self.check_connection():
+246|            raise RuntimeError("Not connected to Vault")
+247|        try:
+248|            result = self.client.secrets.transit.decrypt_data(
+249|                mount_point=mount_point, name=key_name, ciphertext=ciphertext
+250|            )
+251|            return result.get("data", {}).get("plaintext")
+252|        except Exception as e:
+253|            logger.error(f"Failed to decrypt: {e}")
+254|            raise
+255|
+256|
+257|class AWSSecretsManagerBackend(SecretsBackend):
+258|    def __init__(self, region: str = "us-east-1", profile: Optional[str] = None):
+259|        self.region = region
+260|        self.profile = profile
+261|        self.client = None
+262|        self._connect()
+263|
+264|    def _connect(self):
+265|        try:
+266|            import boto3
+267|
+268|            session = (
+269|                boto3.Session(profile_name=self.profile, region_name=self.region)
+270|                if self.profile
+271|                else boto3.Session(region_name=self.region)
+272|            )
+273|            self.client = session.client("secretsmanager")
+274|        except Exception as e:
+275|            logger.warning(f"Failed to connect to AWS Secrets Manager: {e}")
+276|
+277|    def get_secret(self, path: str, key: Optional[str] = None) -> Any:
+278|        if not self.client:
+279|            raise RuntimeError("Not connected to AWS Secrets Manager")
+(more lines below)

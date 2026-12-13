@@ -1,0 +1,10 @@
+Format-Hex : Es wurde kein Parameter gefunden, der dem Parameternamen "Count" entspricht.
+---check-ignore/binary probe---In Zeile:1 Zeichen:95
++ ... t cat-file -p HEAD:.github/dependabot.yml | Format-Hex -Count 64; ech ...
++                                                            ~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Format-Hex], ParameterBindingException
+    + FullyQualifiedErrorId : NamedParameterNotFound,Format-Hex
+ 
+
+3036 bytes; NULs: 0
+b'version: 2\r\nupdates:\r\n  - package-ecosystem: "pip"\r\n    directory: "/app/segments/github/infra-pilot"\r\n    schedule:\r\n  '

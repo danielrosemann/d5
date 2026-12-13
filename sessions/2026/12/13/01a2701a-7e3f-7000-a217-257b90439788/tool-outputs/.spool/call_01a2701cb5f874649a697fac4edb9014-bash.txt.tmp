@@ -1,0 +1,25 @@
+L986: ## sorting-script
+L987: 
+L988: - Category: Utilities
+L989: - Stack: Python
+L990: - Folder: `app/segments/utilities/sorting-script`
+L991: - Status: Native port: #/tool/sorting (Sortier-Planer). Original kept as source below.
+L992: 
+L993: ## speedtest
+L994: 
+L995: - Category: Utilities
+L996: - Stack: Python, Web/JS
+L997: - Folder: `app/segments/utilities/speedtest`
+L998: - Status: Native port: #/tool/speedtest (Speedtest). Original kept as source below.
+L999: 
+L1000: ## AI
+L1001: 
+L1002: - Category: AI & LLM
+L1003: - Stack: Python, Web/JS
+L1004: - Folder: `app/segments/ai/ai-chat-website-ai`
+L1005: - Status: Standalone for now: Python app. Planned port into the d5 app.
+L1006: 
+L1007: ## open world minigame
+L1008: 
+L1009: - Category: Browser Games
+L1010: - Stack: Java

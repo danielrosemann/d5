@@ -1,0 +1,19 @@
+In C:\Users\danie\OneDrive\Documents\d5\tools\port-to-d5lang.ps1:87 Zeichen:22
++     $d5 += "  DAS HÇ"TTE EINE EMAIL SEIN KÇ-NNEN`nBOY, DU HAST KI-VER ...
++                      ~~~
+Unerwartetes Token "TTE" in Ausdruck oder Anweisung.
+In C:\Users\danie\OneDrive\Documents\d5\tools\port-to-d5lang.ps1:127 Zeichen:117
++ ... tiert, $fail Fehler, $totalLines Zeilen D5Lang. Siehe PORT-REPORT.md"
++                                                                         ~
+Die Zeichenfolge hat kein Abschlusszeichen: ".
+In C:\Users\danie\OneDrive\Documents\d5\tools\port-to-d5lang.ps1:74 Zeichen:38
++   } elseif ($TextExt -contains $ext) {
++                                      ~
+Die schlieáende "}" fehlt im Anweisungsblock oder der Typdefinition.
+In C:\Users\danie\OneDrive\Documents\d5\tools\port-to-d5lang.ps1:49 Zeichen:24
++ foreach ($f in $files) {
++                        ~
+Die schlieáende "}" fehlt im Anweisungsblock oder der Typdefinition.
+    + CategoryInfo          : ParserError: (:) [], ParseException
+    + FullyQualifiedErrorId : UnexpectedToken
+ 

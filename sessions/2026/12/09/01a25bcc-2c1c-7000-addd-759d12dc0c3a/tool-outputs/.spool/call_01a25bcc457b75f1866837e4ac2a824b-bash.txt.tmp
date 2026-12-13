@@ -1,0 +1,30 @@
+
+Name                              Mode  
+----                              ----  
+.agents                           dar--l
+.eden                             dar--l
+.github                           dar--l
+.hg                               dar--l
+.muse                             dar--l
+.sl                               dar--l
+archive                           dar--l
+d5stack                           dar--l
+docs                              dar--l
+generated_images                  dar--l
+lab                               dar--l
+meta-trip                         dar--l
+muse-code                         dar--l
+.gitattributes                    -a---l
+.gitignore                        -a---l
+AGENTS.md                         -a---l
+ALL-LICENSES.md                   -a---l
+architecture.md                   -a---l
+LICENSE                           -a---l
+memory.md                         -a---l
+PORT-TO-1-SUPER-APP.md            -a---l
+PORT-TO-D5STACK.md                -a---l
+README.MD                         -a---l
+trajectory-2026-11-15-151954.json -a---l
+vision.md                         -a---l
+
+

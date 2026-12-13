@@ -1,0 +1,123 @@
+main	https://github.com/danielrosemann/d5.git (fetch)
+main	https://github.com/danielrosemann/d5.git (push)
++ feature/25-more-open-ideas
+  feature/agent-rules
+  feature/ai-workflows-article
+  feature/dice-roller
+* feature/open-ideas-vision
+  feature/resolve-dependabot-pr9
+  feature/unify-super-app
+  feature/woodland-house-images
+  fix/main-checks
++ local/expanded-ideas-hold
+  main
+  port-to-d5stack
+  resolve-infra-pilot-port-todos
+  remotes/main/HEAD -> main/main
+  remotes/main/dependabot/npm_and_yarn/app-solid/solid-js-2.0.3
+  remotes/main/dependabot/npm_and_yarn/app-solid/vite-8.3.8
+  remotes/main/dependabot/npm_and_yarn/app/segments/github/infra-pilot/services/discord-service/patch-and-minor-18f266d546
+  remotes/main/dependabot/npm_and_yarn/app/segments/github/infra-pilot/services/discord-service/patch-and-minor-b0a649c381
+  remotes/main/dependabot/npm_and_yarn/app/segments/github/infra-pilot/services/management-panel/dev-dependencies-267846169b
+  remotes/main/dependabot/npm_and_yarn/app/segments/github/infra-pilot/services/management-panel/dev-dependencies-65b83459ac
+warning: refname 'main' is ambiguous.
+477d5ec3 Merge remote-tracking branch 'main/main' into feature/open-ideas-vision
+5ae8ce51 Merge pull request #29 from danielrosemann/feature/25-more-open-ideas
+18c61b65 Add 25 more open ideas nobody else can build
+ docs/25-more-open-ideas.md | 324 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 324 insertions(+)
+55126a2d Add open ideas nobody else can build to vision doc
+ vision.md | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+326210b5 Treat .tl twins as text for readable diffs
+ .gitattributes | Bin 1248 -> 1263 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+071a7800 Twin 13 small panel modules to .tl, resolve last 2 port todos
+ .../github/infra-pilot/IDEEN-UND-TO-DOS.md         | 30 +++++++++++++---------
+ .../management-panel/src/components/BrandButton.tl |  8 ++++++
+ .../management-panel/src/components/BrandCard.tl   |  8 ++++++
+ .../management-panel/src/components/BrandInput.tl  |  9 +++++++
+ .../management-panel/src/components/NavBar.tl      | 10 ++++++++
+ .../management-panel/src/components/PageHeader.tl  |  9 +++++++
+ .../management-panel/src/components/Tooltip.tl     |  8 ++++++
+ .../src/components/accessibility/SkipLink.tl       |  9 +++++++
+ .../services/management-panel/src/i18n/index.tl    | 12 +++++++++
+ .../management-panel/src/i18n/rtl-support.tl       |  9 +++++++
+ .../services/management-panel/src/lib/utils.tl     |  8 ++++++
+ .../management-panel/src/pages/AccessLogs.tl       |  9 +++++++
+ .../management-panel/src/pages/Deployments.tl      |  9 +++++++
+ .../services/management-panel/src/vite-env.d.tl    |  7 +++++
+ 14 files changed, 133 insertions(+), 12 deletions(-)
+6f6b22e1 Resolve 5 of 7 infra-pilot port todos by verification
+ .../github/infra-pilot/IDEEN-UND-TO-DOS.md         | 60 +++++++++++++---------
+ 1 file changed, 36 insertions(+), 24 deletions(-)
+ef31b9b2 Add print stylesheet to d5stack shell
+ d5stack/src/styles.css | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+30cbd3d9 Lab fuer C-Uebung anlegen: main.c-Starter und Plan
+ lab/main.c | Bin 0 -> 102 bytes
+ lab/plan   | Bin 0 -> 227 bytes
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+c16ed432 Add detailed plan for a fully privatized state
+ docs/privatisierter-staat.md | 838 +++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 838 insertions(+)
+c7c649d5 Port the d5 app from app/ to d5stack/
+ .gitattributes                                     |  Bin 625 -> 1248 bytes
+ .github/dependabot.yml                             |  Bin 2896 -> 2916 bytes
+ .github/workflows/ci.yml                           |  Bin 27482 -> 28207 bytes
+ .github/workflows/pr-vote-merge.yml                |  Bin 1607 -> 1611 bytes
+ .github/workflows/screenshots.yml                  |  Bin 4178 -> 4234 bytes
+ .gitignore                                         |  Bin 398 -> 402 bytes
+ ALL-LICENSES.md                                    |    2 +-
+ PORT-TO-D5STACK.md                                 |  169 +++
+ README.MD                                          |  158 +--
+ app/package.json                                   |  Bin 629 -> 0 bytes
+ .../goose-ui-python/requirements.txt               |  Bin 97 -> 0 bytes
+ .../archive/webscrapemaster/requirements.txt       |  Bin 31 -> 0 bytes
+ app/segments/cloud/vercel-clone/requirements.txt   |  Bin 78 -> 0 bytes
+ .../Blog, CMS & Community Platforms/BlogForge      |    1 -
+ .../Blog, CMS & Community Platforms/Forumino       |    1 -
+ .../Blog, CMS & Community Platforms/blog           |    1 -
+ .../blog-forum-with-z.ai                           |    1 -
+ .../blog-website-frontend---backend                |    1 -
+ app/src/App.jsx                                    |  Bin 34224 -> 0 bytes
+ app/src/index.jsx                                  |  Bin 221 -> 0 bytes
+ app/src/tools/Apps.jsx                             |  Bin 50782 -> 0 bytes
+ app/src/tools/Apps2.jsx                            |  Bin 17081 -> 0 bytes
+ app/src/tools/CalcTools.jsx                        |  Bin 3886 -> 0 bytes
+ app/src/tools/McMisc.jsx                           |  Bin 8976 -> 0 bytes
+ app/src/tools/McTools.jsx                          |  Bin 15566 -> 0 bytes
+ app/src/tools/Trip.jsx                             |  Bin 5461 -> 0 bytes
+ app/vite.config.js                                 |  Bin 1373 -> 0 bytes
+ architecture.md                                    |   31 +-
+ archive/README.md                                  |    2 +
+ {app => archive/app-pre-d5stack}/.dockerignore     |  Bin
+ {app => archive/app-pre-d5stack}/Dockerfile        |  Bin 341 -> 194 bytes
+ .../d5lang/.github/ISSUE_TEMPLATE/bug_report.md    |    0
+ .../.github/ISSUE_TEMPLATE/feature_request.md      |    0
+ .../d5lang/.github/pull_request_template.md        |    0
+ .../d5lang/.github/workflows/ci.yml                |  Bin
+ {app => archive/app-pre-d5stack}/d5lang/.gitignore |  Bin
+ .../app-pre-d5stack}/d5lang/CHANGELOG.md           |    0
+ .../app-pre-d5stack}/d5lang/CODE_OF_CONDUCT.md     |    0
+ .../app-pre-d5stack}/d5lang/CONTRIBUTING.md        |    0
+ .../app-pre-d5stack}/d5lang/DOKUMENTATION.md       |    0
+ {app => archive/app-pre-d5stack}/d5lang/LICENSE    |  Bin
+ {app => archive/app-pre-d5stack}/d5lang/Makefile   |  Bin
+ {app => archive/app-pre-d5stack}/d5lang/README.md  |    0
+ .../app-pre-d5stack}/d5lang/SECURITY.md            |    0
+ {app => archive/app-pre-d5stack}/d5lang/d5lang.c   |  Bin
+ .../d5lang/docs/screenshots/02-rewrite-roast.png   |  Bin
+ .../d5lang/docs/screenshots/03-explain.png         |  Bin
+ .../d5lang/docs/screenshots/README.md              |    0
+ .../app-pre-d5stack}/d5lang/examples/hello.d5      |  Bin
+ .../app-pre-d5stack}/d5lang/examples/hosting.d5    |  Bin
+ .../app-pre-d5stack}/d5lang/examples/shine.d5      |  Bin
+ archive/app-pre-d5stack/d5lang/examples/sprint.d5  |  Bin 0 -> 435 bytes
+ .../d5lang/examples/sprint.d5.goose                |  Bin 0 -> 947 bytes
+ .../d5lang/examples/sprint.d5.zimbu                |  Bin 0 -> 872 bytes
+ .../app-pre-d5stack}/d5lang/spec/d5lang_spec.md    |    0
+ .../app-pre-d5stack}/d5lang/tests/smoke.py         |  Bin
+ {app => archive/app-pre-d5stack}/index.html        |  Bin 288 -> 338 bytes
+ .../app-pre-d5stack}/public/catalog.json           |  Bin
+ .../launch/d5-launch-1x1-DESKTOP-EQSTMGS.html      |  Bin 0 -> 15013 bytes

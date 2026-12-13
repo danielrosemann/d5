@@ -1,0 +1,1 @@
+{"files":[{"path":"\\\\?\\C:\\Users\\danie\\OneDrive\\Documents\\d5\\projects\\ai-llm-projects-ai-discord-chatbot\\discord-chatbot\\README.md","hunks":[{"oldStart":31,"oldLines":7,"newStart":31,"newLines":7,"lines":[" ## Bot starten"," Um den Bot zu starten, führe den folgenden Befehl aus:"," ```bash","-node index.js","+npm start"," ```"," "," ## Verwendung"]}]}]}

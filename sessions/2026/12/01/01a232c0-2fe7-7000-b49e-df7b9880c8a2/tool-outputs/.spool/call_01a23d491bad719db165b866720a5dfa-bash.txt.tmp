@@ -1,0 +1,26 @@
+diff --git a/.gitattributes b/.gitattributes
+index a39643ba..ffb2acb0 100644
+--- a/.gitattributes
++++ b/.gitattributes
+@@ -12,3 +12,4 @@ app/tools/check.py text diff
+ app/tools/d5lang.py text diff
+ app/server.py text diff
+ archive/README.md text diff
++d5stack/** text diff
+diff --git a/.gitignore b/.gitignore
+index b068adc2..d25a4aa7 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -18,3 +18,4 @@ _merge_shadowcore.ps1.tmp
+ node_modules/
+ dist/
+ app/tools/__pycache__/
++d5stack/tools/__pycache__/
+=== holder re-check ===
+(expect none above)
+
+Name       LastWriteTime      
+----       -------------      
+index.lock 01.12.2026 16:19:11
+
+

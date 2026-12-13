@@ -1,0 +1,13 @@
+git : Preparing worktree (new branch 'feature/resolve-dependabot-pr9')
+branch 'feature/resolve-dependabot-pr9' set up to track 'main/main'.In Zeile:1 Zeichen:1
++ git worktree add "$env:TEMP\d5-dependabot-labels" -b feature/resolve- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Preparing workt...ependabot-pr9'):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Updating files:   7% (861/11724)
+Updating files:   8% (938/11724)
+Updating files:   9% (1056/11724)
+C:/Users/danie/OneDrive/Documents/d5                   a3deb159 [feature/ai-workflows-article]
+C:/Users/danie/AppData/Local/Temp/d5-dependabot-labels 6de4574a [feature/resolve-dependabot-pr9]

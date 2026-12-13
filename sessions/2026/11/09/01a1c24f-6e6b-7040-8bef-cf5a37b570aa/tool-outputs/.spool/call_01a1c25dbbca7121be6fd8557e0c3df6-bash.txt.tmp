@@ -1,0 +1,9 @@
+Set-Content : Der Prozess kann nicht auf die Datei "C:\Users\danie\OneDrive\Documents\d5\app\games.js" zugreifen, da 
+sie von einem anderen Prozess verwendet wird.
+In Zeile:1 Zeichen:55
++ ... t-Object -First 183 | Set-Content app/games.js -Encoding utf8; (Get-C ...
++                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Set-Content], IOException
+    + FullyQualifiedErrorId : System.IO.IOException,Microsoft.PowerShell.Commands.SetContentCommand
+ 
+184

@@ -1,0 +1,39 @@
+
+M  d5stack/segments/github/infra-pilot/services/orchestrator-agent/tests/unit/test_auth_observability.py
+CONFLICTS-REMAINING-ABOVE
+ConvertFrom-Json : Das Argument kann nicht verarbeitet werden, da der Wert des Arguments "name" ungÅltig ist. éndern 
+Sie den Wert des Arguments "name", und fÅhren Sie den Vorgang erneut aus.
+In Zeile:1 Zeichen:630
++ ... es/discord-service/package-lock.json" -Raw | ConvertFrom-Json; $p = G ...
++                                                  ~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [ConvertFrom-Json], PSArgumentException
+    + FullyQualifiedErrorId : Argument,Microsoft.PowerShell.Commands.ConvertFromJsonCommand
+ 
+Compare-Object : Das Argument kann nicht an den Parameter "DifferenceObject" gebunden werden, da es NULL ist.
+DISCORD-LOCK-MATCHIn Zeile:1 Zeichen:838
++ ... ort-Object) ($d.packages."".dependencies.PSObject.Properties.Name | S ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Compare-Object], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.CompareObje 
+   ctCommand
+ 
+
+ConvertFrom-Json : Das Argument kann nicht verarbeitet werden, da der Wert des Arguments "name" ungÅltig ist. éndern 
+Sie den Wert des Arguments "name", und fÅhren Sie den Vorgang erneut aus.
+In Zeile:1 Zeichen:1040
++ ... s/management-panel/package-lock.json" -Raw | ConvertFrom-Json; $p2 =  ...
++                                                  ~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [ConvertFrom-Json], PSArgumentException
+    + FullyQualifiedErrorId : Argument,Microsoft.PowerShell.Commands.ConvertFromJsonCommand
+ 
+Compare-Object : Das Argument kann nicht an den Parameter "DifferenceObject" gebunden werden, da es NULL ist.
+PANEL-LOCK-MATCHIn Zeile:1 Zeichen:1300
++ ... ort-Object) (($d2.packages."".dependencies.PSObject.Properties.Name + ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Compare-Object], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.CompareObje 
+   ctCommand
+ 
+
+
+

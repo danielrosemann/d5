@@ -1,0 +1,64 @@
+PROJECTS=76
+DOCS_BUILT
+---sizes---
+
+Name            Length
+----            ------
+README.md       271928
+ALL-LICENSES.md 153694
+INTEGRATION.md   17812
+catalog.json     32489
+catalog.js       32518
+---readme head---
+# ShadowCore
+
+The result of merging years of experiments, tools, and ideas into one cohesive platform.
+
+ShadowCore is a single repository that merges all of Daniel Rosemann's projects: their code, their full Git histories, their READMEs and their licenses. One launcher app (`app/`) catalogs every project. Projects that cannot run inside the app yet stay as standalone modules under `projects/` - see `docs/INTEGRATION.md` for the per-project status and the planned rewrites (Java plugins into the browser game, Python apps into the app, websites into the app).
+
+## Run the launcher
+
+Open `app/index.html` in a browser, or serve it:
+
+```powershell
+python -m http.server 8000 --directory app
+```
+
+Then open http://localhost:8000 in your browser.
+
+## Contributors
+
+ShadowCore is written and maintained by **Daniel Rosemann** (also committed as DaaanielTV, danielatschool and Daniel). Almost every repository merged here was authored by him alone.
+
+Other names in the Git history, so there is no confusion:
+
+- **Dev Coder** (`vicarious.catshark.aokd@hidingmail.com`) is Daniel Rosemann himself - a temporary Git configuration of his, as he confirms in the InfraPilot README (`projects/github-repos-infra-pilot/README.md`, 'Historical contributor records').
+- **InfraPilot**: Server-Filter, Tonchain and coderabbitai[bot] appear in its history. Those contributors are mostly no longer part of the project; their code has mostly been rewritten or deleted since.
+- **ed-docs**: Greg Nietsky appears in its history. That documentation is not up to date: the project was rewritten in React and the original code Greg's commits relate to is no longer there.
+- Bots and AI in the history: dependabot[bot], github-actions[bot], gpt-engineer-app[bot], coderabbitai[bot], Copilot (co-author), Muse Spark (co-author) and Muse (author/co-author, `muse-code@meta.com`). GitHub (`noreply@github.com`) appears as committer on web merges, never as author.
+
+## Licenses
+
+All project licenses collected in one file: [ALL-LICENSES.md](ALL-LICENSES.md). Each project also keeps its own license file in its folder.
+
+## All projects
+
+Every merged project's own README follows below, one after another.
+
+---
+
+## ai assistant html, css, javascript, python (flask) for openai api
+
+Category: AI & LLM Projects - Stack: Python, Web/JS - Folder: `projects/ai-&-llm-projects-ai-assistant-html,-css,-javascript,-python-(flask)-for-openai-api`
+
+Standalone for now: Python app. Planned port into the ShadowCore app.
+
+### KI Assistant
+
+Ein interaktiver KI-Chatbot, der die OpenAI API nutzt, um intelligente Konversationen zu erm«Ùglichen.
+
+#### –YOY Features
+
+- Echtzeit-Chat-Interface
+
+

@@ -1,0 +1,7 @@
+Join-Path : Es wurde kein Positionsparameter gefunden, der das Argument "traumalang-wild" akzeptiert.
+In C:\Users\danie\OneDrive\github-repos\infra-pilot\traumalang-wild-go\tl2go.ps1:3 Zeichen:23
++ ... ring]$InDir = (Join-Path $PSScriptRoot '..' 'traumalang-wild' 'out'),
++                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Join-Path], ParameterBindingException
+    + FullyQualifiedErrorId : PositionalParameterNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+ 

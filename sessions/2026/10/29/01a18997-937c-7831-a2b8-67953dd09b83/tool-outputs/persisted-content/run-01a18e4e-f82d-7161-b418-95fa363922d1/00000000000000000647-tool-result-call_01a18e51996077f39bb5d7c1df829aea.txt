@@ -1,0 +1,118 @@
+Read text file `tests/cli/test_client.py`.
+(109 line(s) above)
+110|            (404, {"message": "nope"}, "Not found"),
+111|            (501, {"message": "nope"}, "Not implemented"),
+112|            (500, {"message": "boom"}, "boom"),
+113|        ],
+114|    )
+115|    def test_http_error_returns_error_dict(
+116|        self, client, monkeypatch, status, payload, expected_fragment
+117|    ):
+118|        monkeypatch.setattr(
+119|            client.session,
+120|            "request",
+121|            lambda *a, **k: FakeResponse(status_code=status, payload=payload),
+122|        )
+123|        result = client._request("GET", "/x")
+124|        assert "error" in result
+125|        assert expected_fragment in result["error"]
+126|
+127|    def test_http_error_without_json_message(self, client, monkeypatch):
+128|        monkeypatch.setattr(
+129|            client.session,
+130|            "request",
+131|            lambda *a, **k: FakeResponse(
+132|                status_code=500, json_error=json.JSONDecodeError("x", "doc", 0)
+133|            ),
+134|        )
+135|        result = client._request("GET", "/x")
+136|        assert "error" in result
+137|
+138|    def test_connection_error(self, client, monkeypatch):
+139|        def boom(*a, **k):
+140|            raise requests.ConnectionError("refused")
+141|
+142|        monkeypatch.setattr(client.session, "request", boom)
+143|        result = client._request("GET", "/x")
+144|        assert result["error"].startswith("Connection failed:")
+145|
+146|    def test_timeout(self, client, monkeypatch):
+147|        def boom(*a, **k):
+148|            raise requests.Timeout()
+149|
+150|        monkeypatch.setattr(client.session, "request", boom)
+151|        result = client._request("GET", "/x")
+152|        assert result["error"] == "Request timed out"
+153|
+154|
+155|ENDPOINT_CASES = [
+156|    ("login", ("k1",), "POST", "/auth/login", {"api_key": "k1"}),
+157|    ("logout", (), "POST", "/auth/logout", None),
+158|    ("list_servers", (), "GET", "/apps", None),
+159|    ("get_server", ("srv-1",), "GET", "/apps/srv-1", None),
+160|    (
+161|        "create_server",
+162|        ("web", "node", 512),
+163|        "POST",
+164|        "/apps",
+165|        {"name": "web", "image": "node", "memoryLimit": "512m"},
+166|    ),
+167|    (
+168|        "create_server",
+169|        ("web", "nginx:latest"),
+170|        "POST",
+171|        "/apps",
+172|        {"name": "web", "image": "nginx:latest"},
+173|    ),
+174|    ("delete_server", ("srv-1",), "DELETE", "/apps/srv-1", None),
+175|    ("server_status", ("srv-1",), "GET", "/apps/srv-1/status", None),
+176|    ("start_server", ("srv-1",), "POST", "/apps/srv-1/start", {}),
+177|    ("stop_server", ("srv-1",), "POST", "/apps/srv-1/stop", {}),
+178|    ("restart_server", ("srv-1",), "POST", "/apps/srv-1/restart", {}),
+179|    (
+180|        "get_logs",
+181|        ("srv-1", 100, True),
+182|        "GET",
+183|        "/apps/srv-1/logs?limit=100",
+184|        None,
+185|    ),
+186|    ("list_backups", (), "GET", "/backup-jobs", None),
+187|    ("list_backups", ("srv-1",), "GET", "/backup-jobs?app_id=srv-1", None),
+188|    (
+189|        "create_backup",
+190|        ("srv-1",),
+191|        "POST",
+192|        "/backup-jobs",
+193|        {"app_id": "srv-1", "name": "backup-srv-1", "schedule_type": "manual"},
+194|    ),
+195|    (
+196|        "create_backup",
+197|        ("srv-1", "bucket:path"),
+198|        "POST",
+199|        "/backup-jobs",
+200|        {
+201|            "app_id": "srv-1",
+202|            "name": "backup-srv-1",
+203|            "schedule_type": "manual",
+204|            "s3_target": "bucket:path",
+205|        },
+206|    ),
+207|    (
+208|        "deploy",
+209|        ("srv-1", "main"),
+210|        "POST",
+211|        "/deployments",
+212|        {
+213|            "name": "deploy-srv-1",
+214|            "repoUrl": "srv-1",
+215|            "branch": "main",
+216|            "containerId": "srv-1",
+217|        },
+218|    ),
+219|    (
+220|        "deploy",
+221|        ("srv-1", "dev", "https://repo.example/x.git"),
+222|        "POST",
+223|        "/deployments",
+224|        {
+(more lines below)

@@ -1,0 +1,156 @@
+Read text file `cli/ipilot/commands/infrastructure/server.py`.
+1|import builtins
+2|
+3|import typer
+4|
+5|from ...client import ApiClient
+6|from ...config import DEFAULT_API_URL, load_config
+7|from ...output.formatters import print_output
+8|
+9|app = typer.Typer(help="Server management")
+10|
+11|
+12|# Ask the server what state it is in before trusting its confident silence.
+13|def _get_client(ctx: typer.Context) -> ApiClient:
+14|    config = load_config(profile=ctx.obj.get("profile"))
+15|    return ApiClient(config.get("api_url", DEFAULT_API_URL), config.get("token"))
+16|
+17|
+18|@app.command()
+19|def list(
+20|    ctx: typer.Context,
+21|    output: str = typer.Option(None, "--output", "-o", help="Output format"),
+22|) -> None:
+23|    """List all servers
+24|
+25|    Args:
+26|        ctx: Typer context for accessing config and output format.
+27|
+28|    Returns:
+29|        None (output is printed via print_output).
+30|    """
+31|    client = _get_client(ctx)
+32|    result = client.list_servers()
+33|    data = (
+34|        result if isinstance(result, builtins.list) else result.get("servers", result)
+35|    )
+36|    print_output(data, output or ctx.obj.get("output", "table"))
+37|
+38|
+39|@app.command()
+40|def create(
+41|    ctx: typer.Context,
+42|    name: str = typer.Argument(..., help="Server name"),
+43|    image: str = typer.Option(
+44|        None, "--image", help="Docker image (e.g. nginx:latest)"
+45|    ),
+46|    server_type: str = typer.Option(
+47|        None, "--type", "-t", help="Deprecated alias for --image"
+48|    ),
+49|    memory: int = typer.Option(None, "--memory", "-m", help="Memory in MB"),
+50|) -> None:
+51|    """Create a new server
+52|
+53|    Args:
+54|        ctx: Typer context for accessing config and output format.
+55|
+56|    Returns:
+57|        None (output is printed via print_output).
+58|    """
+59|    actual_image = image or server_type
+60|    if not actual_image:
+61|        typer.echo("Missing option '--image' / '--type'.", err=True)
+62|        raise typer.Exit(code=2)
+63|    client = _get_client(ctx)
+64|    result = client.create_server(name, actual_image, memory)
+65|    print_output(result, ctx.obj.get("output", "table"))
+66|
+67|
+68|@app.command()
+69|def delete(
+70|    ctx: typer.Context,
+71|    server: str = typer.Argument(..., help="Server ID or name"),
+72|) -> None:
+73|    """Delete a server
+74|
+75|    Args:
+76|        ctx: Typer context for accessing config and output format.
+77|
+78|    Returns:
+79|        None (output is printed via print_output).
+80|    """
+81|    client = _get_client(ctx)
+82|    result = client.delete_server(server)
+83|    print_output(result, ctx.obj.get("output", "table"))
+84|
+85|
+86|@app.command()
+87|def status(
+88|    ctx: typer.Context,
+89|    server: str = typer.Argument(..., help="Server ID or name"),
+90|) -> None:
+91|    """Get server status
+92|
+93|    Args:
+94|        ctx: Typer context for accessing config and output format.
+95|
+96|    Returns:
+97|        None (output is printed via print_output).
+98|    """
+99|    client = _get_client(ctx)
+100|    result = client.server_status(server)
+101|    print_output(result, ctx.obj.get("output", "table"))
+102|
+103|
+104|@app.command()
+105|def start(
+106|    ctx: typer.Context,
+107|    server: str = typer.Argument(..., help="Server ID or name"),
+108|) -> None:
+109|    """Start a stopped server container
+110|
+111|    Args:
+112|        ctx: Typer context for accessing config and output format.
+113|
+114|    Returns:
+115|        None (output is printed via print_output).
+116|    """
+117|    client = _get_client(ctx)
+118|    result = client.start_server(server)
+119|    print_output(result, ctx.obj.get("output", "table"))
+120|
+121|
+122|@app.command()
+123|def stop(
+124|    ctx: typer.Context,
+125|    server: str = typer.Argument(..., help="Server ID or name"),
+126|) -> None:
+127|    """Stop a running server container
+128|
+129|    Args:
+130|        ctx: Typer context for accessing config and output format.
+131|
+132|    Returns:
+133|        None (output is printed via print_output).
+134|    """
+135|    client = _get_client(ctx)
+136|    result = client.stop_server(server)
+137|    print_output(result, ctx.obj.get("output", "table"))
+138|
+139|
+140|@app.command()
+141|def restart(
+142|    ctx: typer.Context,
+143|    server: str = typer.Argument(..., help="Server ID or name"),
+144|) -> None:
+145|    """Restart a server container
+146|
+147|    Args:
+148|        ctx: Typer context for accessing config and output format.
+149|
+150|    Returns:
+151|        None (output is printed via print_output).
+152|    """
+153|    client = _get_client(ctx)
+154|    result = client.restart_server(server)
+155|    print_output(result, ctx.obj.get("output", "table"))

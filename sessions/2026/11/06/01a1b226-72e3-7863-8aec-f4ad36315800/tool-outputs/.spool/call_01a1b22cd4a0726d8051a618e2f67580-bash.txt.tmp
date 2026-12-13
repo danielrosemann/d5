@@ -1,0 +1,27 @@
+Switched to a new branch 'feat/incident-oncall'
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cli/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cli/ipilot/client.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cli/ipilot/commands/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/orchestrator-agent/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/orchestrator-agent/api_docs/openapi.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/orchestrator-agent/webhook_server.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'wiki/05-CLI-Reference.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cli/ipilot/commands/incidents/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/INCIDENTS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/orchestrator-agent/incidents.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/orchestrator/test_incidents.py', LF will be replaced by CRLF the next time Git touches it
+M  README.md
+M  cli/README.md
+M  cli/ipilot/client.py
+M  cli/ipilot/commands/__init__.py
+A  cli/ipilot/commands/incidents/__init__.py
+A  docs/INCIDENTS.md
+M  services/orchestrator-agent/README.md
+M  services/orchestrator-agent/api_docs/openapi.yaml
+A  services/orchestrator-agent/incidents.py
+M  services/orchestrator-agent/webhook_server.py
+A  tests/orchestrator/test_incidents.py
+M  wiki/05-CLI-Reference.md
+?? local
+?? remote

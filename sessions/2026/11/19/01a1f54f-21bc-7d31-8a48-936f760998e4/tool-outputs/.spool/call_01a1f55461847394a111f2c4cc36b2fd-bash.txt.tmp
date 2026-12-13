@@ -1,0 +1,112 @@
+PASS file tools/CalcTools.jsx exists
+PASS ViewCalc exported from CalcTools
+PASS ViewBmi exported from CalcTools
+PASS ViewBruch exported from CalcTools
+PASS ViewTokyo exported from CalcTools
+PASS ViewVerbrauch exported from CalcTools
+PASS ViewWetter exported from CalcTools
+PASS file tools/Games.jsx exists
+PASS ViewSnake exported from Games
+PASS ViewTictactoe exported from Games
+PASS ViewPong exported from Games
+PASS ViewHangman exported from Games
+PASS ViewGuess exported from Games
+PASS View2048 exported from Games
+PASS ViewTank exported from Games
+PASS ViewTama exported from Games
+PASS ViewViz exported from Games
+PASS ViewPark exported from Games
+PASS file tools/McGames.jsx exists
+PASS ViewBedwars exported from McGames
+PASS ViewBuildffa exported from McGames
+PASS ViewClanwars exported from McGames
+PASS file tools/Apps.jsx exists
+PASS ViewGuestbook exported from Apps
+PASS ViewSignin exported from Apps
+PASS ViewShortener exported from Apps
+PASS ViewGo exported from Apps
+PASS file tools/Apps2.jsx exists
+PASS ViewSplitwise exported from Apps2
+PASS ViewSpeedtest exported from Apps2
+PASS ViewSorting exported from Apps2
+PASS ViewTodo exported from Apps2
+PASS ViewNotes exported from Apps2
+PASS ViewDataopt exported from Apps2
+PASS file tools/McTools.jsx exists
+PASS ViewLock exported from McTools
+PASS ViewTablist exported from McTools
+PASS ViewAutosave exported from McTools
+PASS ViewRestart exported from McTools
+PASS ViewChest exported from McTools
+PASS ViewRanditem exported from McTools
+PASS ViewQuests exported from McTools
+PASS ViewLobby exported from McTools
+PASS ViewDirect exported from McTools
+PASS ViewElytra exported from McTools
+PASS ViewHorde exported from McTools
+PASS ViewTemplate exported from McTools
+PASS ViewAnticheat exported from McTools
+PASS ViewRolesync exported from McTools
+PASS ViewSandstone exported from McTools
+PASS ViewArena exported from McTools
+PASS ViewLocate exported from McTools
+PASS ViewTnt exported from McTools
+PASS ViewVoice exported from McTools
+PASS ViewHello exported from McTools
+PASS ViewPseudo exported from McTools
+PASS file tools/McMisc.jsx exists
+PASS ViewFortune exported from McMisc
+PASS ViewApocalypse exported from McMisc
+PASS ViewHearth exported from McMisc
+PASS ViewRealms exported from McMisc
+PASS ViewChall exported from McMisc
+PASS ViewStreuland exported from McMisc
+PASS file tools/Trip.jsx exists
+PASS ViewTrip exported from Trip
+tool ids: 56
+FAIL 54 tools registered (got 56)
+FAIL tool ids match original 60
+PASS section 'Everyday' present
+PASS section 'Play' present
+PASS section 'Minecraft & servers' present
+PASS section 'Worlds & stories' present
+PASS catalog count 152 == original 152
+PASS catalog slugs identical order
+PASS trip data contains 'day0'
+PASS trip data contains 'LH454'
+PASS trip data contains 'Meta Like sign'
+PASS trip data contains 'INSIDE Meta HQ'
+PASS trip data contains 'Tage'
+PASS trip data contains 'Budget'
+PASS trip data contains 'Videos'
+PASS logic contains 'Adipositas'
+PASS logic contains 'Division by zero'
+PASS logic contains 'parseWetter'
+PASS logic contains 'runPseudo'
+PASS logic contains 'WETTER_SAMPLE'
+PASS styles.css identical to original
+PASS trip asset like-sign.jpg
+PASS trip asset tour.jpg
+PASS trip asset chm.jpg
+PASS trip asset apple-park.jpg
+PASS braces balanced in App.jsx
+PASS parens balanced in App.jsx
+PASS braces balanced in index.jsx
+PASS parens balanced in index.jsx
+PASS braces balanced in Apps.jsx
+PASS parens balanced in Apps.jsx
+PASS braces balanced in Apps2.jsx
+PASS parens balanced in Apps2.jsx
+PASS braces balanced in CalcTools.jsx
+PASS parens balanced in CalcTools.jsx
+PASS braces balanced in Games.jsx
+PASS parens balanced in Games.jsx
+PASS braces balanced in McGames.jsx
+PASS parens balanced in McGames.jsx
+PASS braces balanced in McMisc.jsx
+PASS parens balanced in McMisc.jsx
+PASS braces balanced in McTools.jsx
+PASS parens balanced in McTools.jsx
+PASS braces balanced in Trip.jsx
+PASS parens balanced in Trip.jsx
+FAILURES PRESENT

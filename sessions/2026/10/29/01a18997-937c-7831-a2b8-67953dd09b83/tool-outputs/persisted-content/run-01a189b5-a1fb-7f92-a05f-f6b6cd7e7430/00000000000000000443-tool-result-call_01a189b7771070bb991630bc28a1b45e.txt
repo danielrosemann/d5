@@ -1,0 +1,98 @@
+Read text file `services/discord-service/cli-bridge.js`.
+1|/**
+2| * @file CLI Bridge for Discord Bot
+3| * Replaces direct Pterodactyl API calls with `ipilot` CLI subprocess calls.
+4| * @example
+5| *   const { cli } = require('./cli-bridge');
+6| *   const result = cli('server list');
+7| *   if (result.success) {
+8| *     const servers = result.data;
+9| *   }
+10| */
+11|
+12|const { execSync } = require('child_process');
+13|
+14|/** @constant {string} */
+15|const IPILOT_CMD = process.env.IPILOT_CMD || 'ipilot';
+16|/** @constant {number} */
+17|const CLI_TIMEOUT_MS = 30000;
+18|
+19|/**
+20| * @typedef {Object} CliResult
+21| * @property {boolean} success - Whether the command succeeded
+22| * @property {*} data - Parsed JSON result data
+23| * @property {string} [error] - Error message if failed
+24| */
+25|
+26|/**
+27| * Execute an ipilot CLI command and return parsed JSON.
+28| * @param {string} command - The ipilot subcommand to run (e.g. 'server list')
+29| * @returns {CliResult} The result object with success flag and parsed data
+30| * @throws {Error} If the command string is invalid
+31| */
+32|// Bridge the two interfaces without letting their assumptions mingle unsupervised.
+33|function cli(command) {
+34|  if (!command || typeof command !== 'string') {
+35|    return { success: false, data: null, error: 'Command must be a non-empty string' };
+36|  }
+37|
+38|  try {
+39|    const fullCmd = `${IPILOT_CMD} ${command} --output json`;
+40|    const stdout = execSync(fullCmd, {
+41|      encoding: 'utf-8',
+42|      timeout: CLI_TIMEOUT_MS,
+43|      windowsHide: true,
+44|    });
+45|    const data = JSON.parse(stdout.trim());
+46|    return { success: true, data };
+47|  } catch (err) {
+48|    if (err.stdout) {
+49|      try {
+50|        return { success: true, data: JSON.parse(err.stdout.toString().trim()) };
+51|      } catch (_) {
+52|        // stdout is not valid JSON; fall through to error path
+53|      }
+54|    }
+55|    return {
+56|      success: false,
+57|      data: null,
+58|      error: err.stderr?.toString() || err.message || String(err),
+59|    };
+60|  }
+61|}
+62|
+63|/**
+64| * @namespace ipilot
+65| * @description Convenience wrappers for Discord bot operations.
+66| */
+67|const ipilot = {
+68|  server: {
+69|    /** @returns {CliResult} */
+70|    list: () => cli('server list'),
+71|    /** @param {string} name @param {string} type @param {number} [memory] @returns {CliResult} */
+72|    create: (name, type, memory) =>
+73|      cli(`server create "${name}" --type "${type}"${memory ? ` --memory ${memory}` : ''}`),
+74|    /** @param {string} serverId @returns {CliResult} */
+75|    delete: (serverId) => cli(`server delete "${serverId}"`),
+76|    /** @param {string} serverId @returns {CliResult} */
+77|    status: (serverId) => cli(`server status "${serverId}"`),
+78|  },
+79|  backup: {
+80|    /** @param {string} [serverId] @returns {CliResult} */
+81|    list: (serverId) => cli(`backup list${serverId ? ` "${serverId}"` : ''}`),
+82|    /** @param {string} serverId @returns {CliResult} */
+83|    create: (serverId) => cli(`backup create "${serverId}"`),
+84|  },
+85|  health: {
+86|    /** @returns {CliResult} */
+87|    check: () => cli('health'),
+88|  },
+89|  energy: {
+90|    /** @returns {CliResult} */
+91|    current: () => cli('energy current'),
+92|    /** @param {string} [period] @returns {CliResult} */
+93|    summary: (period) => cli(`energy summary --period ${period || 'daily'}`),
+94|  },
+95|};
+96|
+97|module.exports = { cli, ipilot };

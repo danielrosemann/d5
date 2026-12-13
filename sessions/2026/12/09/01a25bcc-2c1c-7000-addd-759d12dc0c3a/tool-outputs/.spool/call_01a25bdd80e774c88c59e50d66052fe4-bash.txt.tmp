@@ -1,0 +1,5 @@
+To https://github.com/danielrosemann/d5.git
+   6f6b22e1..326210b5  resolve-infra-pilot-port-todos -> resolve-infra-pilot-port-todos
+326210b5 Treat .tl twins as text for readable diffs
+071a7800 Twin 13 small panel modules to .tl, resolve last 2 port todos
+6f6b22e1 Resolve 5 of 7 infra-pilot port todos by verification

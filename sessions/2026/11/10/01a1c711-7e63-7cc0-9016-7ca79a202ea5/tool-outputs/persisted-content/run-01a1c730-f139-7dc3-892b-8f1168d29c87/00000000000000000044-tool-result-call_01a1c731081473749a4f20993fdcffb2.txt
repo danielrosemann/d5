@@ -1,0 +1,107 @@
+Read text file `projects/productivity-sharing-apps-todo/main.py`. Line endings: CRLF (rendered as LF).
+1|import tkinter as tk
+2|from tkinter import messagebox
+3|import pickle
+4|
+5|class ToDoApp:
+6|    def __init__(self, root):
+7|        # Initialisiere das Hauptfenster
+8|        self.root = root
+9|        self.root.title("ToDo Liste")
+10|
+11|        # Eingabefeld für neue Aufgaben
+12|        self.entry = tk.Entry(root, width=50)
+13|        self.entry.pack(pady=10)
+14|
+15|        # Button zum Hinzufügen von Aufgaben
+16|        self.add_button = tk.Button(root, text="Aufgabe hinzufügen", command=self.add_task)
+17|        self.add_button.pack(pady=5)
+18|
+19|        # Listbox zur Anzeige der Aufgaben
+20|        self.listbox = tk.Listbox(root, width=50, height=10)
+21|        self.listbox.pack(pady=10)
+22|
+23|        # Button zum Löschen von Aufgaben
+24|        self.delete_button = tk.Button(root, text="Aufgabe löschen", command=self.delete_task)
+25|        self.delete_button.pack(pady=5)
+26|
+27|        # Button zum Speichern der Aufgaben
+28|        self.save_button = tk.Button(root, text="Aufgaben speichern", command=self.save_tasks)
+29|        self.save_button.pack(pady=5)
+30|
+31|        # Button zum Markieren von Aufgaben als erledigt
+32|        self.done_button = tk.Button(root, text="Aufgabe erledigt", command=self.mark_task_done)
+33|        self.done_button.pack(pady=5)
+34|
+35|        # Button zum Bearbeiten von Aufgaben
+36|        self.edit_button = tk.Button(root, text="Aufgabe bearbeiten", command=self.edit_task)
+37|        self.edit_button.pack(pady=5)
+38|
+39|        # Dropdown-Menü für Priorität
+40|        self.priority_var = tk.StringVar(value="Normal")
+41|        self.priority_menu = tk.OptionMenu(root, self.priority_var, "Hoch", "Normal", "Niedrig")
+42|        self.priority_menu.pack(pady=5)
+43|
+44|        # Lade gespeicherte Aufgaben beim Start
+45|        self.load_tasks()
+46|
+47|    def add_task(self):
+48|        # Füge eine neue Aufgabe hinzu
+49|        task = self.entry.get()
+50|        priority = self.priority_var.get()
+51|        if task:
+52|            self.listbox.insert(tk.END, f"{priority}: {task}")
+53|            self.entry.delete(0, tk.END)
+54|        else:
+55|            messagebox.showwarning("Warnung", "Bitte eine Aufgabe eingeben.")
+56|
+57|    def delete_task(self):
+58|        # Lösche die ausgewählte Aufgabe
+59|        try:
+60|            selected_task_index = self.listbox.curselection()[0]
+61|            self.listbox.delete(selected_task_index)
+62|        except IndexError:
+63|            messagebox.showwarning("Warnung", "Bitte eine Aufgabe auswählen.")
+64|
+65|    def save_tasks(self):
+66|        # Speichere die Aufgaben in einer Datei
+67|        with open("tasks.pkl", "wb") as f:
+68|            pickle.dump(self.listbox.get(0, tk.END), f)
+69|
+70|    def load_tasks(self):
+71|        # Lade die Aufgaben aus einer Datei
+72|        try:
+73|            with open("tasks.pkl", "rb") as f:
+74|                tasks = pickle.load(f)
+75|                for task in tasks:
+76|                    self.listbox.insert(tk.END, task)
+77|        except FileNotFoundError:
+78|            pass
+79|
+80|    def mark_task_done(self):
+81|        # Markiere die ausgewählte Aufgabe als erledigt
+82|        try:
+83|            selected_task_index = self.listbox.curselection()[0]
+84|            self.listbox.itemconfig(selected_task_index, {'bg':'lightgreen'})
+85|        except IndexError:
+86|            messagebox.showwarning("Warnung", "Bitte eine Aufgabe auswählen.")
+87|
+88|    def edit_task(self):
+89|        # Bearbeite die ausgewählte Aufgabe
+90|        try:
+91|            selected_task_index = self.listbox.curselection()[0]
+92|            new_task = self.entry.get()
+93|            if new_task:
+94|                self.listbox.delete(selected_task_index)
+95|                self.listbox.insert(selected_task_index, new_task)
+96|                self.entry.delete(0, tk.END)
+97|            else:
+98|                messagebox.showwarning("Warnung", "Bitte eine Aufgabe eingeben.")
+99|        except IndexError:
+100|            messagebox.showwarning("Warnung", "Bitte eine Aufgabe auswählen.")
+101|
+102|if __name__ == "__main__":
+103|    # Starte die Anwendung
+104|    root = tk.Tk()
+105|    app = ToDoApp(root)
+106|    root.mainloop()

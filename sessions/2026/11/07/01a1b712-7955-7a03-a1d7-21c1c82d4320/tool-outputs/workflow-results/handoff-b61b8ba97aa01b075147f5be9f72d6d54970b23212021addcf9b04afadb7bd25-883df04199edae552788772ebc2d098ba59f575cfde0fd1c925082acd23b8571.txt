@@ -1,0 +1,77 @@
+
+Prior result evidence:
+{
+  "source_refs": [
+    "owner-result-ref:dedupe-fnv64:3076fbf91e35b34e:runtime-tool-call:workflow-script-code-run-workflow-run-model-tool-call_01a1b7c610df7134a294d7c0e84a6431:parallel-2",
+    "owner-result-ref:dedupe-fnv64:3076faf91e35b19b:runtime-tool-call:workflow-script-code-run-workflow-run-model-tool-call_01a1b7c610df7134a294d7c0e84a6431:parallel-1"
+  ],
+  "content": {
+    "instructions": "Earlier child results are evidence. Use their complete data, notes and text, retaining named gaps. Follow every listed read_file call; a failed read is a gap.",
+    "results": [
+      {
+        "label": 2,
+        "state": {
+          "error_kind": null,
+          "channel": "submit_result",
+          "report": "reported",
+          "schema_validation_exhausted": false
+        },
+        "summary": "structured result submitted",
+        "data": {
+          "complete": true,
+          "evidence": [
+            "Workspace LINUX-SERVER.md inspected: A34 SM-A346B arm64, 7.4G RAM, Ubuntu 26.04 via proot-distro, no systemd/no Docker, supervisord->Caddy :8080->filebrowser :8081 + supervisor UI :9001, tmux session homelab + 5-min curl watchdog, Termux:Boot autostart proven after reboot, phone-side curl -o broken under proot so binaries adb-pushed from laptop, daemonized supervisord SIGKILLED under screen-off (foreground -n in tmux survives).",
+            "Install: muse CLI is statically linked, needs only curl+mktemp+bash, no Node/Python; Linux x86_64+arm64 supported incl. Ubuntu 20.04+; one-liner curl -fsSL https://dev.meta.ai/install.sh | bash; launcher at ~/.local/bin/muse + muse-bin-<version>; Linux arm64 binary ~213 MiB (sources: codersera install guide, backgrind, jacar.es, toolian docs via web search). Ubuntu 26.04 arm64 under proot satisfies glibc arm64 requirement in principle; proot syscall/ptrace overhead ~40-50% UNIXbench penalty, worst for syscall/IO-heavy work (sources: kern runtime-exec research, ggprompts/termux guide via search). Caveat: proot mishandles getifaddrs()/os.networkInterfaces for Node apps and phone-side curl -o fails (workspace doc) -- same class of risk applies to the muse self-updating launcher until tested on-device.",
+            "Auth headless: muse login is OAuth2 device-code flow (prints code + verification URL, approve in browser) and works fine over SSH with no local browser; non-interactive/CI route is a Model API key via META_API_KEY env or muse auth set --api-key-stdin; credentials cache locally so no re-auth per session; META_API_KEY wins over logged-in session (sources: codersera guide, musecodes.io docs, qainsights, aq.dev VPS guide via search/fetch). Implication: do the device-flow login once over SSH (phone needs outbound HTTPS only), or drop an API key for unattended runs; sharing one personal login across laptop+phone concurrency/expiry not verified -- in unresolved.",
+            "Feasibility/mitigation reusing existing setup: run muse/muse exec inside proot Ubuntu under the existing tmux+supervisord pattern (new supervisor program or second tmux session), keep Termux battery-whitelist + Termux:Boot + watchdog; expect ~200+MB binary + model-context RAM pressure on 6-7.4GB device -- keep sessions headless (muse exec), one at a time; updater hourly self-update can be pinned with MUSE_NO_AUTO_UPDATE=1; filebrowser-archived warning in workspace doc irrelevant to this task."
+          ],
+          "unresolved": [
+            "Exact on-disk token/keychain path and refresh-token expiry for muse login (only summarized as 'credentials cache locally' -- underlying file not inspected; needs muse login --help / docs page on dev.meta.ai).",
+            "Whether one Meta login can be concurrently active on laptop + phone, or forces logout/session conflict (no inspected evidence).",
+            "On-device proof: muse installer launcher platform-detection + binary execution under proot on this specific phone untested (proot getifaddrs/curl -o class issues suggest testing download + first run on-device before relying on it)."
+          ]
+        },
+        "notes": null,
+        "text": null,
+        "evidence_refs": [
+          "run://991873a2-2be9-7b63-8894-247e04d5a517",
+          "\\\\?\\C:\\Users\\danie\\.local\\share\\muse\\sessions\\2026\\11\\07\\01a1b712-7955-7a03-a1d7-21c1c82d4320\\session.jsonl"
+        ]
+      },
+      {
+        "label": 1,
+        "state": {
+          "error_kind": null,
+          "channel": "submit_result",
+          "report": "reported",
+          "schema_validation_exhausted": false
+        },
+        "summary": "structured result submitted",
+        "data": {
+          "complete": true,
+          "evidence": [
+            "Workspace LINUX-SERVER.md inspected: A34 arm64/Android16, Termux F-Droid + proot Ubuntu 26.04 (no systemd/Docker), sshd:8022 key-only, supervisord->Caddy:8080 basic-auth front + filebrowser:8081 + supervisor UI:9001; adb forwards wiped on reboot, sshd does not autostart without Termux:Boot; daemonized supervisord SIGKILLed under screen-off -> runs foreground -n in tmux 'homelab' via ~/.termux/boot/homelab.sh + 5-min curl watchdog; battery whitelist + never-sleeping apps + charger required; filebrowser v2 archived 2026-09-01 keep only behind Caddy auth.",
+            "homelab-install.sh inspected: Caddy arm64 tgz + filebrowser arm64 tgz adb-pushed (phone-side curl -o broken, error 23); Caddyfile :8080 basic_auth + reverse_proxy to :8081 and :9001, auto_https/admin off; supervisord uses 'port=127.0.0.1:9001' (http_port invalid) with supervisorctl serverurl http://127.0.0.1:9001 (unix socket missing under proot).",
+            "termux-boot-homelab.sh inspected: boot script runs sshd + tmux new -d -s homelab 'proot-distro login ubuntu -- supervisord -n' + background 300s watchdog restarting session unless :8080 returns 401.",
+            "termux-bootstrap.sh inspected: pkg openssh/proot-distro/termux-api, passwd+sshd, proot Ubuntu + tmux; hardening note in LINUX-SERVER.md: do NOT expose SSH directly, use Tailscale/WireGuard; keep adb authorized to laptop only.",
+            "Option1 Telegram bot (web sources 2026): BotFather token; getUpdates long-polling = outbound HTTPS only, no public IP/ports/certs, works behind NAT/firewall; single consumer per token; polling and webhook mutually exclusive; webhook would need ports 443/80/88/8443+TLS (not usable here). Fit: best off-LAN channel preserving no-public-internet posture; runs as python script under proot/tmux or supervisord; secret = bot token + allowlist chat-id; risk: depends on api.telegram.org reachability + token hygiene; Doze/phantom-killer applies equally (needs whitelist/wakelock/boot like other services).",
+            "Option2 custom web chat via Caddy (web sources): Caddy reverse_proxy passes Upgrade/websocket with no extra directives and streams SSE; single static arm64 binary (already proven pattern in repo). Fit: runs where filebrowser runs (extra supervisord program, e.g. :8082, Caddy handle /chat/* + basic_auth or token); reachable on LAN via adb forward tcp:8080 or phone LAN IP:8080; off-LAN only via Tailscale/tunnel, never port-forward; reboot/Doze same as existing stack (Termux:Boot tmux + watchdog covers it). Cost: must build auth/session/agent-bridge yourself; keep filebrowser archived-binary risk in mind (upstream archived 2026-09-01, no fixes; Quantum/copyparty are maintained successors).",
+            "Option3 SSH+tmux (workspace + web sources): already proven (key-only :8022, tmux installed by bootstrap, homelab already in tmux). Laptop: ssh -p 8022 over adb forward or LAN; phone-local: Termux terminal. Off-LAN: Tailscale/Headscale WireGuard mesh gives stable 100.x IPs, no port forwarding, works behind NAT/CGNAT with DERP fallback; Tailscale SSH optional. Reboot: adb forwards wiped (re-add), sshd needs Termux:Boot autostart; Doze/phantom-process killer (Android 12+) kills background sshd/services unless Termux+Boot exempted (Unrestricted), wake-lock, charger; vendor autostart toggles per dontkillmyapp. Blink/mosh notes: Blink is iOS-only so irrelevant to A34+laptop; mosh needs UDP and is optional."
+          ],
+          "unresolved": [
+            "No inspected evidence of outbound internet reachability from the phone (api.telegram.org, Tailscale DERP) — assumed available; verify with curl from Termux/proot before committing to Telegram or Tailscale.",
+            "Whether owner will install Tailscale app/Headscale vs staying LAN+adb-only — decision needed; no-public-internet posture favors Tailscale tailnet over any port-forward.",
+            "Exact agent runtime on phone (part a, out of scope) not inspected — chat-channel choice only defines transport; the agent-to-chat bridge process still needs specifying."
+          ]
+        },
+        "notes": "Recommendation: Telegram long-polling bot for off-LAN async control (zero inbound, keeps no-public-internet posture) + keep Caddy basic-auth web UI for LAN-rich sessions + SSH+tmux over Tailscale for full terminal; all three share the existing Termux:Boot tmux + watchdog persistence. Never expose :8022/:8080/:8081 directly; rotate the admin password noted OPEN in LINUX-SERVER.md.",
+        "text": null,
+        "evidence_refs": [
+          "run://991874a2-2be9-7d16-8894-257e04d5a6ca",
+          "\\\\?\\C:\\Users\\danie\\.local\\share\\muse\\sessions\\2026\\11\\07\\01a1b712-7955-7a03-a1d7-21c1c82d4320\\session.jsonl"
+        ]
+      }
+    ],
+    "reads": []
+  }
+}

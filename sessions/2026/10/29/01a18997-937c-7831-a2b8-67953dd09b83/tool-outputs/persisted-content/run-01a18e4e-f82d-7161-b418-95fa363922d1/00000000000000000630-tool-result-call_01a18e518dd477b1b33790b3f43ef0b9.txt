@@ -1,0 +1,112 @@
+Read text file `tests/cli/test_client.py`.
+1|"""Full coverage unit tests for the ApiClient."""
+2|
+3|import json
+4|
+5|import pytest
+6|import requests
+7|
+8|from cli.ipilot.client import API_PREFIX, ApiClient
+9|
+10|
+11|class FakeResponse:
+12|    """Minimal stand-in for requests.Response."""
+13|
+14|    def __init__(
+15|        self, status_code=200, payload=None, content=b"{}", json_error=None
+16|    ):
+17|        self.status_code = status_code
+18|        self._payload = payload
+19|        self.content = content
+20|        self._json_error = json_error
+21|
+22|    def raise_for_status(self):
+23|        if self.status_code >= 400:
+24|            raise requests.HTTPError(response=self)
+25|
+26|    def json(self):
+27|        if self._json_error is not None:
+28|            raise self._json_error
+29|        return self._payload if self._payload is not None else json.loads(self.content)
+30|
+31|
+32|@pytest.fixture
+33|def client():
+34|    return ApiClient("http://test.local/")
+35|
+36|
+37|@pytest.fixture
+38|def session_calls(client, monkeypatch):
+39|    calls = []
+40|
+41|    def fake_request(method, url, json=None, timeout=None):
+42|        calls.append((method, url, json, timeout))
+43|        return FakeResponse(payload={"ok": True})
+44|
+45|    monkeypatch.setattr(client.session, "request", fake_request)
+46|    return calls
+47|
+48|
+49|class TestInit:
+50|    def test_strips_trailing_slash(self):
+51|        assert ApiClient("http://x.local/").base_url == "http://x.local"
+52|
+53|    def test_sets_default_headers(self, client):
+54|        assert client.session.headers["Content-Type"] == "application/json"
+55|        assert client.session.headers["Accept"] == "application/json"
+56|
+57|    def test_sets_auth_header_when_token_given(self):
+58|        client = ApiClient("http://x.local", token="tok123")
+59|        assert client.session.headers["Authorization"] == "Bearer [REDACTED]"
+60|
+61|    def test_no_auth_header_without_token(self, client):
+62|        assert "Authorization" not in client.session.headers
+63|
+64|    def test_headers_returns_copy(self, client):
+65|        headers = client._headers()
+66|        headers["X-Custom"] = "nope"
+67|        assert "X-Custom" not in client.session.headers
+68|
+69|
+70|class TestRequestSuccess:
+71|    def test_returns_parsed_json(self, client, session_calls):
+72|        result = client._request("GET", "/health")
+73|        assert result == {"ok": True}
+74|        verb, url, body, timeout = session_calls[0]
+75|        assert verb == "GET"
+76|        assert url == "http://test.local/api/health"
+77|        assert body is None
+78|        assert timeout == 30
+79|
+80|    def test_sends_json_body(self, client, session_calls):
+81|        client._request("POST", "/apps", {"name": "web"})
+82|        _, _, body, _ = session_calls[0]
+83|        assert body == {"name": "web"}
+84|
+85|    def test_empty_content_returns_empty_dict(self, client, monkeypatch):
+86|        monkeypatch.setattr(
+87|            client.session, "request", lambda *a, **k: FakeResponse(content=b"")
+88|        )
+89|        assert client._request("GET", "/health") == {}
+90|
+91|    def test_helpers_use_http_verbs(self, client, session_calls):
+92|        client._get("/a")
+93|        client._post("/b", {"x": 1})
+94|        client._put("/c", {"y": 2})
+95|        client._delete("/d")
+96|        verbs = [c[0] for c in session_calls]
+97|        assert verbs == ["GET", "POST", "PUT", "DELETE"]
+98|        assert session_calls[1][1].endswith("/api/b")
+99|        assert session_calls[2][2] == {"y": 2}
+100|        assert session_calls[3][1].endswith("/api/d")
+101|
+102|    def test_api_prefix_constant(self):
+103|        assert API_PREFIX == "/api"
+104|
+105|
+106|class TestRequestErrors:
+107|    @pytest.mark.parametrize(
+108|        "status,payload,expected_fragment",
+109|        [
+110|            (404, {"message": "nope"}, "Not found"),
+(more lines below)

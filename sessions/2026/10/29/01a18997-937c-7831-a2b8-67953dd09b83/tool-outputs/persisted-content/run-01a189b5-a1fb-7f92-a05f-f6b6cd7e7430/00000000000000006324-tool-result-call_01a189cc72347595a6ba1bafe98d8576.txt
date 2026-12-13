@@ -1,0 +1,53 @@
+Read text file `services/orchestrator-agent/alembic/versions/0001_initial_schema.py`.
+(59 line(s) above)
+60|    )
+61|    op.execute(
+62|        "CREATE INDEX IF NOT EXISTS idx_vps_stats_ts ON vps_statistics(timestamp);"
+63|    )
+64|    op.execute("""
+65|        CREATE TABLE IF NOT EXISTS vps_peak_statistics (
+66|            container_id VARCHAR(255) PRIMARY KEY,
+67|            peak_cpu DOUBLE PRECISION DEFAULT 0,
+68|            peak_memory DOUBLE PRECISION DEFAULT 0,
+69|            peak_network BIGINT DEFAULT 0,
+70|            last_updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+71|        )
+72|        """)
+73|    op.execute("""
+74|        CREATE TABLE IF NOT EXISTS vps_containers (
+75|            container_id VARCHAR(255) PRIMARY KEY,
+76|            user_id VARCHAR(255) NOT NULL,
+77|            container_name VARCHAR(255),
+78|            ssh_command TEXT,
+79|            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+80|        )
+81|        """)
+82|    op.execute(
+83|        "ALTER TABLE vps_containers ADD COLUMN IF NOT EXISTS metadata JSONB DEFAULT '{}'::jsonb;"
+84|    )
+85|    op.execute(
+86|        "ALTER TABLE vps_containers ADD COLUMN IF NOT EXISTS status VARCHAR(50) DEFAULT 'running';"
+87|    )
+88|    op.execute("CREATE INDEX IF NOT EXISTS idx_vps_user ON vps_containers(user_id);")
+89|    op.execute("""
+90|        CREATE TABLE IF NOT EXISTS health_checks (
+91|            id SERIAL PRIMARY KEY,
+92|            container_id VARCHAR(255) NOT NULL,
+93|            check_type VARCHAR(50) NOT NULL,
+94|            target VARCHAR(255),
+95|            interval_seconds INT DEFAULT 60,
+96|            last_check TIMESTAMP,
+97|            last_status VARCHAR(50),
+98|            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+99|        )
+100|        """)
+101|    op.execute(
+102|        "CREATE INDEX IF NOT EXISTS idx_hc_container ON health_checks(container_id);"
+103|    )
+104|    op.execute("""
+105|        CREATE TABLE IF NOT EXISTS health_check_results (
+106|            id BIGSERIAL PRIMARY KEY,
+107|            check_id INT NOT NULL,
+108|            status VARCHAR(50) NOT NULL,
+109|            response_time_ms INT,
+(more lines below)

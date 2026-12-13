@@ -1,0 +1,16 @@
+apps braces: 400 vs 400, parens 1331 vs 1331
+appsx braces: 534 vs 534, parens 1147 vs 1147
+appjs braces: 309 vs 309
+solidapp braces: 202 vs 202
+ M app-solid/src/App.jsx
+ M app-solid/src/tools/Apps.jsx
+ M app/app.js
+ M app/apps.js
+ M projects/ai-llm-projects-ai-discord-chatbot/discord-chatbot/README.md
+ M projects/ai-llm-projects-ai-discord-chatbot/discord-chatbot/index.js
+ M projects/productivity-sharing-apps-todo/main.py
+?? projects/ai-llm-projects-ai-discord-chatbot/discord-chatbot/package.json
+?? projects/ai-llm-projects-ai-discord-chatbot/discord-chatbot/test/
+?? projects/productivity-sharing-apps-todo/rpg.py
+?? projects/productivity-sharing-apps-todo/test_rpg.py
+probe-done

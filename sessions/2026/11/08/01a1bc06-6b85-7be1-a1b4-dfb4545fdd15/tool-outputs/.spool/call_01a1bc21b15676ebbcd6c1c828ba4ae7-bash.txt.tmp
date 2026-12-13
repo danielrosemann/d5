@@ -1,0 +1,77 @@
+REPOS=76
+1	!Coding-Enviroment\AI & LLM Projects\ai assistant html, css, javascript, python (flask) for openai api	branch=main	readme=README.md	license=LICENSE
+2	!Coding-Enviroment\AI & LLM Projects\ai chat website\chat	branch=	readme=README.md	license=LICENSE
+3	!Coding-Enviroment\AI & LLM Projects\ai chat website\super-fast-ai-chat	branch=main	readme=README.md	license=LICENSE
+4	!Coding-Enviroment\AI & LLM Projects\ai chat website\talkativecloud	branch=main	readme=README.md	license=
+5	!Coding-Enviroment\AI & LLM Projects\gpt-5-mini-game	branch=main	readme=	license=
+6	!Coding-Enviroment\AI & LLM Projects\web-scraping-chatbot	branch=main	readme=README.md	license=LICENSE.md
+7	!Coding-Enviroment\Archive - Unsorted\bodymassindex	branch=main	readme=	license=
+8	!Coding-Enviroment\Archive - Unsorted\calculator	branch=main	readme=README.md	license=
+9	!Coding-Enviroment\Archive - Unsorted\chat app	branch=	readme=README.md	license=
+10	!Coding-Enviroment\Archive - Unsorted\die_klasse_bruch	branch=main	readme=	license=
+11	!Coding-Enviroment\Archive - Unsorted\drachen-im-asphalt	branch=main	readme=README.md	license=LICENSE
+12	!Coding-Enviroment\Archive - Unsorted\goose-desktop-companion	branch=master	readme=README.md	license=LICENSE
+13	!Coding-Enviroment\Archive - Unsorted\Kilometerz„hler	branch=main	readme=	license=
+14	!Coding-Enviroment\Archive - Unsorted\Kilometerz-hler	branch=main	readme=	license=
+15	!Coding-Enviroment\Archive - Unsorted\modernize-website-design	branch=main	readme=	license=
+16	!Coding-Enviroment\Archive - Unsorted\Rebioot	branch=main	readme=README.md	license=
+17	!Coding-Enviroment\Archive - Unsorted\tokyo-metro-pricing	branch=main	readme=	license=
+18	!Coding-Enviroment\Archive - Unsorted\wetter-daten-analyse	branch=main	readme=	license=
+19	!Coding-Enviroment\Browser Games\browser game	branch=main	readme=Readme.md	license=LICENSE
+20	!Coding-Enviroment\Browser Games\browser game\online-game-backend	branch=main	readme=Readme.md	license=LICENSE
+21	!Coding-Enviroment\Browser Games\tamagotchi-game	branch=main	readme=README.md	license=
+22	!Coding-Enviroment\Cloud, Hosting & SaaS\aktienwerk	branch=main	readme=README.md	license=LICENSE
+23	!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-discord-bot	branch=main	readme=README.md	license=LICENSE
+24	!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-redesign	branch=main	readme=README.md	license=LICENSE
+25	!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-site	branch=main	readme=	license=
+26	!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-software\hosting-club-redesign	branch=main	readme=README.md	license=LICENSE
+27	!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-software\hosting-club-site	branch=main	readme=	license=
+28	!Coding-Enviroment\Cloud, Hosting & SaaS\minisaas	branch=main	readme=README.md	license=LICENSE
+29	!Coding-Enviroment\Cloud, Hosting & SaaS\secure-vps-setup	branch=main	readme=README.md	license=LICENSE
+30	!Coding-Enviroment\Cloud, Hosting & SaaS\uptime-site	branch=main	readme=	license=
+31	!Coding-Enviroment\github-repos\ai-chat-webui	branch=main	readme=README.md	license=LICENSE
+32	!Coding-Enviroment\github-repos\cooperating-screen	branch=main	readme=README.md	license=LICENSE
+33	!Coding-Enviroment\github-repos\drosemann	branch=main	readme=README.md	license=
+34	!Coding-Enviroment\github-repos\ed-docs	branch=master	readme=README.md	license=COPYING
+35	!Coding-Enviroment\github-repos\forgecms	branch=main	readme=README.md	license=LICENSE
+36	!Coding-Enviroment\github-repos\forum-for-nerds	branch=master	readme=README.md	license=LICENSE
+37	!Coding-Enviroment\github-repos\forum-for-nerds\Blog, CMS & Community Platforms\blog	branch=main	readme=README.md	license=LICENSE
+38	!Coding-Enviroment\github-repos\forum-for-nerds\Blog, CMS & Community Platforms\BlogForge	branch=main	readme=README.md	license=
+39	!Coding-Enviroment\github-repos\forum-for-nerds\Blog, CMS & Community Platforms\blog-forum-with-z.ai	branch=main	readme=README.md	license=
+40	!Coding-Enviroment\github-repos\forum-for-nerds\Blog, CMS & Community Platforms\blog-website-frontend---backend	branch=main	readme=Readme.md	license=
+41	!Coding-Enviroment\github-repos\forum-for-nerds\Blog, CMS & Community Platforms\Forumino	branch=main	readme=README.md	license=
+42	!Coding-Enviroment\github-repos\infra-pilot	branch=main	readme=README.md	license=LICENSE
+43	!Coding-Enviroment\github-repos\stranded-horizons	branch=main	readme=README.md	license=LICENSE
+44	!Coding-Enviroment\github-repos\streuland	branch=main	readme=README.md	license=LICENSE
+45	!Coding-Enviroment\Learning Projects\fun_ccna_learning	branch=main	readme=	license=
+46	!Coding-Enviroment\Learning Projects\it-security-learning-platform	branch=main	readme=Readme.md	license=LICENSE
+47	!Coding-Enviroment\Learning Projects\katzen_python	branch=main	readme=	license=
+48	!Coding-Enviroment\Learning Projects\pseudocode	branch=main	readme=	license=
+49	!Coding-Enviroment\Learning Projects\python	branch=main	readme=	license=
+50	!Coding-Enviroment\Learning Projects\python-code	branch=main	readme=	license=
+51	!Coding-Enviroment\Learning Projects\TraumaLang	branch=main	readme=README.md	license=LICENSE
+52	!Coding-Enviroment\Minecraft Plugins & Server Systems\arena-auto-reset	branch=main	readme=README.md	license=
+53	!Coding-Enviroment\Minecraft Plugins & Server Systems\bedwars	branch=main	readme=README.md	license=LICENSE
+54	!Coding-Enviroment\Minecraft Plugins & Server Systems\buildffa-revamp	branch=main	readme=README.md	license=
+55	!Coding-Enviroment\Minecraft Plugins & Server Systems\clan-wars	branch=main	readme=Readme.md	license=
+56	!Coding-Enviroment\Minecraft Plugins & Server Systems\locate-structure-minecraft	branch=main	readme=	license=
+57	!Coding-Enviroment\Minecraft Plugins & Server Systems\tnt-remover	branch=main	readme=	license=
+58	!Coding-Enviroment\Personal & Client Websites\d5niel	branch=main	readme=README.md	license=
+59	!Coding-Enviroment\Personal & Client Websites\jonathan-site	branch=main	readme=	license=
+60	!Coding-Enviroment\Personal & Client Websites\portfolio	branch=main	readme=	license=
+61	!Coding-Enviroment\Productivity & Sharing Apps\link shortener	branch=main	readme=README.md	license=
+62	!Coding-Enviroment\Productivity & Sharing Apps\NoteNest	branch=main	readme=README.md	license=
+63	!Coding-Enviroment\Productivity & Sharing Apps\PhotoShare	branch=main	readme=README.md	license=
+64	!Coding-Enviroment\Productivity & Sharing Apps\ShareBox	branch=main	readme=README.md	license=
+65	!Coding-Enviroment\Productivity & Sharing Apps\Shortify	branch=main	readme=README.md	license=
+66	!Coding-Enviroment\Startup & Business Concepts\OLD-party-planner	branch=main	readme=Readme.md	license=
+67	!Coding-Enviroment\Startup & Business Concepts\online-game-backend	branch=main	readme=Readme.md	license=LICENSE
+68	!Coding-Enviroment\Startup & Business Concepts\online-game-frontend	branch=main	readme=Readme.md	license=LICENSE
+69	!Coding-Enviroment\Startup & Business Concepts\Party Planner	branch=main	readme=README.md	license=
+70	!Coding-Enviroment\Startup & Business Concepts\Party Planner\party-planner	branch=main	readme=Readme.md	license=
+71	!Coding-Enviroment\Startup & Business Concepts\scalable-ArnoldC-ecommerce	branch=main	readme=README.md	license=
+72	!Coding-Enviroment\Utilities & Desktop Tools\audio_visualizer	branch=main	readme=	license=
+73	!Coding-Enviroment\Utilities & Desktop Tools\ClearCall	branch=master	readme=README.md	license=
+74	!Coding-Enviroment\Utilities & Desktop Tools\data-optimization	branch=main	readme=Readme.md	license=LICENSE
+75	!Coding-Enviroment\Utilities & Desktop Tools\ui-optimization	branch=main	readme=	license=
+76	!Coding-Enviroment\Utilities & Desktop Tools\youtube-downloader	branch=	readme=README.md	license=

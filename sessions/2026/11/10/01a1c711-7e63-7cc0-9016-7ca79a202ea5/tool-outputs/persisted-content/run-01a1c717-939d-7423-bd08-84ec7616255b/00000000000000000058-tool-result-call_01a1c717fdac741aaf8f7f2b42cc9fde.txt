@@ -1,0 +1,123 @@
+Read text file `app/tools.js`.
+1|// In-browser ports of the small Python CLI tools. Logic mirrors the original
+2|// scripts in projects/; where an original had a bug (dead code paths, wrong
+3|// category boundary), the original behaviour is kept and noted per tool.
+4|window.d5Tools = (function () {
+5|  function r2(x) { return Math.round(x * 100) / 100; }
+6|
+7|  // --- Calculator (projects/archive-unsorted-calculator/main.py) ---
+8|  var CALC_OPS = [
+9|    ['1', 'Addition', 2], ['2', 'Subtraction', 2], ['3', 'Multiplication', 2],
+10|    ['4', 'Division', 2], ['5', 'Power', 2], ['6', 'Square Root', 1],
+11|    ['7', 'Factorial', 1], ['8', 'Sine (degrees)', 1], ['9', 'Cosine (degrees)', 1],
+12|    ['10', 'Tangent (degrees)', 1], ['11', 'Log10', 1], ['12', 'Natural Log', 1],
+13|    ['13', 'Absolute Value', 1], ['14', 'Floor', 1], ['15', 'Ceiling', 1],
+14|    ['16', 'Modulo', 2], ['17', 'Percentage', 1], ['18', 'Square', 1],
+15|    ['19', 'Cube', 1], ['20', 'Inverse', 1], ['21', 'Exponential', 1],
+16|    ['22', 'Degrees to Radians', 1], ['23', 'Radians to Degrees', 1],
+17|    ['24', 'Hypotenuse', 2], ['25', 'Fibonacci', 1]
+18|  ];
+19|  function factorial(a) {
+20|    a = Math.trunc(a);
+21|    if (a < 0) return 'Error: Cannot calculate factorial of negative number';
+22|    if (a === 0) return 1;
+23|    var r = 1; for (var i = 2; i <= a; i++) r *= i; return r;
+24|  }
+25|  function fibonacci(n) {
+26|    n = Math.trunc(n);
+27|    if (n <= 0) return 'Error: Input must be positive';
+28|    if (n === 1 || n === 2) return 1;
+29|    var a = 1, b = 1;
+30|    for (var i = 3; i <= n; i++) { var t = a + b; a = b; b = t; }
+31|    return b;
+32|  }
+33|  function calc(op, a, b) {
+34|    switch (op) {
+35|      case '1': return a + b; case '2': return a - b; case '3': return a * b;
+36|      case '4': return b === 0 ? 'Error: Division by zero' : a / b;
+37|      case '5': return Math.pow(a, b);
+38|      case '6': return a < 0 ? 'Error: Cannot calculate square root of negative number' : Math.sqrt(a);
+39|      case '7': return factorial(a);
+40|      case '8': return Math.sin(a * Math.PI / 180);
+41|      case '9': return Math.cos(a * Math.PI / 180);
+42|      case '10': return Math.tan(a * Math.PI / 180);
+43|      case '11': return a <= 0 ? 'Error: Cannot calculate log of non-positive number' : Math.log10(a);
+44|      case '12': return a <= 0 ? 'Error: Cannot calculate log of non-positive number' : Math.log(a);
+45|      case '13': return Math.abs(a);
+46|      case '14': return Math.floor(a); case '15': return Math.ceil(a);
+47|      case '16': return b === 0 ? 'Error: Division by zero' : a % b;
+48|      case '17': return a / 100; case '18': return a * a; case '19': return a * a * a;
+49|      case '20': return a === 0 ? 'Error: Division by zero' : 1 / a;
+50|      case '21': return Math.exp(a);
+51|      // 22/23: original put these in the one-number list but never dispatched
+52|      // them (dead paths); the port implements them as intended.
+53|      case '22': return a * Math.PI / 180; case '23': return a * 180 / Math.PI;
+54|      case '24': return Math.hypot(a, b);
+55|      case '25': return fibonacci(a);
+56|      default: return 'Invalid choice. Please choose a number between 1 and 25.';
+57|    }
+58|  }
+59|
+60|  // --- BMI (projects/archive-unsorted-bodymassindex/main.py) ---
+61|  // Thresholds copied verbatim, including the 24.9-25.0 gap that falls
+62|  // through to Adipositas in the original.
+63|  function bmi(weight, height) {
+64|    if (!(weight > 0) || !(height > 0)) return 'Gewicht und Grösse müssen positive Werte sein.';
+65|    var v = weight / (height * height);
+66|    var cat = v < 18.5 ? 'Untergewicht'
+67|      : (v >= 18.5 && v < 24.9) ? 'Normalgewicht'
+68|      : (v >= 25 && v < 29.9) ? 'Übergewicht' : 'Adipositas';
+69|    return 'Ihr BMI beträgt: ' + v.toFixed(2) + '\nSie haben: ' + cat;
+70|  }
+71|
+72|  // --- Fractions (projects/archive-unsorted-die_klasse_bruch/main.py) ---
+73|  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+74|  var bruch = {
+75|    z: 0, n: 1,
+76|    set: function (z, n) { this.z = z; this.n = (n === 0 ? 1 : n); },
+77|    expand: function (f) { this.z *= f; this.n *= f; },
+78|    reduce: function () { var g = gcd(this.z, this.n); this.z = this.z / g; this.n = this.n / g; },
+79|    text: function () { return this.z + ' / ' + this.n; }
+80|  };
+81|
+82|  // --- Tokyo Metro pricing (projects/archive-unsorted-tokyo-metro-pricing) ---
+83|  function tokyo(km) {
+84|    if (!(km > 0)) return 'Bitte eine positive Strecke eingeben.';
+85|    var adult = km <= 6 ? 170 : km <= 11 ? 200 : km <= 19 ? 250 : km <= 27 ? 290 : 320;
+86|    var child = Math.ceil((adult / 2) / 10) * 10;
+87|    return 'Der Fahrpreis für ' + km + ' km beträgt:\nErwachsene: ' + adult + ' Yen\nKinder: ' + child + ' Yen';
+88|  }
+89|
+90|  // --- Kilometerzaehler (projects/archive-unsorted-kilometerz-hler/main.py) ---
+91|  function verbrauch(previous, now, litres) {
+92|    var dist = now - previous;
+93|    if (!(dist > 0)) return 'Der Kilometerstand muss steigen (jetzt > vorher).';
+94|    return 'Der durchschnittliche Verbrauch beträgt ' + r2(litres / dist * 100).toFixed(2) + ' Liter pro 100 Kilometer.';
+95|  }
+96|
+97|  // --- Wetter Daten Analyse (old-code.py parser section) ---
+98|  // Original script is a scratchpad; only the record parser + sort below
+99|  // are portable. The text-diff helper from the file is not ported.
+100|  var PAT = /^\s*(\d+)\s*\|\s*([^|]+)\s*\|\s*([\d-]+)\s*\|\s*([\d.]+)\s*$/;
+101|  function parseWetter(text) {
+102|    var out = [], errors = [];
+103|    text.split(/\r?\n/).forEach(function (line, i) {
+104|      if (!line.trim()) return;
+105|      var m = PAT.exec(line);
+106|      if (!m) { errors.push('Zeile ' + (i + 1) + ' ungültig: ' + line); return; }
+107|      out.push({ id: parseInt(m[1], 10), name: m[2].trim(), date: m[3], value: parseFloat(m[4]) });
+108|    });
+109|    out.sort(function (a, b) {
+110|      if (a.id !== b.id) return a.id - b.id;
+111|      if (a.date !== b.date) return a.date < b.date ? 1 : -1; // date descending
+112|      return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
+113|    });
+114|    return { records: out, errors: errors };
+115|  }
+116|  var WETTER_SAMPLE = '42 | Müller | 2025-11-01 | 123.45\n7  | Schmidt| 2024-06-20 |  98.00\n42 | Mueller| 2025-11-02 | 123.50';
+117|
+118|  return {
+119|    CALC_OPS: CALC_OPS, calc: calc, bmi: bmi, bruch: bruch,
+120|    tokyo: tokyo, verbrauch: verbrauch, parseWetter: parseWetter, WETTER_SAMPLE: WETTER_SAMPLE
+121|  };
+122|})();

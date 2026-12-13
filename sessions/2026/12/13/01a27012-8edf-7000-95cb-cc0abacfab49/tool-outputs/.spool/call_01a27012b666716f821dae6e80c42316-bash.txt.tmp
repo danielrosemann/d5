@@ -1,0 +1,30 @@
+From https://github.com/danielrosemann/d5
+ * [new tag]           v2026.49   -> v2026.49
+ * [new tag]           v2026.50   -> v2026.50
+5ae8ce51 Merge pull request #29 from danielrosemann/feature/25-more-open-ideas
+18c61b65 Add 25 more open ideas nobody else can build
+92f086ed Merge pull request #22 from danielrosemann/feature/dice-roller
+ebec1d01 docs(screenshots): refresh panel captures [skip ci]
+d40b5d49 Fix failing main checks (#21)
+ae5aca08 Bump the dev-dependencies group (#20)
+c5f155f8 Bump the prod-patch-minor group (#19)
+0b9f0b8a Update pytest-asyncio requirement (#18)
+fa4ee009 Bump croniter (#17)
+9f1008ed Bump the patch-and-minor group (#16)
+6e4d99ba Bump pyyaml (#15)
+253b0e2d Bump vite from 5.4.21 to 8.4.0 in /app (#14)
+57b943b9 Bump solid-js from 1.9.20 to 2.0.4 in /app (#13)
+0f5a4c20 Bump pyyaml (#12)
+6de4574a Merge pull request #11 from danielrosemann/feature/ai-workflows-article
+3a6a9b35 Merge pull request #10 from danielrosemann/feature/agent-rules
+---DIVERGED---
+55126a2d Add open ideas nobody else can build to vision doc
+326210b5 Treat .tl twins as text for readable diffs
+071a7800 Twin 13 small panel modules to .tl, resolve last 2 port todos
+6f6b22e1 Resolve 5 of 7 infra-pilot port todos by verification
+ef31b9b2 Add print stylesheet to d5stack shell
+30cbd3d9 Lab fuer C-Uebung anlegen: main.c-Starter und Plan
+c16ed432 Add detailed plan for a fully privatized state
+c7c649d5 Port the d5 app from app/ to d5stack/
+---
+b0fb032eecae693578122efd62ea01568d917e64

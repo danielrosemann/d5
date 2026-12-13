@@ -1,0 +1,13 @@
+Updated 1 path from the index
+Updated 4 paths from the index
+
+UU .github/workflows/ci.yml
+M  d5stack/segments/github/infra-pilot/requirements.txt
+UU d5stack/segments/github/infra-pilot/services/discord-service/package-lock.json
+UU d5stack/segments/github/infra-pilot/services/discord-service/package.json
+UU d5stack/segments/github/infra-pilot/services/management-panel/package-lock.json
+UU d5stack/segments/github/infra-pilot/services/management-panel/package.json
+M  d5stack/segments/github/infra-pilot/services/orchestrator-agent/requirements-dev.txt
+UU d5stack/segments/github/infra-pilot/services/orchestrator-agent/requirements.txt
+
+

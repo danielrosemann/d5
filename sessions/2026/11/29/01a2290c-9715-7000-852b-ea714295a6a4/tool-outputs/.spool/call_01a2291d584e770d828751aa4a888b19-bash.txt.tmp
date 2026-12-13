@@ -1,0 +1,62 @@
+=== verify consistency ===
+2026-11-29T21:00:58.4760261Z PASS catalog is not empty
+2026-11-29T21:00:58.4760760Z     want = flag_state(ROOT / e["path"])
+2026-11-29T21:00:58.4761600Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29T21:00:58.4762405Z   File "/home/runner/work/d5/d5/app/tools/check.py", line 35, in flag_state
+2026-11-29T21:00:58.4762957Z     top = [p.name for p in path.iterdir()]
+2026-11-29T21:00:58.4763247Z           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29T21:00:58.4763683Z   File "/home/runner/work/d5/d5/app/tools/check.py", line 35, in <listcomp>
+2026-11-29T21:00:58.4764090Z     top = [p.name for p in path.iterdir()]
+2026-11-29T21:00:58.4764358Z           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29T21:00:58.4764823Z   File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py", line 931, in iterdir
+2026-11-29T21:00:58.4765868Z PASS catalog entries carry all fields
+2026-11-29T21:00:58.4766486Z PASS catalog slugs are unique
+2026-11-29T21:00:58.4766992Z FAIL catalog paths exist on disk -- ['llama-coder']
+2026-11-29T21:00:58.4850733Z     for name in os.listdir(self):
+2026-11-29T21:00:58.4851313Z                 ^^^^^^^^^^^^^^^^
+2026-11-29T21:00:58.4852235Z FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/d5/d5/app/segments/ai/llama-coder'
+2026-11-29T21:00:58.4904573Z ##[error]Process completed with exit code 1.
+2026-11-29T21:00:58.5061866Z Post job cleanup.
+2026-11-29T21:00:58.5961909Z [command]/usr/bin/git version
+2026-11-29T21:00:58.6007976Z git version 2.56.1
+2026-11-29T21:00:58.6045349Z Temporarily overriding HOME='/home/runner/work/_temp/9a9eb871-609c-4201-b1d1-4c183f18b2b8' before making global git config changes
+2026-11-29T21:00:58.6046818Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T21:00:58.6051550Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/d5/d5
+2026-11-29T21:00:58.6090846Z Removing SSH command configuration
+2026-11-29T21:00:58.6097926Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T21:00:58.6141239Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T21:00:58.6500439Z fatal: No url found for submodule path 'app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/BlogForge' in .gitmodules
+2026-11-29T21:00:58.6574856Z ##[warning]The process '/usr/bin/git' failed with exit code 128
+2026-11-29T21:00:58.6727292Z Cleaning up orphan processes
+
+=== build (shell) ===
+2026-11-29T21:01:05.4672141Z npm error node_modules/solid-js
+2026-11-29T21:01:05.4672486Z npm error   solid-js@"^2.0.4" from the root project
+2026-11-29T21:01:05.4672789Z npm error
+2026-11-29T21:01:05.4673055Z npm error Could not resolve dependency:
+2026-11-29T21:01:05.4673485Z npm error peer solid-js@"^1.7.2" from vite-plugin-solid@2.11.17
+2026-11-29T21:01:05.4674260Z npm error node_modules/vite-plugin-solid
+2026-11-29T21:01:05.4674707Z npm error   dev vite-plugin-solid@"^2.10.2" from the root project
+2026-11-29T21:01:05.4675058Z npm error
+2026-11-29T21:01:05.4675369Z npm error Fix the upstream dependency conflict, or retry
+2026-11-29T21:01:05.4675824Z npm error this command with --force or --legacy-peer-deps
+2026-11-29T21:01:05.4676375Z npm error to accept an incorrect (and potentially broken) dependency resolution.
+2026-11-29T21:01:05.4676782Z npm error
+2026-11-29T21:01:05.4676963Z npm error
+2026-11-29T21:01:05.4677481Z npm error For a full report see:
+2026-11-29T21:01:05.4677950Z npm error /home/runner/.npm/_logs/2026-11-29T21_01_00_995Z-eresolve-report.txt
+2026-11-29T21:01:05.4680174Z npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-11-29T21_01_00_995Z-debug-0.log
+2026-11-29T21:01:05.4829213Z ##[error]Process completed with exit code 1.
+2026-11-29T21:01:05.4981146Z Post job cleanup.
+2026-11-29T21:01:05.5928081Z [command]/usr/bin/git version
+2026-11-29T21:01:05.5975501Z git version 2.56.1
+2026-11-29T21:01:05.6017816Z Temporarily overriding HOME='/home/runner/work/_temp/e81da5c4-6b6d-4639-8290-ac1872b36b01' before making global git config changes
+2026-11-29T21:01:05.6019820Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T21:01:05.6023126Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/d5/d5
+2026-11-29T21:01:05.6061083Z Removing SSH command configuration
+2026-11-29T21:01:05.6067241Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T21:01:05.6108313Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T21:01:05.6478745Z fatal: No url found for submodule path 'app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/BlogForge' in .gitmodules
+2026-11-29T21:01:05.6537025Z ##[warning]The process '/usr/bin/git' failed with exit code 128
+2026-11-29T21:01:05.6671440Z Cleaning up orphan processes
+

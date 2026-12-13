@@ -1,0 +1,111 @@
+d5stack/segments/learning/python-programming/chat.json filter=lfs diff=lfs merge=lfs -text
+d5stack/segments/learning/python-programming/teil1.json filter=lfs diff=lfs merge=lfs -text
+d5stack/segments/learning/python-programming/teil2.json filter=lfs diff=lfs merge=lfs -text
+* !text -filter -merge -diff
+d5stack/segments/learning/python-programming/*.json filter=lfs diff=lfs merge=lfs -text
+archive/app-pre-d5stack/segments/learning/python-programming/chat.json filter=lfs diff=lfs merge=lfs -text
+archive/app-pre-d5stack/segments/learning/python-programming/teil1.json filter=lfs diff=lfs merge=lfs -text
+archive/app-pre-d5stack/segments/learning/python-programming/teil2.json filter=lfs diff=lfs merge=lfs -text
+archive/app-pre-d5stack/segments/learning/python-programming/*.json filter=lfs diff=lfs merge=lfs -text
+AGENTS.md text diff
+*.md text diff
+*.tl text diff
+docs/UNIFICATION.md text diff
+d5stack/tools/slug-map.json text diff
+d5stack/tools/rename-projects.py text diff
+d5stack/tools/check.py text diff
+d5stack/tools/d5lang.py text diff
+d5stack/tools/new-segment.py text diff
+d5stack/server.py text diff
+d5stack/index.html text diff
+d5stack/Dockerfile text diff
+d5stack/src/** text diff
+d5stack/public/catalog.json text diff
+archive/README.md text diff
+===
+ .gitattributes                                     |  Bin 625 -> 1263 bytes
+ .github/dependabot.yml                             |  Bin 2896 -> 2916 bytes
+ .github/workflows/ci.yml                           |  Bin 27482 -> 28207 bytes
+ .github/workflows/pr-vote-merge.yml                |  Bin 1607 -> 1611 bytes
+ .github/workflows/screenshots.yml                  |  Bin 4178 -> 4234 bytes
+ .gitignore                                         |  Bin 398 -> 402 bytes
+ ALL-LICENSES.md                                    |    2 +-
+ PORT-TO-D5STACK.md                                 |  169 +++
+ README.MD                                          |  158 +--
+ app/package.json                                   |  Bin 629 -> 0 bytes
+ .../goose-ui-python/requirements.txt               |  Bin 97 -> 0 bytes
+ .../archive/webscrapemaster/requirements.txt       |  Bin 31 -> 0 bytes
+ app/segments/cloud/vercel-clone/requirements.txt   |  Bin 78 -> 0 bytes
+ .../Blog, CMS & Community Platforms/BlogForge      |    1 -
+ .../Blog, CMS & Community Platforms/Forumino       |    1 -
+ .../Blog, CMS & Community Platforms/blog           |    1 -
+ .../blog-forum-with-z.ai                           |    1 -
+ .../blog-website-frontend---backend                |    1 -
+ app/src/App.jsx                                    |  Bin 34224 -> 0 bytes
+ app/src/index.jsx                                  |  Bin 221 -> 0 bytes
+ app/src/tools/Apps.jsx                             |  Bin 50782 -> 0 bytes
+ app/src/tools/Apps2.jsx                            |  Bin 17081 -> 0 bytes
+ app/src/tools/CalcTools.jsx                        |  Bin 3886 -> 0 bytes
+ app/src/tools/McMisc.jsx                           |  Bin 8976 -> 0 bytes
+ app/src/tools/McTools.jsx                          |  Bin 15566 -> 0 bytes
+ app/src/tools/Trip.jsx                             |  Bin 5461 -> 0 bytes
+ app/vite.config.js                                 |  Bin 1373 -> 0 bytes
+ architecture.md                                    |   31 +-
+ archive/README.md                                  |    2 +
+ {app => archive/app-pre-d5stack}/.dockerignore     |  Bin
+===OURS-PKG===
+diff --git a/app/package.json b/app/package.json
+deleted file mode 100644
+index 3e6abc11..00000000
+--- a/app/package.json
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{
+-  "name": "d5",
+-  "version": "1.0.0",
+-  "private": true,
+-  "description": "d5 — one super-app: SolidJS shell in src/ plus 140 segment surfaces in segments/ plus the d5lang language.",
+-  "type": "module",
+-  "scripts": {
+-    "dev": "vite",
+-    "build": "vite build",
+-    "preview": "python server.py",
+-    "test": "npm run test:d5lang && npm run test:check",
+-    "test:d5lang": "python tools/d5lang.py",
+-    "test:check": "python tools/check.py"
+-  },
+-  "dependencies": {
+-    "solid-js": "^1.9.5"
+-  },
+-  "devDependencies": {
+-    "vite": "^5.4.11",
+-    "vite-plugin-solid": "^2.10.2"
+-  },
+-  "engines": {
+-    "node": ">=18"
+-  }
+-}
+===LIST-D5PKG===
+
+archive/app-pre-d5stack/segments/ai/ai-chat-website-super-fast-ai-chat/package.json
+archive/app-pre-d5stack/segments/ai/ai-chat-website-talkativecloud/package.json
+archive/app-pre-d5stack/segments/ai/ai-discord-chatbot/discord-chatbot/package.json
+archive/app-pre-d5stack/segments/ai/ai-productivity-dashboard/package.json
+archive/app-pre-d5stack/segments/archive/chat-app/client/package.json
+archive/app-pre-d5stack/segments/archive/chat-app/server/package.json
+archive/app-pre-d5stack/segments/archive/landing-page-revamp/package.json
+archive/app-pre-d5stack/segments/archive/modernize-website-design/package.json
+archive/app-pre-d5stack/segments/archive/rebioot/notebook-renderer-react-sample/package.json
+archive/app-pre-d5stack/segments/business/agentenplattform/apps/frontend/package.json
+archive/app-pre-d5stack/segments/business/party-planner/package.json
+archive/app-pre-d5stack/segments/business/scalable-arnoldc-ecommerce/arnold-commerce/backend/package.json
+archive/app-pre-d5stack/segments/business/securestream-vpn/client/package.json
+archive/app-pre-d5stack/segments/cloud/hosting-club-redesign/package.json
+archive/app-pre-d5stack/segments/cloud/minisaas/package.json
+archive/app-pre-d5stack/segments/cloud/netip-cloud/package.json
+archive/app-pre-d5stack/segments/cloud/vercel-clone/api-server/package.json
+archive/app-pre-d5stack/segments/cloud/vercel-clone/build-server/package.json
+archive/app-pre-d5stack/segments/cloud/vercel-clone/frontend-nextjs/package.json
+archive/app-pre-d5stack/segments/cloud/vercel-clone/package.json
+
+

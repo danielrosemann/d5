@@ -1,0 +1,104 @@
+Meta appeals to creators and small biz owners with pricey subscriptions for "more" compute from Muse, plus embeddable links and 24/7 support - Tubefilter
+
+[![Tubefilter](https://www.tubefilter.com/wp-content/themes/tubefilter/images/logo_main.svg)](/) 
+
+*   [Brand Reports](/category/brands/)
+*   [Charts](/tag/tubefilter-charts/)
+*   [Creators](/category/creator/)
+*   [YouTube](/tag/youtube/)
+*   [TikTok](/tag/tiktok/)
+
+[Newsletter](/newsletter/)
+
+[](https://www.facebook.com/Tubefilter) [](https://twitter.com/tubefilter) [](https://www.linkedin.com/company/tubefilter) 
+
+# Meta appeals to creators and small biz owners with pricey subscriptions for “more” compute from Muse, plus embeddable links and 24/7 support
+
+By [James Hale](https://www.tubefilter.com/author/jameslokehale/) • 09/17/2026 •
+
+[](#) [](#) [](#) [](#) 
+
+![Meta appeals to creators and small biz owners with pricey subscriptions for “more” compute from Muse, plus embeddable links and 24/7 support](https://www.tubefilter.com/wp-content/uploads/2026/09/YV4V27bhhkkKbL4D4aZuqC-1200-80-1400x825.jpg) 
+
+**Meta** is looking to recoup some of the billions it’s poured into AI.
+
+This week it debuted **Meta One**, a new subscription service for individual users, content creators, and business owners (though with varying prices for each) that “gives subscribers more self-expression features and AI usage, helps creators spend more time creating and less time guessing, and gives businesses new tools designed to help them grow,” it said in [a company blog post](https://about.fb.com/news/2026/09/introducing-meta-one-subscription-service-more-features-ai/).
+
+You’ll have to bear with us here for a moment, because Meta One is launching with a *lot* of tiers. Here’s the breakdown…
+
+![Tubefilter](/wp-content/themes/tubefilter/images/logo_main.svg)
+
+### Get the creator economy news that matters.
+
+Daily industry updates, straight to your inbox.
+
+Subscribe 
+
+The key selling point for the entire service, regardless of tier, is more utilization of Meta’s **Muse** chatbot, which launched Sept. 8.
+
+**Meta One Core** subscribers, who’ll pay $7.99/month, get “more AI usage,” while **Meta One Premium** subscribers ($19.99/month) get “expanded AI usage.”
+
+What exactly does “more” and “expanded” computation mean? Meta won’t commit to hard numbers. Instead, it [told *TechCrunch*](https://techcrunch.com/2026/09/15/meta-expands-subscription-push-with-new-ai-focused-plans/) that usage limits can vary by “country, surface and system conditions.” It’s not clear if these limits are laid out for subscribers at the top of each month, or if they fluctuate from day to day as Meta’s data centers ooze output.
+
+Meta says this is not the start of a plan to paywall Muse usage.
+
+“Meta AI will still be free for everyday use–Core and Premium are for people who want even more creative freedom from our AI tools,” it said. “In early testing, more than half of subscribers engaged with both AI and expression features in our bundled plans, with AI features like Restyle and voice effects on Instagram among the top reasons people subscribed.”
+
+### All Meta One subscribers, regardless of tier, also get Instagram, Facebook, and WhatsApp Plus included. Meta says current subscribers get access to around 50 tools across these platforms, and that it intends to roll out more features on Edits, AI glasses, and more.
+
+Here’s where things get a little more complicated.
+
+On top of launching Core and Premium, Meta One has separate plans for content creators and small businesses. These are called **Meta One Essential** ($14.99/mo), **Advanced** ($49.99/mo), **Expert** ($149/mo), and **Max** ($499/mo).
+
+Essential’s biggest perk is “more” access to **Meta Business Agent**, a chatbot that will respond to potential customers 24/7 on WhatsApp. Advanced brings in 30-day ahead-of-time post scheduling, the ability to (*finally*) add clickable links in posts and Reels, and exportable analytics, as well as shared team access to the account and “more Meta Business Agent responses.”
+
+Expert and Max both offer bigger versions of Advanced’s perks. More links in posts and Reels, more staff members with account access, and more agent responses (again, Meta is not giving specific numbers).
+
+Max has one exclusive perk that might pique creators’ interest: a promise that they’ll have **24/7 “unlimited” access to Meta’s support specialists for help with their accounts**. This could be a big draw in an industry where platforms have majorly scaled back in-house creator managers and points-of-contact, leaving creators stuck dealing with chatbot responses and long, confusing recovery processes if their accounts are compromised or something else goes wrong.
+
+While we’re sure Meta One will attract paying customers (Meta says it’s had 15 million “subscriptions and trials” to date–no clarity on how many of each), we’re wondering how Meta will handle the resulting deluge of AI-generated content.
+
+Its goal here is to push Muse usage, and it specifically says subscribers will have more compute for pumping out generated video and images. Those, along with generated chatbot responses, could be a flood it’s not prepared to handle. We’ve seen the same pattern unfold at platforms like [YouTube](https://www.tubefilter.com/2026/07/13/youtube-inauthentic-content-monetization-policy-update/), [**TikTok**](https://www.tubefilter.com/2026/06/16/titkok-for-you-page-ai-slop-videos-kapwing-study/), and [**Snapchat**](https://www.tubefilter.com/2026/08/03/snapchat-ai-tools-monetization-spotlight-generated-content/), where big tech owners unleash AI tools, and then have to clamp down on the same slop content they enabled users to ‘create.’
+
+A recent *Futurism* investigation showed Meta is already having problems controlling manipulative, gross, and violent generated videos, many of them depicting explicit child abuse. When *Futurism* reported its findings to Meta, singling out eight accounts that were posting large amounts of this content, Meta [only removed two of them](https://futurism.com/artificial-intelligence/facebook-meta-ai-generated-violent-child-abuse).
+
+### Get the creator economy news that matters.
+
+Daily industry updates, straight to your inbox.
+
+Subscribe 
+
+## Related Stories
+
+*   [Instagram’s rumored paid tier would let subscribers see who doesn’t follow them back](https://www.tubefilter.com/2026/01/23/instagram-paid-tier-followers-in-development-alessandro-paluzzi/) [![Instagram’s rumored paid tier would let subscribers see who doesn’t follow them back](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==)](https://www.tubefilter.com/2026/01/23/instagram-paid-tier-followers-in-development-alessandro-paluzzi/)
+*   [YouTube and TikTok draw music lovers, but Meta says that Instagram is the home of superfans](https://www.tubefilter.com/2026/04/01/meta-instagram-music-fan-study-luminate-data/) [![YouTube and TikTok draw music lovers, but Meta says that Instagram is the home of superfans](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==)](https://www.tubefilter.com/2026/04/01/meta-instagram-music-fan-study-luminate-data/)
+*   [Meta says “the era of link in bio is over.” Here’s what’s replacing it.](https://www.tubefilter.com/2026/04/07/meta-instagram-reels-product-tags-link-in-bio-end/) [![Meta says “the era of link in bio is over.” Here’s what’s replacing it.](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==)](https://www.tubefilter.com/2026/04/07/meta-instagram-reels-product-tags-link-in-bio-end/)
+*   [Meta officially offers perks for paying subscribers across Facebook, Instagram, and WhatsApp](https://www.tubefilter.com/2026/05/28/meta-paid-subscription-tier-facebook-instagram-whatsapp-plus/) [![Meta officially offers perks for paying subscribers across Facebook, Instagram, and WhatsApp](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==)](https://www.tubefilter.com/2026/05/28/meta-paid-subscription-tier-facebook-instagram-whatsapp-plus/)
+*   [Are usernames WhatsApp’s path toward becoming a creator hub?](https://www.tubefilter.com/2026/06/30/meta-announces-whatsapp-usernames-creators/) [![Are usernames WhatsApp’s path toward becoming a creator hub?](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==)](https://www.tubefilter.com/2026/06/30/meta-announces-whatsapp-usernames-creators/)
+*   [What can AI do for you? Facebook’s relaunched Creator Studio aims to answer that question.](https://www.tubefilter.com/2026/08/12/meta-facebook-creator-studio-full-rollout-generative-ai/) [![What can AI do for you? Facebook’s relaunched Creator Studio aims to answer that question.](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==)](https://www.tubefilter.com/2026/08/12/meta-facebook-creator-studio-full-rollout-generative-ai/)
+
+![Tubefilter](https://www.tubefilter.com/wp-content/themes/tubefilter/images/logo_main.svg)
+
+## Get the creator economy news that matters.
+
+Daily industry updates, straight to your inbox.
+
+Subscribe 
+
+## Trending Stories
+
+*   [Are creator BFFs a boon for brands?](https://www.tubefilter.com/2026/12/01/brand-creator-deals-currents-management-southern-mom-vault/)[![Are creator BFFs a boon for brands?](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==)](https://www.tubefilter.com/2026/12/01/brand-creator-deals-currents-management-southern-mom-vault/)
+*   [Facebook is paying college creators to post Reels](https://www.tubefilter.com/2026/11/23/facebook-paying-college-creators-to-post-reels/)[![Facebook is paying college creators to post Reels](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==)](https://www.tubefilter.com/2026/11/23/facebook-paying-college-creators-to-post-reels/)
+*   [The Dallas Cowboys have named their first official content creator: Dude Perfect](https://www.tubefilter.com/2026/12/01/the-dallas-cowboys-first-official-content-creator-dude-perfect/)[![The Dallas Cowboys have named their first official content creator: Dude Perfect](https://www.tubefilter.com/wp-content/uploads/wordpress-popular-posts/195746-featured-180x106.png)](https://www.tubefilter.com/2026/12/01/the-dallas-cowboys-first-official-content-creator-dude-perfect/)
+*   [Whatnot and Meta are taking aim at TikTok Shop’s Black Friday crown](https://www.tubefilter.com/2026/11/23/whatnot-and-meta-are-taking-aim-at-tiktok-shops-black-friday-crown/)[![Whatnot and Meta are taking aim at TikTok Shop’s Black Friday crown](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==)](https://www.tubefilter.com/2026/11/23/whatnot-and-meta-are-taking-aim-at-tiktok-shops-black-friday-crown/)
+*   [Thumbnails help YouTubers build audiences. Now everyone can put custom ‘nails on their Shorts.](https://www.tubefilter.com/2026/11/25/youtube-shorts-thumbnails-all-creators/)[![Thumbnails help YouTubers build audiences. Now everyone can put custom ‘nails on their Shorts.](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==)](https://www.tubefilter.com/2026/11/25/youtube-shorts-thumbnails-all-creators/)
+
+Tubefilter, Inc 
+
+[![Tubefilter](https://www.tubefilter.com/wp-content/themes/tubefilter/images/logo_main.svg)](https://www.tubefilter.com) [![The Streamy Awards](https://www.tubefilter.com/wp-content/themes/tubefilter/images/footer_streamys.svg)](https://www.streamys.org) [![Gospel Stats](https://www.tubefilter.com/wp-content/themes/tubefilter/images/footer_gospel.svg)](https://www.gospelstats.com) 
+
+[](https://www.facebook.com/Tubefilter) [](https://twitter.com/tubefilter) [](https://www.linkedin.com/company/tubefilter) [](http://feeds.feedburner.com/tubefilterNews) 
+
+[About](/about) [Newsletter](/newsletter/) [Contact](/contact) [Privacy Policy](/privacy-policy) [Terms of Use](/terms-of-use) 
+
+© Copyright 2007 - 2026 Tubefilter, Inc.

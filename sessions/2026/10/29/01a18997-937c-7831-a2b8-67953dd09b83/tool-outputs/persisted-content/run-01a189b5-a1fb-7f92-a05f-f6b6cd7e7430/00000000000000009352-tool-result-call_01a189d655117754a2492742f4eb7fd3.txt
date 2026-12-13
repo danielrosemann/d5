@@ -1,0 +1,123 @@
+Read text file `scripts/pr_voting.py`.
+(79 line(s) above)
+80|            "--limit",
+81|            "1000",
+82|        ]
+83|    )
+84|    return json.loads(proc.stdout)
+85|
+86|
+87|def fetch_reactions(repo: str, number: int, content: str) -> List[Dict[str, Any]]:
+88|    """Return the per-user reactions of one ``content`` type on a PR."""
+89|    endpoint = f"repos/{repo}/issues/{number}/reactions"
+90|    query = urllib.parse.urlencode({"content": content, "per_page": 100})
+91|    proc = run_gh(["api", "--paginate", "--jq", ".[]", f"{endpoint}?{query}"])
+92|    return [json.loads(line) for line in proc.stdout.splitlines() if line.strip()]
+93|
+94|
+95|def count_votes(
+96|    pr: Dict[str, Any], up: List[Dict[str, Any]], down: List[Dict[str, Any]]
+97|) -> Tuple[int, int, int]:
+98|    """Tally 👍/👎 reactions into (up, down, net) unique-voter counts.
+99|
+100|    Each user votes once per PR: 👍 counts +1, 👎 counts -1, and a user who
+101|    reacted both cancels out.  The PR author's own reactions are ignored.
+102|    """
+103|    author = (pr.get("author") or {}).get("login") or ""
+104|    votes: Dict[str, int] = {}
+105|    for reaction in up:
+106|        user = (reaction.get("user") or {}).get("login")
+107|        if user and user != author:
+108|            votes[user] = votes.get(user, 0) + 1
+109|    for reaction in down:
+110|        user = (reaction.get("user") or {}).get("login")
+111|        if user and user != author:
+112|            votes[user] = votes.get(user, 0) - 1
+113|    up_total = sum(1 for value in votes.values() if value > 0)
+114|    down_total = sum(1 for value in votes.values() if value < 0)
+115|    return up_total, down_total, up_total - down_total
+116|
+117|
+118|def is_ci_green(repo: str, number: int) -> bool:
+119|    """Return True when every status check on the PR has passed.
+120|
+121|    PRs without any checks, or where the check list cannot be read, are
+122|    treated as NOT green: merging code that was never validated would
+123|    defeat the purpose of the CI gates.
+124|    """
+125|    proc = run_gh(
+126|        ["pr", "view", str(number), "--repo", repo, "--json", "statusCheckRollup"],
+127|        check=False,
+128|    )
+129|    if proc.returncode != 0:
+130|        return False
+131|    try:
+132|        rollup = json.loads(proc.stdout).get("statusCheckRollup") or []
+133|    except json.JSONDecodeError:
+134|        return False
+135|    if not rollup:
+136|        return False
+137|    for check in rollup:
+138|        conclusion = check.get("conclusion")
+139|        if conclusion is None:
+140|            conclusion = check.get("state")
+141|        if conclusion is None or conclusion.upper() not in GREEN_CONCLUSIONS:
+142|            return False
+143|    return True
+144|
+145|
+146|def score_candidate(
+147|    repo: str, pr: Dict[str, Any], args: argparse.Namespace
+148|) -> Candidate:
+149|    """Fetch reactions for one PR and build its eligibility verdict."""
+150|    up, down, net = count_votes(
+151|        pr,
+152|        fetch_reactions(repo, pr["number"], THUMBS_UP),
+153|        fetch_reactions(repo, pr["number"], THUMBS_DOWN),
+154|    )
+155|    candidate = Candidate(
+156|        number=pr["number"],
+157|        title=pr["title"],
+158|        author=(pr.get("author") or {}).get("login") or "unknown",
+159|        created_at=pr["createdAt"],
+160|        up=up,
+161|        down=down,
+162|    )
+163|    reasons = []
+164|    if pr.get("isDraft"):
+165|        reasons.append("draft")
+166|    if net <= 0:
+167|        reasons.append("net score <= 0")
+168|    if candidate.voters < args.min_voters:
+169|        reasons.append(f"fewer than {args.min_voters} voters")
+170|    if (
+171|        not reasons
+172|        and not args.skip_ci_check
+173|        and not is_ci_green(repo, candidate.number)
+174|    ):
+175|        reasons.append("CI not green")
+176|    if reasons:
+177|        candidate.eligible = False
+178|        candidate.reason = "; ".join(reasons)
+179|    return candidate
+180|
+181|
+182|def select_winner(candidates: Sequence[Candidate]) -> Optional[Candidate]:
+183|    """Pick the eligible PR with the highest net score, oldest PR wins ties."""
+184|    eligible = [candidate for candidate in candidates if candidate.eligible]
+185|    if not eligible:
+186|        return None
+187|    eligible.sort(key=lambda candidate: (-candidate.score, candidate.created_at))
+188|    return eligible[0]
+189|
+190|
+191|def merge_pr(repo: str, number: int, method: str) -> bool:
+192|    """Merge the PR using the given method; return True on success."""
+193|    proc = run_gh(
+194|        [
+195|            "pr",
+196|            "merge",
+197|            str(number),
+198|            "--repo",
+199|            repo,
+(more lines below)

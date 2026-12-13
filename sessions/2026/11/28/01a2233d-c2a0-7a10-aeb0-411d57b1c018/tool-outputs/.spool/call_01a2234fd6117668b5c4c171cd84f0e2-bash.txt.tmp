@@ -1,0 +1,37 @@
+
+Name               Mode  
+----               ----  
+.github            dar--l
+.venv              dar--l
+docs               dar--l
+examples           dar--l
+spec               dar--l
+tests              dar--l
+.gitignore         -a---l
+CHANGELOG.md       -a---l
+CODE_OF_CONDUCT.md -a---l
+CONTRIBUTING.md    -a---l
+d5lang.c           -a---l
+d5lang.c.goose     -a---l
+d5lang.c.zimbu     -a---l
+d5lang.exe         -a---l
+DOKUMENTATION.md   -a---l
+LICENSE            -a---l
+Makefile           -a---l
+README.md          -a---l
+SECURITY.md        -a---l
+hello.c                  
+hello.c.goose            
+hello.d5                 
+hello.d5.goose           
+hello.d5.zimbu           
+hello.exe                
+hosting.d5               
+hosting.d5.goose         
+hosting.d5.zimbu         
+shine.d5                 
+shine.d5.goose           
+shine.d5.zimbu           
+d5lang_spec.md           
+
+

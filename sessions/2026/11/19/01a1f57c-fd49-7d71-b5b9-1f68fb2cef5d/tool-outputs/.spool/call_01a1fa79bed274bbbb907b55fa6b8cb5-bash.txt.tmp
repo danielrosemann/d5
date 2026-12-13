@@ -1,0 +1,33 @@
+ M README.MD
+ M app/app.js
+ M app/catalog.js
+ M app/catalog.json
+ M app/index.html
+ M app/styles.css
+efe1eded Add Dockerfile for Vercel container deploy
+2231c778 Add CI workflows for PR voting, weekly releases, and reusable Node.js service; implement screenshot capture and commit process
+6d67c0e9 pushing first changes to the super app
+7d245a35 Untrack muse-code session data, ignore trajectory, add root package.json/vision
+2c1e514e commit all unstaged
+# d5 super-app ƒ?" Vercel Container deploy
+# Serves the framework-free app/ shell (static, no build) on $PORT.
+# The SolidJS variant in app-solid/ can be swapped in later;
+# this is the zero-dependency path that works on a fresh import.
+FROM python:3.11-slim
+
+WORKDIR /app
+COPY . .
+
+EXPOSE 3000
+ENV PORT=3000
+CMD ["sh", "-c", "python3 -m http.server \"$PORT\" --directory app"]
+--- verify app files ---
+
+catalog.json valid, entries: 152
+Name       Length
+----       ------
+index.html   3312
+styles.css   6353
+app.js      32280
+
+

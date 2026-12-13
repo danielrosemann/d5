@@ -1,0 +1,157 @@
+Read text file `scripts/capture-screenshots.mjs`.
+1|/**
+2| * Capture real management-panel screenshots with Playwright.
+3| *
+4| * Requires: Node 22+, `npm install`, and the local Vite frontend.
+5| * Usage:
+6| *   npm run dev:frontend &
+7| *   node scripts/capture-screenshots.mjs
+8| *
+9| * Output: docs/screenshots/*.png (1600x900).
+10| * Mask secrets before committing.
+11| */
+12|import { createRequire } from 'module';
+13|import path from 'path';
+14|import { fileURLToPath } from 'url';
+15|import { mkdir } from 'fs/promises';
+16|
+17|const __dirname = path.dirname(fileURLToPath(import.meta.url));
+18|const require = createRequire(path.resolve(__dirname, '../services/management-panel/package.json'));
+19|const { chromium } = require('playwright');
+20|const OUT = path.resolve(__dirname, '../docs/screenshots');
+21|const BASE = process.env.PANEL_URL || 'http://localhost:5173';
+22|// Mirrors the frontend default (VITE_API_URL || 'http://localhost:3001' in src/lib/api.ts).
+23|const API_BASE = process.env.VITE_API_URL || 'http://localhost:3001';
+24|const NAVIGATION_ATTEMPTS = 5;
+25|const NAVIGATION_RETRY_DELAY_MS = 2000;
+26|const NAVIGATION_TIMEOUT_MS = 30_000;
+27|
+28|const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+29|
+30|const shots = [
+31|  { route: '/dashboard', file: '01-dashboard.png' },
+32|  { route: '/monitoring', file: '02-monitoring.png' },
+33|  { route: '/apps/shop-api', file: '03-applications.png' },
+34|  { route: '/backups', file: '04-backups.png' },
+35|  { route: '/settings', file: '05-cli-gitops.png' },
+36|  { route: '/deployments', file: '06-deployments.png' },
+37|];
+38|
+39|await mkdir(OUT, { recursive: true });
+40|const browser = await chromium.launch();
+41|
+42|/**
+43| * Seed demo authentication and intercept API requests with screenshot fixtures.
+44| * No running backend or authenticated account is required.
+45| * @param {import('playwright').BrowserContext} context - Context to configure.
+46| * @returns {Promise<void>} Resolves once initialization and routing are installed.
+47| */
+48|async function mockDemoApi(context) {
+49|  await context.addInitScript(() => localStorage.setItem('sb_access_token', 'screenshot-demo-token'));
+50|  await context.route(`${API_BASE}/**`, async (route) => {
+51|    const url = new URL(route.request().url());
+52|    const apps = [
+53|      { id: 'shop-api', name: 'shop-api', image: 'ghcr.io/acme/shop-api:stable', status: 'running', created_at: '2026-09-15T10:00:00Z', ports: [{ hostPort: 8080, containerPort: 8080, protocol: 'tcp' }] },
+54|      { id: 'web', name: 'customer-portal', image: 'ghcr.io/acme/customer-portal:stable', status: 'running', created_at: '2026-09-12T08:30:00Z', ports: [{ hostPort: 3000, containerPort: 3000, protocol: 'tcp' }] },
+55|      { id: 'worker', name: 'jobs-worker', image: 'ghcr.io/acme/jobs-worker:stable', status: 'stopped', created_at: '2026-09-10T14:00:00Z', ports: [] },
+56|    ];
+57|    const backupJobs = [
+58|      { id: 'job-shop-daily', user_id: 'demo-admin', app_id: 'shop-api', name: 'shop-api daily', schedule_type: 'daily', retention_count: 7, next_run: '2026-10-02T03:00:00Z', last_run: '2026-10-01T03:00:00Z', status: 'active', created_at: '2026-09-15T10:00:00Z' },
+59|      { id: 'job-portal-weekly', user_id: 'demo-admin', app_id: 'web', name: 'customer-portal weekly', schedule_type: 'weekly', retention_count: 4, next_run: '2026-10-05T04:00:00Z', last_run: '2026-09-28T04:00:00Z', status: 'active', created_at: '2026-09-12T08:30:00Z' },
+60|    ];
+61|    const backupEntries = {
+62|      'job-shop-daily': [
+63|        { id: 1, backup_job_id: 'job-shop-daily', status: 'success', size_mb: 288.6, error_message: '', started_at: '2026-09-30T03:00:00Z', completed_at: '2026-09-30T03:04:12Z' },
+64|        { id: 2, backup_job_id: 'job-shop-daily', status: 'success', size_mb: 291.8, error_message: '', started_at: '2026-09-29T03:00:00Z', completed_at: '2026-09-29T03:04:40Z' },
+65|        { id: 3, backup_job_id: 'job-shop-daily', status: 'failed', size_mb: 0, error_message: 'snapshot timeout', started_at: '2026-09-28T03:00:00Z', completed_at: '2026-09-28T03:02:11Z' },
+66|        { id: 4, backup_job_id: 'job-shop-daily', status: 'success', size_mb: 301.9, error_message: '', started_at: '2026-09-27T03:00:00Z', completed_at: '2026-09-27T03:05:02Z' },
+67|      ],
+68|      'job-portal-weekly': [
+69|        { id: 5, backup_job_id: 'job-portal-weekly', status: 'success', size_mb: 402.4, error_message: '', started_at: '2026-09-28T04:00:00Z', completed_at: '2026-09-28T04:09:41Z' },
+70|        { id: 6, backup_job_id: 'job-portal-weekly', status: 'success', size_mb: 398.1, error_message: '', started_at: '2026-09-21T04:00:00Z', completed_at: '2026-09-21T04:09:05Z' },
+71|      ],
+72|    };
+73|    const gitDeployments = [
+74|      { id: 'dep-shop-api', user_id: 'demo-admin', name: 'shop-api', repoUrl: 'https://github.com/acme/shop-api.git', repo: 'acme/shop-api', branch: 'main', containerId: 'shop-api', targetDir: '/app', installCommand: 'npm ci', restartCommand: 'npm start', enabled: true, webhookSecret: 'demo-secret', createdAt: '2026-09-15T10:00:00Z', history: [{ status: 'success', commits: 3, timestamp: '2026-10-01T08:12:00Z' }] },
+75|      { id: 'dep-portal', user_id: 'demo-admin', name: 'customer-portal', repoUrl: 'https://github.com/acme/customer-portal.git', repo: 'acme/customer-portal', branch: 'main', containerId: null, targetDir: '/app', installCommand: '', restartCommand: '', enabled: false, webhookSecret: 'demo-secret', createdAt: '2026-09-12T08:30:00Z', history: [] },
+76|    ];
+77|  let data = {};
+78|  if (url.pathname === '/health') data = { status: 'ok' };
+79|  else if (url.pathname === '/api/setup/status') data = { initialized: true, mode: 'business' };
+80|  else if (url.pathname === '/api/user') data = { id: 'demo-admin', email: 'admin@example.com', display_name: 'Demo Admin', role: 'Admin' };
+81|  else if (url.pathname === '/api/apps') data = apps;
+82|  else if (/^\/api\/apps\/[^/]+$/.test(url.pathname)) data = apps[0];
+83|  else if (url.pathname === '/api/backup-jobs') data = backupJobs;
+84|  else if (url.pathname.startsWith('/api/backup-jobs/')) data = backupEntries[url.pathname.split('/')[3]] || [];
+85|  else if (url.pathname === '/api/backup-artifacts') data = {
+86|    artifacts: [
+87|      { name: 'infra-pilot-2026-10-01_030012.sql.gz', size_bytes: 302_514_176, mtime_ms: Date.parse('2026-10-01T03:04:12Z'), sha256_present: true },
+88|      { name: 'infra-pilot-2026-09-30_030010.sql.gz', size_bytes: 305_922_048, mtime_ms: Date.parse('2026-09-30T03:04:40Z'), sha256_present: true },
+89|    ],
+90|    last_success_epoch: Math.floor(Date.parse('2026-10-01T03:04:12Z') / 1000),
+91|  };
+92|  else if (url.pathname === '/api/deployments') data = gitDeployments;
+93|  else if (/^\/api\/deployments\/[^/]+\/history$/.test(url.pathname)) data = { history: gitDeployments[0].history };
+94|  else if (url.pathname === '/api/maintenance-windows') data = [];
+95|    else if (url.pathname.includes('/metrics') || url.pathname.includes('/backups') || url.pathname.includes('/logs')) data = [];
+96|    await route.fulfill({ contentType: 'application/json', body: JSON.stringify(data) });
+97|  });
+98|}
+99|
+100|/**
+101| * Navigate to a URL, retrying failures with a fixed delay between attempts.
+102| * @param {import('playwright').Page} page - Page to navigate.
+103| * @param {string} url - Destination URL.
+104| * @returns {Promise<import('playwright').Response|null>} Navigation response, or null
+105| * for navigations such as same-page hash changes.
+106| * @throws {Error} Rethrows the final navigation error when retries are exhausted.
+107| */
+108|async function gotoWithRetry(page, url) {
+109|  for (let attempt = 1; attempt <= NAVIGATION_ATTEMPTS; attempt += 1) {
+110|    try {
+111|      return await page.goto(url, {
+112|        waitUntil: 'networkidle',
+113|        timeout: NAVIGATION_TIMEOUT_MS,
+114|      });
+115|    } catch (error) {
+116|      if (attempt === NAVIGATION_ATTEMPTS) {
+117|        throw error;
+118|      }
+119|
+120|      console.warn(
+121|        `navigation attempt ${attempt} failed for ${url}; retrying in ${NAVIGATION_RETRY_DELAY_MS}ms`,
+122|      );
+123|      await sleep(NAVIGATION_RETRY_DELAY_MS);
+124|    }
+125|  }
+126|}
+127|
+128|// A fresh browser context per shot keeps mocks, storage, and UI state hermetic:
+129|// reusing one page across navigations breaks API interception on later shots,
+130|// and the onboarding tour overlay would otherwise block sidebar interaction.
+131|for (const s of shots) {
+132|  const context = await browser.newContext({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1 });
+133|  await mockDemoApi(context);
+134|  const page = await context.newPage();
+135|  await gotoWithRetry(page, `${BASE}${s.route}`);
+136|  // Dismiss the first-run tour so captures show the UI, then expand sidebar
+137|  // groups so beta badges on nested items are visible.
+138|  try {
+139|    await page.getByRole('button', { name: 'Skip' }).click({ timeout: 3000 });
+140|  } catch {
+141|    // No tour overlay on this route.
+142|  }
+143|  for (const group of ['Logs', 'Reports', 'Settings']) {
+144|    try {
+145|      await page.getByRole('button', { name: group }).first().click({ timeout: 2000 });
+146|    } catch {
+147|      // Group already expanded or not rendered on this route.
+148|    }
+149|  }
+150|  await sleep(1500);
+151|  await page.screenshot({ path: path.join(OUT, s.file) });
+152|  console.log(`captured ${s.file}`);
+153|  await context.close();
+154|}
+155|
+156|await browser.close();

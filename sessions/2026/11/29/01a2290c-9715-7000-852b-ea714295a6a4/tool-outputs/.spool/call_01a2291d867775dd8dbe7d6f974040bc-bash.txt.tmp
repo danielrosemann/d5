@@ -1,0 +1,58 @@
+=== main branch last run ===
+46301223746 Screenshots ae5aca08 failure
+46301223651 CI ae5aca08 failure
+=== spell ===
+2026-11-29T21:01:08.9611379Z [command]/usr/bin/git version
+2026-11-29T21:01:08.9646565Z git version 2.56.1
+2026-11-29T21:01:08.9673125Z Temporarily overriding HOME='/home/runner/work/_temp/4c741e70-f3d3-4409-bf11-a26d4b09aaa6' before making global git config changes
+2026-11-29T21:01:08.9674186Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T21:01:08.9675829Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/d5/d5
+2026-11-29T21:01:08.9703287Z Removing SSH command configuration
+2026-11-29T21:01:08.9708231Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T21:01:08.9734870Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T21:01:08.9944700Z fatal: No url found for submodule path 'app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/BlogForge' in .gitmodules
+2026-11-29T21:01:08.9980237Z ##[warning]The process '/usr/bin/git' failed with exit code 128
+2026-11-29T21:01:09.0109321Z Cleaning up orphan processes
+
+=== md lint ===
+2026-11-29T21:01:03.0344771Z [command]/usr/bin/git version
+2026-11-29T21:01:03.0397278Z git version 2.56.1
+2026-11-29T21:01:03.0437283Z Temporarily overriding HOME='/home/runner/work/_temp/6c90a0cd-6451-44d6-87a2-a31278b0175e' before making global git config changes
+2026-11-29T21:01:03.0439004Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T21:01:03.0443090Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/d5/d5
+2026-11-29T21:01:03.0530675Z Removing SSH command configuration
+2026-11-29T21:01:03.0531905Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T21:01:03.0561299Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T21:01:03.1011927Z fatal: No url found for submodule path 'app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/BlogForge' in .gitmodules
+2026-11-29T21:01:03.1063652Z ##[warning]The process '/usr/bin/git' failed with exit code 128
+2026-11-29T21:01:03.1233369Z Cleaning up orphan processes
+
+=== links ===
+2026-11-29T21:01:03.0826433Z [command]/usr/bin/git version
+2026-11-29T21:01:03.0873507Z git version 2.56.1
+2026-11-29T21:01:03.0908411Z Temporarily overriding HOME='/home/runner/work/_temp/15d2660b-197d-41ed-b76f-ad4551ea1ef5' before making global git config changes
+2026-11-29T21:01:03.0909830Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T21:01:03.0913992Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/d5/d5
+2026-11-29T21:01:03.0950147Z Removing SSH command configuration
+2026-11-29T21:01:03.0956550Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T21:01:03.0996324Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T21:01:03.1362280Z fatal: No url found for submodule path 'app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/BlogForge' in .gitmodules
+2026-11-29T21:01:03.1393040Z ##[warning]The process '/usr/bin/git' failed with exit code 128
+2026-11-29T21:01:03.1553843Z Cleaning up orphan processes
+
+=== full tests ===
+2026-11-29T21:01:25.2272330Z [0;34mFailed: 2[0m
+2026-11-29T21:01:25.2286224Z ##[error]Process completed with exit code 1.
+2026-11-29T21:01:25.2420478Z Post job cleanup.
+2026-11-29T21:01:25.3292575Z [command]/usr/bin/git version
+2026-11-29T21:01:25.3340467Z git version 2.56.1
+2026-11-29T21:01:25.3381818Z Temporarily overriding HOME='/home/runner/work/_temp/9bbc32d9-b751-470a-a385-57b4ff5193a2' before making global git config changes
+2026-11-29T21:01:25.3383167Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T21:01:25.3387102Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/d5/d5
+2026-11-29T21:01:25.3429660Z Removing SSH command configuration
+2026-11-29T21:01:25.3439155Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T21:01:25.3470631Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T21:01:25.3814268Z fatal: No url found for submodule path 'app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/BlogForge' in .gitmodules
+2026-11-29T21:01:25.3856075Z ##[warning]The process '/usr/bin/git' failed with exit code 128
+2026-11-29T21:01:25.4018907Z Cleaning up orphan processes
+

@@ -1,0 +1,13 @@
+
+cli\ipilot\client.py:16:API_PREFIX = "/api"
+cli\ipilot\client.py:17:DEFAULT_TIMEOUT = 30
+cli\ipilot\client.py:68:        url = f"{self.base_url}{API_PREFIX}{path}"
+cli\ipilot\client.py:70:            resp = self.session.request(method, url, json=data, timeout=DEFAULT_TIMEOUT)
+---
+cli\ipilot\config.py:13:ENV_API_URL = "IPILOT_API_URL"
+cli\ipilot\config.py:17:DEFAULT_API_URL = "http://localhost:3001"
+cli\ipilot\config.py:20:    "api_url": os.environ.get(ENV_API_URL, DEFAULT_API_URL),
+cli\ipilot\config.py:67:    if os.environ.get(ENV_API_URL):
+cli\ipilot\config.py:68:        config["api_url"] = os.environ[ENV_API_URL]
+
+

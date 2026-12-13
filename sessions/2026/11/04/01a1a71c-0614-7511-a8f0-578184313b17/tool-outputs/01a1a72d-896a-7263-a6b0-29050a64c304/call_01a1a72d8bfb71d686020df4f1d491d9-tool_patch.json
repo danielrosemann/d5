@@ -1,0 +1,1 @@
+{"files":[{"path":"\\\\?\\C:\\Users\\danie\\OneDrive\\Documents\\usb-drive-data\\brave mc world\\phase1_extract.py","hunks":[{"oldStart":21,"oldLines":8,"newStart":21,"newLines":7,"lines":["         s += 7"," "," ","-MARK_PATH = b'\"path\"'","-MARK_DATA = b'\"data\"'","+MARK_DATA = b'\"\\x04dataB'  # 0x22 len(4) \"data\" 0x42(V8 ArrayBuffer)"," "," "," def main():"]}]}]}

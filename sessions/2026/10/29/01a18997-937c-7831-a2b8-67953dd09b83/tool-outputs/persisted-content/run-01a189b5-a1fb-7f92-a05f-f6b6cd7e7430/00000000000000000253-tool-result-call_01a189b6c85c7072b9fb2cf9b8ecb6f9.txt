@@ -1,0 +1,96 @@
+Read text file `cli/ipilot/commands/plugins/__init__.py`.
+1|"""Plugin System - Plugin management."""
+2|
+3|import builtins
+4|from typing import Optional
+5|
+6|import typer
+7|
+8|from ...client import ApiClient
+9|from ...config import DEFAULT_API_URL, load_config
+10|from ...output.formatters import print_output
+11|
+12|app = typer.Typer(help="Plugin management")
+13|
+14|
+15|# Plugins are invited guests with access to the furniture.
+16|def _get_client(ctx: typer.Context) -> ApiClient:
+17|    config = load_config(profile=ctx.obj.get("profile"))
+18|    return ApiClient(config.get("api_url", DEFAULT_API_URL), config.get("token"))
+19|
+20|
+21|@app.command()
+22|def list(
+23|    ctx: typer.Context,
+24|    installed: bool = typer.Option(
+25|        False, "--installed", help="Show only installed plugins"
+26|    ),
+27|):
+28|    """List available and installed plugins."""
+29|    client = _get_client(ctx)
+30|    result = client.list_plugins(installed_only=installed)
+31|    data = (
+32|        result if isinstance(result, builtins.list) else result.get("plugins", result)
+33|    )
+34|    print_output(data, ctx.obj.get("output", "table"))
+35|
+36|
+37|@app.command()
+38|def install(
+39|    ctx: typer.Context,
+40|    name: str = typer.Argument(..., help="Plugin name"),
+41|    source: Optional[str] = typer.Option(
+42|        None, "--source", "-s", help="Plugin source (URL or path)"
+43|    ),
+44|    version: Optional[str] = typer.Option(
+45|        None, "--version", "-v", help="Plugin version"
+46|    ),
+47|):
+48|    """Install a plugin."""
+49|    client = _get_client(ctx)
+50|    result = client.install_plugin(name, source=source, version=version)
+51|    print_output(result, ctx.obj.get("output", "table"))
+52|
+53|
+54|@app.command()
+55|def uninstall(
+56|    ctx: typer.Context,
+57|    name: str = typer.Argument(..., help="Plugin name"),
+58|):
+59|    """Uninstall a plugin."""
+60|    client = _get_client(ctx)
+61|    result = client.uninstall_plugin(name)
+62|    print_output(result, ctx.obj.get("output", "table"))
+63|
+64|
+65|@app.command()
+66|def update(
+67|    ctx: typer.Context,
+68|    name: Optional[str] = typer.Option(
+69|        None, "--name", "-n", help="Plugin name to update"
+70|    ),
+71|    all: bool = typer.Option(False, "--all", help="Update all plugins"),
+72|):
+73|    """Update plugins."""
+74|    client = _get_client(ctx)
+75|    if name:
+76|        result = client.update_plugin(name)
+77|        print_output(result, ctx.obj.get("output", "table"))
+78|        return
+79|    if all:
+80|        result = client.update_all_plugins()
+81|        print_output(result, ctx.obj.get("output", "table"))
+82|        return
+83|    result = client.list_plugin_updates()
+84|    print_output(result, ctx.obj.get("output", "table"))
+85|
+86|
+87|@app.command()
+88|def info(
+89|    ctx: typer.Context,
+90|    name: str = typer.Argument(..., help="Plugin name"),
+91|):
+92|    """Show plugin details."""
+93|    client = _get_client(ctx)
+94|    result = client.get_plugin_info(name)
+95|    print_output(result, ctx.obj.get("output", "table"))

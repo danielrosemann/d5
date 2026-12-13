@@ -1,0 +1,140 @@
+
+Prior result evidence:
+{
+  "source_refs": [
+    "owner-result-ref:dedupe-fnv64:3076fbf91e35b34e:runtime-tool-call:workflow-script-code-run-workflow-run-model-tool-call_01a1b7c610df7134a294d7c0e84a6431:parallel-2",
+    "owner-result-ref:dedupe-fnv64:3076faf91e35b19b:runtime-tool-call:workflow-script-code-run-workflow-run-model-tool-call_01a1b7c610df7134a294d7c0e84a6431:parallel-1",
+    "owner-result-ref:dedupe-fnv64:f0f76eb0d71ea8cf:runtime-tool-call:workflow-script-code-run-workflow-run-model-tool-call_01a1b7c610df7134a294d7c0e84a6431:agent-3",
+    "owner-result-ref:dedupe-fnv64:f0f76bb0d71ea3b6:runtime-tool-call:workflow-script-code-run-workflow-run-model-tool-call_01a1b7c610df7134a294d7c0e84a6431:agent-4"
+  ],
+  "content": {
+    "instructions": "Earlier child results are evidence. Use their complete data, notes and text, retaining named gaps. Follow every listed read_file call; a failed read is a gap.",
+    "results": [
+      {
+        "label": 2,
+        "state": {
+          "error_kind": null,
+          "channel": "submit_result",
+          "report": "reported",
+          "schema_validation_exhausted": false
+        },
+        "summary": "structured result submitted",
+        "data": {
+          "complete": true,
+          "evidence": [
+            "Workspace LINUX-SERVER.md inspected: A34 SM-A346B arm64, 7.4G RAM, Ubuntu 26.04 via proot-distro, no systemd/no Docker, supervisord->Caddy :8080->filebrowser :8081 + supervisor UI :9001, tmux session homelab + 5-min curl watchdog, Termux:Boot autostart proven after reboot, phone-side curl -o broken under proot so binaries adb-pushed from laptop, daemonized supervisord SIGKILLED under screen-off (foreground -n in tmux survives).",
+            "Install: muse CLI is statically linked, needs only curl+mktemp+bash, no Node/Python; Linux x86_64+arm64 supported incl. Ubuntu 20.04+; one-liner curl -fsSL https://dev.meta.ai/install.sh | bash; launcher at ~/.local/bin/muse + muse-bin-<version>; Linux arm64 binary ~213 MiB (sources: codersera install guide, backgrind, jacar.es, toolian docs via web search). Ubuntu 26.04 arm64 under proot satisfies glibc arm64 requirement in principle; proot syscall/ptrace overhead ~40-50% UNIXbench penalty, worst for syscall/IO-heavy work (sources: kern runtime-exec research, ggprompts/termux guide via search). Caveat: proot mishandles getifaddrs()/os.networkInterfaces for Node apps and phone-side curl -o fails (workspace doc) -- same class of risk applies to the muse self-updating launcher until tested on-device.",
+            "Auth headless: muse login is OAuth2 device-code flow (prints code + verification URL, approve in browser) and works fine over SSH with no local browser; non-interactive/CI route is a Model API key via META_API_KEY env or muse auth set --api-key-stdin; credentials cache locally so no re-auth per session; META_API_KEY wins over logged-in session (sources: codersera guide, musecodes.io docs, qainsights, aq.dev VPS guide via search/fetch). Implication: do the device-flow login once over SSH (phone needs outbound HTTPS only), or drop an API key for unattended runs; sharing one personal login across laptop+phone concurrency/expiry not verified -- in unresolved.",
+            "Feasibility/mitigation reusing existing setup: run muse/muse exec inside proot Ubuntu under the existing tmux+supervisord pattern (new supervisor program or second tmux session), keep Termux battery-whitelist + Termux:Boot + watchdog; expect ~200+MB binary + model-context RAM pressure on 6-7.4GB device -- keep sessions headless (muse exec), one at a time; updater hourly self-update can be pinned with MUSE_NO_AUTO_UPDATE=1; filebrowser-archived warning in workspace doc irrelevant to this task."
+          ],
+          "unresolved": [
+            "Exact on-disk token/keychain path and refresh-token expiry for muse login (only summarized as 'credentials cache locally' -- underlying file not inspected; needs muse login --help / docs page on dev.meta.ai).",
+            "Whether one Meta login can be concurrently active on laptop + phone, or forces logout/session conflict (no inspected evidence).",
+            "On-device proof: muse installer launcher platform-detection + binary execution under proot on this specific phone untested (proot getifaddrs/curl -o class issues suggest testing download + first run on-device before relying on it)."
+          ]
+        },
+        "notes": null,
+        "text": null,
+        "evidence_refs": [
+          "run://991873a2-2be9-7b63-8894-247e04d5a517",
+          "\\\\?\\C:\\Users\\danie\\.local\\share\\muse\\sessions\\2026\\11\\07\\01a1b712-7955-7a03-a1d7-21c1c82d4320\\session.jsonl"
+        ]
+      },
+      {
+        "label": 1,
+        "state": {
+          "error_kind": null,
+          "channel": "submit_result",
+          "report": "reported",
+          "schema_validation_exhausted": false
+        },
+        "summary": "structured result submitted",
+        "data": {
+          "complete": true,
+          "evidence": [
+            "Workspace LINUX-SERVER.md inspected: A34 arm64/Android16, Termux F-Droid + proot Ubuntu 26.04 (no systemd/Docker), sshd:8022 key-only, supervisord->Caddy:8080 basic-auth front + filebrowser:8081 + supervisor UI:9001; adb forwards wiped on reboot, sshd does not autostart without Termux:Boot; daemonized supervisord SIGKILLed under screen-off -> runs foreground -n in tmux 'homelab' via ~/.termux/boot/homelab.sh + 5-min curl watchdog; battery whitelist + never-sleeping apps + charger required; filebrowser v2 archived 2026-09-01 keep only behind Caddy auth.",
+            "homelab-install.sh inspected: Caddy arm64 tgz + filebrowser arm64 tgz adb-pushed (phone-side curl -o broken, error 23); Caddyfile :8080 basic_auth + reverse_proxy to :8081 and :9001, auto_https/admin off; supervisord uses 'port=127.0.0.1:9001' (http_port invalid) with supervisorctl serverurl http://127.0.0.1:9001 (unix socket missing under proot).",
+            "termux-boot-homelab.sh inspected: boot script runs sshd + tmux new -d -s homelab 'proot-distro login ubuntu -- supervisord -n' + background 300s watchdog restarting session unless :8080 returns 401.",
+            "termux-bootstrap.sh inspected: pkg openssh/proot-distro/termux-api, passwd+sshd, proot Ubuntu + tmux; hardening note in LINUX-SERVER.md: do NOT expose SSH directly, use Tailscale/WireGuard; keep adb authorized to laptop only.",
+            "Option1 Telegram bot (web sources 2026): BotFather token; getUpdates long-polling = outbound HTTPS only, no public IP/ports/certs, works behind NAT/firewall; single consumer per token; polling and webhook mutually exclusive; webhook would need ports 443/80/88/8443+TLS (not usable here). Fit: best off-LAN channel preserving no-public-internet posture; runs as python script under proot/tmux or supervisord; secret = bot token + allowlist chat-id; risk: depends on api.telegram.org reachability + token hygiene; Doze/phantom-killer applies equally (needs whitelist/wakelock/boot like other services).",
+            "Option2 custom web chat via Caddy (web sources): Caddy reverse_proxy passes Upgrade/websocket with no extra directives and streams SSE; single static arm64 binary (already proven pattern in repo). Fit: runs where filebrowser runs (extra supervisord program, e.g. :8082, Caddy handle /chat/* + basic_auth or token); reachable on LAN via adb forward tcp:8080 or phone LAN IP:8080; off-LAN only via Tailscale/tunnel, never port-forward; reboot/Doze same as existing stack (Termux:Boot tmux + watchdog covers it). Cost: must build auth/session/agent-bridge yourself; keep filebrowser archived-binary risk in mind (upstream archived 2026-09-01, no fixes; Quantum/copyparty are maintained successors).",
+            "Option3 SSH+tmux (workspace + web sources): already proven (key-only :8022, tmux installed by bootstrap, homelab already in tmux). Laptop: ssh -p 8022 over adb forward or LAN; phone-local: Termux terminal. Off-LAN: Tailscale/Headscale WireGuard mesh gives stable 100.x IPs, no port forwarding, works behind NAT/CGNAT with DERP fallback; Tailscale SSH optional. Reboot: adb forwards wiped (re-add), sshd needs Termux:Boot autostart; Doze/phantom-process killer (Android 12+) kills background sshd/services unless Termux+Boot exempted (Unrestricted), wake-lock, charger; vendor autostart toggles per dontkillmyapp. Blink/mosh notes: Blink is iOS-only so irrelevant to A34+laptop; mosh needs UDP and is optional."
+          ],
+          "unresolved": [
+            "No inspected evidence of outbound internet reachability from the phone (api.telegram.org, Tailscale DERP) — assumed available; verify with curl from Termux/proot before committing to Telegram or Tailscale.",
+            "Whether owner will install Tailscale app/Headscale vs staying LAN+adb-only — decision needed; no-public-internet posture favors Tailscale tailnet over any port-forward.",
+            "Exact agent runtime on phone (part a, out of scope) not inspected — chat-channel choice only defines transport; the agent-to-chat bridge process still needs specifying."
+          ]
+        },
+        "notes": "Recommendation: Telegram long-polling bot for off-LAN async control (zero inbound, keeps no-public-internet posture) + keep Caddy basic-auth web UI for LAN-rich sessions + SSH+tmux over Tailscale for full terminal; all three share the existing Termux:Boot tmux + watchdog persistence. Never expose :8022/:8080/:8081 directly; rotate the admin password noted OPEN in LINUX-SERVER.md.",
+        "text": null,
+        "evidence_refs": [
+          "run://991874a2-2be9-7d16-8894-257e04d5a6ca",
+          "\\\\?\\C:\\Users\\danie\\.local\\share\\muse\\sessions\\2026\\11\\07\\01a1b712-7955-7a03-a1d7-21c1c82d4320\\session.jsonl"
+        ]
+      },
+      {
+        "label": 3,
+        "state": {
+          "error_kind": null,
+          "channel": "submit_result",
+          "report": "reported",
+          "schema_validation_exhausted": false
+        },
+        "summary": "structured result submitted",
+        "data": {
+          "complete": false,
+          "evidence": [
+            "Inspected LINUX-SERVER.md: SM-A346B arm64, 7.4G RAM, Ubuntu 26.04 proot, no systemd/Docker, supervisord->Caddy :8080->filebrowser :8081 + :9001, foreground -n in tmux homelab + 300s watchdog, phone-side curl -o error 23 -> adb-push binaries, daemonized supervisord SIGKILLed screen-off, Termux:Boot proven after reboot, OPEN admin-password rotation, filebrowser v2 archived 2026-09-01.",
+            "Inspected homelab-install.sh: guards ~/caddy.tgz ~/fb.tgz adb-push, Caddyfile :8080 basic_auth + /supervisor/* -> :9001 + /* -> :8081 with admin off/auto_https off, supervisord 'port=127.0.0.1:9001' + serverurl rewrite to http://127.0.0.1:9001, curl checks 401/200/302/401. Confirms prior-1 supervisord/port claims.",
+            "Inspected termux-boot-homelab.sh: sshd + tmux new -d -s homelab 'proot-distro login ubuntu -- supervisord -n' + 300s watchdog on :8080==401 else restart. Inspected termux-bootstrap.sh: pkg openssh/proot-distro/termux-api only; tmux+curl installed ONLY inside proot (apt), not Termux-side -- boot script needs Termux-side tmux and curl: GAP, needs 'pkg install tmux curl' or proof they exist.",
+            "Contradiction: RAM is 7.4G in LINUX-SERVER.md vs 6GB RAM (Dimensity 1080 MT6877) in PORTING-NOTES.md -- memory-pressure sizing for ~213MB muse binary rests on disputed base.",
+            "Web-search corroboration (10 hits, multi-source not single-source): install one-liner curl -fsSL https://dev.meta.ai/install.sh | bash, ~/.local/bin/muse launcher, Linux x86_64+arm64 incl. Ubuntu, needs only bash+curl; auth META_API_KEY env wins > stored key > browser session, muse auth set --api-key-stdin, keys LLM_-prefixed, device/browser OAuth over SSH. Downgrades 'single-source' risk for install/auth commands.",
+            "Remaining unverified: muse launcher platform-detect + exec under proot on this phone untested (same curl -o/download class failure documented); exact on-disk token path + refresh expiry uninspected; concurrent laptop+phone single-login conflict untested; phone outbound reachability to api.telegram.org / Tailscale DERP / dev.meta.ai never curled from Termux/proot; Caddy websocket/SSE passthrough and /chat route not in repo Caddyfile (unbuilt); watchdog Termux-localhost vs proot-localhost equivalence assumed from passing curls but fragile."
+          ],
+          "unresolved": [
+            "Termux-side tmux+curl provenance: bootstrap does not pkg-install them; verify on-device or amend bootstrap.",
+            "RAM contradiction 6GB vs 7.4G: resolve before sizing muse sessions.",
+            "On-device proof: muse installer download + first run under proot; phone outbound HTTPS (dev.meta.ai, api.telegram.org, Tailscale DERP).",
+            "Exact muse credential path/expiry and concurrent-login behavior.",
+            "Owner decision: Tailscale vs LAN+adb-only; admin password rotation still OPEN."
+          ]
+        },
+        "notes": null,
+        "text": null,
+        "evidence_refs": [
+          "run://2ad9bc50-be9a-79c7-819b-d2425c44ba83",
+          "\\\\?\\C:\\Users\\danie\\.local\\share\\muse\\sessions\\2026\\11\\07\\01a1b712-7955-7a03-a1d7-21c1c82d4320\\session.jsonl"
+        ]
+      },
+      {
+        "label": 4,
+        "state": {
+          "error_kind": null,
+          "channel": "submit_result",
+          "report": "reported",
+          "schema_validation_exhausted": false
+        },
+        "summary": "structured result submitted",
+        "data": {
+          "complete": false,
+          "evidence": [
+            "On-disk credential path RESOLVED (fresh inspection): Linux/WSL/proot file is ~/.config/muse/auth.json, or $XDG_CONFIG_HOME/muse/auth.json when XDG_CONFIG_HOME is set. Inspected bodies: codersera 2026 setup guide (verified against shipped 0.1.0-R708.1 binary) states 'stored at ~/.config/muse/auth.json (or $XDG_CONFIG_HOME/muse/auth.json). It is not ~/.muse/'; docs.rs muse_codes::auth documents 'saved credential at ~/.config/muse/auth.json honoring XDG_CONFIG_HOME' with MUSE_AUTH_PATH-adjacent credentials_path override; multiple independent GitHub docs (quotakit, codexbar, superqode, anvil, meterbar) converge on same path + MUSE_AUTH_PATH override. macOS differs: token in login Keychain (service ai.meta.dev.credentials, account meta), auth.json only a pointer/fallback -- so on the Ubuntu-proot phone the file path above applies.",
+            "Precedence + management (official docs inspected): dev.meta.ai/docs/muse-code/auth fetched in full -- 'Muse Code uses META_API_KEY if set, then a stored key, and only then a stored browser session'; muse logout clears stored browser session + stored key but does NOT unset exported META_API_KEY; /login reopens options; MMA accounts must use API key. Matches codersera 'META_API_KEY always takes priority' line.",
+            "Practical implication for phone: device-flow login writes the file once (outbound HTTPS only); API-key route via `printf '%s' $META_API_KEY | muse auth set --api-key-stdin` lands in the same auth.json; unattended runs should prefer META_API_KEY env so expiry/logout of browser session cannot break them."
+          ],
+          "unresolved": [
+            "Refresh-token/session expiry for muse browser login: no published value found. Official auth page (fetched full text) says only 'stores the credential... resumes where you stopped' with no lifetime/refresh numbers; targeted search for muse refresh/access-token lifetime returned only unrelated CLIs (light-oauth, rearm, grounds). Return unchanged: needs muse login --help on-device or an official lifetime statement; do not assume 30/60/90-day values from other vendors."
+          ]
+        },
+        "notes": null,
+        "text": null,
+        "evidence_refs": [
+          "run://2ad9b950-be9a-74ae-819b-d7425c44c302",
+          "\\\\?\\C:\\Users\\danie\\.local\\share\\muse\\sessions\\2026\\11\\07\\01a1b712-7955-7a03-a1d7-21c1c82d4320\\session.jsonl"
+        ]
+      }
+    ],
+    "reads": []
+  }
+}

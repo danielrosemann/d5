@@ -1,0 +1,107 @@
+Read text file `tests/cli/test_secrets_ssh_plugins_webhooks_apikeys.py`.
+1|"""Unit tests for the secrets, ssh, plugins, webhooks and apikeys command groups."""
+2|
+3|import importlib
+4|from unittest.mock import MagicMock
+5|
+6|import pytest
+7|from typer.testing import CliRunner
+8|
+9|MODULES = [
+10|    "secrets",
+11|    "ssh",
+12|    "plugins",
+13|    "webhooks",
+14|    "apikeys",
+15|    "templates",
+16|    "rollback",
+17|]
+18|
+19|
+20|@pytest.fixture
+21|def client():
+22|    return MagicMock()
+23|
+24|
+25|@pytest.fixture
+26|def runner(client, monkeypatch, tmp_path):
+27|    for mod_name in MODULES:
+28|        module = importlib.import_module(f"cli.ipilot.commands.{mod_name}")
+29|        monkeypatch.setattr(module, "_get_client", lambda ctx: client)
+30|    config_dir = tmp_path / ".ipilot"
+31|    monkeypatch.setattr("cli.ipilot.config.CONFIG_DIR", str(config_dir))
+32|    monkeypatch.setattr(
+33|        "cli.ipilot.config.CONFIG_FILE", str(config_dir / "config.json")
+34|    )
+35|    return CliRunner()
+36|
+37|
+38|@pytest.fixture
+39|def invoke(runner):
+40|    from cli.ipilot.main import app as main_app
+41|
+42|    return lambda args, **kwargs: runner.invoke(main_app, args, **kwargs)
+43|
+44|
+45|def _real_path_invoke(monkeypatch, tmp_path, module, args):
+46|    """Invoke a command without the patched _get_client, covering the real one."""
+47|    monkeypatch.setattr(
+48|        f"cli.ipilot.commands.{module}.ApiClient", lambda *a, **k: MagicMock()
+49|    )
+50|    monkeypatch.setattr("cli.ipilot.config.CONFIG_DIR", str(tmp_path / ".ipilot"))
+51|    monkeypatch.setattr(
+52|        "cli.ipilot.config.CONFIG_FILE", str(tmp_path / ".ipilot" / "config.json")
+53|    )
+54|    from cli.ipilot.main import app as main_app
+55|
+56|    return CliRunner().invoke(main_app, args)
+57|
+58|
+59|class TestSecrets:
+60|    def test_list_no_path(self, client, invoke):
+61|        client.list_secrets.return_value = {"secrets": []}
+62|        result = invoke(["secrets", "list"])
+63|        assert result.exit_code == 0
+64|        client.list_secrets.assert_called_once_with(path=None)
+65|
+66|    def test_list_with_path_and_list_response(self, client, invoke):
+67|        client.list_secrets.return_value = [{"key": "k1"}]
+68|        result = invoke(["secrets", "list", "--path", "/app/"])
+69|        assert result.exit_code == 0
+70|        client.list_secrets.assert_called_once_with(path="/app/")
+71|
+72|    def test_get(self, client, invoke):
+73|        client.get_secret.return_value = {"key": "k1"}
+74|        result = invoke(["secrets", "get", "k1", "--version", "3"])
+75|        assert result.exit_code == 0
+76|        client.get_secret.assert_called_once_with("k1", version=3)
+77|
+78|    def test_set(self, client, invoke):
+79|        client.set_secret.return_value = {"key": "k1"}
+80|        result = invoke(
+81|            ["secrets", "set", "k1", "val", "--rotate", "--rotation-days", "30"]
+82|        )
+83|        assert result.exit_code == 0
+84|        client.set_secret.assert_called_once_with(
+85|            "k1", "val", rotate=True, rotation_days=30
+86|        )
+87|
+88|    def test_set_defaults(self, client, invoke):
+89|        client.set_secret.return_value = {"key": "k1"}
+90|        result = invoke(["secrets", "set", "k1", "val"])
+91|        assert result.exit_code == 0
+92|        client.set_secret.assert_called_once_with(
+93|            "k1", "val", rotate=False, rotation_days=90
+94|        )
+95|
+96|    def test_delete(self, client, invoke):
+97|        client.delete_secret.return_value = {"deleted": True}
+98|        result = invoke(["secrets", "delete", "k1"])
+99|        assert result.exit_code == 0
+100|        client.delete_secret.assert_called_once_with("k1")
+101|
+102|    def test_versions(self, client, invoke):
+103|        client.list_secret_versions.return_value = {"versions": [{"v": 1}]}
+104|        result = invoke(["secrets", "versions", "k1"])
+105|        assert result.exit_code == 0
+(more lines below)

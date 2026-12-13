@@ -1,0 +1,61 @@
+* ce2ce99b Expand all 25 ideas with full specs and deep dives
+| *   5ae8ce51 Merge pull request #29 from danielrosemann/feature/25-more-open-ideas
+| |\  
+| |/  
+|/|   
+* | 18c61b65 Add 25 more open ideas nobody else can build
+|/  
+| *   ee968f49 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzA2ZDdhNDRiZmMwMjRhMzViNTk4YjhhZWYwMWQ0MGE/ordinal/5
+| |\  
+| | * 70bad864 t3 checkpoint turn start ref=refs/t3/orchestration-v2/checkpoints/MzA2ZDdhNDRiZmMwMjRhMzViNTk4YjhhZWYwMWQ0MGE/ordinal/5
+| |/| 
+| | * 1cd1674a t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzA2ZDdhNDRiZmMwMjRhMzViNTk4YjhhZWYwMWQ0MGE/ordinal/4
+| | | * 0cf66682 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzA2ZDdhNDRiZmMwMjRhMzViNTk4YjhhZWYwMWQ0MGE/ordinal/3
+| | |/  
+| | * 55126a2d Add open ideas nobody else can build to vision doc
+| |/  
+| | * 76047ec1 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzA2ZDdhNDRiZmMwMjRhMzViNTk4YjhhZWYwMWQ0MGE/ordinal/2
+| |/  
+| | * 947adae4 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzA2ZDdhNDRiZmMwMjRhMzViNTk4YjhhZWYwMWQ0MGE/ordinal/1
+| |/  
+| | * 1c147c78 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzQ4MjY4NmRmNGRlMDQ2MDhhYzNlNjAzZGZkODczMjI/ordinal/2
+| |/  
+| | * 9079ce61 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzQ4MjY4NmRmNGRlMDQ2MDhhYzNlNjAzZGZkODczMjI/ordinal/1
+| |/  
+| | * b0141c5f t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/NThhMmI0MGRhOTlkYTA5YWRhOTU2YWRmZTMxMTNlZmM/ordinal/2
+| |/  
+| * 326210b5 Treat .tl twins as text for readable diffs
+| * 071a7800 Twin 13 small panel modules to .tl, resolve last 2 port todos
+| * 6f6b22e1 Resolve 5 of 7 infra-pilot port todos by verification
+| | * 76393bca t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/NThhMmI0MGRhOTlkYTA5YWRhOTU2YWRmZTMxMTNlZmM/ordinal/1
+| |/  
+| | * 5e8f4ddc t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ODczNTcxZDkxODFkMGZmZTRiYTNkNmEyNzFiZmUyYzI/ordinal/1
+| |/  
+| | * 97aade17 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/OWJmNjZhNTEzNjJhZGQ2MGVjNzk1Y2ZlM2I4MjViZmY/ordinal/5
+| |/  
+| * ef31b9b2 Add print stylesheet to d5stack shell
+| | * 98909dda t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/OWJmNjZhNTEzNjJhZGQ2MGVjNzk1Y2ZlM2I4MjViZmY/ordinal/4
+| |/  
+| | * 026887d5 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MjdhNDA5NTg5OWY3MDM2ZTJjZDIyMjVlZTI3MWU4YTI/ordinal/1
+| |/  
+===
+5ae8ce51 Merge pull request #29 from danielrosemann/feature/25-more-open-ideas
+ee968f49 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzA2ZDdhNDRiZmMwMjRhMzViNTk4YjhhZWYwMWQ0MGE/ordinal/5
+70bad864 t3 checkpoint turn start ref=refs/t3/orchestration-v2/checkpoints/MzA2ZDdhNDRiZmMwMjRhMzViNTk4YjhhZWYwMWQ0MGE/ordinal/5
+92f086ed Merge pull request #22 from danielrosemann/feature/dice-roller
+6de4574a Merge pull request #11 from danielrosemann/feature/ai-workflows-article
+3a6a9b35 Merge pull request #10 from danielrosemann/feature/agent-rules
+dfd7a0c5 Add 'projects/utilities-&-desktop-tools-youtube-downloader/' from commit '041ea9d58c91016d9bd99a47988bcc5a7de26016'
+1c8a13bb Add 'projects/utilities-&-desktop-tools-ui-optimization/' from commit '012a1d42380d75cda8f141711828c9d3a27d7fb3'
+402bb125 Add 'projects/utilities-&-desktop-tools-data-optimization/' from commit '65383f80bfe28d1c48953d5ec04c8e329d632164'
+69cde968 Add 'projects/utilities-&-desktop-tools-audio_visualizer/' from commit '2a29526db9e7626521945ef211ec32813fc28a24'
+39c9911c Add 'projects/startup-&-business-concepts-scalable-arnoldc-ecommerce/' from commit '64922564f9cb341ce57183d6e32529646a6cba72'
+519d14d1 Add 'projects/startup-&-business-concepts-party-planner-party-planner/' from commit '8fa279dfc746d326dd39aa1f1fa123103ef6a636'
+ab375bf0 Add 'projects/startup-&-business-concepts-party-planner/' from commit 'cbde39825d9012b26960b4854ba8fee76fc11cec'
+4f9ad709 Add 'projects/startup-&-business-concepts-online-game-frontend/' from commit 'c0f9a3f3a66d4b0685964eb99bf4e035c925449d'
+6099ecaa Add 'projects/startup-&-business-concepts-online-game-backend/' from commit '7047f6d9f65463cf6e6c6054d5ee6152897cdd3b'
+32d1a81c Add 'projects/startup-&-business-concepts-old-party-planner/' from commit '8fa279dfc746d326dd39aa1f1fa123103ef6a636'
+a9c31f4b Add 'projects/productivity-&-sharing-apps-shortify/' from commit '9f03453e2b60dc9ec2b0f8cc2baa8d8ea57f6413'
+3cf9de86 Add 'projects/productivity-&-sharing-apps-sharebox/' from commit '12c621b99dda1993b1f4762015e690404b51c795'
+2cdff1a3 Add 'projects/productivity-&-sharing-apps-photoshare/' from commit '0c558a3a33ad977425323e5f10f6fbc96030ba4f'
+ba07aaa2 Add 'projects/productivity-&-sharing-apps-notenest/' from commit '67b1d65ad448d724d4d6411a6770bf6a766cbab2'

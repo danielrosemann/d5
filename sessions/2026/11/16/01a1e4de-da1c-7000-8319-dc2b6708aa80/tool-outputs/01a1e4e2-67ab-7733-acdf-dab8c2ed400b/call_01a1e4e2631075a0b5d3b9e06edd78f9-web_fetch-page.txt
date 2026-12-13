@@ -1,0 +1,357 @@
+Release Goose v2026.4 · aardappel/goose · GitHub
+
+[Skip to content](#start-of-content)
+
+## Navigation Menu
+
+[](/)
+
+[Sign in](/login?return_to=https%3A%2F%2Fgithub.com%2Faardappel%2Fgoose%2Freleases%2Ftag%2Fv2026.4)
+
+*   Products
+
+    *   Platform
+
+        *   [![](https://github.githubassets.com/assets/platform-4ce65ae0bf273ce2.png)![](https://github.githubassets.com/assets/platform-dark-ac89fbf373737ed3.png)GitHubRepository hosting, code review, and collaboration](https://github.com/platform)
+        *   [![](https://github.githubassets.com/assets/copilot-e2b89335a66dba00.png)![](https://github.githubassets.com/assets/copilot-dark-2b28403b6080e898.png)CopilotAI coding agent for tasks, projects, and automated work](https://github.com/features/copilot)
+
+    *   Build & Ship
+
+        *   [ActionsCI/CD and automation](https://github.com/features/actions)
+        *   [Code QualityQuality analysis, fixes, and enforcement](https://github.com/features/code-quality)
+        *   [CodespacesCloud development environments](https://github.com/features/codespaces)
+
+    *   Secure
+
+        *   [Code SecurityVulnerability detection and remediation](https://github.com/security/advanced-security/code-security)
+        *   [Secret ProtectionSecret scanning and leak prevention](https://github.com/security/advanced-security/secret-protection)
+
+    [All Features](https://github.com/features)
+
+*   Developers
+
+    *   Learn
+
+        *   [Documentation](https://docs.github.com/en)
+        *   [Training](https://learn.github.com/skills)
+        *   [Certifications](https://learn.github.com/credentials)
+
+    *   Build
+
+        *   [Build with Copilot](https://github.com/features/ai)
+        *   [Customize Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-copilot-overview)
+        *   [Integrations](https://github.com/marketplace)
+
+    *   Explore
+
+        *   [Trending repos](https://github.com/trending)
+        *   [GitHub Sponsors](https://github.com/open-source/sponsors)
+        *   [Developer articles](https://github.com/resources/articles)
+
+    *   Changelog
+
+        *   [![](https://github.githubassets.com/assets/changelog-fd687bff072883b0.png)![](https://github.githubassets.com/assets/changelog-dark-b1c25ae971bd641b.png)ChangelogYour source for the latest features, improvements, and fixes across GitHub products, all in one place.](https://github.blog/changelog/)
+
+*   Businesses
+
+    *   By Stage
+
+        *   [Enterprises](https://github.com/enterprise)
+        *   [Team](https://github.com/team)
+        *   [Startups](https://github.com/enterprise/startups)
+        *   [Nonprofits](https://github.com/solutions/industry/nonprofits)
+
+    *   By Industry
+
+        *   [Healthcare](https://github.com/solutions/industry/healthcare)
+        *   [Financial services](https://github.com/solutions/industry/financial-services)
+        *   [Manufacturing](https://github.com/solutions/industry/manufacturing)
+        *   [Government](https://github.com/solutions/industry/government)
+        *   [See all industries](https://github.com/solutions/industry)
+
+    *   Evaluate GitHub
+
+        *   [Why GitHub](https://github.com/why-github)
+        *   [Customer Stories](https://github.com/customer-stories)
+        *   [Business insights](https://github.com/solutions/executive-insights)
+        *   [Trust Center](https://github.com/trust-center)
+
+    *   Add-ons
+
+        *   [GitHub Advanced SecurityEnterprise-grade code security](https://github.com/security/advanced-security)
+        *   [Copilot for businessEnterprise-grade AI features](https://github.com/features/copilot/copilot-business)
+        *   [Premium SupportEnterprise-grade 24/7 support](https://github.com/enterprise/premium-support)
+
+*   Resources
+
+    *   Learn & Connect
+
+        *   [Documentation](https://docs.github.com/en)
+        *   [Resource center](https://github.com/resources)
+        *   [Blog](https://github.blog/)
+        *   [Events & webinars](https://github.com/resources/events)
+        *   [Community Forum](https://github.com/orgs/community/discussions)
+        *   [Customer Stories](https://github.com/customer-stories)
+        *   [Integrations](https://github.com/marketplace)
+
+    *   Support
+
+        *   [Customer support](https://help.github.com/)
+        *   [Training](https://learn.github.com/skills)
+        *   [GitHub Status](https://www.githubstatus.com/)
+
+    *   Company
+
+        *   [About](https://github.com/about)
+        *   [Partners](https://github.com/partners)
+        *   [Changelog](https://github.blog/changelog/)
+
+    *   GitHub Universe
+
+        *   [![](https://github.githubassets.com/assets/universe-a98cd54821b27569.png)![](https://github.githubassets.com/assets/universe-a98cd54821b27569.png)GitHub UniverseThe event for developers, by developers — talks, workshops, and what’s next for GitHub.](https://githubuniverse.com/)
+
+*   [Pricing](https://github.com/pricing)
+
+Search/
+
+[Sign in](/login?return_to=https%3A%2F%2Fgithub.com%2Faardappel%2Fgoose%2Freleases%2Ftag%2Fv2026.4)
+
+[Sign up](/signup?ref_cta=Sign+up&ref_loc=header+logged+out&ref_page=%2F%3Cuser-name%3E%2F%3Crepo-name%3E%2Freleases%2Fshow&source=header-repo&source_repo=aardappel%2Fgoose)
+
+Appearance settings
+
+ You signed in with another tab or window. [Reload]() to refresh your session. You signed out in another tab or window. [Reload]() to refresh your session. You switched accounts on another tab or window. [Reload]() to refresh your session. Dismiss alert 
+
+1.  [aardappel](/aardappel)
+2.  [goose](/aardappel/goose)
+
+## Repository navigation
+
+*
+*   [Code](/aardappel/goose)
+*   [Issues22 (22)](/aardappel/goose/issues)
+*   [Pull requests33 (33)](/aardappel/goose/pulls)
+*   [Discussions](/aardappel/goose/discussions)
+*   [Actions](/aardappel/goose/actions)
+*   [Projects](/aardappel/goose/projects)
+*   [Security and quality](/aardappel/goose/security)
+*   [Insights](/aardappel/goose/pulse)
+
+More items
+
+ 
+
+1.  [Releases](/aardappel/goose/releases)
+2.  [v2026.4](/aardappel/goose/releases/tag/v2026.4)
+
+# Goose v2026.4
+
+ [Latest](/aardappel/goose/releases/latest) 
+
+[Latest](/aardappel/goose/releases/latest) 
+
+ Compare
+
+# Choose a tag to compare
+
+ 
+
+ 
+
+## Sorry, something went wrong.
+
+ 
+
+ Filter
+
+ Loading 
+
+ 
+
+ 
+
+ 
+
+## Sorry, something went wrong.
+
+### Uh oh!
+
+There was an error while loading. [Please reload this page]().
+
+ 
+
+## No results found
+
+ 
+
+[View all tags](/aardappel/goose/tags) 
+
+ 
+
+![@github-actions](https://avatars.githubusercontent.com/in/15368?s=40&v=4) [github-actions](/apps/github-actions) released this 06 Nov 23:23 
+
+· [43 commits](/aardappel/goose/compare/v2026.4...master) to master since this release 
+
+[v2026.4](/aardappel/goose/tree/v2026.4) 
+
+[`6c1fbc7`](/aardappel/goose/commit/6c1fbc788f6eb1f17db4cab998353d7540ed825d) 
+
+Prebuilt compilers with the blessed packages (gfx, audio, ui, physics) compiled in. Unpack anywhere and put the directory on PATH; see "Install a release" in README.md for what each platform needs besides.
+
+## What's Changed
+
+*   Dynamic externs: extern blocks bound from a shared library by name by [@binji](https://github.com/binji) in [#59](https://github.com/aardappel/goose/pull/59)
+*   Preserve CMake archive paths in cc-style response files by [@akeit0](https://github.com/akeit0) in [#56](https://github.com/aardappel/goose/pull/56)
+*   Add an API to release unused data-stack memory by [@KoudelkaB](https://github.com/KoudelkaB) in [#57](https://github.com/aardappel/goose/pull/57)
+*   Let packagers set TinyCC's runtime and libc paths by [@jmqd](https://github.com/jmqd) in [#73](https://github.com/aardappel/goose/pull/73)
+*   Add math's mul\_add: x \* y + z rounded once where the code has FMA by [@guillochon](https://github.com/guillochon) in [#79](https://github.com/aardappel/goose/pull/79)
+*   Add goose format, a formatter that keeps the author's line breaks by [@binji](https://github.com/binji) in [#80](https://github.com/aardappel/goose/pull/80)
+*   Name the command a mistyped one is close to by [@binji](https://github.com/binji) in [#91](https://github.com/aardappel/goose/pull/91)
+*   Report the compiler's version, from git describe or a release's tag by [@binji](https://github.com/binji) in [#92](https://github.com/aardappel/goose/pull/92)
+*   Updated subprocess.h to gain support for android by [@compilersEllie](https://github.com/compilersEllie) in [#90](https://github.com/aardappel/goose/pull/90)
+*   Color errors and warnings on a terminal by [@binji](https://github.com/binji) in [#93](https://github.com/aardappel/goose/pull/93)
+*   Add -q, which prints nothing on success but what the program prints by [@binji](https://github.com/binji) in [#94](https://github.com/aardappel/goose/pull/94)
+*   Add goose completion, completion scripts made from the help by [@binji](https://github.com/binji) in [#95](https://github.com/aardappel/goose/pull/95)
+*   Add goose help --man, the help as a man page by [@binji](https://github.com/binji) in [#96](https://github.com/aardappel/goose/pull/96)
+*   Keep a continued chain lined up under its first operand by [@binji](https://github.com/binji) in [#98](https://github.com/aardappel/goose/pull/98)
+*   Print nothing of the compiler's own on success; --stats for the summary by [@binji](https://github.com/binji) in [#101](https://github.com/aardappel/goose/pull/101)
+*   Elementwise float arithmetic as whole-vector operations by [@guillochon](https://github.com/guillochon) in [#83](https://github.com/aardappel/goose/pull/83)
+*   Round mul\_add separately under MSVC, even with /arch:AVX2 by [@guillochon](https://github.com/guillochon) in [#97](https://github.com/aardappel/goose/pull/97)
+*   Validate UTF-8 in each\_utf8; keep push\_utf8 in range by [@binji](https://github.com/binji) in [#108](https://github.com/aardappel/goose/pull/108)
+*   Seed global invariant candidates on their first write by [@bbodi](https://github.com/bbodi) in [#104](https://github.com/aardappel/goose/pull/104)
+*   Add theme-aware README logo by [@BHare1985](https://github.com/BHare1985) in [#107](https://github.com/aardappel/goose/pull/107)
+*   Fix broken README logo link failing docs site `--check` by [@aardappel](https://github.com/aardappel) with @Copilot in [#117](https://github.com/aardappel/goose/pull/117)
+*   Give math's radians, degrees, is\_nan and is\_inf f32 forms; add is\_finite by [@binji](https://github.com/binji) in [#111](https://github.com/aardappel/goose/pull/111)
+*   Hash floats by their bits by [@binji](https://github.com/binji) in [#110](https://github.com/aardappel/goose/pull/110)
+*   Draw rand\_int without modulo bias by [@binji](https://github.com/binji) in [#109](https://github.com/aardappel/goose/pull/109)
+*   Walk only the narrowed globals in flow snapshots by [@bbodi](https://github.com/bbodi) in [#105](https://github.com/aardappel/goose/pull/105)
+*   Round format\_flt's exact value, at any size and number of places by [@binji](https://github.com/binji) in [#112](https://github.com/aardappel/goose/pull/112)
+*   goose format: line up a run of declarations' types and =s, as gofmt does by [@binji](https://github.com/binji) in [#116](https://github.com/aardappel/goose/pull/116)
+*   Improve ASCII case conversion vectorization by [@sstadick](https://github.com/sstadick) in [#124](https://github.com/aardappel/goose/pull/124)
+*   Enable TinyCC JIT on SELinux systems by [@BhardwajBhat](https://github.com/BhardwajBhat) in [#127](https://github.com/aardappel/goose/pull/127)
+*   Apply incremental didChange edits at their range by [@epidemicz](https://github.com/epidemicz) in [#128](https://github.com/aardappel/goose/pull/128)
+*   Fix reassociation of a discarded value changing program output by [@jtenner](https://github.com/jtenner) in [#131](https://github.com/aardappel/goose/pull/131)
+*   Fix: Build call-valued fields of a pushed literal in place by [@bbodi](https://github.com/bbodi) in [#135](https://github.com/aardappel/goose/pull/135)
+*   Fix read\_line dropping a trailing carriage return at EOF by [@jtenner](https://github.com/jtenner) in [#132](https://github.com/aardappel/goose/pull/132)
+*   Add c\_headers to package sidecars by [@sstadick](https://github.com/sstadick) in [#141](https://github.com/aardappel/goose/pull/141)
+*   feat: add searcheable index by [@tacf](https://github.com/tacf) in [#138](https://github.com/aardappel/goose/pull/138)
+*   Take stdin's lock once per line in read\_line by [@clintecker](https://github.com/clintecker) in [#123](https://github.com/aardappel/goose/pull/123)
+*   Fix qualified namespace completion insertion text by [@jtenner](https://github.com/jtenner) in [#142](https://github.com/aardappel/goose/pull/142)
+*   Preserve earlier tail-call argument values by [@jtenner](https://github.com/jtenner) in [#143](https://github.com/aardappel/goose/pull/143)
+*   docs: explain using Goose types in C headers by [@sstadick](https://github.com/sstadick) in [#148](https://github.com/aardappel/goose/pull/148)
+*   Fix stale call hierarchy results after document edits by [@jtenner](https://github.com/jtenner) in [#152](https://github.com/aardappel/goose/pull/152)
+*   Read every width and both byte orders in binary by [@binji](https://github.com/binji) in [#153](https://github.com/aardappel/goose/pull/153)
+*   Fix tail recursion rewrite when an argument can return early by [@jtenner](https://github.com/jtenner) in [#154](https://github.com/aardappel/goose/pull/154)
+*   fix: allow packaging without builtin libs and static link MinGW by [@gvtret](https://github.com/gvtret) in [#155](https://github.com/aardappel/goose/pull/155)
+*   Write every width and both byte orders in binary by [@binji](https://github.com/binji) in [#182](https://github.com/aardappel/goose/pull/182)
+*   Add split\_once, the first cut of a string at a separator by [@binji](https://github.com/binji) in [#183](https://github.com/aardappel/goose/pull/183)
+*   Add hypot, cbrt, expm1, smoothstep, wrap\_angle and more to math by [@binji](https://github.com/binji) in [#186](https://github.com/aardappel/goose/pull/186)
+*   Add parse\_uint for values up to u64.max by [@binji](https://github.com/binji) in [#188](https://github.com/aardappel/goose/pull/188)
+*   Preserve f32 source rounding in constant conversions by [@jtenner](https://github.com/jtenner) in [#145](https://github.com/aardappel/goose/pull/145)
+*   Reject a stack frame past 2 GiB in the TinyCC backend by [@Hybirdss](https://github.com/Hybirdss) in [#215](https://github.com/aardappel/goose/pull/215)
+*   Report a case function's by-value copy held across a call into its recursive cycle by [@calpeyser](https://github.com/calpeyser) in [#179](https://github.com/aardappel/goose/pull/179)
+*   Quote literal wildcards in printed commands by [@jtenner](https://github.com/jtenner) in [#159](https://github.com/aardappel/goose/pull/159)
+*   Bound LSP frames and JSON nesting by [@Hybirdss](https://github.com/Hybirdss) in [#194](https://github.com/aardappel/goose/pull/194)
+*   Zero the union tail of a fixed-mode enum value by [@Hybirdss](https://github.com/Hybirdss) in [#193](https://github.com/aardappel/goose/pull/193)
+*   Reject relative references in a from\_bytes grow-shrink result by [@Hybirdss](https://github.com/Hybirdss) in [#192](https://github.com/aardappel/goose/pull/192)
+*   Add read\_stdin(out, max), which reads stdin in pieces by [@clintecker](https://github.com/clintecker) in [#204](https://github.com/aardappel/goose/pull/204)
+*   Close unused child stdin before reading process output by [@jtenner](https://github.com/jtenner) in [#162](https://github.com/aardappel/goose/pull/162)
+*   Clarify the native-code boundary of thread isolation by [@jtenner](https://github.com/jtenner) in [#150](https://github.com/aardappel/goose/pull/150)
+*   Find clang where the LLVM installer puts it on Windows by [@appdoze](https://github.com/appdoze) in [#167](https://github.com/aardappel/goose/pull/167)
+*   Add ASCII character classes to std, in namespace ascii by [@binji](https://github.com/binji) in [#185](https://github.com/aardappel/goose/pull/185)
+*   \[fix\] Get master's CI green again: libm calls on macOS, extern\_libm's cbrt on Linux by [@francescoalemanno](https://github.com/francescoalemanno) in [#238](https://github.com/aardappel/goose/pull/238)
+*   \[fix\] Map a callee's stores afresh at each call by [@francescoalemanno](https://github.com/francescoalemanno) in [#173](https://github.com/aardappel/goose/pull/173)
+*   \[enhancement\] Mark std's scalar functions `checkfree` by [@francescoalemanno](https://github.com/francescoalemanno) in [#158](https://github.com/aardappel/goose/pull/158)
+*   Add rotations, byte swaps, ilog2, isqrt, gcd and lcm to std by [@binji](https://github.com/binji) in [#184](https://github.com/aardappel/goose/pull/184)
+*   Add rand\_range, rand\_f32 and rand\_gaussian to std by [@binji](https://github.com/binji) in [#187](https://github.com/aardappel/goose/pull/187)
+*   \[fix\] Keep json::format\_number within POW10 just below 1e37 by [@francescoalemanno](https://github.com/francescoalemanno) in [#229](https://github.com/aardappel/goose/pull/229)
+*   Document what gfx and audio have added since v1 by [@binji](https://github.com/binji) in [#249](https://github.com/aardappel/goose/pull/249)
+*   assert positive chunk size in std each\_chunk by [@Roadbobek](https://github.com/Roadbobek) in [#243](https://github.com/aardappel/goose/pull/243)
+
+## New Contributors
+
+*   [@binji](https://github.com/binji) made their first contribution in [#59](https://github.com/aardappel/goose/pull/59)
+*   [@KoudelkaB](https://github.com/KoudelkaB) made their first contribution in [#57](https://github.com/aardappel/goose/pull/57)
+*   [@jmqd](https://github.com/jmqd) made their first contribution in [#73](https://github.com/aardappel/goose/pull/73)
+*   [@guillochon](https://github.com/guillochon) made their first contribution in [#79](https://github.com/aardappel/goose/pull/79)
+*   [@compilersEllie](https://github.com/compilersEllie) made their first contribution in [#90](https://github.com/aardappel/goose/pull/90)
+*   [@BHare1985](https://github.com/BHare1985) made their first contribution in [#107](https://github.com/aardappel/goose/pull/107)
+*   [@aardappel](https://github.com/aardappel) with @Copilot made their first contribution in [#117](https://github.com/aardappel/goose/pull/117)
+*   [@sstadick](https://github.com/sstadick) made their first contribution in [#124](https://github.com/aardappel/goose/pull/124)
+*   [@BhardwajBhat](https://github.com/BhardwajBhat) made their first contribution in [#127](https://github.com/aardappel/goose/pull/127)
+*   [@epidemicz](https://github.com/epidemicz) made their first contribution in [#128](https://github.com/aardappel/goose/pull/128)
+*   [@jtenner](https://github.com/jtenner) made their first contribution in [#131](https://github.com/aardappel/goose/pull/131)
+*   [@clintecker](https://github.com/clintecker) made their first contribution in [#123](https://github.com/aardappel/goose/pull/123)
+*   [@gvtret](https://github.com/gvtret) made their first contribution in [#155](https://github.com/aardappel/goose/pull/155)
+*   [@Hybirdss](https://github.com/Hybirdss) made their first contribution in [#215](https://github.com/aardappel/goose/pull/215)
+*   [@appdoze](https://github.com/appdoze) made their first contribution in [#167](https://github.com/aardappel/goose/pull/167)
+*   [@francescoalemanno](https://github.com/francescoalemanno) made their first contribution in [#238](https://github.com/aardappel/goose/pull/238)
+*   [@Roadbobek](https://github.com/Roadbobek) made their first contribution in [#243](https://github.com/aardappel/goose/pull/243)
+
+**Full Changelog**: [v2026.3...v2026.4](https://github.com/aardappel/goose/compare/v2026.3...v2026.4)
+
+### Contributors
+
+*   [![@clintecker](https://avatars.githubusercontent.com/u/26985?s=64&v=4)](https://github.com/clintecker)
+*   [![@epidemicz](https://avatars.githubusercontent.com/u/696547?s=64&v=4)](https://github.com/epidemicz)
+*   [![@compilersEllie](https://avatars.githubusercontent.com/u/1120798?s=64&v=4)](https://github.com/compilersEllie)
+*   [![@binji](https://avatars.githubusercontent.com/u/1245315?s=64&v=4)](https://github.com/binji)
+*   [![@BHare1985](https://avatars.githubusercontent.com/u/2180284?s=64&v=4)](https://github.com/BHare1985)
+*   [![@bbodi](https://avatars.githubusercontent.com/u/2362136?s=64&v=4)](https://github.com/bbodi)
+*   [![@jtenner](https://avatars.githubusercontent.com/u/3761339?s=64&v=4)](https://github.com/jtenner)
+*   [![@tacf](https://avatars.githubusercontent.com/u/3844722?s=64&v=4)](https://github.com/tacf)
+*   [![@aardappel](https://avatars.githubusercontent.com/u/4663648?s=64&v=4)](https://github.com/aardappel)
+*   [![@guillochon](https://avatars.githubusercontent.com/u/4998058?s=64&v=4)](https://github.com/guillochon)
+*   [![@calpeyser](https://avatars.githubusercontent.com/u/6312235?s=64&v=4)](https://github.com/calpeyser)
+*   [![@gvtret](https://avatars.githubusercontent.com/u/6426805?s=64&v=4)](https://github.com/gvtret)
+*   [![@sstadick](https://avatars.githubusercontent.com/u/6712477?s=64&v=4)](https://github.com/sstadick)
+*   [![@jmqd](https://avatars.githubusercontent.com/u/16874043?s=64&v=4)](https://github.com/jmqd)
+*   [![@KoudelkaB](https://avatars.githubusercontent.com/u/33930155?s=64&v=4)](https://github.com/KoudelkaB)
+*   [![@francescoalemanno](https://avatars.githubusercontent.com/u/50984334?s=64&v=4)](https://github.com/francescoalemanno)
+*   [![@akeit0](https://avatars.githubusercontent.com/u/90429982?s=64&v=4)](https://github.com/akeit0)
+*   [![@Roadbobek](https://avatars.githubusercontent.com/u/108499181?s=64&v=4)](https://github.com/Roadbobek)
+*   [![@BhardwajBhat](https://avatars.githubusercontent.com/u/117663548?s=64&v=4)](https://github.com/BhardwajBhat)
+*   [![@appdoze](https://avatars.githubusercontent.com/u/199829233?s=64&v=4)](https://github.com/appdoze)
+*   [![@Hybirdss](https://avatars.githubusercontent.com/u/204379711?s=64&v=4)](https://github.com/Hybirdss)
+
+clintecker, epidemicz, and 19 other contributors 
+
+ Assets 6 
+
+ Loading
+
+### Uh oh!
+
+There was an error while loading. [Please reload this page]().
+
+ 
+
+ 👍 2 PostApoc and mindaslab reacted with thumbs up emoji 🎉 1 hnakamur reacted with hooray emoji ❤️ 2 PostApoc and prime31 reacted with heart emoji
+
+ All reactions 
+
+*   👍 2 reactions
+*   🎉 1 reaction
+*   ❤️ 2 reactions
+
+4 people reacted
+
+ 
+
+## Footer
+
+[](https://github.com) © 2026 GitHub, Inc. 
+
+### Footer navigation
+
+*   [Terms](https://docs.github.com/site-policy/github-terms/github-terms-of-service)
+*   [Privacy](https://docs.github.com/site-policy/privacy-policies/github-privacy-statement)
+*   [Security](https://github.com/security)
+*   [Status](https://www.githubstatus.com/)
+*   [Community](https://github.community/)
+*   [Docs](https://docs.github.com/)
+*   [Contact](https://support.github.com?tags=dotcom-footer)
+*   Manage cookies
+*   Do not share my personal information
+
+ You can’t perform that action at this time.

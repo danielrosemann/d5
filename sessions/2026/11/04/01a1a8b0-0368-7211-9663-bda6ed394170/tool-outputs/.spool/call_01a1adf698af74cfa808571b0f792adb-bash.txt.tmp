@@ -1,0 +1,5 @@
+Switched to a new branch 'redesign/apple-style-ui'
+warning: in the working copy of 'services/management-panel/src/index.css', LF will be replaced by CRLF the next time Git touches it
+[redesign/apple-style-ui b707ab8] redesign(panel): Liquid Glass material system and calm design tokens
+ 2 files changed, 242 insertions(+), 252 deletions(-)
+b707ab8 redesign(panel): Liquid Glass material system and calm design tokens

@@ -1,0 +1,11 @@
+git : To https://github.com/danielrosemann/d5.git
+---VERIFY---In Zeile:1 Zeichen:1
++ git -C C:\Users\danie\OneDrive\Documents\d5 push main feature/ai-work ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (To https://gith...rosemann/d5.git:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   7783d6b1..f5572f24  feature/ai-workflows-article -> feature/ai-workflows-article
+
+f5572f24410191f616e33763e06b1a0271f63266	refs/heads/feature/ai-workflows-article
+f5572f24410191f616e33763e06b1a0271f63266

@@ -1,0 +1,63 @@
+Read text file `services/orchestrator-agent/rate_limiter.py`.
+(422 line(s) above)
+423|        return allowed, remaining, reset
+424|
+425|
+426|class RateLimitRegistry:
+427|    def __init__(self):
+428|        self.rules: List[RateLimitRule] = []
+429|
+430|    def add_rule(self, rule: RateLimitRule) -> None:
+431|        assert isinstance(rule, RateLimitRule)
+432|        assert len(self.rules) < MAX_RULES
+433|        self.rules.append(rule)
+434|
+435|    def add_rules(self, rules: List[RateLimitRule]) -> None:
+436|        assert len(rules) <= MAX_RULES
+437|        assert len(self.rules) + len(rules) <= MAX_RULES
+438|        self.rules.extend(rules)
+439|
+440|    def check_request(
+441|        self, path: str, method: str, client_key: str
+442|    ) -> Tuple[bool, int, float, str]:
+443|        assert path.startswith("/")
+444|        assert client_key
+445|        for rule in self.rules:
+446|            if rule.matches(path, method):
+447|                allowed, remaining, reset = rule.check(client_key)
+448|                return allowed, remaining, reset, rule.strategy.value
+449|        return True, -1, 0, "none"
+450|
+451|    def clear(self) -> None:
+452|        self.rules.clear()
+453|        assert len(self.rules) == 0
+454|
+455|    def get_default_rules(self) -> List[RateLimitRule]:
+456|        rules = [
+457|            RateLimitRule("/api/v1/servers*", 60, 60),
+458|            RateLimitRule("/api/v1/deployments*", 30, 60),
+459|            RateLimitRule("/api/v1/builds*", 10, 60),
+460|            RateLimitRule("/api/v1/containers*", 60, 60),
+461|            RateLimitRule("/api/v1/logs*", 120, 60),
+462|            RateLimitRule("/api/v1/auth*", 10, 60, methods=["POST"]),
+463|            RateLimitRule("/api/v1/register*", 5, 300, methods=["POST"]),
+464|            RateLimitRule("/api/v1/webhooks*", 200, 60, methods=["POST"]),
+465|            RateLimitRule("/api/v1/health*", 300, 60),
+466|            RateLimitRule("/api/v1/metrics*", 60, 60),
+467|            RateLimitRule("/api/v1/search*", 20, 60),
+468|            RateLimitRule("/api/v1/export*", 5, 60),
+469|            RateLimitRule("/api/v1/billing*", 10, 60),
+470|            RateLimitRule("/api/v1/admin*", 20, 60),
+471|            RateLimitRule("/api/v1/*/bulk*", 5, 60, methods=["POST", "PUT", "DELETE"]),
+472|        ]
+473|        assert len(rules) <= MAX_RULES
+474|        return rules
+475|
+476|
+477|_default_registry = RateLimitRegistry()
+478|_default_registry.add_rules(_default_registry.get_default_rules())
+479|
+480|__all__ = [
+481|    "RateLimiter",
+482|    "RateLimitConfig",
+(more lines below)

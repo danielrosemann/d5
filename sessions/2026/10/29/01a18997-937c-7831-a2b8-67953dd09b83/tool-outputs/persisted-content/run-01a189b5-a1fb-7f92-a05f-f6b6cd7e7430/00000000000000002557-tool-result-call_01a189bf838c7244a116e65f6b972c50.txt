@@ -1,0 +1,47 @@
+Read text file `services/orchestrator-agent/webhook_server.py`.
+(903 line(s) above)
+904|            return web.json_response(
+905|                {"status": "not_ready", "error": "service not ready"}, status=503
+906|            )
+907|        finally:
+908|            if conn is not None and pool is not None:
+909|                try:
+910|                    await pool.release(conn)
+911|                except Exception:
+912|                    pass
+913|
+914|    app.router.add_get("/health", health)
+915|    app.router.add_get("/api/health", health)
+916|    app.router.add_get("/ready", ready)
+917|    app.router.add_get("/api/ready", ready)
+918|    app.router.add_get("/metrics", metrics)
+919|    app.router.add_get("/api/v1/federation/status", federation_status)
+920|    app.router.add_get("/api/v1/rbac/roles", rbac_roles_list)
+921|    app.router.add_post("/api/v1/rbac/roles", rbac_role_create)
+922|    app.router.add_delete("/api/v1/rbac/roles/{role_name}", rbac_role_delete)
+923|    app.router.add_post("/api/v1/rbac/orgs", rbac_org_create)
+924|    app.router.add_get("/api/v1/rbac/orgs", rbac_orgs_for_user)
+925|    app.router.add_delete("/api/v1/rbac/orgs/{org_id}", rbac_org_delete)
+926|    app.router.add_post("/api/v1/rbac/assign", rbac_role_assign)
+927|    app.router.add_delete("/api/v1/rbac/assign", rbac_membership_delete)
+928|    app.router.add_get("/api/v1/rbac/orgs/{org_id}/permissions", rbac_org_permissions)
+929|    app.router.add_get("/api/v1/rbac/orgs/{org_id}/members", rbac_org_members)
+930|    app.router.add_post("/api/v1/deployments", deployment_apply)
+931|    app.router.add_get("/api/v1/providers", deployment_providers)
+932|
+933|    # GitOps push webhook: converge toward the manifest sent in the body.
+934|    # Runs the same reconcile path as POST /api/v1/deployments, guarded by
+935|    # an HMAC-SHA256 signature over the timestamp + body instead of the
+936|    # federation token.
+937|    async def gitops_webhook(request: web.Request) -> web.Response:
+938|        return await verify_gitops_token(request, deployment_apply)
+939|
+940|    app.router.add_post("/webhook/gitops", gitops_webhook)
+941|    # Living Fleet (barecode): read-only creature views + rename-only mutation.
+942|    # Gated by LIVING_FLEET_ENABLED; handlers return 404 while disabled.
+943|    import living_fleet
+944|    app.router.add_get("/api/v1/fleet/creatures", living_fleet.fleet_list)
+945|    app.router.add_get("/api/v1/fleet/creatures/{workload_id}", living_fleet.fleet_detail)
+946|    app.router.add_post("/api/v1/fleet/creatures/{workload_id}/rename", living_fleet.fleet_rename)
+947|
+948|    return app

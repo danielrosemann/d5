@@ -1,0 +1,211 @@
+ .github/workflows/ci.yml                           | Bin 27482 -> 27421 bytes
+ app/package.json                                   | Bin 629 -> 628 bytes
+ .../Blog, CMS & Community Platforms/BlogForge      |   1 -
+ .../Blog, CMS & Community Platforms/Forumino       |   1 -
+ .../Blog, CMS & Community Platforms/blog           |   1 -
+ .../blog-forum-with-z.ai                           |   1 -
+ .../blog-website-frontend---backend                |   1 -
+ .../github/infra-pilot/cli/ipilot/client.py        | Bin 28756 -> 28909 bytes
+ .../infra-pilot/cli/ipilot/commands/__init__.py    | Bin 2255 -> 2255 bytes
+ .../cli/ipilot/commands/feature_flags/__init__.py  | Bin 2391 -> 2433 bytes
+ .../infra-pilot/cli/ipilot/commands/fun_wave1.py   | Bin 1036 -> 0 bytes
+ .../infra-pilot/cli/ipilot/commands/fun_wave2.py   | Bin 1124 -> 0 bytes
+ .../infra-pilot/cli/ipilot/commands/fun_wave3.py   | Bin 1328 -> 0 bytes
+ .../infra-pilot/cli/ipilot/commands/fun_wave4.py   | Bin 1254 -> 0 bytes
+ .../infra-pilot/cli/ipilot/commands/fun_wave5.py   | Bin 1494 -> 0 bytes
+ .../cli/ipilot/commands/incidents/__init__.py      | Bin 5625 -> 5748 bytes
+ .../cli/ipilot/commands/infrastructure/backup.py   | Bin 12357 -> 12377 bytes
+ .../cli/ipilot/commands/infrastructure/server.py   | Bin 4130 -> 4116 bytes
+ .../github/infra-pilot/cli/ipilot/core/cli.py      | Bin 1863 -> 1862 bytes
+ app/segments/github/infra-pilot/cli/ipilot/main.py | Bin 6053 -> 6052 bytes
+ .../infra-pilot/cli/ipilot/output/formatters.py    | Bin 5514 -> 5513 bytes
+ .../infra-pilot/cli/ipilot/output/styling.py       | Bin 3049 -> 3049 bytes
+ .../infra-pilot/docs/screenshots/01-dashboard.png  | Bin 325644 -> 93747 bytes
+ .../infra-pilot/docs/screenshots/02-monitoring.png | Bin 314836 -> 24250 bytes
+ .../docs/screenshots/03-applications.png           | Bin 245370 -> 88476 bytes
+ .../infra-pilot/docs/screenshots/04-backups.png    | Bin 274966 -> 88476 bytes
+ .../infra-pilot/docs/screenshots/05-cli-gitops.png | Bin 235725 -> 88476 bytes
+ .../docs/screenshots/06-deployments.png            | Bin 260425 -> 88476 bytes
+ .../github/infra-pilot/docs/screenshots/tour.gif   | Bin 517002 -> 86375 bytes
+ app/segments/github/infra-pilot/requirements.txt   | Bin 93 -> 93 bytes
+ .../github/infra-pilot/scripts/flag-hygiene.py     | Bin 3659 -> 3625 bytes
+ .../services/discord-service/package-lock.json     | Bin 51923 -> 51925 bytes
+ .../services/discord-service/package.json          | Bin 1013 -> 1015 bytes
+ .../services/management-panel/package-lock.json    | Bin 209651 -> 191442 bytes
+ .../services/management-panel/package.json         | Bin 3065 -> 3067 bytes
+ .../management-panel/server/deploy-freeze.ts       | Bin 7337 -> 7338 bytes
+ .../management-panel/server/feature-flags.ts       | Bin 3822 -> 3976 bytes
+ .../services/management-panel/server/index.ts      | Bin 202861 -> 202879 bytes
+ .../src/components/DatabaseManager.tsx             | Bin 8227 -> 8218 bytes
+ .../management-panel/src/pages/DeployFreeze.tsx    | Bin 9473 -> 9413 bytes
+ .../services/management-panel/src/pages/Setup.tsx  | Bin 24887 -> 24880 bytes
+ .../tests/helpers/supabase-mock.ts                 | Bin 3778 -> 4006 bytes
+ .../services/orchestrator-agent/alembic/env.py     | Bin 2093 -> 2253 bytes
+ .../orchestrator-agent/api_docs/openapi.yaml       | Bin 22726 -> 24207 bytes
+ .../services/orchestrator-agent/config.py          | Bin 10598 -> 10628 bytes
+ .../services/orchestrator-agent/deploy_freeze.py   | Bin 4024 -> 4022 bytes
+ .../services/orchestrator-agent/feature_flags.py   | Bin 4955 -> 5281 bytes
+ .../services/orchestrator-agent/fleet_collect.py   | Bin 7000 -> 7068 bytes
+ .../services/orchestrator-agent/fun_wave1.py       | Bin 4670 -> 4853 bytes
+ .../services/orchestrator-agent/fun_wave2.py       | Bin 3270 -> 3606 bytes
+ .../services/orchestrator-agent/fun_wave3.py       | Bin 3779 -> 4087 bytes
+ .../services/orchestrator-agent/fun_wave4.py       | Bin 3239 -> 3399 bytes
+ .../services/orchestrator-agent/fun_wave5.py       | Bin 3734 -> 3981 bytes
+ .../services/orchestrator-agent/incidents.py       | Bin 17931 -> 18193 bytes
+ .../services/orchestrator-agent/living_fleet.py    | Bin 11480 -> 11752 bytes
+ .../services/orchestrator-agent/rbac/models.py     | Bin 5614 -> 5611 bytes
+ .../orchestrator-agent/requirements-dev.txt        | Bin 57 -> 57 bytes
+ .../services/orchestrator-agent/requirements.txt   | Bin 275 -> 275 bytes
+ .../tests/unit/test_auth_observability.py          | Bin 3002 -> 3001 bytes
+ .../tests/unit/test_living_fleet.py                | Bin 4006 -> 4148 bytes
+ .../tests/unit/test_vps_manager.py                 | Bin 13280 -> 13274 bytes
+ .../orchestrator-agent/vps_instance_persistence.py | Bin 9419 -> 9502 bytes
+ .../services/orchestrator-agent/vps_manager.py     | Bin 2431 -> 2430 bytes
+ .../services/orchestrator-agent/webhook_server.py  | Bin 41556 -> 41894 bytes
+ .../github/infra-pilot/tests/cli/test_client.py    | Bin 17048 -> 18647 bytes
+ .../infra-pilot/tests/cli/test_feature_flags.py    | Bin 4048 -> 4626 bytes
+ .../tests/cli/test_incidents_commands.py           | Bin 0 -> 4470 bytes
+ docs/25-more-open-ideas.md                         | 324 +++++++++++++++++++++
+ 68 files changed, 324 insertions(+), 5 deletions(-)
+===
+diff --git a/app/package.json b/app/package.json
+index 3e6abc11..c58445bd 100644
+--- a/app/package.json
++++ b/app/package.json
+@@ -13,10 +13,10 @@
+     "test:check": "python tools/check.py"
+   },
+   "dependencies": {
+-    "solid-js": "^1.9.5"
++    "solid-js": "^2.0.4"
+   },
+   "devDependencies": {
+-    "vite": "^5.4.11",
++    "vite": "^8.4.0",
+     "vite-plugin-solid": "^2.10.2"
+   },
+   "engines": {
+diff --git a/app/segments/github/infra-pilot/services/discord-service/package.json b/app/segments/github/infra-pilot/services/discord-service/package.json
+index 453395e0..ff1459ef 100644
+--- a/app/segments/github/infra-pilot/services/discord-service/package.json
++++ b/app/segments/github/infra-pilot/services/discord-service/package.json
+@@ -12,16 +12,16 @@
+     "type-check": "node --check index.js"
+   },
+   "dependencies": {
+-    "@discordjs/builders": "^1.7.0",
+-    "axios": "^1.21.0",
++    "@discordjs/builders": "^1.15.0",
++    "axios": "^1.21.1",
+     "canvas": "^3.2.3",
+-    "discord.js": "^14.14.1",
+-    "dotenv": "^18.0.9",
+-    "fast-xml-parser": "^5.11.2",
++    "discord.js": "^14.28.1",
++    "dotenv": "^18.0.10",
++    "fast-xml-parser": "^5.12.1",
+     "node-cron": "^4.2.1",
+     "pg": "^8.23.1",
+     "pretty-bytes": "^7.2.0",
+     "quickchart-js": "^4.0.0",
+-    "systeminformation": "^5.33.19"
++    "systeminformation": "^5.33.26"
+   }
+ }
+diff --git a/app/segments/github/infra-pilot/services/management-panel/package.json b/app/segments/github/infra-pilot/services/management-panel/package.json
+index 3ae974ab..4d837ce3 100644
+--- a/app/segments/github/infra-pilot/services/management-panel/package.json
++++ b/app/segments/github/infra-pilot/services/management-panel/package.json
+@@ -35,52 +35,52 @@
+     "desktop:doctor": "zero-native doctor --manifest app.zon --strict"
+   },
+   "dependencies": {
+-    "@supabase/supabase-js": "^2.118.0",
+-    "@tauri-apps/api": "^2.12.4",
++    "@supabase/supabase-js": "^2.119.2",
++    "@tauri-apps/api": "^2.12.5",
+     "@tauri-apps/plugin-fs": "^2.7.1",
+-    "@tauri-apps/plugin-notification": "^2.8.0",
++    "@tauri-apps/plugin-notification": "^2.8.1",
+     "@tauri-apps/plugin-shell": "^2.6.0",
+     "@tauri-apps/plugin-updater": "^2.14.1",
+-    "axios": "^1.21.0",
++    "axios": "^1.21.1",
+     "clsx": "^2.1.1",
+     "cors": "^2.8.5",
+-    "effect": "^4.1.0",
++    "effect": "^4.1.6",
+     "express": "^5.3.0",
+-    "express-rate-limit": "^8.7.2",
++    "express-rate-limit": "^8.7.5",
+     "jdenticon": "^3.3.0",
+-    "lucide-react": "^1.65.0",
++    "lucide-react": "^1.81.0",
+     "pg": "^8.23.1",
+     "react": "^19.3.1",
+     "react-dom": "^19.3.1",
+-    "react-intl": "^12.1.6",
+-    "react-router": "^8.5.1",
++    "react-intl": "^12.2.2",
++    "react-router": "^8.5.3",
+     "sonner": "^2.0.8",
+-    "tailwind-merge": "^3.7.0",
+-    "ws": "^8.22.0"
++    "tailwind-merge": "^3.7.1",
++    "ws": "^8.23.0"
+   },
+   "devDependencies": {
+     "@eslint/js": "^10.0.1",
+-    "@playwright/test": "^1.64.1",
+-    "@tailwindcss/postcss": "^4.3.3",
+-    "@tauri-apps/cli": "^2.12.4",
++    "@playwright/test": "^1.65.1",
++    "@tailwindcss/postcss": "^4.3.5",
++    "@tauri-apps/cli": "^2.12.6",
+     "@types/express": "^5.0.6",
+-    "@types/node": "^26.6.6",
+-    "@types/react": "^19.3.0",
++    "@types/node": "^26.6.11",
++    "@types/react": "^19.3.3",
+     "@types/react-dom": "^19.3.0",
+-    "@vitejs/plugin-react": "^6.1.2",
++    "@vitejs/plugin-react": "^6.3.0",
+     "autoprefixer": "~10",
+-    "dotenv": "^18.0.9",
+-    "eslint": "^10.13.0",
++    "dotenv": "^18.0.10",
++    "eslint": "^10.15.0",
+     "eslint-plugin-react-hooks": "^7.1.1",
+-    "eslint-plugin-react-refresh": "^0.5.7",
+-    "globals": "^17.13.0",
++    "eslint-plugin-react-refresh": "^0.5.8",
++    "globals": "^17.14.0",
+     "playwright": "^1.62.1",
+     "postcss": "~8",
+-    "prettier": "^3.9.10",
++    "prettier": "^3.10.1",
+     "tailwindcss": "^4.3.3",
+     "ts-node": "^10.9.2",
+-    "typescript": "~7.0.2",
+-    "typescript-eslint": "^8.72.1",
+-    "vite": "^8.3.5"
++    "typescript": "~5.9.3",
++    "typescript-eslint": "^8.74.0",
++    "vite": "^8.4.0"
+   }
+ }
+diff --git a/app/segments/github/infra-pilot/services/orchestrator-agent/requirements.txt b/app/segments/github/infra-pilot/services/orchestrator-agent/requirements.txt
+index c1518a85..4f7c7e1b 100644
+--- a/app/segments/github/infra-pilot/services/orchestrator-agent/requirements.txt
++++ b/app/segments/github/infra-pilot/services/orchestrator-agent/requirements.txt
+@@ -9,8 +9,8 @@ cryptography==50.0.2
+ pillow==13.0.0
+ typing-extensions==4.16.0
+ requests==2.34.2
+-croniter==6.2.4
++croniter==7.0.0
+ aiofiles==25.1.0
+ alembic==1.20.1
+ hvac==2.4.0
+-pyyaml==6.0.3
++pyyaml==6.0.4

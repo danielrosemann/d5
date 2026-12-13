@@ -1,0 +1,115 @@
+Switched to a new branch 'traumalang-wild-go-port'
+warning: in the working copy of 'traumalang-wild-go/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'traumalang-wild-go/go.mod', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'traumalang-wild-go/main.go', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'traumalang-wild-go/tl2go.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'traumalang-wild-go/tl2go/main.go', LF will be replaced by CRLF the next time Git touches it
+[traumalang-wild-go-port 10fc637] Port traumalang-wild to Go (stdlib only, PowerShell port script)
+ 106 files changed, 100745 insertions(+)
+ create mode 100644 traumalang-wild-go/IDEAS.md
+ create mode 100644 traumalang-wild-go/README.md
+ create mode 100644 traumalang-wild-go/go.mod
+ create mode 100644 traumalang-wild-go/main.go
+ create mode 100644 traumalang-wild-go/out-go/001-quantum-ai-computing-solar-universe.go
+ create mode 100644 traumalang-wild-go/out-go/002-time-traveling-jira-tickets.go
+ create mode 100644 traumalang-wild-go/out-go/003-deploy-to-the-moon.go
+ create mode 100644 traumalang-wild-go/out-go/004-horoscope-helm-charts.go
+ create mode 100644 traumalang-wild-go/out-go/005-self-healing-coffee-machine-operator.go
+ create mode 100644 traumalang-wild-go/out-go/006-gdpr-compliant-telepathy.go
+ create mode 100644 traumalang-wild-go/out-go/007-kubernetes-for-ghosts.go
+ create mode 100644 traumalang-wild-go/out-go/008-blockchain-powered-toaster.go
+ create mode 100644 traumalang-wild-go/out-go/009-ai-change-advisory-board-that-says-no.go
+ create mode 100644 traumalang-wild-go/out-go/010-solar-flare-autoscaler.go
+ create mode 100644 traumalang-wild-go/out-go/011-dream-driven-ci-pipeline.go
+ create mode 100644 traumalang-wild-go/out-go/012-postmortem-time-machine.go
+ create mode 100644 traumalang-wild-go/out-go/013-infinite-staging-environment.go
+ create mode 100644 traumalang-wild-go/out-go/014-meeting-that-could-have-been-a-cronjob.go
+ create mode 100644 traumalang-wild-go/out-go/015-yak-shaving-as-a-service.go
+ create mode 100644 traumalang-wild-go/out-go/016-blame-aware-gitops.go
+ create mode 100644 traumalang-wild-go/out-go/017-horoscope-based-incident-routing.go
+ create mode 100644 traumalang-wild-go/out-go/018-quantum-standup-meeting.go
+ create mode 100644 traumalang-wild-go/out-go/019-self-approving-change-tickets.go
+ create mode 100644 traumalang-wild-go/out-go/020-moon-phase-deployment-gate.go
+ create mode 100644 traumalang-wild-go/out-go/021-ai-powered-coffee-queue.go
+ create mode 100644 traumalang-wild-go/out-go/022-retroactive-sla-negotiator.go
+ create mode 100644 traumalang-wild-go/out-go/023-chaos-monkey-therapist.go
+ create mode 100644 traumalang-wild-go/out-go/024-ticket-grooming-robot-dog.go
+ create mode 100644 traumalang-wild-go/out-go/025-compliance-ouija-board.go
+ create mode 100644 traumalang-wild-go/out-go/026-serverless-haunted-house.go
+ create mode 100644 traumalang-wild-go/out-go/027-intergalactic-service-mesh.go
+ create mode 100644 traumalang-wild-go/out-go/028-black-hole-log-retention.go
+ create mode 100644 traumalang-wild-go/out-go/029-supernova-rollback.go
+ create mode 100644 traumalang-wild-go/out-go/030-wormhole-vpn.go
+ create mode 100644 traumalang-wild-go/out-go/031-mars-region-failover.go
+ create mode 100644 traumalang-wild-go/out-go/032-venus-pressure-tested-containers.go
+ create mode 100644 traumalang-wild-go/out-go/033-jupiter-sized-persistent-volumes.go
+ create mode 100644 traumalang-wild-go/out-go/034-saturn-ring-load-balancer.go
+ create mode 100644 traumalang-wild-go/out-go/035-alien-oncall-rotation.go
+ create mode 100644 traumalang-wild-go/out-go/036-ufo-sighting-webhook.go
+ create mode 100644 traumalang-wild-go/out-go/037-bigfoot-scale-testing.go
+ create mode 100644 traumalang-wild-go/out-go/038-loch-ness-monitoring.go
+ create mode 100644 traumalang-wild-go/out-go/039-dracula-night-shift-scheduler.go
+ create mode 100644 traumalang-wild-go/out-go/040-zombie-process-daycare.go
+ create mode 100644 traumalang-wild-go/out-go/041-vampire-battery-drainer.go
+ create mode 100644 traumalang-wild-go/out-go/042-werewolf-fullmoon-autoscale.go
+ create mode 100644 traumalang-wild-go/out-go/043-ghost-in-the-shell-exec.go
+ create mode 100644 traumalang-wild-go/out-go/044-haunted-helm-values.go
+ create mode 100644 traumalang-wild-go/out-go/045-cursed-cronjob.go
+ create mode 100644 traumalang-wild-go/out-go/046-possessed-prometheus-alerts.go
+ create mode 100644 traumalang-wild-go/out-go/047-exorcism-as-a-service.go
+ create mode 100644 traumalang-wild-go/out-go/048-karma-driven-deploy-freeze.go
+ create mode 100644 traumalang-wild-go/out-go/049-astrology-driven-rollback.go
+ create mode 100644 traumalang-wild-go/out-go/050-tarot-card-feature-flags.go
+ create mode 100644 traumalang-wild-go/out-go/051-crystal-ball-capacity-planning.go
+ create mode 100644 traumalang-wild-go/out-go/052-aura-based-rbac.go
+ create mode 100644 traumalang-wild-go/out-go/053-chakra-aligned-microservices.go
+ create mode 100644 traumalang-wild-go/out-go/054-feng-shui-pod-placement.go
+ create mode 100644 traumalang-wild-go/out-go/055-quantum-entangled-replicas.go
+ create mode 100644 traumalang-wild-go/out-go/056-schrodingers-deployment.go
+ create mode 100644 traumalang-wild-go/out-go/057-heisenberg-observability.go
+ create mode 100644 traumalang-wild-go/out-go/058-multiverse-git-branches.go
+ create mode 100644 traumalang-wild-go/out-go/059-parallel-universe-staging.go
+ create mode 100644 traumalang-wild-go/out-go/060-time-loop-integration-tests.go
+ create mode 100644 traumalang-wild-go/out-go/061-deja-vu-cache.go
+ create mode 100644 traumalang-wild-go/out-go/062-mandela-effect-config-drift.go
+ create mode 100644 traumalang-wild-go/out-go/063-butterfly-effect-canary.go
+ create mode 100644 traumalang-wild-go/out-go/064-domino-day-cascading-failure-sim.go
+ create mode 100644 traumalang-wild-go/out-go/065-jenga-tower-architecture-linter.go
+ create mode 100644 traumalang-wild-go/out-go/066-tetris-bin-packing-scheduler.go
+ create mode 100644 traumalang-wild-go/out-go/067-pacman-log-compactor.go
+ create mode 100644 traumalang-wild-go/out-go/068-minecraft-terraform-provider.go
+ create mode 100644 traumalang-wild-go/out-go/069-skyrim-arrow-to-the-knee-incident.go
+ create mode 100644 traumalang-wild-go/out-go/070-portalgun-service-discovery.go
+ create mode 100644 traumalang-wild-go/out-go/071-holodeck-preview-environments.go
+ create mode 100644 traumalang-wild-go/out-go/072-replicator-container-images.go
+ create mode 100644 traumalang-wild-go/out-go/073-transporter-zero-downtime-deploy.go
+ create mode 100644 traumalang-wild-go/out-go/074-vulcan-logic-code-review.go
+ create mode 100644 traumalang-wild-go/out-go/075-klingon-oncall-escalation.go
+ create mode 100644 traumalang-wild-go/out-go/076-borg-cube-statefulset.go
+ create mode 100644 traumalang-wild-go/out-go/077-death-star-superweapon-scaling.go
+ create mode 100644 traumalang-wild-go/out-go/078-lightsaber-log-tailing.go
+ create mode 100644 traumalang-wild-go/out-go/079-force-push-guardian.go
+ create mode 100644 traumalang-wild-go/out-go/080-jedi-mind-trick-feature-toggle.go
+ create mode 100644 traumalang-wild-go/out-go/081-sith-lord-blameless-postmortem.go
+ create mode 100644 traumalang-wild-go/out-go/082-baby-yoda-dashboard-metrics.go
+ create mode 100644 traumalang-wild-go/out-go/083-droid-army-worker-pool.go
+ create mode 100644 traumalang-wild-go/out-go/084-tatooine-desert-edge-cache.go
+ create mode 100644 traumalang-wild-go/out-go/085-hoth-frozen-cold-storage.go
+ create mode 100644 traumalang-wild-go/out-go/086-endor-forest-econode-scheduler.go
+ create mode 100644 traumalang-wild-go/out-go/087-coruscant-mega-cluster-federation.go
+ create mode 100644 traumalang-wild-go/out-go/088-naboo-lakehouse-backup.go
+ create mode 100644 traumalang-wild-go/out-go/089-mustafar-lava-chaos-tests.go
+ create mode 100644 traumalang-wild-go/out-go/090-alderaan-snapshot-before-destruction.go
+ create mode 100644 traumalang-wild-go/out-go/091-millennium-falcon-fastest-failover.go
+ create mode 100644 traumalang-wild-go/out-go/092-r2d2-beep-boop-healthchecks.go
+ create mode 100644 traumalang-wild-go/out-go/093-c3po-translation-sidecar.go
+ create mode 100644 traumalang-wild-go/out-go/094-ewok-tribal-code-ownership.go
+ create mode 100644 traumalang-wild-go/out-go/095-jabba-the-hutt-resource-hog-killer.go
+ create mode 100644 traumalang-wild-go/out-go/096-sarlacc-pit-log-aggregator.go
+ create mode 100644 traumalang-wild-go/out-go/097-bespin-cloud-city literally-cloud.go
+ create mode 100644 traumalang-wild-go/out-go/098-dagobah-swamp-debugger.go
+ create mode 100644 traumalang-wild-go/out-go/099-kessel-run-slo-optimizer.go
+ create mode 100644 traumalang-wild-go/out-go/100-quantum-ai-solar-universe-finale.go
+ create mode 100644 traumalang-wild-go/tl2go.ps1
+ create mode 100644 traumalang-wild-go/tl2go/main.go
+fatal: unable to access 'https://github.com/drosemann/infra-pilot.git/': schannel: AcquireCredentialsHandle failed: SEC_E_NO_CREDENTIALS (0x8009030e) - Im Sicherheitspaket sind keine Anmeldeinformationen verfügbar.

@@ -1,0 +1,5 @@
+eol: text: unspecified
+.github/workflows/screenshots.yml: text: unspecified
+.github/workflows/ci.yml: text: unspecified
+true
+i/lf    w/crlf  attr/                 	.github/workflows/screenshots.yml

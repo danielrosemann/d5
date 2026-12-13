@@ -1,0 +1,238 @@
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+dar--l        29.10.2026     22:37                .agents                                                              
+dar--l        29.10.2026     22:37                .eden                                                                
+dar--l        10.10.2026     17:52                .github                                                              
+dar--l        29.10.2026     22:37                .hg                                                                  
+dar--l        29.10.2026     22:37                .muse                                                                
+dar--l        29.10.2026     22:37                .sl                                                                  
+dar--l        06.11.2026     19:36                cli                                                                  
+dar--l        02.11.2026     17:30                docs                                                                 
+dar--l        10.10.2026     17:52                helm                                                                 
+dar--l        01.11.2026     00:53                infra                                                                
+dar--l        01.11.2026     00:53                scripts                                                              
+dar--l        10.10.2026     17:52                services                                                             
+dar--l        01.11.2026     00:53                tests                                                                
+dar--l        01.11.2026     01:23                traumalang-wild                                                      
+dar--l        01.11.2026     01:23                traumalang-wild-go                                                   
+dar--l        06.11.2026     19:36                wiki                                                                 
+-a---l        10.10.2026     17:51            770 .editorconfig                                                        
+-a---l        01.11.2026     00:53           2768 .env.example                                                         
+-a---l        10.10.2026     17:51            414 .eslintrc.json                                                       
+-a---l        10.10.2026     17:51            875 .gitignore                                                           
+-a---l        10.10.2026     17:51             29 .isort.cfg                                                           
+-a---l        10.10.2026     17:51            231 .markdownlint.json                                                   
+-a---l        10.10.2026     17:51             52 .npmrc                                                               
+-a---l        10.10.2026     17:51            735 .pre-commit-config.yaml                                              
+-a---l        01.11.2026     00:53           3267 AGENTS.md                                                            
+-a---l        10.10.2026     17:51           1778 bandit.yaml                                                          
+-a---l        01.11.2026     00:53           2054 CHANGELOG.md                                                         
+-a---l        10.10.2026     17:51           1621 CODE_OF_CONDUCT.md                                                   
+-a---l        10.10.2026     17:51            432 compose.override.yml                                                 
+-a---l        10.10.2026     17:51           2495 CONTRIBUTING.md                                                      
+-a---l        01.11.2026     00:53          14422 docker-compose.yml                                                   
+-a---l        01.11.2026     01:23          29533 IDEEN-UND-TO-DOS.md                                                  
+-a---l        10.10.2026     17:51            515 infra-pilot.code-workspace                                           
+-a---l        01.11.2026     00:53           1093 LICENSE                                                              
+-a---l        01.11.2026     01:30            685 local                                                                
+-a---l        10.10.2026     17:51           3805 Makefile                                                             
+-a---l        10.10.2026     17:51            623 pytest.ini                                                           
+-a---l        01.11.2026     00:53         274712 python.exe                                                           
+-a---l        01.11.2026     00:53          17541 README.md                                                            
+-a---l        01.11.2026     01:30            849 remote                                                               
+-a---l        02.11.2026     17:30            100 requirements.txt                                                     
+-a---l        01.11.2026     00:53           4612 REVIEW.md                                                            
+-a---l        01.11.2026     00:53          11732 SECURITY.md                                                          
+-a---l        10.10.2026     17:51            445 setup.sh                                                             
+-a---l        10.10.2026     17:51            892 SUPPORT.md                                                           
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\.github
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+dar--l        10.10.2026     17:52                ISSUE_TEMPLATE                                                       
+dar--l        02.11.2026     17:30                workflows                                                            
+-a---l        10.10.2026     17:51           2467 dependabot.yml                                                       
+-a---l        10.10.2026     17:51            730 PULL_REQUEST_TEMPLATE.md                                             
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\.github\ISSUE_TEMPLATE
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a---l        10.10.2026     17:51           1559 bug_report.yml                                                       
+-a---l        10.10.2026     17:51            357 config.yml                                                           
+-a---l        10.10.2026     17:51           1257 feature_request.yml                                                  
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\.github\workflows
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a---l        10.10.2026     17:51           1349 bootstrap-lockfile.yml                                               
+-a---l        01.11.2026     00:54          23749 ci.yml                                                               
+-a---l        10.10.2026     17:51           5722 deploy.yml                                                           
+-a---l        10.10.2026     17:51           3632 load-test.yml                                                        
+-a---l        10.10.2026     17:51           1631 pr-vote-merge.yml                                                    
+-a---l        10.10.2026     17:51           3238 release.yml                                                          
+-a---l        10.10.2026     17:51           5321 reusable-node-service.yml                                            
+-a---l        02.11.2026     17:30           3839 screenshots.yml                                                      
+-a---l        02.11.2026     17:30           1161 weekly-release.yml                                                   
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\cli
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+dar--l        06.11.2026     19:36                ipilot                                                               
+-a---l        10.10.2026     17:51             51 .dockerignore                                                        
+-a---l        10.10.2026     17:51            755 Dockerfile                                                           
+-a---l        10.10.2026     17:51            537 pyproject.toml                                                       
+-a---l        06.11.2026     19:36           2322 README.md                                                            
+-a---l        10.10.2026     17:51            238 __init__.py                                                          
+-a---l        01.11.2026     00:53            216 __init__.tl                                                          
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\cli\ipilot
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+dar--l        01.11.2026     00:54                commands                                                             
+dar--l        06.11.2026     19:36                core                                                                 
+dar--l        06.11.2026     19:36                output                                                               
+-a---l        01.11.2026     00:53          26476 client.py                                                            
+-a---l        01.11.2026     00:53           1488 client.tl                                                            
+-a---l        16.10.2026     18:31           5240 config.py                                                            
+-a---l        01.11.2026     00:53           1869 config.tl                                                            
+-a---l        06.11.2026     19:36           6266 main.py                                                              
+-a---l        01.11.2026     00:53           1089 main.tl                                                              
+-a---l        10.10.2026     17:51             76 __init__.py                                                          
+-a---l        01.11.2026     00:53            246 __init__.tl                                                          
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\docs
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+dar--l        01.11.2026     00:53                design                                                               
+dar--l        01.11.2026     00:53                screenshots                                                          
+-a---l        01.11.2026     00:53           3095 ARCHITECTURE.md                                                      
+-a---l        01.11.2026     00:53           3506 DOCUMENTATION.md                                                     
+-a---l        01.11.2026     00:53           8487 LIVING-FLEET-PLAN.md                                                 
+-a---l        02.11.2026     17:30           5625 OPERATIONS.md                                                        
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\docs\design
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a---l        01.11.2026     00:53          21405 infra-pilot-starter.figcraft                                         
+-a---l        01.11.2026     00:53         285938 infra-pilot-starter.png                                              
+-a---l        01.11.2026     00:53            431 starter-stage1.json                                                  
+-a---l        01.11.2026     00:53           4959 starter-stage2-comp.json                                             
+-a---l        01.11.2026     00:53          11221 starter-stage2-dash.json                                             
+-a---l        01.11.2026     00:53           6880 starter-stage2-tokens.json                                           
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\docs\screenshots
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a---l        01.11.2026     00:53         325644 01-dashboard.png                                                     
+-a---l        01.11.2026     00:53         314836 02-monitoring.png                                                    
+-a---l        01.11.2026     00:53         245370 03-applications.png                                                  
+-a---l        01.11.2026     00:53         274966 04-backups.png                                                       
+-a---l        01.11.2026     00:53         235725 05-cli-gitops.png                                                    
+-a---l        01.11.2026     00:53         260425 06-deployments.png                                                   
+-a---l        01.11.2026     00:53         517002 tour.gif                                                             
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\helm
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+dar--l        01.11.2026     00:53                infra-pilot                                                          
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\helm\infra-pilot
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+dar--l        10.10.2026     17:52                templates                                                            
+-a---l        10.10.2026     17:51            997 Chart.yaml                                                           
+-a---l        01.11.2026     00:53           6360 values.yaml                                                          
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\infra
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+dar--l        10.10.2026     17:52                monitoring                                                           
+dar--l        01.11.2026     00:53                naming                                                               
+dar--l        10.10.2026     17:52                terraform                                                            
+-a---l        10.10.2026     17:51             38 __init__.py                                                          
+-a---l        01.11.2026     00:53            110 __init__.tl                                                          
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\infra\monitoring
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+dar--l        10.10.2026     17:52                grafana                                                              
+dar--l        10.10.2026     17:52                prometheus                                                           
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\infra\naming
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a---l        10.10.2026     17:51            104 provider_map.yaml                                                    
+-a---l        10.10.2026     17:51           2473 resolver.py                                                          
+-a---l        01.11.2026     00:53           1441 resolver.tl                                                          
+-a---l        10.10.2026     17:51             32 __init__.py                                                          
+-a---l        01.11.2026     00:53            118 __init__.tl                                                          
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\infra\terraform
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+dar--l        10.10.2026     17:52                environments                                                         
+dar--l        10.10.2026     17:52                modules                                                              
+-a---l        10.10.2026     17:51           4025 main.tf                                                              
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\scripts
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a---l        12.10.2026     00:49           9135 capture-screenshots.mjs                                              
+-a---l        01.11.2026     00:53            829 capture-screenshots.tl                                               
+-a---l        10.10.2026     17:51           2417 coverage_badge_updater.py                                            
+---GIT---
+main
+?? local
+?? remote
+
+

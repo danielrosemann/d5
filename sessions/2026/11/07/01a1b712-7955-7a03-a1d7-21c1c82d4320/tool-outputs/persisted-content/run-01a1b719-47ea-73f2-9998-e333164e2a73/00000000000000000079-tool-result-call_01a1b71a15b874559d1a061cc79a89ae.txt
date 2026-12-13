@@ -1,0 +1,64 @@
+Port it to your phone | hackiosx
+
+[hackios**x**](index.html) [Projects](projects.html) [r/hackios](https://www.reddit.com/r/hackios/) 
+
+hackios**x**
+
+Docs
+
+[Home](index.html) [Projects](projects.html) [How it works](how-it-works.html) [Compatibility](compatibility.html) [Port it to your phone](porting.html) [Open problems](future.html)
+
+* * *
+
+Source
+
+[HackiOS (POCO X5 Pro)](https://github.com/oosexgang/hackios-xnu-kernel) [ios-sweet (Redmi Note 10 Pro)](https://github.com/dipa-studio/ios-sweet) [UniXNU (Xiaomi Pad 6S Pro)](https://github.com/UniXNU/UniXNU) [Community ports](projects.html#community-ports)
+
+* * *
+
+[r/hackios](https://www.reddit.com/r/hackios/) 
+
+# Port it to your phone
+
+This page explains what has to happen for iOS to run on a phone it was never made for, step by step, and what usually goes wrong at each step. It doesn't give you commands to paste. Every phone is different, and the commands are in each project's README anyway. What carries over from phone to phone is knowing what each step needs, so that's what this page covers.
+
+**Use a spare phone and back it up first.** Before anything else, boot a recovery and save the partitions that hold data unique to your phone: `persist`, the modem partitions (`modemst1`, `modemst2`, `fsg`, `fsc`), and `boot`, `dtbo` and `vbmeta`. Some of them hold calibration data that can't be downloaded anywhere. Most ports also erase Android's user data once you install the iOS system.
+
+## Before you start
+
+You need four things:
+
+*   **A way to run your own code.** An unlocked bootloader that can start an image from the PC (`fastboot boot`), or on Samsung phones, a BOOT partition you can flash. See [Compatibility](compatibility.html).
+*   **Your phone's hardware description.** The device tree Android booted with (it lives at `/sys/firmware/fdt` on a running phone or recovery) and the phone maker's Linux kernel source. Between them they list every address, interrupt and chip on the board, and show how each chip is driven.
+*   **A base project.** Start from whichever project or port runs on the chip closest to yours. A port on the same chip family saves weeks. See [which project to start from](compatibility.html#which-project) and the [community ports](projects.html#community-ports).
+*   **A way to see what happened.** At first that's the screen. Plan early for a way to get the kernel log off the phone (more in step 2).
+
+## What a port actually changes
+
+Most of the work in these projects is generic: making XNU build, the file systems, Apple's missing drivers, the security stand-ins, the workarounds that keep iOS happy. That part carries over unchanged. The Pixel 6a port counted it for ios-sweet: of its 81 original kernel patches, about 66 don't care what phone they run on, about 10 only need new addresses, and only 5 are drivers for Qualcomm hardware.
+
+A port replaces the device-specific layer: how the phone boots your code, where its memory and devices are, and drivers for the chips on your board. It helps a lot that the bootloader leaves some hardware running when it hands over: the screen keeps showing its image buffer, the storage link is often still up, and the USB controller is often still powered. A port leans on that at first and replaces it with real drivers later.
+
+The steps below are in the order a port usually comes alive. Get each one working before moving on, because a problem in an early step looks like a mystery in a later one.
+
+## 1\. Get your own code running
+
+The bootloader has to accept an image you built. On Qualcomm phones that's an Android boot image whose "kernel" is really the project's shim (ios-sweet and its ports) or a UEFI firmware (HackiOS, UniXNU). Bootloaders are picky, and this is where many ports lose their first day:
+
+*   Boot image versions differ. Some bootloaders only accept the newer layout (v4, with a separate `vendor_boot`) and silently drop parts of an older one. The Redmi Note 12 port had to hide its payload inside the kernel image because its bootloader threw away the ramdisk.
+*   Some bootloaders want the kernel compressed or signed 
+
+[Answer truncated]
+
+Source: https://hackiosx.dev/porting
+Status: 200 OK
+Content-Type: text/html; charset=utf-8
+Fetched: 21464 bytes
+Processed: 19045 chars
+Cache: miss
+Truncated: true
+<system-reminder>
+Full output saved to: \\?\C:\Users\danie\.local\share\muse\sessions\2026\11\07\01a1b712-7955-7a03-a1d7-21c1c82d4320\tool-outputs\01a1b71a-299a-7e53-9b8c-b4077a8874af\call_01a1b71a15b874559d1a061cc79a89ae-web_fetch-page.txt
+Full output is longer than the visible window.
+Use PowerShell commands such as Get-Content and Select-String to inspect and search the full output.
+</system-reminder>

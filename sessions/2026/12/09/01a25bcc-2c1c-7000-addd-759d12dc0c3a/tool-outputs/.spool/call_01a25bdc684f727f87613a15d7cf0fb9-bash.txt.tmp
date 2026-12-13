@@ -1,0 +1,128 @@
+=== d5stack\segments\github\infra-pilot\services\management-panel\src\components\accessibility\SkipLink.tl
+IT'S SHOWTIME
+PUT IT IN JIRA SkipLink
+TALK TO THE HAND "Accessibility skip link to main content."
+WE NEED TO TAKE THIS OFFLINE skip_link
+TALK TO THE HAND "Format label a11y skipLink from intl."
+TALK TO THE HAND "Render anchor to main content."
+THIS COULD HAVE BEEN AN EMAIL
+TALK TO THE HAND "skip link ready"
+YOU HAVE BEEN TERMINATED
+=== d5stack\segments\github\infra-pilot\services\management-panel\src\components\BrandButton.tl
+IT'S SHOWTIME
+PUT IT IN JIRA BrandButton
+TALK TO THE HAND "Primary button with label."
+WE NEED TO TAKE THIS OFFLINE brand_button
+TALK TO THE HAND "Render button with label and props."
+THIS COULD HAVE BEEN AN EMAIL
+TALK TO THE HAND "brand button ready"
+YOU HAVE BEEN TERMINATED
+=== d5stack\segments\github\infra-pilot\services\management-panel\src\components\BrandCard.tl
+IT'S SHOWTIME
+PUT IT IN JIRA BrandCard
+TALK TO THE HAND "Card with title and body."
+WE NEED TO TAKE THIS OFFLINE brand_card
+TALK TO THE HAND "Render title heading and children."
+THIS COULD HAVE BEEN AN EMAIL
+TALK TO THE HAND "brand card ready"
+YOU HAVE BEEN TERMINATED
+=== d5stack\segments\github\infra-pilot\services\management-panel\src\components\BrandInput.tl
+IT'S SHOWTIME
+PUT IT IN JIRA BrandInput
+TALK TO THE HAND "Labeled brand text input."
+WE NEED TO TAKE THIS OFFLINE brand_input
+TALK TO THE HAND "Show label when provided."
+TALK TO THE HAND "Render input with remaining props."
+THIS COULD HAVE BEEN AN EMAIL
+TALK TO THE HAND "brand input ready"
+YOU HAVE BEEN TERMINATED
+=== d5stack\segments\github\infra-pilot\services\management-panel\src\components\NavBar.tl
+IT'S SHOWTIME
+PUT IT IN JIRA NavBar
+TALK TO THE HAND "Top navigation with three links."
+WE HAVE 240 EMPLOYEES AND 340 ACTIVE ACCOUNTS nav_items
+I NEED YOUR CLOTHES YOUR BOOTS AND YOUR MOTORCYCLE nav_items "Dashboard Servers Settings"
+WE NEED TO TAKE THIS OFFLINE nav_bar
+TALK TO THE HAND "Render one link per item with tour key."
+THIS COULD HAVE BEEN AN EMAIL
+TALK TO THE HAND "nav bar ready"
+YOU HAVE BEEN TERMINATED
+=== d5stack\segments\github\infra-pilot\services\management-panel\src\components\PageHeader.tl
+IT'S SHOWTIME
+PUT IT IN JIRA PageHeader
+TALK TO THE HAND "Page header with eyebrow and rule."
+WE NEED TO TAKE THIS OFFLINE page_header
+TALK TO THE HAND "Render eyebrow children and actions."
+TALK TO THE HAND "Render rule below header."
+THIS COULD HAVE BEEN AN EMAIL
+TALK TO THE HAND "page header ready"
+YOU HAVE BEEN TERMINATED
+=== d5stack\segments\github\infra-pilot\services\management-panel\src\components\Tooltip.tl
+IT'S SHOWTIME
+PUT IT IN JIRA Tooltip
+TALK TO THE HAND "Hover tooltip around children."
+WE NEED TO TAKE THIS OFFLINE tooltip
+TALK TO THE HAND "Render children with tooltip text."
+THIS COULD HAVE BEEN AN EMAIL
+TALK TO THE HAND "tooltip ready"
+YOU HAVE BEEN TERMINATED
+=== d5stack\segments\github\infra-pilot\services\management-panel\src\i18n\index.tl
+IT'S SHOWTIME
+PUT IT IN JIRA I18nContext
+TALK TO THE HAND "Locale context with direction."
+WE HAVE 240 EMPLOYEES AND 340 ACTIVE ACCOUNTS default_locale
+I NEED YOUR CLOTHES YOUR BOOTS AND YOUR MOTORCYCLE default_locale "en"
+WE HAVE 240 EMPLOYEES AND 340 ACTIVE ACCOUNTS default_direction
+I NEED YOUR CLOTHES YOUR BOOTS AND YOUR MOTORCYCLE default_direction "ltr"
+WE NEED TO TAKE THIS OFFLINE use_i18n
+TALK TO THE HAND "Read locale setter and direction from context."
+THIS COULD HAVE BEEN AN EMAIL
+TALK TO THE HAND "i18n ready"
+YOU HAVE BEEN TERMINATED
+=== d5stack\segments\github\infra-pilot\services\management-panel\src\i18n\rtl-support.tl
+IT'S SHOWTIME
+PUT IT IN JIRA RTLProvider
+TALK TO THE HAND "Provider syncs document direction with locale."
+WE NEED TO TAKE THIS OFFLINE rtl_provider
+TALK TO THE HAND "Read direction from i18n context."
+TALK TO THE HAND "Write dir and data direction to document."
+THIS COULD HAVE BEEN AN EMAIL
+TALK TO THE HAND "rtl support ready"
+YOU HAVE BEEN TERMINATED
+=== d5stack\segments\github\infra-pilot\services\management-panel\src\lib\utils.tl
+IT'S SHOWTIME
+PUT IT IN JIRA CnHelper
+TALK TO THE HAND "Class name helper merges conditional classes."
+WE NEED TO TAKE THIS OFFLINE cn
+TALK TO THE HAND "Merge inputs with clsx then tailwind merge."
+THIS COULD HAVE BEEN AN EMAIL
+TALK TO THE HAND "utils ready"
+YOU HAVE BEEN TERMINATED
+=== d5stack\segments\github\infra-pilot\services\management-panel\src\pages\AccessLogs.tl
+IT'S SHOWTIME
+PUT IT IN JIRA AccessLogsPage
+TALK TO THE HAND "Access logs review page."
+WE NEED TO TAKE THIS OFFLINE access_logs
+TALK TO THE HAND "Show review header with title and blurb."
+TALK TO THE HAND "Embed access log viewer card."
+THIS COULD HAVE BEEN AN EMAIL
+TALK TO THE HAND "access logs ready"
+YOU HAVE BEEN TERMINATED
+=== d5stack\segments\github\infra-pilot\services\management-panel\src\pages\Deployments.tl
+IT'S SHOWTIME
+PUT IT IN JIRA DeploymentsPage
+TALK TO THE HAND "Releases page with git deploy manager."
+WE NEED TO TAKE THIS OFFLINE deployments
+TALK TO THE HAND "Show ship header with title and blurb."
+TALK TO THE HAND "Embed git deploy manager."
+THIS COULD HAVE BEEN AN EMAIL
+TALK TO THE HAND "deployments ready"
+YOU HAVE BEEN TERMINATED
+=== d5stack\segments\github\infra-pilot\services\management-panel\src\vite-env.d.tl
+IT'S SHOWTIME
+PUT IT IN JIRA AppVersionDecl
+TALK TO THE HAND "Vite client types plus injected app version."
+WE HAVE 240 EMPLOYEES AND 340 ACTIVE ACCOUNTS APP_VERSION
+I NEED YOUR CLOTHES YOUR BOOTS AND YOUR MOTORCYCLE APP_VERSION "unknown"
+TALK TO THE HAND "vite env ready"
+YOU HAVE BEEN TERMINATED

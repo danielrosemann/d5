@@ -1,0 +1,9 @@
+ROUND 1 sha=d363e07 pending=0 failed=8
+  FAIL Management Panel CI / Validate Node.js service id=141490308829
+  FAIL Orchestrator Lint & Format id=141490308764
+  FAIL Scripts Verify Syntax id=141490308750
+  FAIL Orchestrator Unit Tests id=141490308725
+  FAIL Management Panel Playwright id=141490308703
+  FAIL Orchestrator Security Checks id=141490308634
+  FAIL CLI Lint & Format id=141490308616
+  FAIL Full Codebase Tests id=141490241704

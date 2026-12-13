@@ -1,0 +1,118 @@
+Read text file `tests/scripts/test_pr_voting.py`.
+(209 line(s) above)
+210|    pr_voting.run_gh = fake
+211|    assert pr_voting.is_ci_green("owner/repo", 1) is False
+212|
+213|
+214|def test_is_ci_green_unreadable_status_returns_false():
+215|    fake = FakeGh(fail_prefixes=[["pr", "view"]])
+216|    pr_voting.run_gh = fake
+217|    assert pr_voting.is_ci_green("owner/repo", 1) is False
+218|
+219|
+220|# ── main (end to end) ────────────────────────────────────────────────
+221|
+222|
+223|def test_main_merges_winner_and_comments():
+224|    fake = FakeGh(
+225|        prs=[make_pr(1, "Fix bug", created="2026-01-01T00:00:00Z")],
+226|        reactions={
+227|            "+1": [make_reaction("bob", "+1"), make_reaction("carol", "+1")],
+228|            "-1": [],
+229|        },
+230|    )
+231|    assert run_main(fake) == 0
+232|    assert fake.merge_calls == [
+233|        ["pr", "merge", "1", "--repo", "owner/repo", "--squash", "--delete-branch"]
+234|    ]
+235|    assert len(fake.comments) == 1
+236|    assert "weekly community vote" in fake.comments[0][-1]
+237|
+238|
+239|def test_main_dry_run_does_not_merge():
+240|    fake = FakeGh(
+241|        prs=[make_pr(1, "Fix bug", created="2026-01-01T00:00:00Z")],
+242|        reactions={"+1": [make_reaction("bob", "+1")], "-1": []},
+243|    )
+244|    assert run_main(fake, dry_run=True, min_voters=1) == 0
+245|    assert fake.merge_calls == []
+246|    assert fake.comments == []
+247|
+248|
+249|def test_main_no_eligible_winner():
+250|    fake = FakeGh(prs=[make_pr(1, "Fix bug", created="2026-01-01T00:00:00Z")])
+251|    assert run_main(fake, min_voters=1) == 0
+252|    assert fake.merge_calls == []
+253|
+254|
+255|def test_main_draft_pr_is_ineligible():
+256|    fake = FakeGh(
+257|        prs=[make_pr(1, "WIP", draft=True, created="2026-01-01T00:00:00Z")],
+258|        reactions={"+1": [make_reaction("bob", "+1")], "-1": []},
+259|    )
+260|    assert run_main(fake, min_voters=1) == 0
+261|    assert fake.merge_calls == []
+262|
+263|
+264|def test_main_failed_merge_returns_nonzero_and_comments():
+265|    fake = FakeGh(
+266|        prs=[make_pr(1, "Fix bug", created="2026-01-01T00:00:00Z")],
+267|        reactions={"+1": [make_reaction("bob", "+1")], "-1": []},
+268|        merge_ok=False,
+269|    )
+270|    assert run_main(fake, min_voters=1) == 1
+271|    assert len(fake.comments) == 1
+272|    assert "could not be merged" in fake.comments[0][-1]
+273|
+274|
+275|def test_main_net_negative_score_is_ineligible():
+276|    fake = FakeGh(
+277|        prs=[make_pr(1, "Fix bug", created="2026-01-01T00:00:00Z")],
+278|        reactions={"+1": [], "-1": [make_reaction("bob", "-1")]},
+279|    )
+280|    assert run_main(fake, min_voters=1) == 0
+281|    assert fake.merge_calls == []
+282|
+283|
+284|# ── failure propagation ──────────────────────────────────────────────
+285|
+286|
+287|def test_fetch_open_prs_raises_on_gh_failure():
+288|    fake = FakeGh(fail_prefixes=[["pr", "list"]])
+289|    pr_voting.run_gh = fake
+290|    with pytest.raises(subprocess.CalledProcessError):
+291|        pr_voting.fetch_open_prs("owner/repo")
+292|
+293|
+294|def test_fetch_reactions_raises_on_gh_failure():
+295|    fake = FakeGh(fail_prefixes=[["api"]])
+296|    pr_voting.run_gh = fake
+297|    with pytest.raises(subprocess.CalledProcessError):
+298|        pr_voting.fetch_reactions("owner/repo", 1, "+1")
+299|
+300|
+301|def test_comment_on_pr_failure_is_nonfatal():
+302|    fake = FakeGh(fail_prefixes=[["pr", "comment"]])
+303|    pr_voting.run_gh = fake
+304|    assert pr_voting.comment_on_pr("owner/repo", 1, "body") is None
+305|
+306|
+307|def test_main_failed_merge_comment_failure_still_returns_1():
+308|    fake = FakeGh(
+309|        prs=[make_pr(1, "Fix bug", created="2026-01-01T00:00:00Z")],
+310|        reactions={"+1": [make_reaction("bob", "+1")], "-1": []},
+311|        merge_ok=False,
+312|        fail_prefixes=[["pr", "comment"]],
+313|    )
+314|    assert run_main(fake, min_voters=1) == 1
+315|    assert fake.comments == []
+316|
+317|
+318|def test_main_comment_failure_after_merge_still_prints_result():
+319|    fake = FakeGh(
+320|        prs=[make_pr(1, "Fix bug", created="2026-01-01T00:00:00Z")],
+321|        reactions={"+1": [make_reaction("bob", "+1")], "-1": []},
+322|        fail_prefixes=[["pr", "comment"]],
+323|    )
+324|    assert run_main(fake, min_voters=1) == 0
+325|    assert len(fake.merge_calls) == 1

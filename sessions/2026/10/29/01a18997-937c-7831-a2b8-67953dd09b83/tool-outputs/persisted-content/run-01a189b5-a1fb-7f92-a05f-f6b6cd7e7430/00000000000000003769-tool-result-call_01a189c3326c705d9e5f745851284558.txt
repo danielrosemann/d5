@@ -1,0 +1,148 @@
+Read text file `services/orchestrator-agent/manifest/schema.py`.
+(129 line(s) above)
+130|    replication: int = 1
+131|
+132|
+133|@dataclass
+134|class InfraFileSpec:
+135|    instances: List[InfraInstance] = field(default_factory=list)
+136|    networks: List[InfraNetwork] = field(default_factory=list)
+137|    storage: List[InfraStorage] = field(default_factory=list)
+138|
+139|
+140|@dataclass
+141|class InfraFileMetadata:
+142|    name: str = "default"
+143|    region: str = "default"
+144|    project: str = "default"
+145|    environment: str = "production"
+146|    labels: Dict[str, str] = field(default_factory=dict)
+147|
+148|
+149|@dataclass
+150|class InfraFile:
+151|    """Top-level manifest representing desired infrastructure state."""
+152|
+153|    api_version: str = "v1"
+154|    kind: str = "InfraFile"
+155|    metadata: InfraFileMetadata = field(default_factory=InfraFileMetadata)
+156|    spec: InfraFileSpec = field(default_factory=InfraFileSpec)
+157|
+158|    @classmethod
+159|    def from_dict(cls, data: Dict[str, Any]) -> "InfraFile":
+160|        """Parse a raw dictionary (from YAML/JSON) into typed models."""
+161|        meta_data = data.get("metadata", {})
+162|        spec_data = data.get("spec", {})
+163|
+164|        metadata = InfraFileMetadata(
+165|            name=meta_data.get("name", "default"),
+166|            region=meta_data.get("region", "default"),
+167|            project=meta_data.get("project", "default"),
+168|            environment=meta_data.get("environment", "production"),
+169|            labels=meta_data.get("labels", {}),
+170|        )
+171|
+172|        instances = []
+173|        for inst in spec_data.get("instances", []):
+174|            hc = inst.get("health_check")
+175|            health_check = HealthCheckSpec(**hc) if hc else None
+176|            instances.append(
+177|                InfraInstance(
+178|                    name=inst.get("name", ""),
+179|                    provider=inst.get("provider", "docker"),
+180|                    image=inst.get("image", "ubuntu:22.04"),
+181|                    cpu=inst.get("cpu", 1.0),
+182|                    memory_mb=inst.get("memory_mb", 512),
+183|                    storage_gb=inst.get("storage_gb", 10),
+184|                    ports=inst.get("ports", {}),
+185|                    env=inst.get("env", {}),
+186|                    labels=inst.get("labels", {}),
+187|                    region=inst.get("region", ""),
+188|                    ssh_keys=inst.get("ssh_keys", []),
+189|                    user_data=inst.get("user_data", ""),
+190|                    network=inst.get("network", ""),
+191|                    health_check=health_check,
+192|                    auto_remediate=inst.get("auto_remediate", True),
+193|                    min_replicas=inst.get("min_replicas", 1),
+194|                    max_replicas=inst.get("max_replicas", 1),
+195|                    metadata=inst.get("metadata", {}),
+196|                )
+197|            )
+198|
+199|        networks = [InfraNetwork(**n) for n in spec_data.get("networks", [])]
+200|        storage = [InfraStorage(**s) for s in spec_data.get("storage", [])]
+201|
+202|        return cls(
+203|            api_version=data.get("api_version", "v1"),
+204|            kind=data.get("kind", "InfraFile"),
+205|            metadata=metadata,
+206|            spec=InfraFileSpec(
+207|                instances=instances,
+208|                networks=networks,
+209|                storage=storage,
+210|            ),
+211|        )
+212|
+213|    def validate(self, strict: bool = False) -> None:
+214|        """Validate manifest content; raise ValueError on violation.
+215|
+216|        Lenient checks always apply (types, sizes, image/port/env shape).
+217|        With ``strict=True`` (untrusted API input) host ports < 1025 are
+218|        additionally rejected – binding privileged ports requires an
+219|        explicit operator override outside the manifest.
+220|        """
+221|        if not NAME_PATTERN.fullmatch(self.metadata.name):
+222|            raise ValueError(f"invalid metadata.name: {self.metadata.name!r}")
+223|        if len(self.spec.instances) > MAX_INSTANCES:
+224|            raise ValueError(
+225|                f"too many instances: {len(self.spec.instances)} > {MAX_INSTANCES}"
+226|            )
+227|        if len(self.spec.networks) > MAX_NETWORKS:
+228|            raise ValueError(
+229|                f"too many networks: {len(self.spec.networks)} > {MAX_NETWORKS}"
+230|            )
+231|        if len(self.spec.storage) > MAX_STORAGE:
+232|            raise ValueError(
+233|                f"too many storage volumes: {len(self.spec.storage)} > {MAX_STORAGE}"
+234|            )
+235|        for inst in self.spec.instances:
+236|            _validate_instance(inst, strict=strict)
+237|        for network in self.spec.networks:
+238|            _validate_network(network)
+239|        for volume in self.spec.storage:
+240|            _validate_storage(volume)
+241|
+242|    def to_dict(self) -> Dict[str, Any]:
+243|        """Serialize back to a plain dictionary."""
+244|        return {
+245|            "api_version": self.api_version,
+246|            "kind": self.kind,
+247|            "metadata": {
+248|                "name": self.metadata.name,
+249|                "region": self.metadata.region,
+250|                "project": self.metadata.project,
+251|                "environment": self.metadata.environment,
+252|                "labels": self.metadata.labels,
+253|            },
+254|            "spec": {
+255|                "instances": [
+256|                    {
+257|                        "name": i.name,
+258|                        "provider": i.provider,
+259|                        "image": i.image,
+260|                        "cpu": i.cpu,
+261|                        "memory_mb": i.memory_mb,
+262|                        "storage_gb": i.storage_gb,
+263|                        "ports": i.ports,
+264|                        "env": i.env,
+265|                        "labels": i.labels,
+266|                        "region": i.region,
+267|                        "ssh_keys": i.ssh_keys,
+268|                        "user_data": i.user_data,
+269|                        "network": i.network,
+270|                        "health_check": (
+271|                            {
+272|                                "type": (
+273|                                    i.health_check.type.value
+274|                                    if isinstance(i.health_check.type, HealthCheckType)
+(more lines below)

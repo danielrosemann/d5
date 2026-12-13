@@ -1,0 +1,9 @@
+records: 5360
+Traceback (most recent call last):
+  File "C:\Users\danie\OneDrive\Documents\usb-drive-data\brave mc world\extract_idb.py", line 169, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\danie\OneDrive\Documents\usb-drive-data\brave mc world\extract_idb.py", line 153, in main
+    hit = [kw.decode() for kw in keywords if kw in k or kw in k.lower()]
+                                             ^^^^^^^
+TypeError: a bytes-like object is required, not 'str'

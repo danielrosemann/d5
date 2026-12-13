@@ -1,0 +1,113 @@
+---STRANDED INDEX---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stranded Horizons</title>
+    <style>
+        :root {
+            --primary-color: #6c5ce7;
+            --secondary-color: #a29bfe;
+            --accent-color: #fd79a8;
+            --dark-bg: #1a1a2e;
+            --card-bg: #ffffff;
+            --text-light: #ffffff;
+            --text-dark: #2d3436;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+---BROWSERGAME INDEX---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6c5ce7;
+            --secondary-color: #a29bfe;
+            --accent-color: #fd79a8;
+            --dark-bg: #1a1a2e;
+            --card-bg: #ffffff;
+            --text-light: #ffffff;
+            --text-dark: #2d3436;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+---HOSTING SITE---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hosting-Club.de - Free Servers With Maximum Power!</title>
+    <style>
+        :root {
+            --primary-bg: #14151a;
+            --secondary-bg: #1e2028;
+            --card-bg: #252731;
+            --text-color: #ffffff;
+---NONROOT HTML---
+== archive-unsorted-cascadeprojects ==
+windsurf-project\index.html
+windsurf-project\posts\docker-einfach-erklaert.html
+windsurf-project\posts\linux-vs-windows-server-welcher-ist-besser.html
+windsurf-project\posts\unterschied-zwischen-http-und-https.html
+windsurf-project\posts\was-ist-ein-server-einfach-erklaert.html
+windsurf-project\posts\was-ist-eine-firewall-wirklich.html
+== browser-games-color-cascade-browser-video-game ==
+color-cascade\index.html
+== cloud-hosting-saas-vercel-like-lxc-container-platform ==
+vercel-clone\templates\deploy.html
+vercel-clone\templates\index.html
+vercel-clone\templates\register.html
+== startup-business-concepts-video-platform ==
+templates\base.html
+templates\index.html
+templates\login.html
+templates\register.html
+templates\upload.html
+templates\video.html
+== utilities-desktop-tools-speedsnap ==
+templates\index.html
+== utilities-desktop-tools-speedtest ==
+templates\index.html
+== productivity-sharing-apps-pichosty ==
+templates\base.html
+templates\gallery.html
+templates\index.html
+templates\login.html
+templates\register.html
+templates\upload.html
+== startup-business-concepts-securestream-vpn ==
+client\index.html
+Get-ChildItem : Der Pfad "C:\Users\danie\OneDrive\Documents\d5\projects\utilities-desktop-tools-clearcall" kann nicht 
+gefunden werden, da er nicht vorhanden ist.
+In Zeile:1 Zeichen:950
++ ... l')) { $f = Get-ChildItem -LiteralPath (Join-Path 'projects' $s) -Rec ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\danie\...tools-clearcall:String) [Get-ChildItem], ItemNotFound 
+   Exception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 
+== utilities-desktop-tools-clearcall ==
+== browser-games-shooter-html-css-javascript-and-python ==
+index.html
+== archive-unsorted-guestbook-html-css-javascript ==
+html\index.html
+== startup-business-concepts-zapfile-html-css-javascript ==
+indexs.html
+== learning-projects-cssundhtml ==
+index.html
+CSSundHTML 2.0\index.html

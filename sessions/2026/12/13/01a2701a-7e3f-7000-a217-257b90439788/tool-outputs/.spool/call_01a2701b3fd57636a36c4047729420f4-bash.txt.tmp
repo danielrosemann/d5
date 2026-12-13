@@ -1,0 +1,24 @@
+
+
+    Verzeichnis: C:\Users\danie\.t3\worktrees\d5\feature-25-more-open-id-b25bcabcb76f0e27\.github\workflows
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a----        13.12.2026     16:51          28142 ci.yml                                                               
+-a----        13.12.2026     16:51           1663 pr-vote-merge.yml                                                    
+-a----        13.12.2026     16:51           1161 release.yml                                                          
+-a----        13.12.2026     16:51           5321 reusable-node-service.yml                                            
+-a----        13.12.2026     16:51           4287 screenshots.yml                                                      
+---
+25-more-open-ideas.md
+building-a-specialized-llm-for-fivem-lua-code-generation.md
+D5-PORT-REPORT.md
+from-basic-prompts-to-reliable-ai-workflows.md
+GOOSE-PORT-REPORT.md
+INTEGRATION.md
+SHELL.md
+UNIFICATION.md
+ZIMBU-PORT-REPORT.md
+
+

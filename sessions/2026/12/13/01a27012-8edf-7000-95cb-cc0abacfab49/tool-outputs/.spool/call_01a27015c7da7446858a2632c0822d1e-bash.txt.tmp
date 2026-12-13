@@ -1,0 +1,25 @@
+[feature/open-ideas-vision 477d5ec3] Merge remote-tracking branch 'main/main' into feature/open-ideas-vision
+===
+commit 477d5ec36a9b11e8491d16b0c49f96e30bef661c
+Merge: 55126a2d 5ae8ce51
+Author: Daniel Rosemann <daniel.rosemann10@gmail.com>
+Date:   Sun Dec 13 16:46:51 2026 +0100
+
+    Merge remote-tracking branch 'main/main' into feature/open-ideas-vision
+    
+    # Conflicts:
+    #       .github/workflows/ci.yml
+    #       app/package.json
+    #       d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave1.py
+    #       d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave2.py
+    #       d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave3.py
+    #       d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave4.py
+    #       d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave5.py
+477d5ec3 Merge remote-tracking branch 'main/main' into feature/open-ideas-vision
+5ae8ce51 Merge pull request #29 from danielrosemann/feature/25-more-open-ideas
+18c61b65 Add 25 more open ideas nobody else can build
+On branch feature/open-ideas-vision
+Your branch is ahead of 'main/feature/open-ideas-vision' by 17 commits.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean

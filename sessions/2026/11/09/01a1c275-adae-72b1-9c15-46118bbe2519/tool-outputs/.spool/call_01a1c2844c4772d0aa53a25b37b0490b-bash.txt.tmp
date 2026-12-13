@@ -1,0 +1,17 @@
+ls : Zugriff verweigert
+In Zeile:1 Zeichen:1
++ ls "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\BrechtSanders.WinLibs ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (C:\Users\danie\...bwe\mingw64\bin:String) [Get-ChildItem], Unauthoriz 
+   edAccessException
+    + FullyQualifiedErrorId : ItemExistsUnauthorizedAccessError,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 
+ls : Der Pfad "C:\Users\danie\AppData\Local\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget
+.Source_8wekyb3d8bbwe\mingw64\bin" kann nicht gefunden werden, da er nicht vorhanden ist.
+In Zeile:1 Zeichen:1
++ ls "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\BrechtSanders.WinLibs ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\danie\...bwe\mingw64\bin:String) [Get-ChildItem], ItemNotFound 
+   Exception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 

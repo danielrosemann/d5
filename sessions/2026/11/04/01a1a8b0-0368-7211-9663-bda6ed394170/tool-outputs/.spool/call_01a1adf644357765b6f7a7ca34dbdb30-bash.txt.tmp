@@ -1,0 +1,84 @@
+ M cli/README.md
+ M cli/ipilot/core/cli.py
+ M cli/ipilot/main.py
+ M cli/ipilot/output/formatters.py
+ M cli/ipilot/output/formatters.tl
+ M cli/ipilot/output/styling.py
+ M cli/ipilot/output/styling.tl
+ M services/management-panel/src/App.tsx
+ M services/management-panel/src/components/AIConfigAdvisor.tsx
+ M services/management-panel/src/components/AccessLogViewer.tsx
+ M services/management-panel/src/components/ActivityFeed.tsx
+ M services/management-panel/src/components/AlertConfig.tsx
+ M services/management-panel/src/components/AlertHistory.tsx
+ M services/management-panel/src/components/AppCard.tsx
+ M services/management-panel/src/components/BackupArtifacts.tsx
+ M services/management-panel/src/components/BackupManager.tsx
+ M services/management-panel/src/components/BackupStatus.tsx
+ M services/management-panel/src/components/BillingDashboard.tsx
+ M services/management-panel/src/components/BrandButton.tsx
+ M services/management-panel/src/components/BrandCard.tsx
+ M services/management-panel/src/components/BrandInput.tsx
+ M services/management-panel/src/components/BulkOperations.tsx
+ M services/management-panel/src/components/ChangeApproval.tsx
+ M services/management-panel/src/components/CollaborativeTerminal.tsx
+ M services/management-panel/src/components/ConfigEditor.tsx
+ M services/management-panel/src/components/ConfigVersionControl.tsx
+ M services/management-panel/src/components/CronJobManager.tsx
+ M services/management-panel/src/components/DatabaseManager.tsx
+ M services/management-panel/src/components/FleetWhy.tsx
+ M services/management-panel/src/components/GitDeployManager.tsx
+ M services/management-panel/src/components/GlobalSearch.tsx
+ M services/management-panel/src/components/HealthCheckDashboard.tsx
+ M services/management-panel/src/components/KnowledgeBase/ArticleEditor.tsx
+ M services/management-panel/src/components/KnowledgeBase/ArticleList.tsx
+ M services/management-panel/src/components/KnowledgeBase/ArticleViewer.tsx
+ M services/management-panel/src/components/KnowledgeBase/CategoryTree.tsx
+ M services/management-panel/src/components/LiveLogs.tsx
+ M services/management-panel/src/components/MainLayout.tsx
+ M services/management-panel/src/components/MaintenanceScheduler.tsx
+ M services/management-panel/src/components/MetricCard.tsx
+ M services/management-panel/src/components/MetricsConfig.tsx
+ M services/management-panel/src/components/MetricsOverview.tsx
+ M services/management-panel/src/components/ModpackBrowser.tsx
+ M services/management-panel/src/components/OnboardingWizard.tsx
+ M services/management-panel/src/components/PerformanceChart.tsx
+ M services/management-panel/src/components/PlayerCountChart.tsx
+ M services/management-panel/src/components/PluginCard.tsx
+ M services/management-panel/src/components/RealtimeMetrics.tsx
+ M services/management-panel/src/components/ResourceChart.tsx
+ M services/management-panel/src/components/ResourceDistribution.tsx
+ M services/management-panel/src/components/ResourceMonitor.tsx
+ M services/management-panel/src/components/ServerOperationsHub.tsx
+ M services/management-panel/src/components/Sidebar.tsx
+ M services/management-panel/src/components/SystemGauge.tsx
+ M services/management-panel/src/components/SystemOverview.tsx
+ M services/management-panel/src/components/TwoFactorSetup.tsx
+ M services/management-panel/src/i18n/LanguageSelector.tsx
+ M services/management-panel/src/index.css
+ M services/management-panel/src/pages/AccessLogs.tsx
+ M services/management-panel/src/pages/AppDetail.tsx
+ M services/management-panel/src/pages/AppForm.tsx
+ M services/management-panel/src/pages/AuditLog.tsx
+ M services/management-panel/src/pages/Backups.tsx
+ M services/management-panel/src/pages/Customers.tsx
+ M services/management-panel/src/pages/Dashboard.tsx
+ M services/management-panel/src/pages/DeployFreeze.tsx
+ M services/management-panel/src/pages/Deployments.tsx
+ M services/management-panel/src/pages/FeatureFlags.tsx
+ M services/management-panel/src/pages/GitBlame.tsx
+ M services/management-panel/src/pages/KnowledgeBase.tsx
+ M services/management-panel/src/pages/Monitoring.tsx
+ M services/management-panel/src/pages/Reports.tsx
+ M services/management-panel/src/pages/Settings.tsx
+ M services/management-panel/src/pages/Setup.tsx
+ M wiki/09-FAQ.md
+ M wiki/Home.md
+ M wiki/_Sidebar.md
+?? local
+?? remote
+===
+main
+527a46b Add deployment freeze gate (moon-phase-deployment-gate) (#488)
+d88db91 feat(panel): Deployment-Freeze mit Fenster, Policy und Signalen (Idee #48) (#487)
+df1cbab chore(deps): update pytest requirement from <10,>=9.1.1 to >=9.2.0,<10 (#479)

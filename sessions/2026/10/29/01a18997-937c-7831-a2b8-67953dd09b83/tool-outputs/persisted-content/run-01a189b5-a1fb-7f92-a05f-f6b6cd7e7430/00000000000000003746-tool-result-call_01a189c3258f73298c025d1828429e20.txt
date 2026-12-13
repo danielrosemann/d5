@@ -1,0 +1,132 @@
+Read text file `services/orchestrator-agent/manifest/schema.py`.
+1|"""Data models for the InfraFile declarative manifest format.
+2|
+3|Example ``infra.yaml``::
+4|
+5|    api_version: v1
+6|    kind: InfraFile
+7|    metadata:
+8|      name: my-infra
+9|      region: us-east-1
+10|    spec:
+11|      instances:
+12|        - name: web-01
+13|          provider: docker
+14|          image: nginx:latest
+15|          cpu: 1
+16|          memory_mb: 512
+17|          storage_gb: 10
+18|          ports:
+19|            "80/tcp": "8080"
+20|          labels:
+21|            app: web
+22|          health_check:
+23|            type: http
+24|            target: http://localhost:80/health
+25|      networks:
+26|        - name: internal
+27|          cidr: 10.0.0.0/24
+28|      storage:
+29|        - name: data-volume
+30|          size_gb: 50
+31|          driver: local
+32|"""
+33|
+34|import re
+35|from dataclasses import dataclass, field
+36|from enum import Enum
+37|from ipaddress import ip_network
+38|from typing import Any, Dict, List, Optional
+39|
+40|# Validation bounds for manifests. from_dict() stays lenient (parsing only);
+41|# call validate() / validate_strict() before reconciling untrusted input
+42|# (see deployment_apply in webhook_server.py).
+43|MAX_INSTANCES = 50
+44|MAX_NETWORKS = 50
+45|MAX_STORAGE = 50
+46|MAX_PORT_MAPPINGS = 16
+47|MAX_ENV_ENTRIES = 64
+48|MAX_LABEL_ENTRIES = 64
+49|MAX_ENV_VALUE_LEN = 4096
+50|MAX_USER_DATA_LEN = 65536
+51|MAX_SSH_KEYS = 16
+52|MAX_SSH_KEY_LEN = 8192
+53|NAME_PATTERN = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$")
+54|IMAGE_PATTERN = re.compile(
+55|    r"^[a-z0-9._/-]+(?::[A-Za-z0-9_.-]+)?(?:@[A-Za-z0-9_.-]+:[A-Fa-f0-9]+)?$"
+56|)
+57|ENV_KEY_PATTERN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+58|PORT_KEY_PATTERN = re.compile(r"^(\d{1,5})/(tcp|udp)$")
+59|# Env vars that must never come from a manifest: they escape confinement
+60|# (library preload) or redirect control-plane connections.
+61|DENIED_ENV_VARS = frozenset(
+62|    {
+63|        "LD_PRELOAD",
+64|        "LD_LIBRARY_PATH",
+65|        "DOCKER_HOST",
+66|        "DOCKER_TLS_VERIFY",
+67|        "DOCKER_CERT_PATH",
+68|    }
+69|)
+70|
+71|
+72|class HealthCheckType(str, Enum):
+73|    PING = "ping"
+74|    PORT = "port"
+75|    PROCESS = "process"
+76|    HTTP = "http"
+77|    TCP = "tcp"
+78|
+79|
+80|@dataclass
+81|class HealthCheckSpec:
+82|    type: HealthCheckType = HealthCheckType.HTTP
+83|    target: str = "http://localhost:80/health"
+84|    interval_seconds: int = 30
+85|    timeout_seconds: int = 10
+86|    retries: int = 3
+87|
+88|
+89|@dataclass
+90|class InfraInstance:
+91|    name: str
+92|    provider: str = "docker"
+93|    image: str = "ubuntu:22.04"
+94|    cpu: float = 1.0
+95|    memory_mb: int = 512
+96|    storage_gb: int = 10
+97|    ports: Dict[str, str] = field(default_factory=dict)
+98|    env: Dict[str, str] = field(default_factory=dict)
+99|    labels: Dict[str, str] = field(default_factory=dict)
+100|    region: str = ""
+101|    ssh_keys: List[str] = field(default_factory=list)
+102|    user_data: str = ""
+103|    network: str = ""
+104|    health_check: Optional[HealthCheckSpec] = None
+105|    auto_remediate: bool = True
+106|    min_replicas: int = 1
+107|    max_replicas: int = 1
+108|    metadata: Dict[str, Any] = field(default_factory=dict)
+109|
+110|
+111|@dataclass
+112|class InfraNetwork:
+113|    name: str
+114|    cidr: str = "10.0.0.0/24"
+115|    gateway: str = ""
+116|    dns: List[str] = field(default_factory=list)
+117|    vlan_id: Optional[int] = None
+118|    provider: str = "docker"
+119|    region: str = ""
+120|
+121|
+122|@dataclass
+123|class InfraStorage:
+124|    name: str
+125|    size_gb: int = 10
+126|    driver: str = "local"
+127|    mount_point: str = "/data"
+128|    provider: str = "docker"
+129|    region: str = ""
+130|    replication: int = 1
+(more lines below)

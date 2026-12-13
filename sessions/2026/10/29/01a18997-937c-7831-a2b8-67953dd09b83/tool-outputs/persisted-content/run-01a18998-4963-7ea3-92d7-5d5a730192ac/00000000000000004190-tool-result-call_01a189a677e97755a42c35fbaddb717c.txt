@@ -1,0 +1,102 @@
+Read text file `scripts/release.sh`.
+1|#!/usr/bin/env bash
+2|set -euo pipefail
+3|
+4|SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+5|ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+6|
+7|GREEN='\033[0;32m'
+8|BLUE='\033[0;34m'
+9|YELLOW='\033[1;33m'
+10|RED='\033[0;31m'
+11|NC='\033[0m'
+12|
+13|info()    { echo -e "${BLUE}${1}${NC}"; }
+14|success() { echo -e "${GREEN}${1}${NC}"; }
+15|warn()    { echo -e "${YELLOW}${1}${NC}"; }
+16|error()   { echo -e "${RED}${1}${NC}" >&2; }
+17|
+18|usage() {
+19|  cat <<EOF
+20|Create a new release tag and optionally update changelog and push.
+21|
+22|Usage: $(basename "$0") [OPTIONS]
+23|
+24|Options:
+25|  -t, --tag TAG        Release tag name (e.g., v1.2.3)
+26|  -m, --message MSG    Release message (default: "Release <tag>")
+27|  -c, --changelog      Update CHANGELOG.md with an entry for this release
+28|  -p, --push           Push the tag and any changelog commits to origin
+29|  --help               Show this help message
+30|EOF
+31|  exit 0
+32|}
+33|
+34|TAG=""
+35|MESSAGE=""
+36|UPDATE_CHANGELOG=false
+37|PUSH=false
+38|
+39|while [[ $# -gt 0 ]]; do
+40|  case "$1" in
+41|    -t|--tag) TAG="$2"; shift 2 ;;
+42|    -m|--message) MESSAGE="$2"; shift 2 ;;
+43|    -c|--changelog) UPDATE_CHANGELOG=true; shift ;;
+44|    -p|--push) PUSH=true; shift ;;
+45|    --help) usage ;;
+46|    *) error "Unknown option: $1"; usage ;;
+47|  esac
+48|done
+49|
+50|if [[ -z "$TAG" ]]; then
+51|  error "Tag must be provided with -t or --tag"
+52|  usage
+53|fi
+54|
+55|if [[ -z "$MESSAGE" ]]; then
+56|  MESSAGE="Release ${TAG}"
+57|fi
+58|
+59|cd "$ROOT_DIR"
+60|info "Preparing release for tag: ${TAG}"
+61|
+62|RELEASE_ART=$(find images-for-releases -maxdepth 1 -name '*.png' 2>/dev/null | shuf -n1)
+63|if [[ -n "$RELEASE_ART" ]]; then
+64|  mkdir -p branding
+65|  cp "$RELEASE_ART" branding/release-art.png
+66|  info "Selected release artwork: $RELEASE_ART"
+67|fi
+68|
+69|if ! git diff --quiet HEAD; then
+70|  error "Working tree is not clean. Commit or stash changes before releasing."
+71|  exit 1
+72|fi
+73|
+74|git tag -a "$TAG" -m "$MESSAGE"
+75|success "Created annotated tag ${TAG}"
+76|
+77|if [[ "$UPDATE_CHANGELOG" == true ]]; then
+78|  CHANGELOG_FILE="CHANGELOG.md"
+79|  DATE=$(date +"%Y-%m-%d")
+80|  ENTRY_HEADING="\n## ${TAG} - ${DATE}\n\n- Release: ${MESSAGE}\n"
+81|  if [[ -f "$CHANGELOG_FILE" ]]; then
+82|    printf "%s" "$ENTRY_HEADING" >> "$CHANGELOG_FILE"
+83|  else
+84|    printf "# Changelog\n%s" "$ENTRY_HEADING" > "$CHANGELOG_FILE"
+85|  fi
+86|  git add CHANGELOG.md
+87|  git commit -m "docs: update changelog for ${TAG}"
+88|  success "CHANGELOG.md updated for ${TAG}"
+89|fi
+90|
+91|if [[ "$PUSH" == true ]]; then
+92|  git push origin "$TAG"
+93|  success "Pushed tag ${TAG} to origin"
+94|
+95|  if [[ -f branding/release-art.png ]]; then
+96|    gh release upload "$TAG" branding/release-art.png --clobber 2>/dev/null || \
+97|      warn "gh release upload failed (install GitHub CLI?)"
+98|  fi
+99|fi
+100|
+101|success "Release scaffold complete."

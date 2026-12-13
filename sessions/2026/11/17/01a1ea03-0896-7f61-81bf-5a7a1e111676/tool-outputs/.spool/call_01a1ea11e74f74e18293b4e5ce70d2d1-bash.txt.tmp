@@ -1,0 +1,7 @@
+27: Bukkit.getConsoleSender().sendMessage("õc[BFFA] Inventar-Datei fr " + uuid + " konnte nicht erstellt werden: " + e.getMessage());
+29: Bukkit.getPluginManager().getPlugin("BFFA").getLogger().warning("Inventar-Speichern fehlgeschlagen (" + uuid + "): " + e.getMessage());
+30: e.printStackTrace();
+67: Bukkit.getConsoleSender().sendMessage("õc[BFFA] Fehler beim Speichern des Inventars fr " + uuid + ": " + e.getMessage());
+69: Bukkit.getPluginManager().getPlugin("BFFA").getLogger().warning("Inventar-Speichern fehlgeschlagen (" + uuid + "): " + e.getMessage());
+70: e.printStackTrace();
+

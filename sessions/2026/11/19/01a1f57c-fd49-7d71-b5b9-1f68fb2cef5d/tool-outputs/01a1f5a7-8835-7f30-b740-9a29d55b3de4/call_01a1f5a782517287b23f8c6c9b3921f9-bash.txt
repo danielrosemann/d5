@@ -1,0 +1,1469 @@
+07ec4f43 Untrack muse-code session data, ignore trajectory, add root package.json/vision
+e9791f53 commit all unstaged
+31e2e1e3 ShadowCore: merged README with all project READMEs and contributors
+7b16bb8c ShadowCore: merged README, licenses, integration docs, launcher app
+673cd8bc Import snapshot of utilities-&-desktop-tools-clearcall (no readable git history in source)
+967cd613 Import snapshot of archive-unsorted-chat-app (no readable git history in source)
+af74096d Import snapshot of ai-&-llm-projects-ai-chat-website-chat (no readable git history in source)
+15adcb4e Import snapshot of ai-&-llm-projects-ai-assistant-html,-css,-javascript,-python-(flask)-for-openai-api (no readable git history in source)
+6ada384d Add 'projects/utilities-&-desktop-tools-youtube-downloader/' from commit '041ea9d58c91016d9bd99a47988bcc5a7de26016'
+adbef37e Add 'projects/utilities-&-desktop-tools-ui-optimization/' from commit '012a1d42380d75cda8f141711828c9d3a27d7fb3'
+9dec9be6 Add 'projects/utilities-&-desktop-tools-data-optimization/' from commit '65383f80bfe28d1c48953d5ec04c8e329d632164'
+d99a9aff Add 'projects/utilities-&-desktop-tools-audio_visualizer/' from commit '2a29526db9e7626521945ef211ec32813fc28a24'
+6b6cd27f Add 'projects/startup-&-business-concepts-scalable-arnoldc-ecommerce/' from commit '64922564f9cb341ce57183d6e32529646a6cba72'
+c108f066 Add 'projects/startup-&-business-concepts-party-planner-party-planner/' from commit '8fa279dfc746d326dd39aa1f1fa123103ef6a636'
+1fee22e6 Add 'projects/startup-&-business-concepts-party-planner/' from commit 'cbde39825d9012b26960b4854ba8fee76fc11cec'
+887e2492 Add 'projects/startup-&-business-concepts-online-game-frontend/' from commit 'c0f9a3f3a66d4b0685964eb99bf4e035c925449d'
+0ae21e9d Add 'projects/startup-&-business-concepts-online-game-backend/' from commit '7047f6d9f65463cf6e6c6054d5ee6152897cdd3b'
+f6e55a99 Add 'projects/startup-&-business-concepts-old-party-planner/' from commit '8fa279dfc746d326dd39aa1f1fa123103ef6a636'
+5b95fdde Add 'projects/productivity-&-sharing-apps-shortify/' from commit '9f03453e2b60dc9ec2b0f8cc2baa8d8ea57f6413'
+3d23e2e0 Add 'projects/productivity-&-sharing-apps-sharebox/' from commit '12c621b99dda1993b1f4762015e690404b51c795'
+9a8d1527 Add 'projects/productivity-&-sharing-apps-photoshare/' from commit '0c558a3a33ad977425323e5f10f6fbc96030ba4f'
+c33d4d59 Add 'projects/productivity-&-sharing-apps-notenest/' from commit '67b1d65ad448d724d4d6411a6770bf6a766cbab2'
+fa3ca600 Add 'projects/productivity-&-sharing-apps-link-shortener/' from commit '9f03453e2b60dc9ec2b0f8cc2baa8d8ea57f6413'
+550107da Add 'projects/personal-&-client-websites-portfolio/' from commit '15b636c76270370e8c6e7cac3cd9db02454a7ce9'
+e7fdd797 Add 'projects/personal-&-client-websites-jonathan-site/' from commit 'b50cfc3ce535719fbb8fc76c6924a028a2162f86'
+32562366 Add 'projects/personal-&-client-websites-d5niel/' from commit 'a69b84ba99c0a7bbefe12c14c8959b448bccfb5a'
+f150d2b8 Add 'projects/minecraft-plugins-&-server-systems-tnt-remover/' from commit '50cb8caaddceac1d511a10643f4dc344329d3ee2'
+aa615751 Add 'projects/minecraft-plugins-&-server-systems-locate-structure-minecraft/' from commit '78cf860ec8c19a434c6f7bb1dd8b640f318634ad'
+38639c6f Add 'projects/minecraft-plugins-&-server-systems-clan-wars/' from commit 'abf0c1aa2589c294f957f0a57b8bd8559bcf2877'
+89dfd92e Add 'projects/minecraft-plugins-&-server-systems-buildffa-revamp/' from commit '3db1297894c39603b3cf370e6e3bcbccab014ed0'
+4c5ff8d1 Add 'projects/minecraft-plugins-&-server-systems-bedwars/' from commit '099fd200a787a91508195dcb71a00056b9f5085c'
+7463f764 Add 'projects/minecraft-plugins-&-server-systems-arena-auto-reset/' from commit '21e646791fdbece62522baebbdcb5c5883873f03'
+8495e2e2 Add 'projects/learning-projects-traumalang/' from commit 'be45e7b28769b80839da23bc78af3be4cdc95a21'
+a9f3f646 Add 'projects/learning-projects-python-code/' from commit '727add46804fa5bc63c5d6fa020eeaaeb7e846ae'
+95c076b9 Add 'projects/learning-projects-python/' from commit '727add46804fa5bc63c5d6fa020eeaaeb7e846ae'
+a235dd29 Add 'projects/learning-projects-pseudocode/' from commit '74df9376d8abf8af77655d3be1e48366bf20782f'
+e7218977 Add 'projects/learning-projects-katzen_python/' from commit '8458667e2814c8351f4d667996752913ee9e9e7c'
+82dabaf5 Add 'projects/learning-projects-it-security-learning-platform/' from commit 'dd6a85f8755c5ae89eb7aa38358ef5a253608b22'
+24d6d0ae Add 'projects/learning-projects-fun_ccna_learning/' from commit '8d6136e7cbfe668329b44b2e2145bac2c85c44b4'
+1e3c89f0 Add 'projects/github-repos-streuland/' from commit '0323698fb82fae6f6a614fecf1b045b6d78243f5'
+6cf638a4 Add 'projects/github-repos-stranded-horizons/' from commit '9cc24d7e8c331b17b62f70d295083091a178cd63'
+f6b9e451 Add 'projects/github-repos-infra-pilot/' from commit 'a34af9bb318e715baaf229ce666633136a744f65'
+5ca8d8b9 Add 'projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/' from commit '91f4d5524b16f5f7ce5410bb22961c88dc9cdb74'
+08f65ea5 Add 'projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blog-website-frontend-backend/' from commit '77d0df134d47bd5e4620ca11d85e93bcf28c48c9'
+64fc9d6f Add 'projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blog-forum-with-z.ai/' from commit '9f4bebaa48ebbac006103f1f4e5d8af8f0d7e8c6'
+2e4db64e Add 'projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blogforge/' from commit 'c199c99fda080cf45d9e02f06ae93286f8ced078'
+3728aeb0 Add 'projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blog/' from commit 'a5a4f44c5ba3a2247056227ae68df50f9a7c7ce7'
+88445678 Add 'projects/github-repos-forum-for-nerds/' from commit 'e0fb7c085fee3412bc6e948db64dbebdbb4aa3c5'
+a16b9c01 Add 'projects/github-repos-forgecms/' from commit '85e50f4c58a6e688f1e446bd5a543965243f1300'
+49e27592 Add 'projects/github-repos-ed-docs/' from commit '710c12fa9a6083bf0ab7d9c8507ef9e2617a3e81'
+5ad3b555 Add 'projects/github-repos-drosemann/' from commit 'f64b056a3ff1bc7b4091fdd5ccea07c6d4838128'
+5263cf9f Add 'projects/github-repos-cooperating-screen/' from commit 'a2eeca7a35f31b21526a1f6f542af01fe79281d9'
+d0f2cbda Add 'projects/github-repos-ai-chat-webui/' from commit '16ceefec8bd82e5fba4baff81d2c66ad0c2451fe'
+32ad0f0f Add 'projects/cloud,-hosting-&-saas-uptime-site/' from commit 'efc963acc50e062700047f5eac0847d5960d4bde'
+4db562f7 Add 'projects/cloud,-hosting-&-saas-secure-vps-setup/' from commit '8f86f8f9054cbcad0744fc0596d6bec5c9e30add'
+10c60490 Add 'projects/cloud,-hosting-&-saas-minisaas/' from commit '22b8e320c0041d4ac4f37737d44e771ae7d759a0'
+f2f01a1d Add 'projects/cloud,-hosting-&-saas-hosting-software-hosting-club-site/' from commit 'a0c2651930a2398e732519fab15fd4857d7f5254'
+5009aa3a Add 'projects/cloud,-hosting-&-saas-hosting-software-hosting-club-redesign/' from commit '53bd1ba84aaf63edc2fbb6a82cda45de25bbdb95'
+f37f735b Add 'projects/cloud,-hosting-&-saas-hosting-club-site/' from commit 'a0c2651930a2398e732519fab15fd4857d7f5254'
+fd6ce60c Add 'projects/cloud,-hosting-&-saas-hosting-club-redesign/' from commit '53bd1ba84aaf63edc2fbb6a82cda45de25bbdb95'
+802b5805 Add 'projects/cloud,-hosting-&-saas-hosting-club-discord-bot/' from commit 'bddde3e4787371ca1df0760550370a1833173040'
+95fc4ee2 Add 'projects/cloud,-hosting-&-saas-aktienwerk/' from commit '237662c4b22ecc39d518ecf923832cb0ecfd8aa9'
+340b5fc4 Add 'projects/browser-games-tamagotchi-game/' from commit 'b51115a2e5c50ad1a39672296370aac2ce128477'
+61b310a8 Add 'projects/browser-games-browser-game-online-game-backend/' from commit '7047f6d9f65463cf6e6c6054d5ee6152897cdd3b'
+1ace5a0c Add 'projects/browser-games-browser-game/' from commit 'c0f9a3f3a66d4b0685964eb99bf4e035c925449d'
+95e753af Add 'projects/archive-unsorted-wetter-daten-analyse/' from commit '025c7dd42aaaa626e78ea2695206140e675379dc'
+e82f6eb9 Add 'projects/archive-unsorted-tokyo-metro-pricing/' from commit '84c70cf3ebb6e37aba3154f4105a029258e69db8'
+038f3d54 Add 'projects/archive-unsorted-rebioot/' from commit '8e80ad624254f671e27526cd38c1b3eb4eec20b5'
+627858c1 Add 'projects/archive-unsorted-modernize-website-design/' from commit '55108cfeb5369c787aa61563dc7e8769d17c1983'
+127a0751 Add 'projects/archive-unsorted-kilometerz-hler/' from commit '2d461e6e7207f45f161b37051e35d2bb1d7902c3'
+3eb8f33f Add 'projects/archive-unsorted-kilometerzähler/' from commit '2d461e6e7207f45f161b37051e35d2bb1d7902c3'
+ffd56058 Add 'projects/archive-unsorted-goose-desktop-companion/' from commit 'fc5439dd6c5c3449153862f707e3ff6f6af728ad'
+431d5c24 Add 'projects/archive-unsorted-drachen-im-asphalt/' from commit '24d22b91f60133a9a231998fb3ffec0c808371f2'
+863ee510 Add 'projects/archive-unsorted-die_klasse_bruch/' from commit 'd51be3e02031f8cb3084e6e2130e28f168f5c279'
+84e414b1 Add 'projects/archive-unsorted-bodymassindex/' from commit '5421ceadd54996a05bacdd24eca2d94cabee1ae0'
+cfdf2de2 Add 'projects/ai-&-llm-projects-web-scraping-chatbot/' from commit '19edc60bb4fb192e206a7dcb559ccb90d383966e'
+4bc7b1b9 Add 'projects/ai-&-llm-projects-gpt-5-mini-game/' from commit '7b21443d47dcab7624b8656c25a66010093764fb'
+d7020973 Add 'projects/ai-&-llm-projects-ai-chat-website-talkativecloud/' from commit 'f2429e0d0ab53e5eb9845b0d37ee678c9af35249'
+523fd8de Add 'projects/ai-&-llm-projects-ai-chat-website-super-fast-ai-chat/' from commit '69de1f39edeccf74b143b366c55ef752726f6f26'
+66b8e86a Add 'projects/archive-unsorted-calculator/' from commit 'd30dd39723ad247509d9fbfd2aa77f35eac093ae'
+6944e6a8 Ignore source archive folder
+e0b4fff6 ShadowCore: initial mega-repo root
+a34af9bb feat(incidents): duty-routed incident workflow with escalation and postmortem drafts (#490)
+0884b4c1 Redesign/apple style UI (#489)
+f64b056a chore: remove obsolete GitHub Snake Game workflow and video archive files
+527a46b8 Add deployment freeze gate (moon-phase-deployment-gate) (#488)
+d88db916 feat(panel): Deployment-Freeze mit Fenster, Policy und Signalen (Idee #48) (#487)
+df1cbabe chore(deps): update pytest requirement from <10,>=9.1.1 to >=9.2.0,<10 (#479)
+d68efe55 chore(deps): bump the patch-and-minor group (#480)
+79ac1cb1 chore(deps-dev): update pytest requirement (#481)
+ad95d8a0 chore(deps-dev): update pytest-asyncio requirement (#482)
+abc34060 chore(deps): bump the all-actions group with 4 updates (#483)
+71aef550 chore(deps): bump the patch-and-minor group (#484)
+611b9438 chore(deps): bump the prod-patch-minor group (#485)
+264744a1 chore(deps-dev): bump the dev-dependencies group (#486)
+95f7fc3b Add consolidated ideas and open tasks from TraumaLang porting (#478)
+995f697a feat: add weekly release workflow for automated tagging and releases (#443)
+0af973f7 chore(deps): bump follow-redirects in /services/discord-service (#476)
+898c3e1e chore(deps): bump follow-redirects in /services/management-panel (#477)
+0761eb7f Merge me but make it sexy: blame-aware GitOps (#16) is on duty (#475)
+2a9a2887 ci(screenshots): commit captures to main only, not PR branches (#474)
+4dc9b00f chore(deps): bump systeminformation in /services/discord-service (#468)
+c6a0a5a7 fun(welle-5): Soziales, Story, Ritual (10 Features, neue Dateien only) (#473)
+b26b5f3b fun(welle-4): Chaos und Simulation mit Prod-Guard (10 Features, neue … (#471)
+531ff999 fun(welle-3): Zeit, Forensik, Gedaechtnis (10 Features, neue Dateien … (#470)
+d421f8f9 fun(welle-2): Visualisierung die es so nicht gibt (10 Features, neue … (#472)
+b8352768 docs: remove mention of TraumaLang from project descriptions in README
+0d99e5d1 fun(welle-1): Sofort-Spass mit Nutzen (10 Features, neue Dateien only) (#469)
+1c0390e4 docs: remove URLs from project descriptions in README
+f27167c7 Port traumalang-wild to Go (stdlib only, PowerShell port script) (#467)
+517d7bf8 Refactor code structure for improved readability and maintainability (#466)
+c1868fe3 feat(traumalang): 21 Dateien nach TraumaLang portiert – kompiliert garantiert nichts (#465)
+be45e7b2 Add function params/return, counted for loop, real reset
+229de366 docs: add TraumaLang and expand project descriptions
+610a0641 first commit
+5b4942bd Feature Flags: a kill switch for every "oops" (panel → orchestrator → CLI → Discord) (#464)
+af0ea69c chore(deps): bump body-parser from 2.3.0 to 2.4.0 in /services/management-panel (#457)
+1e8f7f0c chore(deps): bump undici in /services/discord-service (#458)
+20b484c5 chore(deps): bump ip-address from 10.7.2 to 10.7.4 in /services/management-panel (#459)
+c7501431 Dokumentiert MIT-Lizenz, Lizenzhistorie und historische Contributor-Beiträge (#460)
+0323698f License future releases under MIT
+e0fb7c08 License outer-tree content under MIT, effective 2026-10-24
+85e50f4c Ab 24.10.2026 MIT, da nur Daniel Rosemann committed.
+710c12fa Note dormant upstream author (last push Jan 2020)
+a0d714df Add license audit 2026-10-24 (BLOCKED - APPROVALS REQUIRED)
+237662c4 AGPL-Verweise auf MIT umgestellt (Footer, README).
+9cc24d7e Ab 24.10.2026 MIT, da nur Daniel Rosemann committed (67 Commits verifiziert)
+16ceefec Ab 24.10.2026 MIT, da nur Daniel Rosemann committed.
+a2eeca7a Ab 24.10.2026 MIT, da nur Daniel Rosemann (ich) committed.
+ee004c99 Ab 24.10.2026 MIT, da nur Daniel Rosemann committed.
+1ced48a3 ci: auto-capture panel screenshots on every PR (#456)
+12a85ec9 docs: note Muse Code sub and token-saving setup
+6e3f74e3 Mention all repositories in profile README
+5854be73 Add forum-for-nerds merge
+e91a1be2 first commit
+14fafd9f Rewrite README in plain text style
+b54e3095 Phase 8: final documentation and cleanup
+6988d828 Phase 7: hardening and operator readiness
+c554fa7b Phase 6: memory, models and settings
+360e0a09 Phase 5: home dashboard
+b01b44be Phase 4: projects and tasks
+57666270 Phase 3: workspace shell and persistent chat
+884c245e Phase 2: user accounts and authenticated API access
+932aeb7f Phase 1: self-hosted Supabase infrastructure and workspace data model
+d2b31513 Document new ex commands and roadmap in README
+38b211d1 Wire full vim plan into editor shell and styles
+8af099ee Add ex-line engine, preview renderer, and fun libs
+3b22fce6 Split editor core: types, motions, history, storage
+4f4c0ed4 refactor: split game.js monolith into sim/render/input/ui modules (issue #8)
+28e02c42 Feature/living fleet wiring (#455)
+bdfd7585 Living Fleet barecode v0 (untested skeleton) (#454)
+cdf36fc8 updated agents md (#453)
+1f76ce7b chore(deps): bump pillow in /services/orchestrator-agent (#451)
+31f4202c feat: implement stranded-horizons v2 one-world foundation
+e808423f docs: add review process for agents (#447)
+53541f59 chore(deps): bump follow-redirects in /services/discord-service (#449)
+1b5c2e30 chore(deps): bump follow-redirects in /services/management-panel (#450)
+f11f8fc9 chore(deps): bump aiohttp in /services/orchestrator-agent (#448)
+f49726b3 chore(deps): bump dotenv (#444)
+45381411 chore(deps): bump the prod-patch-minor group (#445)
+27a87faf chore(deps-dev): bump the dev-dependencies group (#446)
+4e69f62f first commit
+a79efb27 Update README to remove open source project details
+f604f91e Expand README with vision for stranded-horizons v2 and development phases
+ef5c6398 Enhance Agent Guide with detailed working principles and project guidelines (#442)
+89736aa5 Add Apollo-style comments to core maintenance paths (#441)
+e06f0e80 chore(deps): bump dotenv (#438)
+efd3cc37 chore(deps): bump the prod-patch-minor group (#439)
+ad602c13 chore(deps-dev): bump the dev-dependencies group (#440)
+05d04cf4 Feat/panel deployments stable (#437)
+1598f44c Remove Minecraft Name History details
+63e1ed00 Fixed formation issues in minecraft server name history
+b59359e9 Revise Minecraft name history and experience sections
+39073056 Enhance README with translations and project details
+1524a14d Enhance README with new tech and project details
+c43e6bc2 Restore original GNU GPL license
+ee98b092 Rebrand Synapse as offline-first ed-docs
+7b8d9363 feat: add HealthReport class to summarize container health checks (#436)
+9db33a84 Enhance agent guide (#435)
+461eafa5 Enhance documentation across the codebase with detailed comments and descriptions
+f71a5481 Remove Phase 3 implementation documentation for WebRTC P2P connection
+6025197b feat(database): implement invitation database migration and schema updates
+9acb009a chore(deps): bump source-map-js in /services/management-panel (#432)
+5ea373d2 chore(deps): bump proxy-addr in /services/management-panel (#433)
+d8623eeb chore(deps-dev): bump brace-expansion in /services/management-panel (#434)
+f4dacc50 chore(deps): bump the patch-and-minor group (#428)
+dc03db8f chore(deps): bump the prod-patch-minor group (#429)
+1beb6cb4 chore(deps-dev): bump the dev-dependencies group (#430)
+af7e361d chore(deps): bump effect from 3.22.2 to 4.0.0 in /services/management-panel (#431)
+fff69b1c Feat/modernize UI beta labels (#427)
+fc53ded8 Feat/backup panel status (#425)
+acac5546 Feat/backup cli alert (#426)
+53dfa216 Feat/backup verify restore (#424)
+c8b68d1c Feat/editorial accents (#423)
+2bbff83f feat(backup): self-hosted borg and rclone offsite (#420)
+ea070795 test(2fa): auth-app totp and backup-code flow (#422)
+953ff1a7 feat(update): safe upgrade flow keeping all data (#421)
+f5f60901 chore(deps): bump undici in /services/discord-service (#418)
+2e91f036 chore(deps): bump ip-address in /services/management-panel (#419)
+a02bb019 fix(panel): real demo screenshots, boot and styling fixes (#417)
+5fdbece9 chore(deps): bump the prod-patch-minor group (#415)
+30538051 chore(deps-dev): bump the dev-dependencies group (#416)
+5309ba6d Fix/prod p2 trust (#412)
+156e6388 Fix/prod p1 ops (#413)
+35d58352 Fix/prod p0 security (#411)
+d1cefb68 chore(deps-dev): bump the dev-dependencies group (#410)
+917c1771 chore(deps): bump actions/upload-artifact in the all-actions group (#409)
+139ba206 chore(deps): bump the prod-patch-minor group (#408)
+4a5e6864 fix(deps): restore valid dependency automation (#406)
+1cbd115c Fix/production hardening audit (#356)
+b9a0bcde chore(deps): manual dep update 2026-09-23 (#405)
+01bce62b Aktualisieren von dependabot.yml (#404)
+f5f99b69 Docs/enterprise readme revamp (#403)
+e37713c0 test(vps): add 50-VM developer workflow test, serialize persistence, and harden resize (#390)
+e202243c chore(deps): bump react-intl in /services/management-panel (#371)
+47146679 chore(deps): bump lucide-react in /services/management-panel (#372)
+4ef510ba chore(deps): consolidate remaining dependabot updates Sep 2026 (#389)
+e70879e0 Chore/deps update sep 2026 (#387)
+cc4895e4 fix(cli): align server user flow with panel API and docs (#385)
+4ba9960f Update README with OneDrive storage insights
+8245516b docs(agents): clarify deploy key path (#384)
+93d152a6 Enhance README with new tech and project details
+77cf8074 Revise README with project details and features
+b19c4725 Revise README content and language
+78a76b4e Revise README for clarity and updated features
+e93844f1 Revise README with translations and feature details
+3f659644 Translate README to German and enhance content
+fd884039 Revise README with translations and content updates (#380)
+5b445611 Fix typo in Minecraft name history summary
+dba4a220 Chore/manual deps bump 2026 08 25 (#363)
+975f4474 Fix/ci pipeline (#354)
+5a45a1ff docs: refresh project documentation (#355)
+6a65e2e2 Fix/production readiness (#345)
+38882a2c Chore/dependency bumps (#353)
+17ec7729 Refactor rate limiter for bounded deterministic state (#344)
+5c8c1ec6 Feat/load testing (#343)
+7533c964 test: enforce full cli coverage and broaden ci (#342)
+6c5710bf Feature/coverage 90 and bugfixes (#341)
+685a1a67 chore: added real services and removed "fake" ones, cleanup of unused code, removed second discord bot (#339)
+fd53c598 Strengthen weak assertions in tests (#340)
+96feed89 Feat/phase1 real implementations (#338)
+59ca9772 Feat/production readiness (#337)
+60cf6247 Chore/deps update aug 2026 (#336)
+6a4459cf Feature/deploy chain (#326)
+a9aa2013 Security/federation token fail closed (#325)
+d2cf1e5d Chore/dependency updates (#324)
+9fe76694 Merge pull request #66 from drosemann/feature/docs-and-readme-update
+cf7ff7b4 docs: update README for new features, remove redundant warranty section
+511e9aaa Merge pull request #65 from drosemann/feature/one-chunk-civilization
+5c5d9de2 fix(commands): repair plot lookup and role handling after merge
+7cc05420 feat(plugin): wire clan, movement and marketstand features into startup
+fa7753b3 feat(plot): clan quota checks, /plot wegpass and first-plot teleport
+e0575fec feat(marketstand): player-owned market stands
+bf8cd108 feat(movement): area restriction with purchasable Wegpass
+85252940 feat(clan): quota, chunk wars, war rewards, shafts and storage chest protection
+ac8cad7d feat(plot): configurable custom role definitions
+3dc8d1a5 chore: repair post-merge conflicts and restore 1.16.5 build
+b4ea2e88 Add YouTube documentation plan for house renovation
+be401e78 Update FISI-Azubi year in README
+3dbf45a7 Document ShadowUnity name history in README
+8f380934 Revise why-these-mp4-here.md for clarity and structure
+d212a378 Revise README with updated skills and project details
+58c74a83 Fix/security alerts (#312)
+438074d1 chore(deps): bump axios in /services/management-panel (#300)
+b61c3667 chore(deps-dev): bump @vitejs/plugin-react in /services/management-panel (#304)
+6fc8a512 chore(deps): bump effect in /services/management-panel (#306)
+ec795705 Chore/ci gates and deps (#311)
+51a5a460 Update README with Minecraft name history and experience
+5302a97d Add 'Theo Browne Era' video archive section to README
+5a12e8f2 Revise video archive explanation and compression notes
+77c3710b Uploaded all videos from theo-browne-era-video-style
+0f3451d7 Create why-these-mp4-here.md
+75669b0c Accidentilly created a file instead of a folder for theo-browne-era-video-style
+04f88591 Create theo-browne-era-video-style
+420fd4f3 feat: add weekly community PR vote and merge workflow (#310)
+fa1e75b8 chore(deps): bump npm, pip and GitHub Actions dependencies (#309)
+14b1441e Harden ci gates and threat model (#308)
+8f2e8b94 style: apply black formatting to stripped CLI and orchestrator
+e81ede36 ci: add npm audit and gitleaks secrets gates
+4a4c1ffe ci: enforce coverage fail gates across all services
+33be8b92 chore: consolidate infrastructure/ into infra/monitoring, fix CI filters
+6a4ed260 clean: remove unwired plugins/ stubs and fake gaming/storage tests
+1093172b clean(cli): strip buzzword commands from deprecated argparse CLI
+9b5d2db1 clean(orchestrator): remove buzzword modules (healing, billing, scaling, region)
+1a90114f clean(panel): remove unwired demo/reference pages and components
+dc015bd1 clean(cli): remove deprecated output_formatter.py shim
+2b2191e2 docs(panel): document src/pages as demo/reference library
+988f3762 feat(orchestrator): expose RBAC management API on the webhook server
+ecfa5d36 fix(tests): consolidate duplicate rbac engine tests into tests/unit
+678afe58 refactor(orchestrator): extract build_webhook_app and read federation token lazily
+7fc7cafe test(rbac): add unit tests covering RBAC engine behavior
+aef95241 fix(rbac): scope project memberships to their project only
+52f7a930 refactor(orchestrator): extract webhook server from main.py into webhook_server module
+5c0ed23c refactor(scripts): share coverage.xml parsing via coverage_lib module
+51015664 fix(orchestrator): use constant-time compare for federation API token
+0439e422 style(orchestrator): apply black formatting to webhook guards and tests
+86fdac99 test(orchestrator): add webhook auth guard tests; hoist verifiers to module level
+1ff287fa chore(discord-service): use npm ci with lockfile; add lockfile bootstrap workflow
+4ec1b6da fix(panel): restrict CORS to configured origins instead of wide-open
+a7bed61b chore(cli): pin exact dependency versions for reproducible installs
+ac6e53fd chore(helm): pin image tags to appVersion and add pod/container security contexts
+e234932b fix(orchestrator): use RealDictCursor and drop non-existent enabled column in health checks
+238a6369 fix(panel): repair broken dashboard, secrets, webhook-test and benchmark routes
+410d17bd fix(orchestrator): verify HMAC signature on GitHub/GitOps webhooks (fail closed)
+ebf8a3ac fix(orchestrator): drop --privileged/--cap-add=ALL from container spawns
+b61b4f26 test(orchestrator): broaden coverage targets
+9f15942c ci: enforce security and lint gates
+12ac3d00 style(orchestrator): apply black/isort formatting with black profile
+9887c71c style(cli): apply black/isort formatting, drop dead registry entries
+cfa3aa41 chore: add isort config with black profile
+4bfbe597 test(orchestrator): add pytest-asyncio to dev requirements
+3590166e test(orchestrator): fix stale unit tests
+356cdf7c fix(manifest): make docker client lazy in ManifestEngine
+3421a494 fix(manifest): serialize health_check in InfraFile.to_dict
+b68956eb test(orchestrator): drop more stale suites for deleted experimental modules
+d1d5119c test(orchestrator): drop stale suites for deleted experimental cogs
+6f16837f fix(orchestrator): remove corrupted remnants in backblaze_b2_backup.py
+4da0751c fix(orchestrator): repair indentation errors in vps_manager.py
+2136eb06 feat(panel): audit webhook and api key mutations
+b9ab0c0e fix(panel): fail fast on missing Supabase key in production
+41eb6c82 fix(orchestrator): accept backend instances in init_secrets_manager
+6a98415e test(orchestrator): cover rate limiter strategies with real assertions
+1225c1e4 feat(scripts): add generate-env for secure random secrets
+91e8274d fix(security): remove placeholder secrets from example env files
+a2e1b267 fix(security): require POSTGRES_PASSWORD, drop hardcoded dev password
+d27297a6 fix(orchestrator): fail fast on placeholder secrets in production
+ab9ccb29 test: remove infrastructure suites importing nonexistent infra modules
+0e677dcc test: remove cogs edge case suite simulating its own resilience logic
+4f68d8eb test: remove suites importing nonexistent integration_service modules
+7fe06813 test: remove fake assert True tests across cli, discord, management-panel and orchestrator
+a196b6a6 test: fix healing retrain and all-commands execution tests
+da1bd278 fix: restore misplaced parser blocks and command signatures in cli.py
+daa1452a fix: close docker command injection and guard setup re-initialization
+861c6873 ci: fix npm script names and add lint/type-check scripts for discord-service
+5d37c34a ci: point CLI jobs at the cli/ directory and drop the lint-all job referencing a nonexistent script
+68ab7ad1 fix: correct dependabot.yml indentation for the orchestrator pip update
+c837ef47 fix: use valid PostgreSQL index syntax in schema.sql
+cf4cc116 fix: import Optional in orchestrator main.py to fix NameError on boot
+7e680e48 fix: repair broken grafana and postgres-exporter blocks in docker-compose.yml
+26724b96 Update Dependabot configuration for pip dependencies (#287)
+86e35263 chore(deps): bump the pip group across 1 directory with 5 updates (#286)
+775430b6 fix: map deploy request body to match POST /api/deployments schema
+7b8e5d6d fix: include app_id in create_backup request body
+c6f28878 fix: support app_id filter in backup-jobs list for server-scoped queries
+244a95f1 fix: add per-server inventory tags GET endpoint
+32dbe131 fix: add /api/health endpoint for CLI compatibility
+8767a0a7 fix: add app status endpoint and fix server_status path
+41acd348 fix: add auth login/logout endpoints and API key support in verifyAuth
+0e7bc425 fix: align CLI API paths with backend routes
+afd8be93 docs: reposition as learning project – open for all contributions
+4d7ebef7 docs: product README – remove 'solo project', 'toolbox', 'what works' language
+b9884103 chore: remove internal TRANSFORMATION.md from management-panel
+0c540824 chore: remove internal CHANGELOG.md from management-panel
+34f19870 docs: update orchestrator README DB_PASSWORD default to match config.py
+acf5086c fix: replace hardcoded default DB password in config.py with CHANGE_ME
+ad0b8ec0 fix: replace default secrets with CHANGE_ME in .env.example
+d6f18779 feat: log specific message on 404/501 – 'not implemented yet'
+7b29e1aa feat: add PostgreSQL health check to orchestrator health endpoint
+5c8317b4 chore: remove legacy discord-service from VS Code workspace
+2d966429 docs: sync CLI README with actual 15 commands
+06c2ae80 docs: purge old bloated CLI reference (BGP, SD-WAN, AIOps, FinOps, orchestration, security, networking)
+b3d43822 docs: honest README – scope, working state, known gaps
+82087f7d clean: remove test for deleted operations.health module
+521a3fbb scope: remove 12 aspirational command directories and stubs.py
+6b5ec68c fix: remove broken import of removed operations.health module from deprecated CLI
+be976d5a scope: remove ~3000 lines of ApiClient methods with no backend
+e2a124f4 scope: remove 80+ aspirational CLI commands with no backend
+a98d010b fix: correct API prefix from /api/v1 to /api to match backend routes
+906f1b4c fix: remove leftover generated stub class from output_formatter.py
+e9a86659 clean: purge AI-generated stubs from remaining aiops files (alert, assistant, change, chatbot)
+410ea93d clean: purge AI-generated stubs from commands/aiops/chatbot.py
+53804e05 clean: purge AI-generated stubs from commands/aiops/assistant.py
+9bb7bf1b clean: purge AI-generated stubs from commands/stubs.py
+5c37b575 clean: purge AI-generated stubs from commands/__init__.py
+9a29d975 clean: purge AI-generated stubs from cli.py (legacy argparse CLI)
+641d9386 clean: purge AI-generated stubs from bridge/__init__.py
+02c6f8b3 clean: purge AI-generated stubs from cli.py (legacy argparse CLI)
+78c62041 clean: purge 606K lines of AI-generated stubs from cli/ipilot/client.py
+1020b8c5 clean: purge 606K lines of AI-generated stubs from cli/ipilot/config.py
+d5e9f194 clean: purge 603K lines of AI-generated stubs from cli/ipilot/main.py
+20ec84cb clean: purge 605K lines of AI-generated stubs from cli/ipilot/__init__.py
+39de54c6 clean: purge 603K lines of AI-generated stubs from cli/__init__.py
+c2da9242 Fix/testing ci (#281)
+c5345682 Fix/code quality (#282)
+7316e1d6 fix: remove 607K lines of AI-generated stubs from setup.py, pin real dependency versions, secure Helm defaults (#283)
+1a9b191f Fix/infrastructure (#284)
+0b73714f Fix/other (#285)
+f3dbb5bc feat: READUME mit Architektur, Quickstart, Feature-Übersicht (#279)
+a6f1d390 fix: einheitliche Version 2.0.0 für setup.py, pyproject.toml und Helm Chart (#280)
+01f93094 fix: discord-service von mysql2 auf PostgreSQL (pg) umgestellt (#278)
+73823c1b chore(deps): bump docker in /services/orchestrator-agent (#249)
+ffa44d59 chore(deps): bump croniter in /services/orchestrator-agent (#250)
+6e333d1f chore(deps): bump pg from 8.21.0 to 8.22.0 in /services/management-panel (#253)
+456a4908 chore(deps-dev): bump globals in /services/management-panel (#257)
+90aa864e chore(deps): bump matplotlib in /services/orchestrator-agent (#264)
+1bf00745 chore(deps-dev): bump brace-expansion (#265)
+255bdda1 chore(deps-dev): bump tailwindcss in /services/management-panel (#266)
+1ea43171 chore(deps): bump @supabase/supabase-js in /services/management-panel (#267)
+38a42894 chore(deps-dev): bump playwright in /services/management-panel (#268)
+98f76cab chore(deps-dev): bump typescript-eslint in /services/management-panel (#269)
+b2fb38aa chore(deps-dev): bump eslint in /services/management-panel (#270)
+2ad84374 chore(deps-dev): bump vite in /services/management-panel (#271)
+08ff7424 chore(deps-dev): bump prettier in /services/management-panel (#272)
+121bfc95 chore(deps): bump react-intl in /services/management-panel (#273)
+7e9f5146 feat: improve automated refactoring workflow and generation pipeline (#277)
+b825e698 feat: implement 10 major features
+1bbce18f feat: add pre-commit hooks config (ruff, prettier, basic checks)
+24cba37e fix(deps): update body-parser 2.2.2 -> 2.3.0
+c14eebf6 fix(deps): update js-yaml 4.2.0 -> 4.3.0
+e2028deb fix(deps): update brace-expansion 1.1.14 -> 1.1.17, 5.0.6 -> 5.0.8
+b1e53366 fix(deps): update postcss 8.5.15 -> 8.5.25
+7a3e963c fix(deps): update react-router-dom 7.17.0 -> 7.18.2
+4b54df99 Stabilize CLI and test harness imports (#276)
+8b7bf543 chore(deps): bump asyncpg, psycopg2-binary, @supabase/supabase-js, globals
+3faaefa2 docs: clarify API key login in quickstart
+52f830eb docs: strip README to bare essentials
+6e2d4e47 docs: add quick links sidebar with new feature CLI commands
+6edaba73 docs: add usage examples for all new v2.0 features
+c8fdf03f docs: comprehensive CLI reference with all new v2.0 commands
+aaae50f4 docs: update wiki home page with new feature links
+cf9f83ac docs: update README with all new features, CLI usage, and project structure
+f122c2d2 feat: implement massive feature set
+761063ef refactor: extract validate_discord_token from config.py into dedicated discord_auth module
+05ac216a chore(deps): bump GitHub Actions dependencies
+83d01231 chore(deps): bump JavaScript dependencies in management-panel
+e8a4ffb7 chore(deps): bump Python dependencies in orchestrator-agent
+c0eb3b54 refactor(discord-service): add MySQL as primary store for server limits, keep JSON fallback
+fd84aeab refactor(vps_manager): add PostgreSQL as primary persistence with JSON file fallback
+61c6f7a8 refactor(cli): add deprecation warnings to legacy argparse CLI, fix bridge module
+fee6774f refactor(bot.py): replace flat-file database with PostgreSQL, remove duplicate functions
+e898a267 ci: make release workflow manual-only (remove tag push trigger)
+0075103a docs: update wiki architecture page and add CLI README
+bb46f6fb docs: add module-level docstrings to all 16 Discord cogs
+cb869c74 docs: rewrite orchestrator-agent README with full module documentation
+38d2ef1f docs: rewrite root README.md with architecture diagram, feature table, and project structure
+6e193347 feat: wire env vars for auto-scaling, connect healing SCALE_UP, add tests
+b4710a73 feat: add AutoScaler Discord cog with CRUD commands for scaling rules
+d8ffc40a feat: add auto-scaling engine with threshold monitoring and resource adjustment
+597358e4 feat: add federation API token verification with middleware
+f4478ec3 feat: add network and storage reconciliation to manifest engine
+fa549bd9 fix: make healing engine restart handler async and track pending tasks
+8eba8f00 feat: add Prometheus /metrics endpoint to the health server
+cc93af77 fix: implement actual billing in prepaid billing loop and fix db pool acquire
+96f02253 fix: use VPSConfig dataclass instead of plain dict in purchase_vps
+0c6dc8a7 fix: replace broken tests that imported non-existent modules with real tests
+20f43781 fix: migrate database layer from MySQL to PostgreSQL with async connection pool
+b0339a86 feat: add region and federation support for multi-datacenter orchestration
+5d9ef250 feat: add self-healing and auto-remediation engine
+da9f69bd feat: add usage metering and billing engine
+6f27f075 feat: add multi-tenant RBAC with organizations, projects, teams, and fine-grained permissions
+01df36a1 feat: add declarative GitOps manifest engine with drift detection
+2a3e1d32 feat: add compute provider abstraction layer with plugin registry
+77e3a18c refactor: remove legacy setup.py, standardize doc filenames
+0d155940 refactor: rename tests/infra to tests/infrastructure for consistency with root infrastructure directory
+5e5c1dce refactor: rename b2.py to backblaze_b2_backup.py for clarity
+abbc2038 refactor: rename anti.sh to anti_mining_monitor.sh for clarity
+88f3aeca chore: remove stale backup file index.ts.bak from management panel
+7002a493 chore: remove temp rename script
+394cf465 refactor: rename 68 abbreviated command files to descriptive names across all command directories
+c97200b4 update __init__.py imports to match renamed data_pipeline.py
+f903a619 rename pipeline.py to data_pipeline.py
+7b10f094 rename ml.py to machine_learning.py
+6731a240 rename mesh.py to mesh_networking.py
+cc35bb5a rename lorawan.py to lora_wan.py
+1174e204 rename iot.py to internet_of_things.py
+951da2d8 rename functions.py to edge_functions.py
+dfa786f7 rename edge.py to edge_computing.py
+807083f0 rename cdn.py to content_delivery_network.py
+a291c5b2 rename nps.py to net_promoter_score.py
+3144bf73 rename kb.py to knowledge_base.py
+bd41b233 rename comm.py to communications.py
+7dd7bf1b rename canned.py to canned_responses.py
+edfecee8 rename vcom.py to vendor_compliance.py
+fe2b8eda rename train.py to compliance_training.py
+f9df1b3b rename regintel.py to regulatory_intelligence.py
+fef3b4ab rename evidence.py to evidence_collection.py
+7675c660 rename dres.py to data_residency.py
+3db6c82c rename cc.py to continuous_compliance.py
+b1cd5193 rename cac.py to compliance_as_code.py
+ff8cb78b rename auditor.py to auditor_portal.py
+3d47dcb8 rename audit_mgmt.py to audit_management.py
+98c87528 rename attest.py to attestation_reports.py
+a8c0f5d1 rename scaling_v6.py to predictive_scaling.py
+c55d0117 rename rca_v6.py to root_cause_analysis_v6.py
+9afe0152 rename ops.py to operations_chatbot.py
+f88e212b rename incident.py to incident_remediation.py
+55f6a1a6 rename health_f.py to health_forecasting.py
+7159167c rename dex.py to digital_experience.py
+1281a49d rename convo.py to conversational_ops.py
+89d4da64 rename change_risk.py to change_risk_analysis.py
+6cf999e8 rename capacity_v6.py to capacity_planning.py
+cf4449aa rename alert_corr.py to alert_correlation.py
+d11e19ce rename rca.py to root_cause_analysis.py
+8c78d551 rename dem.py to digital_experience_monitoring.py
+2e1751a8 move health.py into operations directory
+8d7739cb rename output.py to output_formatter.py to resolve module/package collision
+65e8ed2e refactor(commands): add __all__ and format imports in commands __init__.py
+a84ba152 fix(commands): move inline json imports to module level in security commands
+9cd5dab8 refactor(commands): add type hints and docstrings to emerging commands
+40c4b8ee refactor(commands): add type hints and docstrings to compliance_v2 commands
+13dcb85c refactor(commands): add type hints and docstrings to platform commands
+d468b9a4 refactor(commands): add type hints and docstrings to marketplace commands
+950e4d09 refactor(cli): add docstrings, type hints, logging, error handling to legacy cli.py
+3731bcea refactor(commands): add type hints and docstrings to cx commands
+f7421181 refactor(commands): add type hints and docstrings to finops commands
+dc4613fe refactor(commands): add type hints and docstrings to aiops commands
+e9c240ae refactor(commands): add type hints and docstrings to operations commands
+9443a030 refactor(commands): add type hints and docstrings to security commands
+1fc7fc56 refactor(management-panel): add ErrorBoundary, JSDoc to App/main/api components, update configs
+9ceb203e refactor(commands): add type hints and docstrings to networking commands
+bf439f2c refactor(commands): add type hints and docstrings to green commands
+73d704f6 refactor(commands): add __all__ to all subpackage __init__.py files
+aedc238e refactor(cli): add docstrings, type hints, logging, and logging to client.py (1803 lines)
+94ca3319 refactor(commands): add type hints and docstrings to health and edge_computing commands
+5b11773a refactor(management-panel): add JSDoc, global error handler, and improve server code quality
+6aa80579 refactor(commands): add type hints and docstrings to infrastructure commands
+43c27f94 chore(management-panel): update package.json with missing metadata and scripts
+d1b3aba5 refactor(discord-service): add JSDoc, remove duplicate intent, improve error handling in index.js
+067ced12 refactor(orchestrator): add docstrings, type hints, constants to vps_manager.py
+1dbafbb4 ci: add caching, fail-fast strategy, and improve CI/CD workflows
+c445c2be refactor(orchestrator): add docstrings, type hints, logging to integration.py
+006760ef docs: add badges, TOC, and standardize documentation across all docs and wiki
+19528f88 refactor(orchestrator): add docstrings, constants, error handling to main.py
+98bf774f refactor(discord-service): add JSDoc and error handling to serverStatus and roleManager modules
+f6382f91 refactor(orchestrator): add docstrings, type hints, constants, logging to config.py
+d0954705 chore(config): enhance root configs with metadata, safety settings, and organization
+ee0276cb refactor(cli): add docstrings, error handling, logging to CLI main.py
+bb79fc35 chore(scripts): add type hints and docstrings to Python scripts
+22edcb32 refactor(cli): add docstrings, type hints, logging, constants to config.py
+6a116e74 style(scripts): professionalize all shell scripts with error handling and logging
+d9f88684 refactor(discord-service): add JSDoc and error handling to statsCommands module
+7ccbc367 refactor(cli): add __all__, docstrings to __init__.py files and legacy output.py
+9810cc11 refactor(discord-service): add JSDoc and error handling to ticketCommands module
+3fef5085 refactor(cli): add docstrings, logging, type hints to output/formatters.py
+50c33460 refactor(discord-service): add JSDoc and error handling to ticketSystem module
+87fd59b9 refactor(cli): add docstrings, constants, error handling to output/styling.py
+8e3a0d50 chore(infra): add healthchecks, resource limits, and monitoring config improvements
+9e07c4fb refactor(discord-service): add JSDoc and input validation to integration.js
+68f05b8a refactor(cli): add docstrings, logging, constants to core/cli.py
+3494e234 refactor(cli): add docstrings, logging, error handling to command_registry.py
+0bd88336 refactor(discord-service): add JSDoc and input validation to cli-bridge.js
+9a9ec865 refactor(cli): add type hints, docstrings, and __all__ to exceptions.py
+71cea6a3 refactor: remove legacy modules, experimental code, and unused infrastructure (#243)
+83732996 CodeRabbit Generated Unit Tests: Add unit tests for PR changes (#242)
+0f3603e8 Add legacy module system with core engine, middleware, data processing, and service integration layers (#241)
+ca352eb3 refactor: simplify code and docs for readability (#240)
+422c3c53 docs: rename GitHub URL DaaanielTV→drosemann and simplify docs (#239)
+4d7c4ca2 Enhance release workflow with scheduling and changelog updates (#238)
+79059e2f changed logic because new version doesnt support old logic (#237)
+36af2606 remove templates to lower the curve for new prs/issues (#236)
+9d35159f Consolidate 9 GitHub Actions workflows into single ci.yml (#235)
+6f98a241 chore(deps): bump aiomysql in /services/orchestrator-agent (#208)
+2d76b136 chore(deps-dev): update pytest requirement (#209)
+ba0d5964 chore(deps): bump croniter in /services/orchestrator-agent (#210)
+8dd148bd chore(deps): bump matplotlib in /services/orchestrator-agent (#211)
+b0fd3882 chore(deps): bump discord-py in /services/orchestrator-agent (#212)
+eb24ff8b chore(deps): bump docker/metadata-action from 4 to 6 (#213)
+6c7fa8e9 chore(deps): bump axios in /services/management-panel (#215)
+97d1060f chore(deps-dev): bump typescript-eslint in /services/management-panel (#217)
+b55f8f6c chore(deps-dev): bump @playwright/test in /services/management-panel (#220)
+0bc2dc2d chore(deps-dev): bump prettier in /services/management-panel (#218)
+003c0d2f chore(deps): bump actions/upload-artifact from 4 to 7 (#216)
+147c62b1 chore(deps-dev): bump tailwindcss in /services/management-panel (#219)
+abed9033 chore(deps): bump @supabase/supabase-js in /services/management-panel (#221)
+912f1064 chore(deps-dev): bump playwright in /services/management-panel (#222)
+88762513 chore(deps-dev): bump eslint-plugin-react-refresh (#223)
+a189ff5f chore(deps-dev): bump @types/react in /services/management-panel (#224)
+c617563a chore(deps-dev): bump @types/node in /services/management-panel (#225)
+ee21c3b3 chore(deps): bump the npm_and_yarn group across 1 directory with 3 updates (#227)
+0ff0614a chore(deps): bump aiohttp (#226)
+db65f15b chore(deps): bump actions/cache from 5 to 6 (#230)
+aba19b3c chore(deps): bump actions/checkout from 4 to 7 (#228)
+b51212ba chore(deps): update pytest requirement from <9,>=8.4.2 to >=9.1.1,<10 (#231)
+9d1150a2 chore(deps): bump quickchart-js in /services/discord-service (#232)
+855f3cc9 docs for typer migration (#234)
+e156a82e refactor(cli): migrate from argparse to Typer CLI-first architecture (#233)
+0971cd5f chore(deps): bump hashicorp/setup-terraform from 3 to 4 (#180)
+d93ee8a4 chore(deps): bump softprops/action-gh-release from 2 to 3 (#181)
+cc22267f chore(deps): bump codecov/codecov-action from 3 to 7 (#183)
+cfe7cfaf chore(deps): bump lycheeverse/lychee-action from 1 to 2 (#182)
+ab9b6864 chore(deps): bump docker/login-action from 2 to 4 (#184)
+f69b4344 chore(deps): bump docker/build-push-action from 4 to 7 (#185)
+e0c79802 chore(deps): bump cryptography in /services/orchestrator-agent (#186)
+c11cbbcf chore(deps-dev): update pytest-cov requirement (#188)
+ec6fb694 chore(deps): bump docker/setup-buildx-action from 2 to 4 (#187)
+0c46def2 chore(deps): bump croniter in /services/orchestrator-agent (#190)
+e3d4a96d chore(deps): bump actions/cache from 4 to 5 (#189)
+d78b6b60 chore(deps): bump actions/setup-python from 4 to 6 (#191)
+6de332e2 chore(deps-dev): bump typescript in /services/management-panel (#192)
+52545a73 chore(deps): bump pillow in /services/orchestrator-agent (#193)
+7fa02949 chore(deps): bump requests in /services/orchestrator-agent (#195)
+34f74fc0 chore(deps): bump actions/setup-node from 4 to 6 (#194)
+068b393f chore(deps): bump react-dom in /services/management-panel (#196)
+163d833f chore(deps-dev): bump eslint-plugin-react-hooks (#200)
+626b3a26 chore(deps-dev): bump dotenv in /services/management-panel (#197)
+373f4e4f chore(deps): bump react-router-dom in /services/management-panel (#198)
+4d9e8439 chore(deps): bump pg from 8.20.0 to 8.21.0 in /services/management-panel (#199)
+ba0c9d15 chore(deps-dev): bump globals in /services/management-panel (#201)
+064a481c chore(deps): bump python-dotenv (#202)
+630d1fdd chore(deps-dev): bump vite in /services/management-panel (#204)
+bbc8bd32 chore(deps): bump cryptography (#203)
+3b5b4364 chore(deps): bump aiohttp (#205)
+05f5df85 chore(deps): bump esbuild and vite in /services/management-panel (#206)
+d71c76fe chore(deps-dev): bump postcss in /services/management-panel (#207)
+59cf55ce refactor: separate core MVP from experimental features (#179)
+3585b8c9 docs: professionalize README, templates, and documentation (#177)
+6f7035e1 chore(deps): bump aiomysql in /services/orchestrator-agent (#176)
+81049710 chore(deps): bump cryptography in /services/orchestrator-agent (#125)
+59a8ae10 chore(deps): bump pillow in /services/orchestrator-agent (#126)
+ae17eab7 chore(deps): bump python-dotenv in /services/orchestrator-agent (#127)
+4316900c chore(deps): bump aiohttp in /services/orchestrator-agent (#128)
+71d7e5f0 chore(deps): bump python-dotenv in /services/integration-service (#130)
+37978c28 chore(deps): bump cryptography in /services/integration-service (#131)
+fd0cbb41 chore(deps): bump prometheus-client in /services/integration-service (#136)
+42b25e7f chore(deps-dev): bump org.apache.maven.plugins:maven-compiler-plugin (#134)
+c7ffac69 chore(deps): bump pytest-cov from 6.0.0 to 7.1.0 (#132)
+9224fc8e chore(deps): bump mysql-connector-python (#133)
+944b4bfd chore(deps): bump aiofiles in /services/integration-service (#139)
+0175788e chore(deps): bump psutil in /services/orchestrator-agent (#137)
+9503242b chore(deps): bump com.zaxxer:HikariCP in /servermanager (#138)
+353ef835 chore(deps): bump aiofiles in /services/orchestrator-agent (#140)
+d1e3a034 chore(deps): bump canvas in /services/discord-service (#143)
+ad6df071 chore(deps): update pytest requirement from <8,>=7.4.0 to >=8.4.2,<9 (#141)
+39453bfc chore(deps-dev): bump org.apache.maven.plugins:maven-jar-plugin (#142)
+626bf1be chore(deps-dev): bump org.junit.jupiter:junit-jupiter (#144)
+5045594d chore(deps): bump requests in /services/orchestrator-agent (#175)
+821a5032 chore(deps-dev): bump org.apache.maven.plugins:maven-compiler-plugin (#148)
+ae89a399 chore(deps): bump mysql:mysql-connector-java in /servermanager (#145)
+d2268aea chore(deps): bump pytest-xdist from 3.6.1 to 3.8.0 (#146)
+8010e8c6 chore(deps): bump axios in /services/management-panel (#147)
+2a4a835f chore(deps): bump node-cron in /services/discord-service (#150)
+7546660d chore(deps-dev): bump org.apache.maven.plugins:maven-surefire-plugin (#151)
+fbed74f5 chore(deps): bump pyyaml from 6.0.2 to 6.0.3 (#149)
+98c47f67 chore(deps-dev): bump @playwright/test in /services/management-panel (#152)
+5d6ce861 chore(deps-dev): bump org.jacoco:jacoco-maven-plugin (#155)
+35943741 chore(deps): bump aiohttp in /services/orchestrator-agent (#153)
+b9ccd41b chore(deps): bump pretty-bytes in /services/discord-service (#154)
+d21382b2 chore(deps-dev): bump eslint-plugin-react-refresh (#157)
+2dd5609d chore(deps): bump typing-extensions in /services/orchestrator-agent (#158)
+41f478b9 chore(deps): bump mysql:mysql-connector-java in /services/service-core (#156)
+2b0efbcd chore(deps): bump aiosqlite in /services/orchestrator-agent (#159)
+38f2ea96 chore(deps): bump react from 18.3.1 to 19.2.7 in /mobile (#160)
+aeaf603d chore(deps-dev): bump playwright in /services/management-panel (#161)
+02741728 chore(deps): bump dotenv in /services/discord-service (#162)
+3308ca77 chore(deps): bump @expo/vector-icons from 14.1.0 to 15.1.1 in /mobile (#163)
+33d897e0 chore(deps): bump expo-secure-store from 14.0.1 to 56.0.4 in /mobile (#164)
+578c1415 chore(deps): bump express and @types/express (#165)
+07c4a84f chore(deps): bump expo-router from 4.0.22 to 56.2.10 in /mobile (#166)
+b6b343a9 chore(deps): bump expo-notifications from 0.29.14 to 56.0.17 in /mobile (#167)
+03c20747 chore(deps-dev): bump typescript-eslint in /services/management-panel (#168)
+d6fca6c9 chore(deps): bump react-intl in /services/management-panel (#169)
+a4ff3f19 chore(deps-dev): bump @vitejs/plugin-react in /services/management-panel (#170)
+3c858490 chore(deps): bump tailwind-merge in /services/management-panel (#171)
+3be40fa2 chore(deps-dev): bump @eslint/js in /services/management-panel (#172)
+b2070505 Feature/security and quality fixes (#174)
+3e112c84 Feature/docs cleanup (#173)
+062ca84b Feature/ci workflows (#129)
+90d7011b chore: improve developer setup experience (#124)
+ada283b5 Feature/release artwork (#118)
+aff3f5de Feat/performance optimizations (#117)
+b1f00154 feat(wiki): add complete wiki structure with 13 pages (#116)
+27df0f43 Feature/issue templates (#115)
+6ca426a2 Feature/issue templates (#114)
+0a9dd658 docs: add comprehensive contributing guide with branch naming, commit style, test requirements, and PR checklist (#113)
+1a996b80 Feat/editorconfig (#112)
+d9aae90b Feature/add ci badge (#111)
+68017cc8 Feature/env example (#110)
+13e44e6b Feature/quickstart section (#109)
+0ff300bd Extract _load_yaml_file helper to eliminate duplicated YAML loading logic (#108)
+73da3fe1 Add comprehensive social features (#107)
+2bcfb2bb Potential fix for code scanning alert no. 58: Information exposure through an exception (#105)
+d008ae41 Potential fix for code scanning alert no. 72: Clear-text logging of sensitive information (#104)
+204bd7e3 Potential fix for code scanning alert no. 59: Information exposure through an exception (#103)
+772c1465 Potential fix for code scanning alert no. 54: Information exposure through an exception (#102)
+d9169892 Potential fix for code scanning alert no. 60: Information exposure through an exception (#101)
+dda1f3ea Potential fix for code scanning alert no. 20: DOM text reinterpreted as HTML (#100)
+19986ba4 Potential fix for code scanning alert no. 21: Server-side request forgery (#99)
+35ccba07 Potential fix for code scanning alert no. 53: Information exposure through an exception (#98)
+3eff9346 Potential fix for code scanning alert no. 63: Information exposure through an exception (#97)
+e9e61b15 Potential fix for code scanning alert no. 32: Clear-text logging of sensitive information (#96)
+2bc69162 Potential fix for code scanning alert no. 10: Workflow does not contain permissions (#95)
+befc81d7 Potential fix for code scanning alert no. 64: Information exposure through an exception (#94)
+bfa0a611 Potential fix for code scanning alert no. 40: Prototype-polluting assignment (#93)
+8852b458 Potential fix for code scanning alert no. 11: Workflow does not contain permissions (#92)
+31243e3f Potential fix for code scanning alert no. 46: Workflow does not contain permissions (#91)
+84ac15dc Potential fix for code scanning alert no. 65: Information exposure through an exception (#90)
+aedec4c1 Potential fix for code scanning alert no. 50: Use of a broken or weak cryptographic hashing algorithm on sensitive data (#89)
+e636e363 Potential fix for code scanning alert no. 43: Uncontrolled data used in path expression (#88)
+130a52be Potential fix for code scanning alert no. 22: Uncontrolled command line (#87)
+1366bec5 Potential fix for code scanning alert no. 66: Information exposure through an exception (#86)
+483282c2 Potential fix for code scanning alert no. 40: Prototype-polluting assignment (#85)
+8afd4e8b Potential fix for code scanning alert no. 52: Use of a broken or weak cryptographic hashing algorithm on sensitive data (#84)
+5aae8273 Potential fix for code scanning alert no. 43: Uncontrolled data used in path expression (#83)
+8db7d8d2 Potential fix for code scanning alert no. 35: Insecure randomness (#82)
+b059ae50 Potential fix for code scanning alert no. 36: DOM text reinterpreted as HTML (#81)
+8bf440d6 Potential fix for code scanning alert no. 48: Incomplete string escaping or encoding (#80)
+09d98942 Potential fix for code scanning alert no. 23: Uncontrolled command line (#79)
+72011cdb Potential fix for code scanning alert no. 24: Uncontrolled command line (#78)
+5b90739d Potential fix for code scanning alert no. 25: Uncontrolled command line (#77)
+7b0dc85b Feat/html in canvas rendering (#75)
+61c7f69b Feat/user identicons (#74)
+5c1390a0 feat: implement Effect TypeScript library integration (#73)
+8588408f feat: implement Liquid Glass design system (#72)
+47c8f6f9 feat: add missing Dockerfiles, monitoring stack, and update docs (#71)
+62c9afa3 feat: implement health check system (#70)
+24c45b2f refactor: simplify file naming and reduce file count (#69)
+8009c773 Improve Docker Compose developer stack (#68)
+4871074c chore(deps): bump react-router and react-router-dom (#66)
+7f9c55fc Add comprehensive tests for infra/ and cli/ packages (#67)
+43cfe208 feat: implement 100 v4 features across 10 categories (hybrid cloud, p… (#65)
+b1d29c52 Add server operations hub features (#64)
+61d2fdf3 Revamp management panel UI (#63)
+c4c06753 docs: add full-stack deployment guide (#62)
+8ed4cb87 feat: implement 100 v3 features across 10 categories (edge, green, networking, marketplace, storage, gaming, identity, automation, visualization, integration)
+913f3ac9 Potential fix for code scanning alert no. 47: Type confusion through parameter tampering (#60)
+863ad1bc Potential fix for code scanning alert no. 26: Uncontrolled command line (#59)
+28769dd7 Potential fix for code scanning alert no. 33: Server-side request forgery (#58)
+6eb84200 Potential fix for code scanning alert no. 39: Type confusion through parameter tampering (#57)
+2772629f removed old documentation
+4a9b1ce6 docs: reformat all documentation to lowercase minimal style
+f12c7325 feat: add Dockerfiles for all services and wire up CI/CD for integration service
+e352f611 docs: update README and v2 feature plan with full implementation status
+6db8d120 feat: implement all 50 v2 feature plans
+8b8cf22d docs: add 50 new feature documentation files (v2 plan)
+78336543 Add contest for ownership based on code contributions (#56)
+9ebcc3ef docs: update all READMEs to document 11 newly implemented features
+82113251 feat: implement 11 features across gaming, security, devops, monitoring, and billing domains
+28343d63 feat: implement real-time WebSocket, audit trail, global search, notification channels, PWA, and onboarding
+c3b3220d Clean up unused/bloated tests: remove dead code, extract shared helpers, update docs Removed unused load_module() from orchestrator-agent's conftest.py Deleted TestingInfrastructureTest.java (tested AssertJ, not app code) Extracted duplicated QueryBuilder/makeSupabase/HTTP helpers into tests/helpers/ — slashed api.test.ts from 204→76 lines and rate-limit.test.ts from 205→100 lines Updated automated-test-suite.md and management-panel README.md to reflect the new structure
+aad3f869 Removed unused tests
+b58a8abe added prompt library from https://github.com/xixu-me/prompt-library
+419b782f added development prompt library from https://github.com/xixu-me/prompt-library
+7663f407 refactor: remove unused components and theme provider from design system
+2a184ef8 docs: update README files across all services to reflect recent refactoring and new modules
+19a14a75 refactor: restructure service-core into modular plugin architecture and add service modules
+762931a8 chore(deps): bump qs and express in /services/management-panel (#55)
+1318157b Merge pull request #3 from DaaanielTV/codex/remove-everything-except-react-tui
+7b5c54bf Remove legacy ed code and keep React TUI only
+887215e5 docs: add issue triage guide (#53)
+bec35ae8 Merge pull request #2 from DaaanielTV/codex/redesign-editor-with-modern-tui-using-react
+3091a202 Add modern React-based TUI editor scaffold and docs
+d08f1167 accidentally added a second LICENSE file
+a73ef550 Merge pull request #1 from DaaanielTV/codex/tidy-up-repository-for-open-source-use
+fc28f70c chore: modernize repository docs, policies, and ignore rules
+cab8c286 feat(frontend): apply skeuomorphic styling across UI components (#54)
+d7c51843 chore(deps): bump ws from 8.20.0 to 8.20.1 in /services/management-panel (#36)
+e973d6e0 Improve anti.sh process detection and logging logic (#38)
+bdc602de feat(panel): add first-class server presets and onboarding preset picker (#39)
+d8268424 docs: add 10 copy-paste good first issue templates (#40)
+21a05556 Polish CONTRIBUTING wording (#41)
+10aec11b docs: refresh project documentation (#35)
+dcaec00b CodeRabbit Generated Unit Tests: Add unit tests for PR changes (#34)
+bbbb60ad Potential fix for code scanning alert no. 3: Workflow does not contain permissions (#33)
+45dce089 Potential fix for code scanning alert no. 15: Workflow does not contain permissions (#31)
+b1536240 Potential fix for code scanning alert no. 17: Workflow does not contain permissions (#30)
+9047a03e Potential fix for code scanning alert no. 18: Missing rate limiting (#28)
+eef52fbd CodeRabbit Generated Unit Tests: Add generated unit tests (#29)
+e12ba367 Potential fix for code scanning alert no. 14: Clear-text logging of sensitive information (#27)
+4da1b51f Add zero-native management panel shell (#24)
+6d735898 chore(deps-dev): bump org.assertj:assertj-core in /services/service-core (#23)
+8242bfc7 Merge pull request #22 from DaaanielTV/codex/build-comprehensive-automated-test-suite
+049d4b2a Add cross-service automated test infrastructure
+81d0c07c Merge pull request #21 from DaaanielTV/codex/refactor-github-actions-ci-setup
+9efefda2 Refactor Node.js CI workflows
+ab040740 Remove outdated technology badges from README
+26cbaeb7 Add GitHub Actions workflow for Minecraft plugin
+0b7073ca Refactor integration module: streamline HTTP request handling and improve error logging
+a0e73180 Delete contributing guidelines from CONTRIBUTING.md
+9a4f28c6 refactor of integration.py
+fbd536dd added documentation to b2.py
+949f331f added documentation in anti.sh
+bd6862ce Merge pull request #20 from DaaanielTV/codex/refactor-code-with-detailed-documentation
+7c6e9966 Refactor setup admin flow for readability
+6cc3cd03 Update README with new projects and descriptions
+134c6b43 Added Landing Page UI Mockup
+3c8ec34f feat: add AppCard, LiveLogs, MetricCard, ResourceDistribution, Sidebar, and SystemOverview components for enhanced UI and monitoring capabilities
+56937503 docs: update README.md with comprehensive testing plan, installation instructions, and service overview
+54ce1a96 feat(design-system): initialize token-driven design system and static demo dashboard; add design tokens, skeleton components, layout, demo page, and starter docs
+e8b44239 changed from gpl 3.0 to mit license
+e0acb655 Merge pull request #17 from DaaanielTV/codex/review-code-for-security-issues
+c289535a fix: harden orchestrator bot command execution and secret handling
+f6c17cb5 Merge pull request #8 from DaaanielTV/codex/review-code-for-security-vulnerabilities
+1998e780 Harden auth, uploads, and content rendering
+c56547d3 Merge pull request #3 from DaaanielTV/codex/review-code-for-security-issues
+d2870a2e Fix XSS, CORS policy, error leakage, and license mismatch
+b1bdd14c Merge pull request #7 from DaaanielTV/codex/review-code-for-security-issues
+05a71565 Harden localStorage deserialization with strict validation
+e27ab47c Merge pull request #3 from DaaanielTV/codex/review-code-for-security-issues
+0bc0a8f7 Harden signaling auth and file transfer path safety
+4aefa7b8 Merge pull request #63 from DaaanielTV/codex/review-code-for-security-vulnerabilities
+48bd80c3 Fix auth, invitation, and dependency security vulnerabilities
+11fe789e Update README.md
+346d2f3b Update README.md
+5c1154bc Update README.md
+35c44ae5 Update README.md
+9858f253 Update README.md
+f95a95ea Update README.md
+a40c884f feat(infra-pilot): implement observability, MVP Business Mode, seed/demo, global UI badge, and gating CI Commit body (summary of changes): Observability and health Add lightweight request instrumentation and enhance /health with metrics. MVP Business Mode (Customers) Add customers table with RLS and CRUD endpoints (GET/POST/PATCH/DELETE /api/customers). Seed data scaffolding: seeds/customers.sample.json, seed-customers.mjs. Seed Demo and one-click flow Add /api/seed-demo (Business Mode only) to seed demo customers/apps. UI: Seed Demo button with modal confirmation on the Customers page. Per-env gating and UI badge Gate Seed Demo button behind per-env flag VITE_DEMO_FEATURE_ENABLED. Global UI badge showing the flag status (Demo: On / Demo: Off) across the app. CI and tests CI updated to run gating tests in two scenarios (flag on and off) via Playwright. Added Playwright test services/management-panel/tests/playwright/demo_gate.spec.ts to verify gating against environment flag and a new endpoint /api/demo/flag. Documentation Root README and management-panel README updated with per-env gating guidance and QA checklist. Added docs/CI_DEMO_GATE.md detailing gating verification for CI and local runs. Seed data bootstrap UI Seed data scaffolding enhanced with a one-click demo flow; modal ensures confirmation before seding. UI polish Global status badge (DemoFlagBadge) integrated into header; Customers UI improvements (modal flow, UI polish). Misc Added a small backend endpoint GET /api/demo/flag for CI checks. Updates to CI workflow to run gating tests in two configurations.
+5c8be0b8 feat(tests): establish mock-provider neutral naming, test suite, CI, and coverage
+1b905e69 Merge pull request #16 from DaaanielTV/codex/fix-404-error-in-readme-deployment-links
+10edeea2 Fix broken Deployment links in README
+7afe64c0 Merge pull request #10 from DaaanielTV/codex/build-parameterized-tests-for-aws-unit-tests
+fcccd4e5 Merge branch 'main' into codex/build-parameterized-tests-for-aws-unit-tests
+68faee71 Merge pull request #15 from DaaanielTV/codex/add-unit-tests-for-aws-test-cases
+921cc6f9 Expand aws_extended_001 unit test file to 9k+ generated lines
+d07941de Merge pull request #14 from DaaanielTV/codex/plan-test-suite-with-better-naming
+965aa0bb test: parametrize aws service default coverage
+27d01131 Extract shared AWS assertions helper for parametrized unit tests
+b95e6051 Merge pull request #13 from DaaanielTV/codex/add-testing-pyramid-to-documentation
+ebc4aac8 docs: define test pyramid, budgets, and execution order
+e40e4288 Merge pull request #12 from DaaanielTV/codex/update-contributing.md-with-testing-guidelines
+753755c2 docs: add test quality checklist and templates
+0092d738 Merge pull request #11 from DaaanielTV/codex/refactor-integration-tests-and-assertions
+31833a69 Refine integration smoke tests and add pytest markers
+de3b399e Refactor AWS unit tests with parametrized cases
+8476046d Merge pull request #9 from DaaanielTV/codex/establish-and-document-test-naming-schema
+7c9d3c76 test: standardize aws test naming conventions
+480c6480 Merge pull request #8 from DaaanielTV/codex/add-unit-tests-for-aws-test-cases
+7ce1e83e Add unit tests for aws_extended_001 classes 010-012
+f9d6d7df Merge pull request #7 from DaaanielTV/codex/generate-synthetic-python-code-chunk-1
+eb239483 Refine synthetic AWS chunk 001 with AWS/K8s/Terraform patterns
+356d615f Merge pull request #6 from DaaanielTV/codex/add-mobile-support-and-controls
+ae6f972f Add touchscreen controls and responsive mobile layout
+a2f2dc9f Merge pull request #4 from DaaanielTV/codex/untersuche-mob-spawning-probleme
+5a0b4034 Fix wave prep transition so enemy spawns resume
+0e035f40 Merge pull request #3 from DaaanielTV/codex/optimize-game-for-performance-and-bandwidth
+d3aa13e8 Optimize first-load path and caching for Vercel
+b50c90d2 Add MariaDB service to GitHub Actions workflow
+9a4a0700 Remove venv from repository
+441bd656 Merge pull request #7 from DaaanielTV/codex/run-blog-system-on-docker
+ba8e5dd0 Add Docker deployment modes for single-server and enterprise setups
+15b636c7 Initial Commit
+012a1d42 Initial Commit
+55108cfe Initial Commit
+a25efd32 Refactor: Remove Convex-based implementation and transition to Express.js backend
+4c7ce09f feat: add management panel pages for app details, form, dashboard, and setup
+fb2f1471 feat: add release scaffolding, integration-test scaffolding, docs alignment, and ownership plan
+c9ade5fd docs: add CONTRIBUTING.md and TESTING.md with local testing, linting, and CI guidance Body: Adds onboarding and testing guidance for contributors; documents how to run linting and tests locally using existing scripts (tools/lint-all.sh, tools/run-all-tests.sh) and explains CI behavior across Node v18 and Python 3.x.
+f2160d36 ci: cache Node and Python dependencies in GitHub Actions workflow
+c6925018 feat(lint): add root ESLint config and per-service lint script with CI gate
+9a230410 chore(management-panel): ignore local env file to keep secrets out of VCS
+1b291b4a chore(tests): skip cross-service tests when no test scripts or Python requirements; add graceful exit in run-all-tests.sh
+84f2b02b Merge pull request #5 from DaaanielTV/codex/inspect-existing-repository-structure
+6c47196e docs: add ai assistant playbook
+f926bd3c Enhance README with tech stack and experience details
+9b16b5c7 Update README with tools, server experience, and domains
+87d3f86e Merge pull request #4 from DaaanielTV/codex/optimize-workflow-and-summarize-findings
+70e124c8 feat(workflow): add offline verify pipeline and health probes
+6a9c54e8 Revise README with updated bio and skills
+80459c01 Merge pull request #2 from DaaanielTV/codex/implement-core-gameplay-upgrades
+8e4c1091 Expand core gameplay with waves, enemy types, and progression systems
+3a5d45bf feat: add full asset pack + visual system foundation for Stranded Horizons
+e6bc5b95 test(auth): add MVP tests for validate-invitation and signup integration
+2e13abb8 test(auth): add SignupService unit test with in-memory repo
+ff4a5918 refactor(invites): switchable gateway in InviteService (sqlite vs in-memory)
+b0cc3428 feat(auth): MVP SignUp service and API endpoints for signup-with-code and validate-invitation
+87e82ddb test(localization): add basic Localization.pickLocale tests
+58595613 feat(ui): add MVP Admin Invitations UI, signup.html and signup_de.html placeholders
+2ebb043d feat(invites): wire API scaffold to use SQLite-based InviteService; add basic POST/GET endpoints
+2616b7d1 feat(invites): add SQLite-backed gateway placeholder using sqlite3 (minimal MVP)
+22c587c7 test(e2e): add EndToEndInviteTest skeleton
+e704f362 feat(ui): add MVP Admin Invitations HTML and localization resources (en/de)
+4d43e1fc feat(auth): add MVP JwtUtil (HS256) and password hashing helper
+8bdad607 refactor(invites): replace SQLite stub with file-based MVP gateway for invites
+84e56778 feat(invites): add in-memory InviteRepository as MVP storage
+0b21d3df feat(invites): API scaffold for invitations (gateway stubs, model, API router)
+1d6eb4ad feat(invites): add MVP milestones for plot invitations (M1-M4)
+e4b3a487 feat(invites): persistente Invite-Codes, Sign-Up-Flow, JWT + salted hashing, Admin-UI, Localization, Tests Body: Implementierte SQLite-basierte Invite-Speicherung (InviteCode-Modell, SqliteInvitationGateway, SqliteUserGateway) Admin-API: /api/dashboard/ops/invitations (Create/List/Update/Revoke/Export) Sign-Up-Flow: /auth/signup-with-code (Invite-Validierung, salted hashing, JWT); /auth/validate-invitation JWT-Unterstützung: HS256, Secret aus Config/Umgebung Password Hashing: salted SHA-256 (MVP; Umstieg auf Argon2id/bcrypt geplant) Frontend: Invite Codes UI im Admin-Dashboard; Sign-Up-Seiten (signup.html, signup_de.html) Localization: Resource-basiertes i18n; Accept-Language Routing Tests: SignUpFlowTest, JwtUtilTest Resource-Dateien hinzugefügt: signup.html, signup_de.html Wiring: Admin-WebUI nutzt DB-backed Invite-Gateway Zweck/Impact: End-to-End Invite-Flow ermöglicht persistente Invites, JWT-Authentifizierung und Admin-Management, ohne In-Memory-Hooks zu belassen.
+3d32d418 Merge pull request #2 from DaaanielTV/codex/implement-web-ui-for-docker-vps
+d29749c9 Add Dockerized web UI and fix signaling backend runtime issues
+24d22b91 Merge pull request #15 from danielatschool/main
+2cb37cf6 Merge pull request #3 from danielatschool/main
+a6b69435 feat(ci): bootstrap cross-service test runner, linting, CI workflow, and docs scaffolding
+94c9a9d9 docs: add branding guidelines and open-source readiness docs; update per-service READMEs
+2f75ded3 feat(ui branding): Cosmic Infra branding, light-mode override, logo variants, UI kit, and cross-service docs
+d265b8c8 feat(integration): add cross-platform integration features
+8a37d3f9 feat: comprehensive feature expansion - QoL, content, mechanics, game modes
+cee7957f feat(multiplayer): add MMO-style multiplayer with FastAPI WebSocket server
+1ea8fcd8 feat(telemetry): add OpenTelemetry for metrics, traces, and logs
+f1bce324 feat(event): add scheduled event system with admin tools
+f8447b1c Merge pull request #6 from DaaanielTV/codex/improve-repository-structure-and-quality
+f35999c1 docs: clarify project layout and env config; clean unused import
+9c7042ea Merge pull request #5 from DaaanielTV/codex/prepare-repository-for-open-source-release
+8a2765cf Add open-source community and licensing metadata
+3be9f9e5 Merge pull request #3 from DaaanielTV/codex/clean-up-python-flask-cms-artifacts
+a60145f6 Clean generated artifacts and add Python ignore rules
+f30bafc5 Merge pull request #2 from DaaanielTV/codex/rename-outdated-project-names
+63a76153 Improve README with overview installation and usage
+3e107399 Merge pull request #1 from DaaanielTV/codex/design-incremental-features-for-forgecms
+3410b93d Add post workflow states and admin preview support
+b62b070c Merge pull request #2 from DaaanielTV/codex/clean-up-repository-for-open-source-readiness
+cab96d37 docs: avoid binary diff files and add dedicated binary-policy doc
+653fd7e5 Merge pull request #14 from danielatschool/main
+5df86042 feat(achievements): add achievement system with 34 unlockable achievements
+eb061136 feat(time): add day/night cycle system with dynamic modifiers
+fc5439dd feat: add 6 new Phase 8 productivity features
+3513be23 feat: add room-based sessions for multi-device WebRTC calls
+dcd944d6 feat(auction): add Dutch Auction system for plot sales
+bee28cd9 Modify Maven publish workflow for asset uploads
+20184494 feat: add plot-templates/schnellbau - vorgefertigte Plot-Designs zum Kopieren
+205cdaa7 feat(clan): add diplomacy system with alliances, wars, and peace treaties
+65985e8b Merge pull request #61 from DaaanielTV/feature/clan-system
+7c4e7531 Implement clan system with plot merging, golden paths, and raid mechanism
+87775fc0 Implement Player Server Management System
+0e4234d6 feat(docs): add comprehensive code standards, development workflow, deployment guide, and local setup instructions
+54717f97 Merge pull request #13 from DaaanielTV/codex/clean-up-repository-for-public-use
+25545852 Merge pull request #2 from DaaanielTV/codex/clean-up-repository-for-open-source-readiness
+dcabfc35 Merge pull request #60 from DaaanielTV/codex/clean-up-repository-for-public-use
+fa5e0c19 Merge pull request #1 from DaaanielTV/codex/cleanup-repository-for-open-source-readiness
+6335c035 Merge pull request #1 from DaaanielTV/codex/clean-up-repository-for-open-source-readiness
+c2e2bc0e Merge pull request #1 from DaaanielTV/codex/clean-up-repository-for-open-source-readiness
+beed10bc chore: standardize project branding and open-source docs
+80ea51ec Cleanup repository for open-source readiness
+7e15081c chore: rebrand and open-source repo cleanup
+c804b0eb chore: open-source cleanup, docs refresh, and artifact removal
+d39684c5 chore: clean repo for open-source readiness
+c2a49038 chore: clean repo for open-source readiness
+041ea9d5 last commit
+f73eb764 Merge pull request #57 from DaaanielTV/codex/create-admin-web-dashboard-for-streuland
+f53a0b70 Merge pull request #58 from DaaanielTV/codex/add-plot-marketplace-feature
+30471f5f Merge pull request #59 from DaaanielTV/codex/implement-plot-progression-system-for-plugin
+0cae268e Implement plot progression levels, XP rules, rewards, and upgrade UX
+f457300a Add plot marketplace rentals, contracts, and approval-aware flows
+92bb0aac Build admin moderation dashboard with live ops updates
+4a1f7270 Merge pull request #54 from DaaanielTV/codex/implement-district/city-system-for-plot-plugin
+92d59c38 Merge pull request #55 from DaaanielTV/codex/build-plot-progression-system-for-plugin
+57fd1510 Merge pull request #56 from DaaanielTV/codex/implement-web-dashboard-for-plot-management
+cf1e0676 Add secure dashboard ops API, audit log, and backup admin commands
+25857a94 Add plot progression track, prestige logic, and upgrade engine validations
+d41e1be1 Add district membership roles, commands, and permission override
+c38560f4 Merge pull request #48 from DaaanielTV/codex/improve-streuland-paper-plugin-features
+5062f939 Merge branch 'main' into codex/improve-streuland-paper-plugin-features
+e2b75b3d Merge pull request #49 from DaaanielTV/codex/add-dashboard-api-for-observability-features
+383e9879 Merge pull request #50 from DaaanielTV/codex/extend-streuland-with-new-gameplay-modules
+7fa476d6 Merge pull request #51 from DaaanielTV/codex/refactor-plot-permission-logic-in-streuland
+e8ad96bb Merge pull request #52 from DaaanielTV/codex/improve-plot-command-system-in-streuland
+07518411 Merge pull request #53 from DaaanielTV/codex/refactor-streuland-paper-plugin-core-codebase
+6179843b Harden startup validation and plot persistence flow
+a11815f0 Refine /plot command flow and trust management feedback
+62808d99 Refactor plot protection access checks into centralized policy
+d77d706f Modularize plot market, approval, backup, progression, and biome services
+e18e1df9 Add lightweight admin observability API layer
+4d57294f Refactor bootstrap and harden plot persistence/protection
+a3bd7d8c feat: add incident.io and Supabase Auth integration
+eb732005 Merge pull request #3 from DaaanielTV/codex/refactor-game-architecture-for-clarity
+1c1d3417 Merge branch 'main' into codex/refactor-game-architecture-for-clarity
+20f2671d Merge pull request #4 from DaaanielTV/codex/add-accessibility-and-quality-of-life-improvements
+408a1d43 Merge branch 'main' into codex/add-accessibility-and-quality-of-life-improvements
+0abdda2f Merge pull request #5 from DaaanielTV/codex/add-endgame-and-replayability-features
+87c5259b Merge branch 'main' into codex/add-endgame-and-replayability-features
+61f5ebf6 Merge pull request #6 from DaaanielTV/codex/enhance-hallucination-system-for-immersion
+8ecd179a Merge branch 'main' into codex/enhance-hallucination-system-for-immersion
+1bbda444 Merge pull request #7 from DaaanielTV/codex/add-random-world-events-to-exploration
+a86f00ce Merge pull request #8 from DaaanielTV/codex/add-partner-trust-mechanic-with-gameplay-effects
+10799360 Merge branch 'main' into codex/add-partner-trust-mechanic-with-gameplay-effects
+dfde00d8 Merge pull request #9 from DaaanielTV/codex/expand-combat-and-stealth-systems
+379f11f3 Merge branch 'main' into codex/expand-combat-and-stealth-systems
+3129df50 Merge pull request #10 from DaaanielTV/codex/add-dynamic-consequences-system-for-choices
+6b1bb767 Merge branch 'main' into codex/add-dynamic-consequences-system-for-choices
+70b02a5d Merge pull request #11 from DaaanielTV/codex/implement-in-game-journal-and-quest-log
+1e68cac8 Merge branch 'main' into codex/implement-in-game-journal-and-quest-log
+646cd122 Merge pull request #12 from DaaanielTV/codex/add-district-reputation-system
+967df4f8 Add per-district reputation system with save/load support
+8d3cbe2b Add persistent in-game journal and quest log
+92ad9997 Add extensible choice consequence system across missions and story
+b2578b34 Expand combat and stealth action systems
+a4876d5a Add partner trust mission branches and ending consequences
+5c4e3596 Add dynamic world events to district exploration
+29c1d904 Add layered stress-driven hallucination mechanics
+bd9c0d29 Add endgame summary, branch endings, and NG+ replay modifiers
+27ee7356 Improve text UI readability, controls, and player feedback
+14efc575 Refactor game orchestration into state, command, mission, and persistence layers
+7a8c2d2f Merge pull request #40 from DaaanielTV/codex/improve-plot-navigation-and-usability
+c8817b79 Merge branch 'main' into codex/improve-plot-navigation-and-usability
+f3fd61c4 Merge pull request #41 from DaaanielTV/codex/build-admin-diagnostics-and-maintenance-tools
+9038d972 Merge pull request #42 from DaaanielTV/codex/add-biome-and-environment-customization-per-plot
+56342f4c Merge branch 'main' into codex/add-biome-and-environment-customization-per-plot
+a5e40013 Merge pull request #45 from DaaanielTV/codex/implement-plot-approval-workflow
+04d3416f Merge pull request #43 from DaaanielTV/codex/implement-plot-snapshots-and-rollback
+452842ba Merge pull request #44 from DaaanielTV/codex/create-web-dashboard-for-plot-management
+e6eeeb7b Merge pull request #46 from DaaanielTV/codex/add-player-driven-plot-market
+06c14652 Merge pull request #47 from DaaanielTV/codex/implement-plot-upgrade-system-for-streuland
+1b970c17 Merge pull request #2 from danielatschool/refactor/project-structure
+08cf416d Merge pull request #1 from danielatschool/fix/police-encounter
+2fe65314 refactor: Reorganize project structure into modular architecture
+b64d21a6 Fixed Game Crash after Police Encounter
+78a8d992 Add persistent per-plot upgrade system with YAML catalog and commands
+b5415d64 Add player-driven plot market service and command flow
+9bbbaf4d Implement plot approval workflow state machine and queue
+14e9e627 Add authenticated plot dashboard API and live UI
+2eefe414 Add plot snapshot rollback confirmations and retention tests
+aaed5868 Add per-plot environment customization with biome/weather persistence
+a6b6ff57 Add streuland admin diagnostics and repair tooling
+af4ced5e Improve plot navigation commands and configurable feedback
+e2b8bab6 Remove legacy C# executable and references
+b5a95f97 Merge pull request #1 from DaaanielTV/codex/implement-unique-user-onboarding
+e7a73809 Add one-time onboarding flow
+e36968e5 feat: Implement procedural animation engine for Goose
+d8e9bf35 Add antivirus warning to UI and README
+5170bb57 feat: Add 10 new features with full telemetry integration
+3d8333fb chore: add nul to gitignore to prevent Windows reserved name issue
+dfcdd70d feat(ui): add comprehensive desktop goose control center with tabbed interface
+baf0ffd4 feat(telemetry): add comprehensive desktop telemetry system
+67c59562 fix: address critical security vulnerabilities
+b1bf0f07 Merge pull request #30 from DaaanielTV/codex/implement-flag-system-and-compatibility-layer-w6l70f
+f57f169f Merge branch 'main' into codex/implement-flag-system-and-compatibility-layer-w6l70f
+3a3d6732 Merge pull request #29 from DaaanielTV/codex/implement-flag-system-and-compatibility-layer
+b19d8640 Merge branch 'main' into codex/implement-flag-system-and-compatibility-layer
+7327c2b2 Merge pull request #39 from DaaanielTV/codex/add-snapshot-history-and-rollback-for-plots
+ee6a7357 Merge branch 'main' into codex/add-snapshot-history-and-rollback-for-plots
+f9a07d40 Merge pull request #38 from DaaanielTV/codex/implement-district-system-for-plots-g45ddv
+7719eec8 Merge branch 'main' into codex/implement-district-system-for-plots-g45ddv
+b3485521 Merge pull request #37 from DaaanielTV/codex/implement-plot-upgrade-progression-system
+73b31e29 Merge branch 'main' into codex/implement-plot-upgrade-progression-system
+7bc41e6a Merge pull request #36 from DaaanielTV/codex/add-granular-plot-roles-and-permissions
+6a378f4c Merge branch 'main' into codex/add-granular-plot-roles-and-permissions
+a046af58 Merge pull request #35 from DaaanielTV/codex/implement-public-plot-showcase-system
+f2ab7a0c Add plot snapshot history and rollback metadata
+d93d3c99 Add multi-plot district management
+e820249c Add modular plot upgrade progression
+97395745 Add granular plot role permissions
+d65f4009 Add public plot showcase metadata and commands
+e1826013 docs: add server-side documentation for Phase 4 & 5
+81f6f622 feat: implement Phase 5 Crazy Unique features
+4b78c549 feat: implement Phase 4 Modding & Community features
+cb2df694 feat: implement Phase 3 Gamification features
+579249c2 feat: implement Phase 2 AI & Smart features
+3de2a052 feat: implement Phase 1 Fun Interaction features
+10628253 feat: add feature roadmap for 13 new feature categories
+f151ea88 Add unit tests for Desktop Goose features in test-goose-features.ps1
+1eb6dc3c Merge pull request #34 from DaaanielTV/codex/behebe-alle-build-probleme-mit-maven
+ca2c6101 Build-Probleme in Maven behoben und Doku auf Deutsch aktualisiert
+b22d23de Merge pull request #26 from DaaanielTV/codex/implement-full-i18n-system-cz193r
+0081692d Merge branch 'main' into codex/implement-full-i18n-system-cz193r
+88ae443d Merge pull request #31 from DaaanielTV/codex/implement-flag-system-and-compatibility-layer-zl653y
+ef80937a Merge branch 'main' into codex/implement-flag-system-and-compatibility-layer-zl653y
+b7134bfa Merge pull request #33 from DaaanielTV/codex/add-discord-webhook-integration-for-plot-approval
+c6e656da Merge branch 'main' into codex/add-discord-webhook-integration-for-plot-approval
+962040cb Add Discord notifications and plot approval workflow
+6bdf27bd Merge pull request #32 from DaaanielTV/codex/implement-adaptive-pricing-engine
+3c2f7e22 Merge branch 'main' into codex/implement-adaptive-pricing-engine
+c66b89e1 Add adaptive plot pricing engine and /plot price command
+41c12a4f Add plot flag system and WorldGuard compatibility hooks
+efb857b0 Add plot flag system and WorldGuard compatibility hooks
+54286b79 Add plot flag system and WorldGuard compatibility hooks
+fa626cda Merge pull request #28 from DaaanielTV/codex/implement-scheduled-snapshots-and-manual-restore
+fffa6647 Merge branch 'main' into codex/implement-scheduled-snapshots-and-manual-restore
+37eba67b Add scheduled plot snapshot backups with manual restore commands
+f4ab1196 Merge pull request #27 from DaaanielTV/codex/implement-warp-portals-with-economy-and-cooldown
+454e748e Merge branch 'main' into codex/implement-warp-portals-with-economy-and-cooldown
+df34a5a9 Add plot portal network with economy and cooldown support
+196207ec Merge branch 'main' into codex/implement-full-i18n-system-cz193r
+7d18c062 Add i18n message provider with locale commands and bundles
+443ba7e1 Merge pull request #25 from DaaanielTV/codex/implement-block-change-journal-with-rollback-and-replay
+d17355b5 Merge branch 'main' into codex/implement-block-change-journal-with-rollback-and-replay
+66295c49 Add per-plot block change journal with rollback/replay commands
+b04fb788 Merge pull request #24 from DaaanielTV/codex/implement-plot-merge-and-split-functionality
+8eb32e07 Merge branch 'main' into codex/implement-plot-merge-and-split-functionality
+d0d77c6b Add plot merge/split commands and service with backups
+6ed3afde Merge pull request #23 from DaaanielTV/codex/implement-world-transaction-wrapper
+23a95a77 Merge branch 'main' into codex/implement-world-transaction-wrapper
+aed4a829 Add transactional world mutation wrapper with rollback support
+ab0dfcf1 Merge pull request #22 from DaaanielTV/codex/implement-sqlite-storage-adapter-with-migration
+0b6c060b Merge branch 'main' into codex/implement-sqlite-storage-adapter-with-migration
+eafdd8d0 Add SQLite plot storage adapter with YAML migration
+ef632031 Merge pull request #21 from DaaanielTV/codex/extend-plot-model-for-team-roles
+fa9a8967 Merge branch 'main' into codex/extend-plot-model-for-team-roles
+fcb66274 Add plot team roles with permission-based protection
+3c994cb2 Merge pull request #20 from DaaanielTV/codex/add-lightweight-http-api-for-admin-tasks
+e267d3d9 Merge branch 'main' into codex/add-lightweight-http-api-for-admin-tasks
+79cc0585 Add lightweight admin web API and dashboard
+e2618941 Merge pull request #19 from DaaanielTV/codex/add-schematic-loading-and-preview-features
+1c4ab4bf Merge branch 'main' into codex/add-schematic-loading-and-preview-features
+0eba5ad2 Add schematic template preview/paste workflow with rollback
+c3d7f5d2 Merge pull request #18 from DaaanielTV/codex/implement-marketplace-feature-with-vault-integration
+adb2dbc2 Add marketplace system with Vault economy hook and tests
+282330b1 Initial Commit
+9b838fbe Update executable to latest build
+2845bbb2 Merge pull request #17 from DaaanielTV/codex/create-integrated-web-dashboard-and-visualization-system
+cae2d48d Build interactive neighborhood dashboard with live map APIs
+937e387a Update executable to latest build
+e91ddd80 Merge pull request #16 from DaaanielTV/codex/implement-dynamic-seasonal-gameplay-system
+01962be8 Add biome-aware seasonal weather system and effects
+7c445a97 Update executable to latest build
+14572fc2 Merge pull request #15 from DaaanielTV/codex/expand-districtnpcadapter-for-biome-specific-traders
+75ac8aba Add biome district trader NPC system and plot command support
+a37df249 Update executable to latest build and fixed some build errors ^^
+0d4311b0 Merge pull request #14 from DaaanielTV/codex/enable-multi-server-world-functionality-for-plots
+3bed2541 Add world-partitioned plot management and cross-world commands
+b0595091 Update executable to latest build
+acbd7c22 Merge pull request #13 from DaaanielTV/codex/implement-admin-inspection-and-rollback-tools
+68e0aff4 Add admin plot inspection, rollback, and block change logging
+52192624 Update executable to latest build
+4e3f1d1e Merge pull request #12 from DaaanielTV/codex/implement-player-driven-marketplace-for-plots
+19ab0826 Add Vault-backed plot marketplace with history and valuation
+3eb7cd4e Update executable to latest build
+ed33c035 Merge pull request #11 from DaaanielTV/codex/design-quest-progression-system
+8b6ab62e Add plot quest progression system with rewards and commands
+ae47e604 Update executable to latest build
+8d396774 Merge pull request #10 from DaaanielTV/codex/build-web-dashboard-for-streuland-analytics
+c44c55ea Add Streuland web dashboard with REST API and realtime updates
+6285bff1 Update executable to latest build
+d22dbed8 Merge pull request #9 from DaaanielTV/codex/implement-neighborhood-trading-system
+47c4c5e6 Add neighborhood trading clusters and daily resource sync
+3909c32e Update executable to latest build
+e76f282e Merge pull request #8 from DaaanielTV/codex/implement-plot-customization-and-biome-bonuses
+4de5fbe8 Add plot skin themes and biome bonus enforcement system
+236fd54d refactor: improve professionalism and update to GNU GPLv3
+9146dcd2 Update README to remove social media section
+7b011a74 Update executable to latest build
+d71370bf Merge pull request #7 from DaaanielTV/codex/refactor-area-type-and-protection-logic
+4cd694f1 Refactor area handling around AreaType and clean stale docs
+d0349472 Fix compilation errors: consolidate constructors and remove duplicate code
+03497217 Merge pull request #6 from DaaanielTV/codex/design-biome-dependent-plot-system
+75988d9d Merge branch 'main' into codex/design-biome-dependent-plot-system
+dde94bfa Merge pull request #5 from DaaanielTV/codex/implement-plot-snapshot-and-rollback-system
+74b70f78 Merge branch 'main' into codex/implement-plot-snapshot-and-rollback-system
+193b8077 Merge pull request #4 from DaaanielTV/codex/add-dynamic-city-development-system
+b5976c9a Merge branch 'main' into codex/add-dynamic-city-development-system
+b40dcd6c Merge pull request #3 from DaaanielTV/codex/implement-todo-list-with-25-items
+23c76445 Merge branch 'main' into codex/implement-todo-list-with-25-items
+6e05ce95 Merge pull request #2 from DaaanielTV/codex/analyze-and-document-entire-project
+1a65164e Add plot expansion models and config
+312784b0 Add plot snapshots and rule engine
+6eb0777b Add district development system
+abaefd71 Implement issue #1 plot lifecycle and command improvements
+6775245e Refactor plot claiming consistency and add structured docs
+ba099fae refactor plot logic: distinguish paths, claimed and unclaimed plots
+bfbadcbe first commit
+63d678d7 refactor: remove outdated documentation and consolidate project docs
+6be13a61 feat: Phase 4 Complete Services:
+10e6e2f1 feat: Phase 3 - WebRTC P2P Connection & Screen Sharing Implementation
+bfd6a280 feat: Phase 2 - Device Pairing & Authentication Implementation
+6207cb80 Initial commit: Phase 1 Foundation & Infrastructure - Flutter app structure, Node.js signaling server, Supabase integration setup, and core models
+411edc72 first commit
+d51be3e0 chore: code readability
+55ec319b first commit
+8458667e feat: Windows GUI - in work!
+5a260436 first commit
+8d6136e7 first commit
+64922564 chores: cleanup
+7dd454d4 Code Optimization
+afc4c551 first commit
+025c7dd4 first commit
+84c70cf3 Removed Unnescary Documentation
+3002f9a3 Improved Documentation
+73701abf Added documentation
+535ea4f5 Deleted Unnescery Content
+10759adc first commit
+2d461e6e Some more Cleanup
+36dbf846 Cleanup
+45b3bfe0 Comments
+885bddc0 Comments
+c5905dc2 Comments
+9ffaafc1 Improvements
+5421cead first commit
+727add46 New Content
+9f51163a first commit
+74df9376 New File
+f99a6f92 first commit
+ef57286e Removing Comments
+082aaa7e first commit
+65383f80 License
+52d9626a Revert Test
+4333ff42 Revert "License"
+837e43e1 Test
+892ddfe3 License
+82b922bf Add the Readme
+79bc075e Initial Commit
+6536b0ea Initial Commit
+2a29526d first commit
+22b8e320 first commit
+9f4bebaa first commit
+7b21443d first commit
+703e7ff6 Update README.md
+0d6810b6 Update README.md
+3d236f1b Update README.md
+c0f9a3f3 Reformation
+a5a4f44c  feed bug fixes
+e4ed85b1  feed bug fixes
+6d2dbb0f  feed bug fixes
+628d1f52  feed bug fixes
+455284b2  feed bug fixes
+fae51ac3  feed bug fixes
+3a201001 .
+15c6ec10 .
+ba35aade .
+db213157  feed bug fixes
+3a554027 UI Modernization
+96ecd22b codebase organization
+8e02b113 .
+77bc3cde .
+fd424b31 .
+4d621829 .
+985495da Raw HTML/CSS/JS
+acd080d6 Codebase Organization
+50cb8caa first commit
+5e8a64aa Engine-Klassen: Alle Engine-spezifischen Klassen wurden in einer zentralen engine.js konsolidiert Die doppelte engine.js wurde entfernt Basis-Klassen: Eine neue GameBase-Klasse wurde erstellt, die die gemeinsame Funktionalität aller Spiele enthält Die Entity-Basisklasse wird aus der shared Engine importiert Spielklassen: Alle Spielklassen erben jetzt von GameBase Redundante Initialisierungen wurden entfernt Jede Klasse hat nur noch ihre spezifischen Eigenschaften und Methoden Die grundlegende Engine-Funktionalität wird von der Basisklasse bereitgestellt Code-Organisation: Klare Import/Export-Struktur Wiederverwendbare Komponenten durch Vererbung Bessere Wartbarkeit durch weniger Code-Doppelungen
+664b389b Update README.md
+099fd200 feat: Implement conceptual Bedwars features and generate ideas
+8f86f8f9 Create setup.sh
+f81e901d Update README.md
+4a5ecbd7 Initial commit
+a0713fff spawnDoor
+6668fbce Integrated the modern UI components from the old frontend into the current codebase:
+7047f6d9 License and Readme Update
+c417c72e License
+a05cd1e2 first commit
+1d6ceda0 dockerfile fix
+9c7233bc docker compose and dockerfile
+6c2213ba Restructering game.js
+b6376c10 Update README.md
+6e3e7a25 Restructering
+c44a32e2 Update README.md
+624e3b1c # Archived Files (2025-05-19)
+9817b054 Update README.md
+61420e90 door fix
+9b9c163f Uses pure JavaScript without any external dependencies Handles game states properly (init, playing, paused, game over) Manages input consistently across all states Provides smooth animations with requestAnimationFrame Saves high scores using localStorage Has clean separation of rendering and game logic Supports power-ups and other game features Handles canvas resizing properly
+72b5cb60  added company logo
+0d9509d2 added rules file
+68efce22 I've now implemented all five simulation games with proper initialization and rendering:
+8e4b8ac5 Pixel Heroes: A classic RPG with character progression, equipment system, and inventory management Monster Tamer: A monster catching and training game with different monster types and a battle system Dungeon Crawler: A roguelike with procedurally generated dungeons, room exploration, and treasure hunting Magic Academy: A spell-based game with spell combinations and mana management Hero's Journey: A story-driven RPG with NPCs, quests, and character stats Each game follows consistent patterns:
+20cceda0 Ah, I see the issue now - this is a CORS (Cross-Origin Resource Sharing) error that happens when trying to load JavaScript modules using the  protocol. To fix this, we need to serve the files through a local web server. Let me help set that up.
+61c94d02 Ah, I see the issue now - this is a CORS (Cross-Origin Resource Sharing) error that happens when trying to load JavaScript modules using the  protocol. To fix this, we need to serve the files through a local web server. Let me help set that up.
+74c3be03 A green square as the player that you can control with WASD or arrow keys Red/green/blue squares as different types of monsters that spawn and chase you A background image (if it loads successfully) Score, wave number, and monster count in the top-left corner Controls overlay at the bottom of the screen
+5108ff54 trust me this time
+a69b84ba Updated the Project Section
+6e3b0abc Update README.md
+ec190a1a Add About Me section
+ae963f91 feat: Implement portfolio website
+6b670a9d Use tech stack vite_react_shadcn_ts
+b51115a2 readme update
+e6c6fb31 readme update
+c4ddcafe .env example
+08515c4a frontend public gamejs
+246c7bc6 backend routes tamagotchi
+706a31e9 backend model tamagotchi
+8df43ea8 backend server js
+99b59142 first commit
+5c455a0c  door fix
+bffdb346 server support
+b38d2824 Now all the games have appropriate backgrounds assigned:
+709c4d37 landing page fix
+c14f6ca7 A proper HTML structure with canvas and UI elements Initialization of the Game class when the page loads All game systems properly connected (movement, combat, shop, etc.) You can now play the game with the following controls:
+6f4ebc7f Great! I've fixed both issues:
+71ade183 improved landing page
+df271641 The black screen issue should now be fixed. I've made these key changes:
+68e0dca5 Random door spawning every 10 seconds (up to 3 doors maximum) Doors appear for 15-30 seconds before disappearing Each door teleports to a random game from the available games list Doors spawn away from walls, other doors, and the player Doors show the destination game name above them A visual portal effect around each door
+402cff32 Now when you click on any game card:
+4dd035ed new frontend
+bccc2b91 landing page display issues fixed
+6bdd5402 Monster Arena  HTML Trade Routes  HTML Space Shooter  HTML Ninja Runner  HTML Time Shifter  HTML Robot Wars  HTML (created) Space Colony  HTML (created) Card Commander  HTML (created) Tiny Empire  HTML
+689b3eef Tiny Empire - A kingdom management game focusing on building placement and resource management Space Colony - A space-themed colony management game with interconnected modules and life support systems Card Commander - A deck-building strategy game with unit and strategy cards City Planner - An urban development simulation with various building types and city management mechanics Trade Routes - A historical trading game focusing on establishing trade networks between cities
+af0983d2 panel implemantion
+0760b236 block builder game
+67c02ef2 begin of block builder
+d27df8f3  how many ideas still
+49055363 begin of the 100 features
+0c558a3a first commit
+91f4d552 first commit
+c199c99f first commit
+cbde3982 first commit
+12c621b9 first commit
+67b1d65a first commit
+9f03453e first commit
+d30dd397 first commit
+4316dfcb The background image loading Enemies spawning in waves The day/night cycle working Weather effects functioning No more console errors about dayLength
+f7724e96 Fixed array initialization by moving all array initializations to the start of the constructor Added proper error handling for missing sound files Added null/undefined checks for arrays and objects before accessing them Added error logging for failed image and sound loading
+5c0d845a Fixed image loading by adding proper error handling and using relative paths Added debug logging to help track loading progress Fixed the game loop initialization to prevent duplicate loops Improved enemy spawning logic to ensure enemies spawn away from the player Fixed wave system logic and added proper wave completion checks Added missing weather effect methods
+e630e895 Fixed the image loading and game initialization sequence by changing start() to startGame() and properly initializing game state. Added proper spawn timer checks in the update loop for entities and waves.
+6bac6702 - Elemental damage system (fire, ice, poison) for weapons - Character classes with unique abilities (Warrior, Archer, Mage) - Experience points and leveling system - Day/night cycle affecting gameplay mechanics - Weather effects (rain, storm, fog) impacting visibility - Inventory system with item management - Crafting system for weapons and tools - Quest system with rewards - Mini-map with fog of war - Character skill trees - Boss battles with unique mechanics - Social features (emotes, chat) - Achievement system - Daily challenges and rewards - Pet system with companion abilities - Resource nodes (mining, harvesting) - Building system for player bases - Player guilds/clans - Trading system between players - Customizable character appearance - Special events and seasonal content - Leaderboards and rankings - Player statistics tracking - Sound effects and background music - Tutorial system for new players - Checkpoint/save system
+ae02482e devlog.md formatted
+6a5c8a4a 4th devlog
+7444a551 Power-up system with three types (health, speed, invincibility) and visual indicators Wave-based combat system with scaling difficulty and enemy stats Enhanced shop with health an
+dcccdcac revamp
+a5887ef1 Update README.md
+135cf606 Update README.md
+69eca16d Update README.md
+aa781971 license
+062e0819 license and readme
+56435a16 Submodule komplett entfernt, echte Ordner hinzugefügt
+ef9da7f7 readme update
+60d8b4d4 .
+c4c95a3e Submodul-Referenz aktualisiert
+70b031b6 .
+3f235d70 added vps billing, commands, pricing, monitoring and manager
+81a87c23 new ideas
+65fff46b .
+585a328a Update Submodul-Referenz
+8b32a80b .
+a5f4da17 vps maker bot
+8fa279df first commit
+3a668c78 first commit
+6bd49399 Update README.md
+58059530 Update README.md
+77d0df13 article show
+c4dac190 css fix third try
+7c9133d9 css fix second try
+5cc27c57 css fix
+4c954c84 redesign
+553038d4 redesign
+d05d99ca new script javascript
+82663411 add first article
+168deff4 html redesign
+370cf869 css
+81ce0d85 html
+6af221ec first commit
+dd6a85f8 main.tsx
+8ef71387 update readme
+12150618 readme and license
+e61b18d0 first commit
+efc963ac js fix
+9ff75bd0 Create index.js
+084f9da4 index.html
+041ad8f5 Update README.md
+4a97d288 Update README.md
+fd63468f Update README.md
+45772b16 Merge branch 'main' of https://github.com/DaaanielTV/dmh-hosting
+45f9a3e3 update
+b50cfc3c Update index.js
+dc78c227 Update index.js
+3e814c7c Update index.js
+2edd550f Create index.js
+768f29a6 Add files via upload
+21e64679 first commit
+3db12978 created pom.xml
+559c3055 first commit
+53bd1ba8 readme and license
+abb9adc5 first commit
+a0528e82 first commit
+82995ff6 .
+a0c26519 color sheme edited
+26cbec78 landing page
+69de1f39 fix code formatting
+39c1fd0e implemented code formatting
+f2429e0d Refactor: Improve site appearance
+05101b6a Implement AI chat application
+1fe4841b Use tech stack vite_react_shadcn_ts [skip gpt_engineer]
+2fa679fa fix spam filter
+4e1ef901 fix spam filter
+d3297627 implemented spam filter
+c4482e8c remove test
+454bc5ee test
+9aa75203 star button github
+89ec943e edited example prompts
+d9d438cc update text on landing pafe
+1a73944d light mode text fix
+dd7bf3be dark mode fix
+266fe51b dark mode fix
+f59d19d4 dark mode fix
+fa64b3f2 dark mode
+39dd49ad code formatting
+56d1fc47 bug fixes (app.js)
+a3415213 .
+4597d06e .
+9c5a412a .
+f308550a .
+9d93b281 .
+d115443c .
+2f5abe36 .
+074f329b .
+238353ac Update README.md
+155beea6 Update README.md
+101adc68 Update README.md
+714b0f31 Update README.md
+f2a6f7f5 Update README.md
+d7396485 Update README.md
+6974ca20 Update README.md
+d0ded06e Update README.md
+34b6af8d .
+3e269ad9 .
+98b46e14 .
+58713ef4 .
+16db9e16 .
+c7c74d64 Ignore .env file
+784031d4 .
+790c8224 .
+620a33d3 .
+66392d70 .
+bbcbaa6e .
+28a13037 .
+62e37aa9 .
+bc387081 first commit
+3a48f828 .
+8609f5ef .
+f20a86ce Update README.md
+8b470548 Update README.md
+21eebb3d Update README.md
+936e753d Update README.md
+8e0f96d4 Update README.md
+9a572a1a Update README.md
+a0929873 Update README.md
+666d3308 Update README.md
+f0b38efc Update README.md
+78cf860e .
+ef8c7c0e .
+541d4749 .
+ad9b2973 .
+bf22cdf5 .
+0090d392 .
+985fc760 first commit
+fed91f50 Update README.md
+3760f16e Update README.md
+378a5d22 Update README.md
+8e80ad62 .
+f5a690bb .
+c88e847a Update README.md
+b56e59fb Update README.md
+326ff9ef Update README.md
+610bb47f Update README.md
+d77e459a Update README.md
+95f50ac1 Update README.md
+401d543b Update README.md
+e8854667 Update README.md
+c0a87434 Update README.md
+e9f67994 Update README.md
+e906e23c Update README.md
+20ef72d3 Update README.md
+5bf23bc2 Create snake.yaml
+bddde3e4 .
+100ccad8 .
+2268c909 .
+6151f1ff Update README.md
+abf0c1aa .
+b527ebc9 Implement clan management features including leadership transfer, clan statistics updates, and online member tracking
+a13b4376 Update README.md
+80b9574f Update README.md
+55779eee Update README.md
+664c98b7 Update README.md
+49fdd5e9 .
+4623ce2c .
+70e799bd .
+2e70bead .
+a1a6fba2 Beschreibung der Änderungen
+433681a2 Initial commit
+913dde9e Update README.md
+4201ba75 Update README.md
+fbf06829 Update README.md
+b6d871bb Update README.md
+e4a2ff90 Update README.md
+39aa3018 Update README.md
+0b3bf2d0 Add files via upload
+e0dd1af1 Create README.md
+a73053f6 Create yt_channel_downloader.py
+19edc60b Create index.html
+8f8b9f5f Create main.js
+dc2732db Create style.css
+5a497e22 Update README.md
+897cbc1e Add files via upload
+8e472643 Update README.md
+8c04c961 Create README.md
+22635d83 Add Upstream ED
+=== fetch to check remote ===
+git : fatal: unable to access 'https://github.com/drosemann/d5.git/': schannel: AcquireCredentialsHandle failed: 
+SEC_E_NO_CREDENTIALS (0x8009030e) - Im Sicherheitspaket sind keine Anmeldeinformationen verf�gbar.
+In Zeile:1 Zeichen:181
++ ... ost "=== fetch to check remote ==="; git fetch main main 2>&1 | Selec ...
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: unable t...onen verf�gbar.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+fetch exit=128
+git : fatal: bad revision 'main..FETCH_HEAD'
+In Zeile:1 Zeichen:272
++ ... it=$LASTEXITCODE"; git log --oneline main..FETCH_HEAD -- 2>&1 | Selec ...
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: bad revision 'main..FETCH_HEAD':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

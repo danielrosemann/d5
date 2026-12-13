@@ -1,0 +1,152 @@
+Read text file `services/orchestrator-agent/living_fleet.py`.
+1|"""Living Fleet barecode: creatures derived from real workload signals.
+2|
+3|Phase 1 skeleton. Pure mood engine + JSON file store + aiohttp handlers.
+4|Rules (frozen by docs/LIVING-FLEET-PLAN.md):
+5|- Unknown signals stay None and never fabricate a score.
+6|- Mood is a closed enum derived from vitals, never random.
+7|- Creatures persist across rebuilds (keyed by workload id, not container id).
+8|"""
+9|
+10|import json
+11|import logging
+12|import os
+13|import time
+14|from typing import Any, Dict, List, Optional
+15|
+16|logger = logging.getLogger(__name__)
+17|
+18|ENABLED = os.getenv("LIVING_FLEET_ENABLED", "false").lower() == "true"
+19|STORE_PATH = os.getenv(
+20|    "LIVING_FLEET_STORE", os.path.join(os.path.dirname(__file__), "living_fleet.json")
+21|)
+22|
+23|# Closed mood enum — extend only via the plan file.
+24|MOODS = (
+25|    "thriving",
+26|    "content",
+27|    "sleepy",
+28|    "hungry",
+29|    "sick",
+30|    "stressed",
+31|    "sad",
+32|    "ghost",
+33|)
+34|
+35|STAGES = ("egg", "hatchling", "juvenile", "adult", "elder")
+36|
+37|# Thresholds (plan §4.2). Tunable via env in later phases.
+38|THRIVING_MIN = 80
+39|SICK_MAX = 35
+40|STRESS_CPU = 85.0
+41|STRESS_MEM = 90.0
+42|HUNGER_DAYS = 30
+43|GHOST_MINUTES = 360
+44|
+45|
+46|def _clamp(v: float) -> int:
+47|    return max(0, min(100, int(round(v))))
+48|
+49|
+50|def vital_health(signals: Dict[str, Any]) -> Optional[int]:
+51|    """0-100 from restarts/healthcheck, or None when no signal exists."""
+52|    restarts = signals.get("restart_count_24h")
+53|    healthy = signals.get("healthcheck_ok")
+54|    if restarts is None and healthy is None:
+55|        return None
+56|    score = 100.0
+57|    if isinstance(restarts, (int, float)) and restarts > 0:
+58|        score -= min(70.0, 20.0 * restarts)
+59|    if healthy is False:
+60|        score -= 50.0
+61|    return _clamp(score)
+62|
+63|
+64|def vital_energy(signals: Dict[str, Any]) -> Optional[int]:
+65|    cpu = signals.get("cpu_percent")
+66|    mem = signals.get("mem_percent")
+67|    if cpu is None and mem is None:
+68|        return None
+69|    pressure = max(
+70|        float(cpu or 0.0) / 100.0,
+71|        float(mem or 0.0) / 100.0,
+72|    )
+73|    return _clamp(100.0 - pressure * 100.0)
+74|
+75|
+76|def vital_hunger(signals: Dict[str, Any]) -> Optional[int]:
+77|    days = signals.get("days_since_deploy")
+78|    if days is None:
+79|        return None
+80|    if days <= 1:
+81|        return 100
+82|    return _clamp(100.0 - (float(days) / HUNGER_DAYS) * 100.0)
+83|
+84|
+85|def vital_hygiene(signals: Dict[str, Any]) -> Optional[int]:
+86|    ok = signals.get("last_backup_ok")
+87|    age_days = signals.get("days_since_backup")
+88|    if ok is None and age_days is None:
+89|        return None
+90|    score = 100.0
+91|    if ok is False:
+92|        score -= 60.0
+93|    if isinstance(age_days, (int, float)) and age_days > 1:
+94|        score -= min(50.0, float(age_days) * 2.0)
+95|    return _clamp(score)
+96|
+97|
+98|def vital_morale(signals: Dict[str, Any]) -> Optional[int]:
+99|    uptime = signals.get("uptime_30d_percent")
+100|    streak = signals.get("deploy_streak")
+101|    if uptime is None and streak is None:
+102|        return None
+103|    score = float(uptime) if uptime is not None else 80.0
+104|    if isinstance(streak, (int, float)) and streak > 0:
+105|        score = min(100.0, score + min(10.0, streak))
+106|    return _clamp(score)
+107|
+108|
+109|VITAL_FNS = {
+110|    "health": vital_health,
+111|    "energy": vital_energy,
+112|    "hunger": vital_hunger,
+113|    "hygiene": vital_hygiene,
+114|    "morale": vital_morale,
+115|}
+116|
+117|
+118|def compute_vitals(signals: Dict[str, Any]) -> Dict[str, Optional[int]]:
+119|    return {name: fn(signals) for name, fn in VITAL_FNS.items()}
+120|
+121|
+122|def compute_mood(
+123|    vitals: Dict[str, Optional[int]],
+124|    signals: Dict[str, Any],
+125|    down_minutes: float = 0.0,
+126|) -> str:
+127|    """Deterministic mood derivation. Order matters: ghost first, thriving last."""
+128|    if down_minutes >= GHOST_MINUTES:
+129|        return "ghost"
+130|    if signals.get("running") is False:
+131|        # Confirmed stopped: never thriving/sad/content on vitals alone.
+132|        return "sick"
+133|    if (vitals.get("health") is not None and vitals["health"] <= SICK_MAX) or signals.get(
+134|        "healthcheck_ok"
+135|    ) is False:
+136|        return "sick"
+137|    cpu = signals.get("cpu_percent") or 0.0
+138|    mem = signals.get("mem_percent") or 0.0
+139|    if cpu >= STRESS_CPU or mem >= STRESS_MEM:
+140|        return "stressed"
+141|    if vitals.get("hunger") is not None and vitals["hunger"] <= SICK_MAX:
+142|        return "hungry"
+143|    if signals.get("idle_24h") is True:
+144|        return "sleepy"
+145|    known = [v for v in vitals.values() if v is not None]
+146|    if known and min(known) >= THRIVING_MIN and not signals.get("recent_incident"):
+147|        return "thriving"
+148|    if any(v is not None and v <= 50 for v in vitals.values()):
+149|        return "sad"
+150|    return "content"
+(more lines below)

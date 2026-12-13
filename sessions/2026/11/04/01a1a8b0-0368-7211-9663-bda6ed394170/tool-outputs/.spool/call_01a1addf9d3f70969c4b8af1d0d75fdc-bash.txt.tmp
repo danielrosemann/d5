@@ -1,0 +1,143 @@
+
+LineNumber Line                                                                    
+---------- ----                                                                    
+         1 # Usage Examples                                                        
+         3 ## GitOps: Infrastructure as Code                                       
+         6 # Export current infrastructure to YAML                                 
+         9 # Plan changes before applying                                          
+        12 # Apply with dry-run first                                              
+        16 # Scan for configuration drift                                          
+        22 ## SSH Session Management                                               
+        25 # Connect to a server via jump host                                     
+        28 # Manage jump hosts                                                     
+        31 # Add SSH key                                                           
+        34 # List active sessions                                                  
+        37 # View session recording                                                
+        40 # Save a host for quick access                                          
+        44 ## Server Inventory                                                     
+        47 # List all production servers with tags                                 
+        50 # Filter by environment and region                                      
+        53 # Filter by owner and provider                                          
+        56 # Update server metadata                                                
+        66 # Tag management                                                        
+        73 ## Secret Management                                                    
+        76 # Store a database URL                                                  
+        80 # Store an API key                                                      
+        83 # Retrieve a secret (latest version)                                    
+        86 # Retrieve a specific version                                           
+        89 # List all secrets                                                      
+        92 # View version history                                                  
+        95 # Rotate a specific secret                                              
+        98 # Rotate all secrets due for rotation                                   
+       101 # RBAC: grant/revoke access                                             
+       107 ## Deployment Templates                                                 
+       110 # List all templates                                                    
+       113 # Filter by type                                                        
+       117 # Deploy a Node.js app                                                  
+       120 # Deploy PostgreSQL                                                     
+       123 # Deploy Traefik reverse proxy                                          
+       126 # Initialize a local project from template                              
+       129 # Deploy with custom variables                                          
+       134 # Dry-run a template deployment                                         
+       138 ## Webhooks                                                             
+       141 # Create a webhook for deployments                                      
+       146 # List webhooks                                                         
+       149 # Test a webhook                                                        
+       152 # View delivery logs                                                    
+       157 ## API Keys                                                             
+       160 # Create a read-only key for CI/CD                                      
+       163 # Create an admin key                                                   
+       166 # List keys                                                             
+       169 # Revoke a compromised key                                              
+       173 ## Plugin Management                                                    
+       176 # List available plugins                                                
+       179 # Show only installed                                                   
+       182 # Install plugins                                                       
+       187 # Update all plugins                                                    
+       190 # Check for updates                                                     
+       193 # Plugin info                                                           
+       196 # Uninstall                                                             
+       200 ## Developer Tools                                                      
+       203 # Run diagnostics                                                       
+       206 # Auto-fix issues                                                       
+       209 # Verbose diagnostics                                                   
+       212 # Benchmark local system                                                
+       215 # Benchmark a remote server                                             
+       218 # Diagnose connectivity issues                                          
+       221 # Diagnose specific server performance                                  
+       224 # Disk diagnosis                                                        
+       227 # TUI dashboard                                                         
+       230 # TUI monitor                                                           
+       233 # TUI logs                                                              
+       237 ## Rollback & Undo                                                      
+       240 # List recent changes                                                   
+       243 # Preview an undo                                                       
+       246 # Execute undo                                                          
+       249 # Rollback a server config                                              
+       252 # View change history for a specific resource                           
+       256 ## Create a Server and View Logs                                        
+       263 ## Backups                                                              
+       266 # Create a backup                                                       
+       269 # Create with S3 target                                                 
+       272 # Schedule automated backups                                            
+       275 # Schedule with S3 offsite storage                                      
+       278 # List backups                                                          
+       281 # Manage snapshots                                                      
+       286 # Restore                                                               
+       289 # Configure S3 storage                                                  
+       297 ## Global Search                                                        
+       300 # Available via API:                                                    
+       301 # GET /api/global-search?q=<query>                                      
+       302 # Searches across: apps, servers, backups, runbooks, secrets, hosts     
+===
+         1 # Backup & Restore                                                      
+         7 ## Backup                                                               
+        35 ## Restore                                                              
+        38 # Validate first (no database touched, exits non-zero on bad header/TOC)
+        60 ### Before restoring                                                    
+        77 ## CLI (ipilot backup)                                                  
+        83 # Local backup via scripts/db-backup.sh:                                
+        87 # List local artifacts in a directory:                                  
+        90 # Verify a dump (header + pg_restore --list, no docker needed):         
+       104 ## Monitoring (backup age alert)                                        
+       125 ## Cron example                                                         
+       128 # docker-compose.yml gets a backup job, or on the host:                 
+       132 ## Self-hosted offsite: borgbackup + rclone (no S3 needed)              
+       139 # One-time: install tools + init repo + configure rclone remote         
+       144 # Encrypted borg repo needs a passphrase (borg convention):             
+       148 # Daily backup: local artifacts + borg + rclone                         
+       154 # Via env fallbacks (e.g. in cron or .env):                             
+       181 # borg only, daily 02:00, self-hosted disk / NAS mount                  
+       186 # rclone only, to Hetzner Storage Box / NAS / MinIO                     
+       195 # List borg archives, extract a Postgres dump, restore it               
+       200 # Fetch back from an rclone remote first                                
+       215 ## Restoring a fresh database                                           
+===
+# FAQ
+
+**What is Infra Pilot?**
+A tool that runs your apps and servers. You use it from the command line, a web page, or Discord.
+
+**Why not just Terraform or Pulumi?**
+Infra Pilot works on top of them. It adds AI features, Discord control, energy tracking, and a web interface.
+
+**I get "Connection failed" on `ipilot doctor doctor`?**
+Check `docker compose ps`. Set the correct URL: `export IPILOT_API_URL=http://localhost:3001`.
+
+**Can I run just some services?**
+Yes. `docker compose up -d postgres redis`.
+
+**How do I change the output format?**
+`export IPILOT_OUTPUT=json` (or `ipilot --output json <command>`).
+
+**200+ commands ƒ?" how do I remember them?**
+Use `ipilot --help` for the main list. Use `ipilot <command> --help` for details.
+
+**Can I work offline?**
+Yes. Use a local AI (Ollama, LM Studio). Set `AI_API_ENDPOINT` in `.env`.
+
+---
+
+*[Issues](https://github.com/drosemann/infra-pilot/issues) ¶ú [Discussions](https://github.com/drosemann/infra-pilot/discussions)*
+
+

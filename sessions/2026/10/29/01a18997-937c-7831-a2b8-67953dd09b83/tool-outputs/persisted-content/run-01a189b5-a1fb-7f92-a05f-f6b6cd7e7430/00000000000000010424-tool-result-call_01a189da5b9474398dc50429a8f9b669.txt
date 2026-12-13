@@ -1,0 +1,95 @@
+Read text file `tests/cli/test_command_registry.py`.
+1|"""Unit tests for command auto-discovery and registration."""
+2|
+3|import sys
+4|from pathlib import Path
+5|from unittest.mock import MagicMock
+6|
+7|import pytest
+8|import typer
+9|from typer.testing import CliRunner
+10|
+11|
+12|@pytest.fixture
+13|def package(tmp_path, monkeypatch):
+14|    """Create an importable package dir with two command modules.
+15|
+16|    Returns paths for: package_root, top-level module, nested module.
+17|    """
+18|    root = tmp_path / "fakecmds_x"
+19|    (root / "group").mkdir(parents=True, exist_ok=True)
+20|    (root / "__init__.py").write_text("")
+21|    (root / "simple.py").write_text(
+22|        "import typer\napp = typer.Typer(help='Simple command')\n"
+23|    )
+24|    (root / "group" / "__init__.py").write_text("")
+25|    (root / "group" / "inner.py").write_text("import typer\napp = typer.Typer()\n")
+26|    (root / "plain.py").write_text("NO_APP_HERE = 1\n")
+27|    (root / "broken.py").write_text("raise RuntimeError('boom')\n")
+28|    monkeypatch.syspath_prepend(str(tmp_path))
+29|    return root
+30|
+31|
+32|class TestRegister:
+33|    def test_register_decorator_stores_app(self):
+34|        from cli.ipilot.core.command_registry import get_registry, register
+35|
+36|        app = typer.Typer()
+37|        register("zz_unique_cmd", "help text")(app)
+38|        assert get_registry()["zz_unique_cmd"] is app
+39|
+40|
+41|class TestDiscoverCommands:
+42|    def _discover(self):
+43|        from cli.ipilot.core.command_registry import discover_commands
+44|
+45|        discover_commands("fakecmds_x")
+46|        from cli.ipilot.core.command_registry import get_registry
+47|
+48|        return get_registry()
+49|
+50|    def test_discovers_top_level_and_nested_apps(self, package):
+51|        registry = self._discover()
+52|        assert "simple" in registry
+53|        assert "group_inner" in registry
+54|        assert "plain" not in registry
+55|
+56|    def test_missing_package_logs_warning(self, caplog):
+57|        import logging
+58|
+59|        from cli.ipilot.core.command_registry import discover_commands
+60|
+61|        with caplog.at_level(logging.WARNING):
+62|            discover_commands("no_such_package_xyz")
+63|        assert "not found" in caplog.text
+64|
+65|
+66|class TestAttachToApp:
+67|    def test_attaches_discovered_apps(self, package):
+68|        from cli.ipilot.core.command_registry import attach_to_app, discover_commands
+69|
+70|        discover_commands("fakecmds_x")
+71|        app = typer.Typer()
+72|
+73|        attach_to_app(app)
+74|
+75|        result = CliRunner().invoke(app, ["simple", "--help"])
+76|        assert result.exit_code == 0
+77|        assert "Simple command" in result.output
+78|
+79|    def test_get_registry_keys_are_typer_apps(self, package):
+80|        from cli.ipilot.core.command_registry import discover_commands, get_registry
+81|
+82|        discover_commands("fakecmds_x")
+83|        for name, sub_app in get_registry().items():
+84|            assert isinstance(sub_app, typer.Typer)
+85|            assert name
+86|
+87|
+88|class TestRegistryWithMainApp:
+89|    def test_main_app_exposes_known_groups(self):
+90|        from cli.ipilot.main import app
+91|
+92|        result = CliRunner().invoke(app, ["--help"])
+93|        for command in ("server", "backup", "deploy", "logs", "ssh", "secrets"):
+94|            assert command in result.output

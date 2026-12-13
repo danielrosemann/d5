@@ -1,0 +1,122 @@
+Read text file `services/orchestrator-agent/rbac/engine.py`.
+1|"""RBAC engine — the decision point for every permission check.
+2|
+3|Provides both in-memory and database-backed storage for
+4|organizations, projects, teams, and role assignments.
+5|"""
+6|
+7|import logging
+8|from datetime import datetime
+9|from typing import Dict, List, Optional, Set
+10|
+11|from .models import (
+12|    BUILT_IN_ROLES,
+13|    Membership,
+14|    Organization,
+15|    Permission,
+16|    Project,
+17|    Role,
+18|    Team,
+19|)
+20|
+21|logger = logging.getLogger(__name__)
+22|
+23|
+24|class AccessDeniedError(PermissionError):
+25|    """Raised when a user lacks the required permission."""
+26|
+27|
+28|class RBACEngine:
+29|    """Evaluates permissions against org/project/team membership."""
+30|
+31|    def __init__(self):
+32|        self._orgs: Dict[str, Organization] = {}
+33|        self._projects: Dict[str, Project] = {}
+34|        self._teams: Dict[str, Team] = {}
+35|        self._memberships: List[Membership] = []
+36|        self._roles: Dict[str, Role] = {}
+37|
+38|        self._seed_builtin_roles()
+39|
+40|    def _seed_builtin_roles(self) -> None:
+41|        """Initialize ``self._roles`` with the built-in Role instances."""
+42|        for name, perms in BUILT_IN_ROLES.items():
+43|            self._roles[name] = Role(
+44|                name=name,
+45|                permissions=perms,
+46|                is_builtin=True,
+47|                description=f"Built-in {name} role",
+48|            )
+49|
+50|    # ------------------------------------------------------------------
+51|    # Organization CRUD
+52|    # ------------------------------------------------------------------
+53|    def create_org(self, org: Organization) -> Organization:
+54|        self._orgs[org.id] = org
+55|        # Auto-assign owner role
+56|        self._memberships.append(
+57|            Membership(
+58|                user_id=org.owner_user_id,
+59|                org_id=org.id,
+60|                role_name="owner",
+61|                granted_by="system",
+62|            )
+63|        )
+64|        return org
+65|
+66|    def get_org(self, org_id: str) -> Optional[Organization]:
+67|        return self._orgs.get(org_id)
+68|
+69|    def delete_org(self, org_id: str) -> bool:
+70|        self._orgs.pop(org_id, None)
+71|        self._projects = {k: v for k, v in self._projects.items() if v.org_id != org_id}
+72|        self._memberships = [m for m in self._memberships if m.org_id != org_id]
+73|        return True
+74|
+75|    def list_orgs_for_user(self, user_id: str) -> List[Organization]:
+76|        org_ids = {m.org_id for m in self._memberships if m.user_id == user_id}
+77|        return [self._orgs[oid] for oid in org_ids if oid in self._orgs]
+78|
+79|    # ------------------------------------------------------------------
+80|    # Project CRUD
+81|    # ------------------------------------------------------------------
+82|    def create_project(self, project: Project) -> Project:
+83|        self._projects[project.id] = project
+84|        return project
+85|
+86|    def get_project(self, project_id: str) -> Optional[Project]:
+87|        return self._projects.get(project_id)
+88|
+89|    def delete_project(self, project_id: str) -> bool:
+90|        project = self._projects.pop(project_id, None)
+91|        if project:
+92|            self._teams = {
+93|                k: v for k, v in self._teams.items() if v.project_id != project_id
+94|            }
+95|        return project is not None
+96|
+97|    def list_projects(self, org_id: str) -> List[Project]:
+98|        return [
+99|            p for p in self._projects.values() if p.org_id == org_id and p.is_active
+100|        ]
+101|
+102|    # ------------------------------------------------------------------
+103|    # Team CRUD
+104|    # ------------------------------------------------------------------
+105|    def create_team(self, team: Team) -> Team:
+106|        self._teams[team.id] = team
+107|        return team
+108|
+109|    def add_user_to_team(self, team_id: str, user_id: str) -> bool:
+110|        team = self._teams.get(team_id)
+111|        if not team:
+112|            return False
+113|        if user_id not in team.member_ids:
+114|            team.member_ids.append(user_id)
+115|            self._memberships.append(
+116|                Membership(
+117|                    user_id=user_id,
+118|                    org_id=team.org_id,
+119|                    project_id=team.project_id,
+120|                    role_name=team.role_name,
+(more lines below)

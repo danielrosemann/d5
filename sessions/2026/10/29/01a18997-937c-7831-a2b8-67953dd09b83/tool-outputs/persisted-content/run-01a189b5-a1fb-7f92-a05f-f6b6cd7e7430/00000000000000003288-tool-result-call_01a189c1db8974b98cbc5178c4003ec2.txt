@@ -1,0 +1,122 @@
+Read text file `services/orchestrator-agent/vps_instance_persistence.py`.
+1|"""Persistence operations for VPS instance metadata."""
+2|
+3|import json
+4|import os
+5|from typing import List, Optional, Tuple
+6|
+7|import aiofiles
+8|
+9|from vps_docker_support import config, logger
+10|
+11|class PersistenceMixin:
+12|    def _load_instances(self):
+13|        """Load VPS instance metadata from PostgreSQL (primary) or JSON file (fallback)."""
+14|        loaded = False
+15|        try:
+16|            conn = self._get_db_connection()
+17|            if conn:
+18|                cursor = conn.cursor()
+19|                cursor.execute(
+20|                    "SELECT container_id, user_id, container_name, ssh_command, "
+21|                    "       status, metadata, created_at "
+22|                    "FROM vps_containers"
+23|                )
+24|                rows = cursor.fetchall()
+25|                cursor.close()
+26|                conn.close()
+27|                for row in rows:
+28|                    cid = row[0]
+29|                    self.vps_instances[cid] = {
+30|                        "container_id": cid,
+31|                        "user_id": row[1],
+32|                        "container_name": row[2],
+33|                        "ssh_command": row[3],
+34|                        "status": row[4] or "running",
+35|                        "created_at": row[6].isoformat() if row[6] else None,
+36|                        "config": {},
+37|                    }
+38|                    metadata = row[5] or {}
+39|                    if isinstance(metadata, dict):
+40|                        self.vps_instances[cid].update(metadata)
+41|                loaded = True
+42|        except Exception as exc:
+43|            logger.warning("DB load failed, trying JSON fallback: %s", exc)
+44|        if not loaded:
+45|            try:
+46|                if os.path.exists(config.VPS_INSTANCES_FILE):
+47|                    with open(config.VPS_INSTANCES_FILE, "r") as f:
+48|                        self.vps_instances = json.load(f)
+49|            except Exception as exc:
+50|                logger.error("Error loading VPS instances from JSON: %s", exc)
+51|                self.vps_instances = {}
+52|
+53|    async def save_instances(self):
+54|        """Persist VPS instance metadata to PostgreSQL (primary) and JSON file (fallback)."""
+55|        async with self._persistence_lock:
+56|            try:
+57|                from db import get_pool
+58|
+59|                pool = await get_pool()
+60|                async with pool.acquire() as conn:
+61|                    for cid, info in self.vps_instances.items():
+62|                        metadata = {
+63|                            k: v
+64|                            for k, v in info.items()
+65|                            if k
+66|                            not in (
+67|                                "container_id",
+68|                                "user_id",
+69|                                "container_name",
+70|                                "ssh_command",
+71|                                "status",
+72|                                "created_at",
+73|                            )
+74|                        }
+75|                        await conn.execute(
+76|                            "INSERT INTO vps_containers "
+77|                            "(container_id, user_id, container_name, ssh_command, status, metadata) "
+78|                            "VALUES ($1, $2, $3, $4, $5, $6::jsonb) "
+79|                            "ON CONFLICT (container_id) DO UPDATE SET "
+80|                            "  user_id = EXCLUDED.user_id, "
+81|                            "  container_name = EXCLUDED.container_name, "
+82|                            "  ssh_command = EXCLUDED.ssh_command, "
+83|                            "  status = EXCLUDED.status, "
+84|                            "  metadata = COALESCE(vps_containers.metadata, '{}'::jsonb) || EXCLUDED.metadata",
+85|                            cid,
+86|                            info.get("user_id", ""),
+87|                            info.get("container_name", cid[:12]),
+88|                            info.get("ssh_command", ""),
+89|                            info.get("status", "running"),
+90|                            json.dumps(metadata),
+91|                        )
+92|            except Exception as exc:
+93|                logger.warning("DB save failed, falling back to JSON: %s", exc)
+94|            # Always write JSON fallback as well
+95|            try:
+96|                content = json.dumps(self.vps_instances, indent=2)
+97|                async with aiofiles.open(config.VPS_INSTANCES_FILE, "w") as f:
+98|                    await f.write(content)
+99|            except Exception as exc:
+100|                logger.error("Error saving VPS instances to JSON: %s", exc)
+101|
+102|    def is_safe_name(self, name: str) -> bool:
+103|        """Check if a container name is safe (matches allowed pattern).
+104|
+105|        Args:
+106|            name: The container name to validate.
+107|
+108|        Returns:
+109|            ``True`` if the name is safe.
+110|        """
+111|        return bool(SAFE_CONTAINER_PATTERN.fullmatch(name))
+112|
+113|    def generate_random_port(self) -> int:
+114|        """Generate a random port number in the ephemeral range.
+115|
+116|        Returns:
+117|            A random integer between 1025 and 65535.
+118|        """
+119|        return random.randint(PORT_MIN, PORT_MAX)
+120|
+(more lines below)

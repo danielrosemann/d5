@@ -1,0 +1,6 @@
+error: patch failed: app/segments/github/infra-pilot/services/orchestrator-agent/feature_flags.py:57
+error: app/segments/github/infra-pilot/services/orchestrator-agent/feature_flags.py: patch does not apply
+wsfix-check=False
+error: patch failed: app/segments/github/infra-pilot/services/orchestrator-agent/feature_flags.py:57
+error: app/segments/github/infra-pilot/services/orchestrator-agent/feature_flags.py: patch does not apply
+ignorews-check=False

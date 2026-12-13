@@ -1,0 +1,91 @@
+Read text file `discordbot.py`.
+(54 line(s) above)
+55|@client.event
+56|async def on_message(m):
+57|    if m.author.bot:
+58|        return
+59|    if m.author.id not in OWNER_IDS:
+60|        log.info("ignored message from non-owner id=%s", m.author.id)
+61|        return
+62|    log.info("command from id=%s: %.20s", m.author.id, m.content)
+63|    text = m.content.strip()
+64|    if text.startswith("!exec "):
+65|        prompt = text[len("!exec "):].strip()
+66|        if not prompt:
+67|            await m.reply("usage: `!exec <prompt>`")
+68|            return
+69|        msg = await m.reply("working on it...")
+70|        out = await run_streaming(prompt, msg)
+71|        try:
+72|            await msg.delete()
+73|        except discord.HTTPException:
+74|            pass
+75|        for part in chunk(out):
+76|            await m.reply(f"```\n{part}\n```")
+77|
+78|
+79|async def run_streaming(prompt, msg):
+80|    """Run muse, live-editing msg with output. Never leaves a stale placeholder."""
+81|    try:
+82|        proc = await asyncio.create_subprocess_exec(
+83|            MUSE_BIN, "exec", prompt,
+84|            cwd=WORKDIR, stdout=asyncio.subprocess.PIPE,
+85|            stderr=asyncio.subprocess.STDOUT, env=ENV,
+86|        )
+87|    except Exception as e:  # noqa: BLE001
+88|        log.exception("exec spawn failed")
+89|        return f"(failed to start: {e})"
+90|    out = ""
+91|    loop = asyncio.get_event_loop()
+92|    deadline = loop.time() + 600
+93|    last_edit = 0.0
+94|    failed = False
+95|    try:
+96|        while True:
+97|            timeout = deadline - loop.time()
+98|            if timeout <= 0:
+99|                log.warning("exec timed out, killing")
+100|                try:
+101|                    proc.kill()
+102|                except ProcessLookupError:
+103|                    pass
+104|                out += "\n(timed out after 600s)"
+105|                break
+106|            try:
+107|                data = await asyncio.wait_for(proc.stdout.read(512), timeout)
+108|            except asyncio.TimeoutError:
+109|                continue
+110|            if not data:
+111|                break
+112|            out += data.decode("utf-8", "replace")
+113|            if len(out) > 60000:
+114|                out = out[-60000:]
+115|            if loop.time() - last_edit > 3:
+116|                last_edit = loop.time()
+117|                try:
+118|                    await msg.edit(content=f"```\n{out[-1700:]}\n```\n_running..._")
+119|                except discord.HTTPException:
+120|                    pass
+121|        await proc.wait()
+122|    except Exception:  # noqa: BLE001
+123|        log.exception("exec streaming failed")
+124|        failed = True
+125|    out = out.strip() or "(empty)"
+126|    if failed:
+127|        out += "\n(failed, see bot log)"
+128|    return out
+129|    elif text == "!status":
+130|        try:
+131|            proc = subprocess.run(
+132|                ["supervisorctl", "status"],
+133|                capture_output=True, text=True, timeout=30,
+134|            )
+135|            out = (proc.stdout.strip() or proc.stderr.strip() or "(empty)")
+136|        except Exception as e:  # noqa: BLE001
+137|            out = f"(failed: {e})"
+138|        await m.reply(f"```\n{out[:1900]}\n```")
+139|    elif text == "!help":
+140|        await m.reply("`!exec <prompt>` run muse headless\n`!status` supervisord status")
+141|
+142|
+143|client.run(TOKEN)

@@ -1,0 +1,19 @@
+    def consume_at(self, now: float, tokens: float = 1.0) -> bool:
+
+        elapsed = max(0.0, now - self.last_refill)
+        self.tokens = min(self.capacity, self.tokens + elapsed * self.refill_rate)
+        self.last_refill = now
+
+        if self.tokens >= tokens:
+            self.tokens -= tokens
+            return True
+        return False
+
+    def consume(self, tokens: float = 1.0) -> bool:
+        return self.consume_at(time.time(), tokens)
+
+    def refill_at(self, now: float) -> None:
+        elapsed = max(0.0, now - self.last_refill)
+        self.tokens = min(self.capacity, self.tokens + elapsed * self.refill_rate)
+        self.last_refill = now
+

@@ -1,0 +1,95 @@
+Read text file `services/orchestrator-agent/vps_manager.py`.
+1|"""Compatibility entry point for the VPS manager."""
+2|
+3|import asyncio
+4|from threading import Lock
+5|from typing import Any, Dict
+6|
+7|import docker
+8|
+9|from vps_docker_support import (
+10|    CPU_PERIOD,
+11|    DEFAULT_HEALTH_URL,
+12|    DEFAULT_PING_TARGET,
+13|    DEFAULT_PORT_CHECK,
+14|    DEFAULT_PROCESS,
+15|    DENIED_ENV_VARS,
+16|    MAX_SPAWN_ENV,
+17|    MAX_SPAWN_PORTS,
+18|    MIGRATION_TMP_DIR,
+19|    PORT_MAX,
+20|    PORT_MIN,
+21|    RESTART_POLICY,
+22|    SAFE_CONTAINER_PATTERN,
+23|    SAFE_ENV_KEY_PATTERN,
+24|    SAFE_HOST_PATTERN,
+25|    SAFE_IMAGE_PATTERN,
+26|    SAFE_PORT_KEY_PATTERN,
+27|    SAFE_PROCESS_PATTERN,
+28|    VPSConfig,
+29|    _is_safe_host,
+30|    _is_safe_process,
+31|    _is_safe_url,
+32|    _run_with_storage_opt_fallback,
+33|    _storage_opt,
+34|    _validate_image,
+35|    _validate_resource_limits,
+36|    _validate_spawn_config,
+37|    _validate_spawn_env,
+38|    _validate_spawn_ports,
+39|    config,
+40|    logger,
+41|)
+42|from vps_backup_snapshots import BackupsMixin
+43|from vps_container_lifecycle import LifecycleMixin
+44|from vps_health_monitoring import MonitoringMixin
+45|from vps_instance_persistence import PersistenceMixin
+46|
+47|__all__ = [
+48|    "CPU_PERIOD",
+49|    "DEFAULT_HEALTH_URL",
+50|    "DEFAULT_PING_TARGET",
+51|    "DEFAULT_PORT_CHECK",
+52|    "DEFAULT_PROCESS",
+53|    "DENIED_ENV_VARS",
+54|    "MAX_SPAWN_ENV",
+55|    "MAX_SPAWN_PORTS",
+56|    "MIGRATION_TMP_DIR",
+57|    "PORT_MAX",
+58|    "PORT_MIN",
+59|    "RESTART_POLICY",
+60|    "SAFE_CONTAINER_PATTERN",
+61|    "SAFE_ENV_KEY_PATTERN",
+62|    "SAFE_HOST_PATTERN",
+63|    "SAFE_IMAGE_PATTERN",
+64|    "SAFE_PORT_KEY_PATTERN",
+65|    "SAFE_PROCESS_PATTERN",
+66|    "VPSConfig",
+67|    "VPSManager",
+68|    "_is_safe_host",
+69|    "_is_safe_process",
+70|    "_is_safe_url",
+71|    "_run_with_storage_opt_fallback",
+72|    "_storage_opt",
+73|    "_validate_image",
+74|    "_validate_resource_limits",
+75|    "_validate_spawn_config",
+76|    "_validate_spawn_env",
+77|    "_validate_spawn_ports",
+78|    "config",
+79|    "logger",
+80|]
+81|
+82|
+83|class VPSManager(LifecycleMixin, BackupsMixin, MonitoringMixin, PersistenceMixin):
+84|    """Manages Docker-based VPS containers with database persistence."""
+85|
+86|    def __init__(self):
+87|        self.client = docker.from_env()
+88|        self.vps_instances: Dict[str, Any] = {}
+89|        self.database_lock = Lock()
+90|        # Several provisioning requests can complete at once.  Serialising
+91|        # persistence prevents concurrent JSON writes from truncating the
+92|        # fallback inventory while the database is unavailable.
+93|        self._persistence_lock = asyncio.Lock()
+94|        self._load_instances()

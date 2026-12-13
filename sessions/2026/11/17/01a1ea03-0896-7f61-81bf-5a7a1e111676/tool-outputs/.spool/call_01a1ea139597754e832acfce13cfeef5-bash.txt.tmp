@@ -1,0 +1,28 @@
+Common Files
+EasyAntiCheat
+Google
+Internet Explorer
+Lenovo
+Microsoft
+Microsoft.NET
+Mozilla Maintenance Service
+NVIDIA Corporation
+Rockstar Games
+Steam
+Ubisoft
+Windows Defender
+Windows Mail
+Windows Media Player
+Windows NT
+Windows Photo Viewer
+WindowsPowerShell
+C:\Users\danie\AppData\Local\Microsoft\WindowsApps\winget.exe
+Fehler beim AusfÅhren des Programms "winget.exe": Das System kann auf die Datei nicht zugreifenIn Zeile:1 Zeichen:250
++ ... elect-Object -ExpandProperty Name; where.exe winget; winget --version
++                                                          ~~~~~~~~~~~~~~~~.
+In Zeile:1 Zeichen:250
++ ... elect-Object -ExpandProperty Name; where.exe winget; winget --version
++                                                          ~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 

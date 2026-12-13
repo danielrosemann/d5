@@ -1,0 +1,260 @@
+Read text file `app/games.js`.
+1|// Native in-browser ports of the Python game CLIs. Rules mirror the originals:
+2|// - Snake (projects/browser-games-snake/main.py, German main()): grid movement,
+3|//   arrow keys, grow on food, game over on wall or self collision.
+4|// - Tic-Tac-Toe (projects/browser-games-tic-tac-toe/*.py): human X vs random
+5|//   bot O, German UI, win/draw detection, running score tally.
+6|// - Ping Pong (projects/browser-games-ping-pong/main.py): SPACE to start,
+7|//   W/S player vs AI, angled bounces with 1.1x speedup, first to 5, points
+8|//   shop (keys 1/2: bigger paddle, faster paddle), color flashes on score.
+9|window.d5Games = (function () {
+10|  var __mount = 0; // bumped per view mount; stale loops/listeners bow out
+11|  function el(tag, text, attrs) {
+12|    var e = document.createElement(tag);
+13|    if (text != null) e.textContent = text;
+14|    if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]);
+15|    return e;
+16|  }
+17|
+18|  // ---------- Snake ----------
+19|  function viewSnake(root) {
+20|    var my = ++__mount;
+21|    var CELL = 20, COLS = 20, ROWS = 15;
+22|    var wrap = el('div');
+23|    var cv = el('canvas', null, { width: COLS * CELL, height: ROWS * CELL });
+24|    cv.style.border = '1px solid #2b3644';
+25|    var info = el('p', '', { 'class': 'meta' });
+26|    var btn = el('button', 'Neustart');
+27|    wrap.appendChild(cv); wrap.appendChild(info); wrap.appendChild(btn);
+28|    root.appendChild(wrap);
+29|    var ctx = cv.getContext('2d');
+30|    var snake, dir, food, over, timer;
+31|    function placeFood() {
+32|      var p;
+33|      do {
+34|        p = [Math.floor(Math.random() * COLS), Math.floor(Math.random() * ROWS)];
+35|      } while (snake.some(function (s) { return s[0] === p[0] && s[1] === p[1]; }));
+36|      food = p;
+37|    }
+38|    function reset() {
+39|      snake = [[10, 7]]; dir = 'up'; over = false;
+40|      placeFood(); draw();
+41|      info.textContent = 'Pfeiltasten zum Steuern. Wand oder sich selbst berühren = Spiel vorbei.';
+42|    }
+43|    function draw() {
+44|      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
+45|      ctx.fillStyle = '#f00'; ctx.fillRect(food[0] * CELL, food[1] * CELL, CELL, CELL);
+46|      ctx.fillStyle = '#0f0';
+47|      snake.forEach(function (s) { ctx.fillRect(s[0] * CELL, s[1] * CELL, CELL, CELL); });
+48|    }
+49|    function step() {
+50|      if (over) return;
+51|      var h = snake[0].slice();
+52|      if (dir === 'up') h[1]--; else if (dir === 'down') h[1]++;
+53|      else if (dir === 'left') h[0]--; else h[0]++;
+54|      if (h[0] < 0 || h[0] >= COLS || h[1] < 0 || h[1] >= ROWS ||
+55|          snake.some(function (s) { return s[0] === h[0] && s[1] === h[1]; })) {
+56|        over = true; info.textContent = 'Spiel vorbei! Länge: ' + snake.length + ' — Neustart unten.';
+57|        clearInterval(timer); draw(); return;
+58|      }
+59|      snake.unshift(h);
+60|      if (h[0] === food[0] && h[1] === food[1]) placeFood();
+61|      else snake.pop();
+62|      draw();
+63|    }
+64|    document.addEventListener('keydown', function onKey(e) {
+65|      if (my !== __mount) return; // stale mount: ignore
+66|      var k = e.key;
+67|      if (k === 'ArrowUp' && dir !== 'down') dir = 'up';
+68|      else if (k === 'ArrowDown' && dir !== 'up') dir = 'down';
+69|      else if (k === 'ArrowLeft' && dir !== 'right') dir = 'left';
+70|      else if (k === 'ArrowRight' && dir !== 'left') dir = 'right';
+71|      else return;
+72|      e.preventDefault();
+73|    });
+74|    function tick() { if (my !== __mount) { clearInterval(timer); return; } step(); }
+75|    btn.addEventListener('click', function () { clearInterval(timer); reset(); timer = setInterval(tick, 100); });
+76|    reset(); timer = setInterval(tick, 100); // 10 ticks/s like clock.tick(10)
+77|  }
+78|
+79|  // ---------- Tic-Tac-Toe ----------
+80|  var LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+81|  function viewTictactoe(root) {
+82|    var board, done, sx = 0, so = 0, dr = 0;
+83|    var wrap = el('div');
+84|    var grid = el('div', null, { 'class': 'ttt' });
+85|    grid.style.cssText = 'display:grid;grid-template-columns:repeat(3,64px);gap:6px;margin:1rem 0;';
+86|    var cells = [];
+87|    for (var i = 0; i < 9; i++) {
+88|      (function (i) {
+89|        var b = el('button', ' ', { 'data-i': i });
+90|        b.style.cssText = 'width:64px;height:64px;font-size:1.8rem;';
+91|        b.addEventListener('click', function () { move(i); });
+92|        cells.push(b); grid.appendChild(b);
+93|      })(i);
+94|    }
+95|    var msg = el('p', '', { 'class': 'meta' });
+96|    var tally = el('p', '', { 'class': 'meta' });
+97|    var again = el('button', 'Neues Spiel');
+98|    again.addEventListener('click', reset);
+99|    wrap.appendChild(grid); wrap.appendChild(msg); wrap.appendChild(tally); wrap.appendChild(again);
+100|    root.appendChild(wrap);
+101|    function won() {
+102|      return LINES.some(function (l) {
+103|        return board[l[0]] !== ' ' && board[l[0]] === board[l[1]] && board[l[1]] === board[l[2]];
+104|      });
+105|    }
+106|    function drawBoard() {
+107|      cells.forEach(function (b, i) { b.textContent = board[i]; b.disabled = done || board[i] !== ' '; });
+108|      tally.textContent = 'Endstand: X - ' + sx + ', O - ' + so + ', Unentschieden - ' + dr;
+109|    }
+110|    function reset() { board = [' ',' ',' ',' ',' ',' ',' ',' ',' ']; done = false; msg.textContent = 'Spieler X, wähle ein Feld.'; drawBoard(); }
+111|    function move(i) {
+112|      if (done || board[i] !== ' ') return;
+113|      board[i] = 'X';
+114|      if (won()) { done = true; sx++; msg.textContent = 'Spieler X hat gewonnen!'; drawBoard(); return; }
+115|      if (board.indexOf(' ') === -1) { done = true; dr++; msg.textContent = 'Unentschieden!'; drawBoard(); return; }
+116|      var free = [];
+117|      board.forEach(function (v, j) { if (v === ' ') free.push(j); });
+118|      var p = free[Math.floor(Math.random() * free.length)]; // random bot like bot_zug()
+119|      board[p] = 'O';
+120|      msg.textContent = 'KI hat Feld ' + p + ' gewählt. Du bist dran.';
+121|      if (won()) { done = true; so++; msg.textContent = 'Spieler O hat gewonnen!'; }
+122|      else if (board.indexOf(' ') === -1) { done = true; dr++; msg.textContent = 'Unentschieden!'; }
+123|      drawBoard();
+124|    }
+125|    reset();
+126|  }
+127|
+128|  // ---------- Ping Pong ----------
+129|  function viewPong(root) {
+130|    var my = ++__mount;
+131|    var W = 480, H = 270;
+132|    var PW = 10, PH = 50, BS = 8;
+133|    var PADDLE_SPEED = 220, AI_SPEED = 250, MAX_SCORE = 5;
+134|    var wrap = el('div');
+135|    var cv = el('canvas', null, { width: W, height: H });
+136|    cv.style.border = '1px solid #2b3644';
+137|    cv.tabIndex = 0;
+138|    var msg = el('p', 'PONG — Leertaste oder Klick zum Starten. W/S steuern. 1/2 kaufen Upgrades.', { 'class': 'meta' });
+139|    wrap.appendChild(cv); wrap.appendChild(msg);
+140|    root.appendChild(wrap);
+141|    var ctx = cv.getContext('2d');
+142|    var started, last, keys = {};
+143|    var pa, pb, ball, sa, sb, points, shop;
+144|    function resetBall() {
+145|      var a = (Math.random() * 0.5 - 0.25) * Math.PI;
+146|      var dx = 260 * Math.cos(a);
+147|      ball = { x: W / 2, y: H / 2, dx: Math.random() < 0.5 ? -dx : dx, dy: 260 * Math.sin(a), color: '#fff' };
+148|    }
+149|    function reset() {
+150|      pa = { y: H / 2 - PH / 2, h: PH, color: '#fff' };
+151|      pb = { y: H / 2 - PH / 2, h: PH, color: '#fff' };
+152|      sa = 0; sb = 0; points = 0;
+153|      shop = { size: { name: '1. Bigger Paddle', cost: 20, level: 1 }, speed: { name: '2. Faster Paddle', cost: 30, level: 1 } };
+154|      resetBall(); started = false;
+155|    }
+156|    function buy(item) {
+157|      var u = shop[item];
+158|      if (!u || u.level >= 3 || points < u.cost) return;
+159|      points -= u.cost; u.level++; u.cost *= 2;
+160|      if (item === 'size') pa.h += 12;
+161|      else PADDLE_SPEED *= 1.2;
+162|    }
+163|    function step(dt) {
+164|      if (!started) return;
+165|      points += dt * 1; // TIME_REWARD: 1 point per second
+166|      if (keys.w) pa.y -= PADDLE_SPEED * dt;
+167|      if (keys.s) pa.y += PADDLE_SPEED * dt;
+168|      pa.y = Math.max(0, Math.min(H - pa.h, pa.y));
+169|      // AI: chase when ball approaches, drift to center otherwise
+170|      if (ball.dx > 0) {
+171|        if (ball.y > pb.y + pb.h / 2 + 15) pb.y += AI_SPEED * dt;
+172|        else if (ball.y < pb.y + pb.h / 2 - 15) pb.y -= AI_SPEED * dt;
+173|      } else {
+174|        if (Math.abs(pb.y + pb.h / 2 - H / 2) > 3) pb.y += (pb.y + pb.h / 2 < H / 2 ? 1 : -1) * AI_SPEED * dt * 0.5;
+175|      }
+176|      pb.y = Math.max(0, Math.min(H - pb.h, pb.y));
+177|      ball.x += ball.dx * dt; ball.y += ball.dy * dt;
+178|      if (Math.abs(ball.y - H / 2) > H / 2 - BS) ball.dy *= -1;
+179|      function bounce(p) {
+180|        var rel = (ball.y - (p.y + p.h / 2)) / (p.h / 2);
+181|        var ang = rel * Math.PI / 3;
+182|        var sp = Math.sqrt(ball.dx * ball.dx + ball.dy * ball.dy) * 1.1;
+183|        var d = ball.dx > 0 ? -1 : 1;
+184|        ball.dx = d * sp * Math.cos(ang); ball.dy = sp * Math.sin(ang);
+185|      }
+186|      if (ball.dx > 0 && ball.x > W - 20 - PW && ball.x < W - 20 && ball.y > pb.y - BS && ball.y < pb.y + pb.h + BS) {
+187|        ball.x = W - 20 - PW; bounce(pb); ball.color = 'blue';
+188|      } else if (ball.dx < 0 && ball.x < 20 + PW && ball.x > 20 && ball.y > pa.y - BS && ball.y < pa.y + pa.h + BS) {
+189|        ball.x = 20 + PW; bounce(pa); ball.color = 'red';
+190|      }
+191|      // Scoring (mirrors original: A scores right, shop points; colors flash)
+192|      if (ball.x > W) {
+193|        sa++; points += 10; pa.color = ['red', 'blue', 'green', 'yellow'][Math.floor(Math.random() * 4)];
+194|        resetBall();
+195|      } else if (ball.x < 0) {
+196|        sb++; pb.color = ['red', 'blue', 'green', 'yellow'][Math.floor(Math.random() * 4)];
+197|        resetBall();
+198|      }
+199|      if (Math.max(sa, sb) >= MAX_SCORE) started = 'over';
+200|    }
+201|    function draw() {
+202|      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+203|      ctx.strokeStyle = '#333';
+204|      for (var gy = 0; gy < H; gy += 12) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+205|      ctx.fillStyle = '#fff';
+206|      for (var cy = 0; cy < H; cy += 16) ctx.fillRect(W / 2 - 1, cy, 2, 8);
+207|      ctx.font = 'bold 48px sans-serif'; ctx.textAlign = 'center';
+208|      ctx.fillText(sa, W / 3, 60); ctx.fillText(sb, 2 * W / 3, 60);
+209|      ctx.font = '14px sans-serif'; ctx.textAlign = 'left';
+210|      ctx.fillStyle = 'yellow'; ctx.fillText('Punkte: ' + Math.floor(points), 10, 20);
+211|      ctx.fillStyle = '#fff';
+212|      ctx.fillText('1: ' + shop.size.name + ' Lvl ' + shop.size.level + ' (' + shop.size.cost + ')', W - 210, 20);
+213|      ctx.fillText('2: ' + shop.speed.name + ' Lvl ' + shop.speed.level + ' (' + shop.speed.cost + ')', W - 210, 38);
+214|      ctx.fillStyle = pa.color; ctx.fillRect(20, pa.y, PW, pa.h);
+215|      ctx.fillStyle = pb.color; ctx.fillRect(W - 20 - PW, pb.y, PW, pb.h);
+216|      ctx.fillStyle = ball.color;
+217|      ctx.beginPath(); ctx.arc(ball.x, ball.y, BS, 0, Math.PI * 2); ctx.fill();
+218|      if (!started) {
+219|        ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+220|        ctx.font = 'bold 36px sans-serif'; ctx.fillText('PONG', W / 2, H / 2 - 30);
+221|        ctx.font = '16px sans-serif'; ctx.fillText('Leertaste oder Klick zum Starten', W / 2, H / 2 + 10);
+222|      } else if (started === 'over') {
+223|        ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+224|        ctx.font = 'bold 30px sans-serif';
+225|        ctx.fillText((sa >= MAX_SCORE ? 'Spieler A' : 'Spieler B') + ' gewinnt!', W / 2, H / 2);
+226|      }
+227|    }
+228|    function loop(t) {
+229|      if (my !== __mount) return; // stale mount: stop looping
+230|      if (!last) last = t;
+231|      var dt = Math.min((t - last) / 1000, 0.05); last = t;
+232|      step(dt); draw();
+233|      requestAnimationFrame(loop);
+234|    }
+235|    function start() { if (my !== __mount) return; if (!started) { started = true; msg.textContent = 'W/S steuern · 1/2 kaufen Upgrades.'; cv.focus(); } }
+236|    cv.addEventListener('click', start);
+237|    document.addEventListener('keydown', function (e) {
+238|      if (my !== __mount) return; // stale mount: ignore
+239|      var k = e.key.toLowerCase();
+240|      if (k === ' ') { start(); e.preventDefault(); }
+241|      if (k === 'w') keys.w = true;
+242|      if (k === 's') keys.s = true;
+243|      if (k === '1') buy('size');
+244|      if (k === '2') buy('speed');
+245|    });
+246|    document.addEventListener('keyup', function (e) {
+247|      if (my !== __mount) return;
+248|      var k = e.key.toLowerCase();
+249|      if (k === 'w') keys.w = false;
+250|      if (k === 's') keys.s = false;
+251|    });
+252|    reset();
+253|    requestAnimationFrame(loop);
+254|  }
+255|
+256|  return {
+257|    viewSnake: viewSnake, viewTictactoe: viewTictactoe, viewPong: viewPong
+258|  };
+259|})();

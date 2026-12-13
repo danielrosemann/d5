@@ -1,0 +1,13 @@
+non-chunk files: ['data/Fortress.dat', 'data/villages.dat', 'data/villages_end.dat', 'data/villages_nether.dat', 'level.dat', 'level.dat_old', 'player/eaglyee3954.dat', 'stats/EaglYee3954.json']
+level0: 1388 chunks -> 12 region files (skipped 0)
+level-1: 716 chunks -> 4 region files (skipped 0)
+level1: 551 chunks -> 5 region files (skipped 0)
+overworld regions: 12 ['r.-1.-1.mca', 'r.-1.-2.mca', 'r.-1.0.mca', 'r.-2.-2.mca', 'r.-2.-3.mca']
+Traceback (most recent call last):
+  File "C:\Users\danie\OneDrive\Documents\usb-drive-data\brave mc world\build_java_world.py", line 192, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\danie\OneDrive\Documents\usb-drive-data\brave mc world\build_java_world.py", line 185, in main
+    assert f.read(1) == b"\x02"
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError

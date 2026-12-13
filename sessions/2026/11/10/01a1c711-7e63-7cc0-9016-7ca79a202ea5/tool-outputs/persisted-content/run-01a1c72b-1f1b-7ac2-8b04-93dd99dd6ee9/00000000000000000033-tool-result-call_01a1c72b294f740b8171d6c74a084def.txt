@@ -1,0 +1,178 @@
+Read text file `projects/archive-unsorted-guestbook-html-css-javascript/css/styles.css`. Line endings: CRLF (rendered as LF).
+1|/* Reset and base styles */
+2|* {
+3|    margin: 0;
+4|    padding: 0;
+5|    box-sizing: border-box;
+6|}
+7|
+8|body {
+9|    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+10|    line-height: 1.6;
+11|    background-color: #f5f7fa;
+12|    color: #2d3748;
+13|    padding: 2rem;
+14|}
+15|
+16|/* Main container */
+17|.guestbook {
+18|    max-width: 800px;
+19|    margin: 0 auto;
+20|    background: white;
+21|    border-radius: 12px;
+22|    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+23|    padding: 2rem;
+24|}
+25|
+26|/* Headers */
+27|h1 {
+28|    text-align: center;
+29|    color: #2d3748;
+30|    margin-bottom: 2rem;
+31|    font-size: 2.5rem;
+32|}
+33|
+34|h2 {
+35|    color: #4a5568;
+36|    margin-bottom: 1.5rem;
+37|    font-size: 1.8rem;
+38|}
+39|
+40|/* Form styles */
+41|.entry-form {
+42|    background: #f8fafc;
+43|    padding: 2rem;
+44|    border-radius: 8px;
+45|    margin-bottom: 2rem;
+46|}
+47|
+48|form {
+49|    display: flex;
+50|    flex-direction: column;
+51|    gap: 1rem;
+52|}
+53|
+54|input, textarea {
+55|    width: 100%;
+56|    padding: 0.8rem;
+57|    border: 1px solid #e2e8f0;
+58|    border-radius: 6px;
+59|    font-size: 1rem;
+60|    transition: border-color 0.3s ease;
+61|}
+62|
+63|input:focus, textarea:focus {
+64|    outline: none;
+65|    border-color: #4299e1;
+66|    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+67|}
+68|
+69|textarea {
+70|    min-height: 120px;
+71|    resize: vertical;
+72|}
+73|
+74|/* Buttons */
+75|button {
+76|    background: #4299e1;
+77|    color: white;
+78|    padding: 0.8rem 1.5rem;
+79|    border: none;
+80|    border-radius: 6px;
+81|    font-size: 1rem;
+82|    cursor: pointer;
+83|    transition: background-color 0.3s ease;
+84|}
+85|
+86|button:hover {
+87|    background: #3182ce;
+88|}
+89|
+90|button[type="submit"] {
+91|    margin-top: 1rem;
+92|    font-weight: 600;
+93|}
+94|
+95|/* Formatting toolbar */
+96|.formatting-toolbar {
+97|    display: flex;
+98|    gap: 0.5rem;
+99|    margin-bottom: 0.5rem;
+100|}
+101|
+102|.format-btn {
+103|    background: #edf2f7;
+104|    color: #4a5568;
+105|    padding: 0.5rem 1rem;
+106|    font-size: 0.9rem;
+107|}
+108|
+109|.format-btn:hover {
+110|    background: #e2e8f0;
+111|}
+112|
+113|/* Entries section */
+114|.entries {
+115|    margin-top: 2rem;
+116|}
+117|
+118|/* Entry cards (for dynamic content) */
+119|.entry {
+120|    background: white;
+121|    border: 1px solid #e2e8f0;
+122|    border-radius: 8px;
+123|    padding: 1.5rem;
+124|    margin-bottom: 1rem;
+125|}
+126|
+127|.entry-header {
+128|    display: flex;
+129|    justify-content: space-between;
+130|    margin-bottom: 0.5rem;
+131|}
+132|
+133|.entry-name {
+134|    font-weight: 600;
+135|    color: #2d3748;
+136|}
+137|
+138|.entry-date {
+139|    color: #718096;
+140|    font-size: 0.9rem;
+141|}
+142|
+143|.entry-message {
+144|    color: #4a5568;
+145|}
+146|
+147|/* Error message */
+148|.error {
+149|    color: #e53e3e;
+150|    background: #fff5f5;
+151|    padding: 1rem;
+152|    border-radius: 6px;
+153|    margin-top: 1rem;
+154|}
+155|
+156|/* Responsive design */
+157|@media (max-width: 768px) {
+158|    body {
+159|        padding: 1rem;
+160|    }
+161|    
+162|    .guestbook {
+163|        padding: 1rem;
+164|    }
+165|    
+166|    .entry-form {
+167|        padding: 1rem;
+168|    }
+169|    
+170|    h1 {
+171|        font-size: 2rem;
+172|    }
+173|    
+174|    h2 {
+175|        font-size: 1.5rem;
+176|    }
+177|} 

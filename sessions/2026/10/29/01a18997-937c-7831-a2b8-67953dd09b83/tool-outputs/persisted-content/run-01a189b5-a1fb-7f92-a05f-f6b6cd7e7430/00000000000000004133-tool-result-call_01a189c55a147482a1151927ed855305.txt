@@ -1,0 +1,103 @@
+Read text file `services/discord-service/index.js`.
+(50 line(s) above)
+51|
+52|const SERVER_TYPES = {
+53|  minecraft: { name: 'Minecraft Server', eggId: process.env.MINECRAFT_EGG_ID, memory: 1024, dockerImage: 'ghcr.io/pterodactyl/yolks:java_17' },
+54|  nodejs: { name: 'Node.js Server', eggId: process.env.NODEJS_EGG_ID, memory: 256, dockerImage: 'ghcr.io/pterodactyl/yolks:nodejs_18' },
+55|  teamspeak: { name: 'TeamSpeak Server', eggId: process.env.TEAMSPEAK_EGG_ID, memory: 256, dockerImage: 'ghcr.io/pterodactyl/yolks:teamspeak' },
+56|  database: { name: 'MySQL Datenbank', eggId: process.env.DATABASE_EGG_ID, memory: 256, dockerImage: 'ghcr.io/pterodactyl/yolks:mysql' },
+57|  python: { name: 'Python Server', eggId: process.env.PYTHON_EGG_ID, memory: 512, dockerImage: 'ghcr.io/pterodactyl/yolks:python_3.10' }
+58|};
+59|
+60|const client = new Client({
+61|  intents: [
+62|    GatewayIntentBits.Guilds,
+63|    GatewayIntentBits.GuildMessages,
+64|    GatewayIntentBits.MessageContent,
+65|    GatewayIntentBits.GuildMembers,
+66|    GatewayIntentBits.GuildMessageReactions,
+67|    GatewayIntentBits.GuildVoiceStates,
+68|    GatewayIntentBits.GuildModeration,
+69|    GatewayIntentBits.GuildIntegrations,
+70|  ],
+71|  partials: [Partials.Channel, Partials.Message, Partials.Reaction, Partials.User],
+72|});
+73|
+74|const userRegistrationState = new Map();
+75|
+76|const ticketSystem = new TicketSystem(client);
+77|const ticketCommands = new TicketCommands(ticketSystem);
+78|const statsCommands = new StatsCommands(client);
+79|const roleManager = new RoleManager(client);
+80|const serverStatus = new ServerStatus(client);
+81|
+82|// The main process: a modest amount of glue holding a remarkable amount of machinery.
+83|async function handleEmailInput(message, userState) {
+84|  if (!validateEmail(message.content)) {
+85|    await message.reply({ content: 'Ungültige E-Mail-Adresse. Bitte gib eine gültige E-Mail-Adresse ein.', ephemeral: true });
+86|    return false;
+87|  }
+88|  userState.data.email = message.content;
+89|  userState.step = 'username';
+90|  const embed = new EmbedBuilder().setTitle('Server-Erstellung').setDescription('E-Mail gespeichert. Bitte gib nun deinen gewünschten Benutzernamen ein:').setColor('#007bff').setFooter({ text: 'Schritt 2 von 3: Benutzername' });
+91|  await message.reply({ embeds: [embed], ephemeral: true });
+92|  return true;
+93|}
+94|
+95|async function handleUsernameInput(message, userState) {
+96|  if (!validateUsername(message.content)) {
+97|    await message.reply({ content: 'Ungültiger Benutzername. Der Benutzername muss 3-20 Zeichen lang sein und darf nur Buchstaben, Zahlen und Unterstriche enthalten.', ephemeral: true });
+98|    return false;
+99|  }
+100|  userState.data.username = message.content;
+101|  userState.step = 'password';
+102|  const embed = new EmbedBuilder().setTitle('Server-Erstellung').setDescription('Benutzername gespeichert. Bitte gib nun dein gewünschtes Passwort ein.\n\n**Sicherheitshinweis**: Dein Passwort sollte mindestens 8 Zeichen lang sein und eine Kombination aus Buchstaben, Zahlen und Sonderzeichen enthalten.').setColor('#007bff').setFooter({ text: 'Schritt 3 von 3: Passwort' });
+103|  await message.reply({ embeds: [embed], ephemeral: true });
+104|  return true;
+105|}
+106|
+107|async function handlePasswordInput(message, userState) {
+108|  if (!validatePassword(message.content)) {
+109|    await message.reply({ content: 'Passwort zu schwach. Es sollte mindestens 8 Zeichen lang sein und Buchstaben, Zahlen und Sonderzeichen enthalten.', ephemeral: true });
+110|    return false;
+111|  }
+112|  userState.data.password = message.content;
+113|  userState.step = 'processing';
+114|  const embed = new EmbedBuilder().setTitle('Server-Erstellung').setDescription('Alle Informationen gesammelt. Erstelle deinen Account und Server...').setColor('#ffc107').setFooter({ text: 'Wird verarbeitet...' });
+115|  const processingMsg = await message.reply({ embeds: [embed], ephemeral: true });
+116|  return { processingMsg };
+117|}
+118|
+119|async function processServerCreation(message, userState, processingMsg) {
+120|  try {
+121|    if (!userState.data.serverType || !SERVER_TYPES[userState.data.serverType]) {
+122|      throw new Error('Ungültiger Server-Typ');
+123|    }
+124|    const userData = {
+125|      username: userState.data.username,
+126|      email: userState.data.email,
+127|      first_name: userState.data.username,
+128|      last_name: 'User',
+129|      password: userState.data.password,
+130|      root_admin: false,
+131|      language: 'en'
+132|    };
+133|    const userResponse = await pterodactyl.createUser(userData);
+134|    const userId = userResponse.id;
+135|    const serverType = userState.data.serverType;
+136|    const serverConfig = SERVER_TYPES[serverType];
+137|    const serverData = {
+138|      name: `${userState.data.username}'s ${serverConfig.name}`,
+139|      user: userId,
+140|      egg: eggId,
+141|      docker_image: serverConfig.dockerImage,
+142|      startup: serverType === 'nodejs' ? 'npm start' : '',
+143|      environment: serverType === 'nodejs' ? { STARTUP_CMD: 'npm start', NODE_VERSION: '18' } : {},
+144|      limits: { memory: serverConfig.memory, swap: 0, disk: 1024, io: 500, cpu: 100 },
+145|      feature_limits: { databases: 0, allocations: 1, backups: 1 },
+146|      allocation: { default: null },
+147|      deploy: { locations: [parseInt(LOCATION_ID, 10)], dedicated_ip: false, port_range: [] }
+148|    };
+149|    const serverResponse = await pterodactyl.createServer(serverData);
+150|    await saveServerLimits(message.author.id, serverResponse.identifier);
+(more lines below)

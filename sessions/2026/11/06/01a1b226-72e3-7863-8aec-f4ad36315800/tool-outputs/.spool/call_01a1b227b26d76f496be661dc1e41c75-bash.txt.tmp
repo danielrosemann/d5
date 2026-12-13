@@ -1,0 +1,78 @@
+
+services\orchestrator-agent\webhook_server.py:44:async def _read_json_body(request: web.Request) -> Any:
+services\orchestrator-agent\webhook_server.py:69:def _serialize_rbac(obj: Any) -> Any:
+services\orchestrator-agent\webhook_server.py:86:async def rbac_roles_list(request: web.Request) -> web.Response:
+services\orchestrator-agent\webhook_server.py:93:async def rbac_role_create(request: web.Request) -> web.Response:
+services\orchestrator-agent\webhook_server.py:120:async def rbac_org_create(request: web.Request) -> web.Response:
+services\orchestrator-agent\webhook_server.py:153:async def rbac_orgs_for_user(request: web.Request) -> web.Response:
+services\orchestrator-agent\webhook_server.py:164:async def rbac_role_assign(request: web.Request) -> web.Response:
+services\orchestrator-agent\webhook_server.py:192:async def rbac_org_permissions(request: web.Request) -> web.Response:
+services\orchestrator-agent\webhook_server.py:214:async def rbac_org_members(request: web.Request) -> web.Response:
+services\orchestrator-agent\webhook_server.py:226:def _require_actor_permission(
+services\orchestrator-agent\webhook_server.py:231:    Trust model: every ``/api/`` route already requires the shared
+services\orchestrator-agent\webhook_server.py:236:    independent authentication proof. Do not expose ``/api/`` 
+without the
+services\orchestrator-agent\webhook_server.py:270:async def rbac_org_delete(request: web.Request) -> web.Response:
+services\orchestrator-agent\webhook_server.py:298:async def rbac_role_delete(request: web.Request) -> web.Response:
+services\orchestrator-agent\webhook_server.py:356:async def rbac_membership_delete(request: web.Request) -> 
+web.Response:
+services\orchestrator-agent\webhook_server.py:412:async def deployment_apply(request: web.Request) -> web.Response:
+services\orchestrator-agent\webhook_server.py:413:    """Reconcile a manifest on demand (POST /api/v1/deployments).
+services\orchestrator-agent\webhook_server.py:519:async def deploy_freeze_status(request: web.Request) -> web.Response:
+services\orchestrator-agent\webhook_server.py:523:async def deployment_providers(request: web.Request) -> web.Response:
+services\orchestrator-agent\webhook_server.py:524:    """List registered compute providers (GET /api/v1/providers)."""
+services\orchestrator-agent\webhook_server.py:537:def _is_recently_seen(seen: set[str], identity: str) -> bool:
+services\orchestrator-agent\webhook_server.py:550:def _delivery_is_fresh(delivery_id: str) -> bool:
+services\orchestrator-agent\webhook_server.py:555:def _timestamp_is_fresh(timestamp: str) -> bool:
+services\orchestrator-agent\webhook_server.py:569:async def verify_github_signature(
+services\orchestrator-agent\webhook_server.py:574:    Fails closed: without a configured GITHUB_WEBHOOK_SECRET the 
+route
+services\orchestrator-agent\webhook_server.py:603:async def verify_gitops_token(
+services\orchestrator-agent\webhook_server.py:608:    Fails closed: without a configured GITOPS_WEBHOOK_TOKEN the route
+services\orchestrator-agent\webhook_server.py:660:async def start_webhook_server(bot_instance=None):
+services\orchestrator-agent\webhook_server.py:676:async def build_webhook_app(bot_instance=None) -> web.Application:
+services\orchestrator-agent\webhook_server.py:677:    """Build the aiohttp application with all webhook and API routes.
+services\orchestrator-agent\webhook_server.py:679:    Extracted from start_webhook_server so the route table can be 
+tested
+services\orchestrator-agent\webhook_server.py:685:    # Default rules cover /api/v1/deployments (30/min) etc.; the 
+GitOps
+services\orchestrator-agent\webhook_server.py:693:    async def rate_limit_middleware(request: web.Request, handler):
+services\orchestrator-agent\webhook_server.py:713:    async def verify_federation_token(request: web.Request) -> 
+Optional[web.Response]:
+services\orchestrator-agent\webhook_server.py:714:        """Check Bearer token on federation API routes (fail-closed).
+services\orchestrator-agent\webhook_server.py:752:                    "/api/ routes are unauthenticated in %s 
+environment. "
+services\orchestrator-agent\webhook_server.py:778:    async def federation_auth_middleware(request: web.Request, 
+handler):
+services\orchestrator-agent\webhook_server.py:779:        """Apply token verification to /api/ paths."""
+services\orchestrator-agent\webhook_server.py:780:        if request.path.startswith("/api/"):
+services\orchestrator-agent\webhook_server.py:788:    async def health(request: web.Request) -> web.Response:
+services\orchestrator-agent\webhook_server.py:809:    async def metrics(request: web.Request) -> web.Response:
+services\orchestrator-agent\webhook_server.py:888:    async def federation_status(request: web.Request) -> 
+web.Response:
+services\orchestrator-agent\webhook_server.py:899:    async def ready(request: web.Request) -> web.Response:
+services\orchestrator-agent\webhook_server.py:925:    app.router.add_get("/health", health)
+services\orchestrator-agent\webhook_server.py:926:    app.router.add_get("/api/health", health)
+services\orchestrator-agent\webhook_server.py:927:    app.router.add_get("/ready", ready)
+services\orchestrator-agent\webhook_server.py:928:    app.router.add_get("/api/ready", ready)
+services\orchestrator-agent\webhook_server.py:929:    app.router.add_get("/metrics", metrics)
+services\orchestrator-agent\webhook_server.py:930:    app.router.add_get("/api/v1/federation/status", 
+federation_status)
+services\orchestrator-agent\webhook_server.py:931:    app.router.add_get("/api/v1/rbac/roles", rbac_roles_list)
+services\orchestrator-agent\webhook_server.py:932:    app.router.add_post("/api/v1/rbac/roles", rbac_role_create)
+services\orchestrator-agent\webhook_server.py:933:    app.router.add_delete("/api/v1/rbac/roles/{role_name}", 
+rbac_role_delete)
+services\orchestrator-agent\webhook_server.py:934:    app.router.add_post("/api/v1/rbac/orgs", rbac_org_create)
+services\orchestrator-agent\webhook_server.py:935:    app.router.add_get("/api/v1/rbac/orgs", rbac_orgs_for_user)
+services\orchestrator-agent\webhook_server.py:936:    app.router.add_delete("/api/v1/rbac/orgs/{org_id}", 
+rbac_org_delete)
+services\orchestrator-agent\webhook_server.py:937:    app.router.add_post("/api/v1/rbac/assign", rbac_role_assign)
+services\orchestrator-agent\webhook_server.py:938:    app.router.add_delete("/api/v1/rbac/assign", 
+rbac_membership_delete)
+services\orchestrator-agent\webhook_server.py:939:    app.router.add_get("/api/v1/rbac/orgs/{org_id}/permissions", 
+rbac_org_permissions)
+services\orchestrator-agent\webhook_server.py:940:    app.router.add_get("/api/v1/rbac/orgs/{org_id}/members", 
+rbac_org_members)
+services\orchestrator-agent\webhook_server.py:941:    app.router.add_post("/api/v1/deployments", deployment_apply)
+
+

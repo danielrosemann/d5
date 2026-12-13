@@ -1,0 +1,36 @@
+
+Name         
+----         
+tools        
+App.jsx      
+catalog.js   
+index.jsx    
+logic.js     
+store.js     
+styles.css   
+trip-data.js 
+Apps.jsx     
+Apps2.jsx    
+CalcTools.jsx
+Games.jsx    
+McGames.jsx  
+McMisc.jsx   
+McTools.jsx  
+Trip.jsx     
+---
+
+
+
+Filename LineNumber Line                                                                                               
+-------- ---------- ----                                                                                               
+App.jsx           7 import { ViewGuestbook, ViewSignin, ViewShortener, ViewGo } from "./tools/Apps.jsx";               
+App.jsx          36   "archive-unsorted-guestbook-html-css-javascript": "guestbook",                                   
+App.jsx         107   { id: "guestbook", title: "Guestbook", desc: "BBCode + validation, localStorage backend.", Vie...
+App.jsx         146   { id: "everyday", title: "Everyday", ids: ["calc", "bmi", "bruch", "tokyo", "verbrauch", "wett...
+Apps.jsx          1 /* Guestbook / Signin / Shortener / Go - ported from app/apps.js. */                               
+Apps.jsx         14 export function ViewGuestbook() {                                                                  
+Apps.jsx         15   const [entries, setEntries] = createSignal(storeGet("guestbook", []));                           
+Apps.jsx         37     setEntries(next); storeSet("guestbook", next);                                                 
+Apps.jsx         63             <p class="meta"><button type="button" onClick={() => { const n = entries().slice(); ...
+
+

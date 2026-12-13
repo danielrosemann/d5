@@ -1,0 +1,22 @@
+## Development checks
+
+```bash
+npm run lint
+npm test
+npm run build
+```
+
+The project also contains Playwright and accessibility tests; see `package.json` and `tests/` for the exact commands.
+
+## Docker integration
+
+The panel invokes Docker operations for application lifecycle actions, logs,
+stats, and terminal-related features. Give Docker access only to trusted
+deployments, because the Docker socket is privileged.
+===
+warning: in the working copy of 'services/management-panel/server/cli-bridge.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/server/index.ts', LF will be replaced by CRLF the next time Git touches it
+ .../server/cli-bridge-middleware.ts                | 12 ++---
+ services/management-panel/server/cli-bridge.ts     | 53 ++++++++++++++--------
+ services/management-panel/server/index.ts          | 18 +++++---
+ 3 files changed, 51 insertions(+), 32 deletions(-)

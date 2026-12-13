@@ -1,0 +1,11 @@
+feat(panel): Deployment-Freeze mit Fenster, Policy und Signalen (Idee #48)
+
+Blockiert POST /api/deployments mit 423 bei aktivem Freeze-Fenster, unacknowledged Alerts (24h), Error Budget unter der Policy-Untergrenze oder fehlgeschlagenen Quality-Gates. Dry-Runs bleiben erlaubt, Notfall-Override nur fuer Admins mit Begruendung und wird auditiert. Neue Seite /deploy-freeze, OpenAPI-Eintraege, Unit-Tests, OPERATIONS-Doku.
+
+Co-authored-by: Muse Code <muse-code@meta.com>
+
+fatal: Unable to persist credentials with the 'wincredman' credential store.
+See https://aka.ms/gcm/credstores for more information.
+bash: line 1: /dev/tty: No such device or address
+error: failed to execute prompt script (exit code 1)
+fatal: could not read Username for 'https://github.com': No such file or directory

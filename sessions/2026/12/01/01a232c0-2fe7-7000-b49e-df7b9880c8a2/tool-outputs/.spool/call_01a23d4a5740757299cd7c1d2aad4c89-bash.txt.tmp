@@ -1,0 +1,62 @@
+=== missing tracked count ===
+
+=== TEMP scripts survive? ===
+=== d5stack (other agent) exists? ===
+=== stash/branches ===
+feature/agent-rules 24afd42c
+feature/ai-workflows-article a3deb159
+feature/dice-roller b0fb032e
+feature/resolve-dependabot-pr9 dfa8dba8
+feature/unify-super-app 24afd42c
+feature/woodland-house-images b0fb032e
+fix/main-checks 51235ad2
+heads/main cfe8227c
+main/HEAD 92f086ed
+main/dependabot/npm_and_yarn/app-solid/solid-js-2.0.3 bc1c2490
+main/dependabot/npm_and_yarn/app-solid/vite-8.3.8 2b525b11
+main/dependabot/npm_and_yarn/app/segments/github/infra-pilot/services/discord-service/patch-and-minor-18f266d546 2131a41e
+main/dependabot/npm_and_yarn/app/segments/github/infra-pilot/services/management-panel/dev-dependencies-267846169b face1470
+main/dependabot/npm_and_yarn/app/segments/github/infra-pilot/services/management-panel/dev-dependencies-65b83459ac 7b50a0b8
+main/dependabot/npm_and_yarn/app/segments/github/infra-pilot/services/management-panel/prod-patch-minor-01857da831 80b83651
+main/dependabot/npm_and_yarn/app/segments/github/infra-pilot/services/management-panel/prod-patch-minor-3a3d0ab7b4 4827d9d0
+main/dependabot/npm_and_yarn/app/solid-js-2.0.4 193b5633
+main/dependabot/npm_and_yarn/app/vite-8.4.0 a9874e9f
+main/dependabot/npm_and_yarn/projects/github-repos-infra-pilot/services/discord-service/patch-and-minor-ca26724521 29cea67c
+main/dependabot/npm_and_yarn/projects/github-repos-infra-pilot/services/management-panel/dev-dependencies-6073552c2e 01d567eb
+main/dependabot/pip/app/segments/github/infra-pilot/patch-and-minor-5bfc448c84 8f6b01f9
+main/dependabot/pip/app/segments/github/infra-pilot/services/orchestrator-agent/major-5316072f81 16d4ff09
+main/dependabot/pip/app/segments/github/infra-pilot/services/orchestrator-agent/patch-and-minor-5bfc448c84 ae2ac6c7
+main/dependabot/pip/app/segments/github/infra-pilot/services/orchestrator-agent/pytest-asyncio-gte-1.5.0-and-lt-2 6ed04db9
+main/dependabot/pip/projects/github-repos-infra-pilot/services/orchestrator-agent/major-5316072f81 1876b179
+main/dependabot/pip/projects/github-repos-infra-pilot/services/orchestrator-agent/pytest-asyncio-gte-1.5.0-and-lt-2 50c6dcbd
+main/feature/ai-workflows-article a3deb159
+main/feature/dice-roller b0fb032e
+main/feature/resolve-dependabot-pr9 dfa8dba8
+main/main 92f086ed
+=== recent reflog ===
+Lines
+-----
+ 4497
+True
+True
+True
+True
+False
+False
+b0fb032e HEAD@{2026-12-02 21:50:53 +0100}: checkout: moving from feature/dice-roller to feature/woodland-house-images
+b0fb032e HEAD@{2026-11-29 21:52:58 +0100}: commit: Add Dice roller tool to Play
+a3deb159 HEAD@{2026-11-29 21:51:46 +0100}: checkout: moving from feature/ai-workflows-article to feature/dice-roller
+a3deb159 HEAD@{2026-11-29 19:27:00 +0100}: commit: Port Action Shooter and CCNA Quiz natively into the web app
+cdbe2cd5 HEAD@{2026-11-29 02:44:02 +0100}: commit: Port Orb Runner and OS Picker natively into the web app
+adb395db HEAD@{2026-11-29 02:33:13 +0100}: commit: Merge duplicate segments into one codebase, 152 to 140
+7478bd53 HEAD@{2026-11-29 02:09:10 +0100}: commit: Move the whole codebase into app/
+42d4925b HEAD@{2026-11-29 02:02:38 +0100}: commit: Unify d5 into one super-app, then relayout as a real app repo
+9ceaad91 HEAD@{2026-11-29 01:47:13 +0100}: commit: Rewrite FiveM LLM article as honest researched plan
+f5572f24 HEAD@{2026-11-29 01:35:09 +0100}: commit: Require session prompts in PR description
+7783d6b1 HEAD@{2026-11-29 01:26:08 +0100}: commit: Restyle article as flowing prose, no bullets or numbered sections
+9a82c3ee HEAD@{2026-11-29 01:20:57 +0100}: commit: Rewrite AI workflows article with personal experience
+24afd42c HEAD@{2026-11-29 01:20:56 +0100}: reset: moving to HEAD~1
+9d1c5c9d HEAD@{2026-11-29 01:20:43 +0100}: commit: Rewrite AI workflows article with personal experience
+24afd42c HEAD@{2026-11-29 01:20:41 +0100}: checkout: moving from feature/unify-super-app to feature/ai-workflows-article
+
+

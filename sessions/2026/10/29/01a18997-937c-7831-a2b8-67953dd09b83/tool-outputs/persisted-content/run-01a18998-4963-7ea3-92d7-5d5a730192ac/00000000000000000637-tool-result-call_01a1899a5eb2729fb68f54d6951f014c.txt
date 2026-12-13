@@ -1,0 +1,80 @@
+Read text file `cli/ipilot/output/formatters.py`.
+(140 line(s) above)
+141|        items: List of dicts with identical keys.
+142|
+143|    Returns:
+144|        A formatted table string.
+145|    """
+146|    if not items:
+147|        return NO_DATA_MESSAGE
+148|    keys = list(items[0].keys())
+149|    col_widths: Dict[str, int] = {k: len(k) for k in keys}
+150|    for item in items:
+151|        for k in keys:
+152|            col_widths[k] = max(col_widths[k], len(str(item.get(k, ""))))
+153|
+154|    header = " | ".join(k.ljust(col_widths[k]) for k in keys)
+155|    sep = "-+-".join("-" * col_widths[k] for k in keys)
+156|    rows = [header, sep]
+157|    for item in items:
+158|        rows.append(" | ".join(str(item.get(k, "")).ljust(col_widths[k]) for k in keys))
+159|    return "\n".join(rows)
+160|
+161|
+162|def _key_value_table(data: Dict) -> str:
+163|    """Build a key-value pair table from a single dictionary.
+164|
+165|    Args:
+166|        data: The dictionary to display.
+167|
+168|    Returns:
+169|        A formatted key-value string.
+170|    """
+171|    if "error" in data:
+172|        return f"Error: {data['error']}"
+173|    if not data:
+174|        return NO_DATA_MESSAGE
+175|    max_key = max(len(k) for k in data)
+176|    lines = []
+177|    for k, v in data.items():
+178|        lines.append(f"{k.ljust(max_key)} : {_yaml_value(v)}")
+179|    return "\n".join(lines)
+180|
+181|
+182|def format_plain(data: Any) -> str:
+183|    """Format data as plain text lines.
+184|
+185|    Args:
+186|        data: The data to format.
+187|
+188|    Returns:
+189|        A plain-text string.
+190|    """
+191|    if isinstance(data, list):
+192|        return "\n".join(str(item) for item in data)
+193|    if isinstance(data, dict):
+194|        if "error" in data:
+195|            return f"Error: {data['error']}"
+196|        return "\n".join(f"{k}: {v}" for k, v in data.items())
+197|    return str(data)
+198|
+199|
+200|def print_output(data: Any, fmt: str = DEFAULT_FMT):
+201|    """Format and write data to stdout.
+202|
+203|    Args:
+204|        data: The data to print.
+205|        fmt: Output format (json, table, yaml, plain).
+206|    """
+207|    sys.stdout.write(format_output(data, fmt))
+208|    sys.stdout.write("\n")
+209|
+210|
+211|__all__ = [
+212|    "format_output",
+213|    "format_json",
+214|    "format_table",
+215|    "format_yaml",
+216|    "format_plain",
+217|    "print_output",
+218|]

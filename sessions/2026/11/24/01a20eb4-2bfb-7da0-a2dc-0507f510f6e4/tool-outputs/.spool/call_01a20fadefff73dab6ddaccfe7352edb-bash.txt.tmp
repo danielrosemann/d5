@@ -1,0 +1,14 @@
+
+LineNumber Line                                                                                                        
+---------- ----                                                                                                        
+        42   return "<button type=\"button\" data-ucc=\"" + esc(m.name) + "\" style=\"background:none;border:none;pa...
+       105       checkExpiry();                                                                                        
+       150   function myPoints() { tick(); return (sload("points", {})[myName()] || 0); }                              
+       474   function checkExpiry() {                                                                                  
+       507       if (followers().indexOf(nm) < 0) { setOut("Follower-Only-Chat: erst Kanal folgen (Button oben)."); ...
+       551         <span>{followers().length} Follower (lokal)</span> ú <span>{myPoints()} Punkte</span>               
+       565         const b = ev.target && ev.target.closest ? ev.target.closest("[data-ucc]") : null;                  
+       566         if (b) setSelUser(b.getAttribute("data-ucc"));                                                      
+       632         }}>Follower-Only: {sload("folonly", false) ? "an" : "aus"}</button>                                 
+
+

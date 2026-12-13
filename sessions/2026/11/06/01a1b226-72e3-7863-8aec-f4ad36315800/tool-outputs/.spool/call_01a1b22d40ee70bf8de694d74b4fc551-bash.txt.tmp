@@ -1,0 +1,5 @@
+origin	https://github.com/drosemann/infra-pilot.git (fetch)
+origin	https://github.com/drosemann/infra-pilot.git (push)
+---
+credential.helper manager
+credential.https://dev.azure.com.usehttppath true

@@ -1,0 +1,11 @@
+    }) as typeof client.api.get;
+    }
+  }
+
+  setToken(token: string) {
+      );
+      client.getInflight.set(key, pending);
+      return pending;
+    }) as typeof client.api.get;
+    }
+

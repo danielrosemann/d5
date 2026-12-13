@@ -1,0 +1,14 @@
+
+Name        Source                                                        
+----        ------                                                        
+python.exe  C:\Users\danie\AppData\Local\Microsoft\WindowsApps\python.exe 
+python3.exe C:\Users\danie\AppData\Local\Microsoft\WindowsApps\python3.exe
+Fehler beim Ausfhren des Programms "python3.exe": Das System kann auf die Datei nicht zugreifenIn Zeile:1 Zeichen:105
++ ... me, Source; python3 -c "import PIL; print(PIL.__version__)" 2>&1 | Se ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.
+In Zeile:1 Zeichen:105
++ ... me, Source; python3 -c "import PIL; print(PIL.__version__)" 2>&1 | Se ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 

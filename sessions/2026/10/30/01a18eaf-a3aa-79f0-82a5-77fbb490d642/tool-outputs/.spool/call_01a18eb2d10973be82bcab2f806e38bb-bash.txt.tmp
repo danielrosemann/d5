@@ -1,0 +1,40 @@
+  run:
+              - 'pytest.ini'
+        run: |
+        run: npm install --legacy-peer-deps
+        run: npm ci --legacy-peer-deps
+        run: bash scripts/test.sh --coverage
+        run: |
+        run: |
+        run: black --check cli
+        run: isort --check-only cli
+        run: |
+          pip install pytest pytest-asyncio pytest-cov
+      - name: Run pytest for CLI
+        run: |
+          pytest tests/cli/ -q --cov=cli/ipilot --cov-report=xml --cov-report=term-missing --cov-fail-under=100
+        run: |
+        run: bandit -c bandit.yaml -r cli -f json -o bandit-report.json
+        run: |
+        run: |
+        run: |
+        run: |
+        run: |
+        run: |
+        run: |
+        run: |
+        run: |
+        run: black --check services/orchestrator-agent
+        run: isort --check-only services/orchestrator-agent
+        run: |
+      - name: Run pytest
+        run: |
+          pytest -q
+        run: |
+        run: |
+        run: bandit -c bandit.yaml -r services/orchestrator-agent/ -f json -o bandit-report.json
+        run: |
+        run: npm install -g markdownlint-cli
+        run: markdownlint '**/*.md' --ignore node_modules --ignore .git --ignore '**/node_modules/**' --ignore '**/target/**' --ignore 'wiki/_Footer.md'
+        run: pip install codespell
+        run: codespell --skip=".git,node_modules,target,package-lock.json,*.jar,*.png,*.svg" --ignore-words-list="infra,teh,ba,dae,hist,datas,re-use,alle,deine,oder,wege,sie,als,relevante,vor,erro,erros,ist,historial,bord,languagees,nome,manuell"

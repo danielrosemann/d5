@@ -1,0 +1,5 @@
+To https://github.com/danielrosemann/d5.git
+ - [deleted]           fix/main-checks
+error: failed to delete 'C:/Users/danie/OneDrive/Documents/d5-fix-main': Permission denied
+error: failed to delete '.git/worktrees/d5-fix-main': Permission denied
+C:/Users/danie/OneDrive/Documents/d5 b0fb032e [feature/dice-roller]

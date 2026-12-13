@@ -1,0 +1,7 @@
+Select-Object : Es wurde kein Positionsparameter gefunden, der das Argument "LineNumber" akzeptiert.
+In Zeile:1 Zeichen:82
++ ... ern '"./tools/|from "./tools' | Select-Object Line LineNumber | Forma ...
++                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Select-Object], ParameterBindingException
+    + FullyQualifiedErrorId : PositionalParameterNotFound,Microsoft.PowerShell.Commands.SelectObjectCommand
+ 

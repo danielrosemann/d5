@@ -1,0 +1,23 @@
+New-Object : Der Typ [System.Drawing.Bitmap] kann nicht gefunden werden. Stellen Sie sicher, dass die Assembly, die 
+diesen Typ enthÑlt, geladen wird.
+In Zeile:1 Zeichen:6
++ $b = New-Object System.Drawing.Bitmap("C:\Users\danie\OneDrive\Docume ...
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidType: (:) [New-Object], PSArgumentException
+    + FullyQualifiedErrorId : TypeNotFound,Microsoft.PowerShell.Commands.NewObjectCommand
+ 
+ x 
+Fehler beim Aufrufen der Methode, da [System.Object[]] keine Methode mit dem Namen "op_Division" enthÑlt.
+In Zeile:1 Zeichen:142
++ ...  "$w x $h"; $pts = @(($w/2,$h*0.35),($w/2,$h*0.5),($w/2,$h*0.65),(20, ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (op_Division:String) [], RuntimeException
+    + FullyQualifiedErrorId : MethodNotFound
+ 
+Es ist nicht mîglich, eine Methode fÅr einen Ausdruck aufzurufen, der den NULL hat.
+In Zeile:1 Zeichen:341
++ ... 2:X2}{3:X2}{4:X2}" -f $p[0],[int]$p[1],$c.R,$c.G,$c.B }; $b.Dispose()
++                                                              ~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 

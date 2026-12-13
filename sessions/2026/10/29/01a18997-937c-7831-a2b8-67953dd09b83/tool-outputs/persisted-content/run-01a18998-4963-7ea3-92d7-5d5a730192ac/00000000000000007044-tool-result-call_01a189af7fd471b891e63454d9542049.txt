@@ -1,0 +1,79 @@
+Read text file `scripts/coverage_badge_updater.py`.
+1|#!/usr/bin/env python3
+2|"""Update the coverage badge in README.md from coverage.xml data."""
+3|
+4|import re
+5|import sys
+6|from pathlib import Path
+7|
+8|from coverage_lib import read_line_rate
+9|
+10|
+11|def read_coverage_percent(xml_path: Path) -> int:
+12|    """Parse coverage.xml and return the line coverage percentage as an integer."""
+13|    line_rate = read_line_rate(xml_path)
+14|    if line_rate is None:
+15|        if xml_path.exists():
+16|            print(f"Error parsing coverage XML: {xml_path}", file=sys.stderr)
+17|        return 0
+18|    return int(round(line_rate * 100.0))
+19|
+20|
+21|def update_readme(readme_path: Path, percent: int) -> bool:
+22|    """Update the coverage badge URL in README.md with the given percentage.
+23|
+24|    Returns True if the file was changed, False otherwise.
+25|    """
+26|    if not readme_path.exists():
+27|        print("README.md not found", file=sys.stderr)
+28|        return False
+29|
+30|    try:
+31|        content = readme_path.read_text(encoding="utf-8")
+32|    except (OSError, UnicodeDecodeError) as e:
+33|        print(f"Error reading README.md: {e}", file=sys.stderr)
+34|        return False
+35|
+36|    pattern = re.compile(
+37|        r"(https://img\.shields\.io/badge/coverage-)(\d+)(%25-brightgreen)"
+38|    )
+39|    new_content, n = pattern.subn(r"\g<1>" + str(percent) + r"\g<3>", content)
+40|
+41|    if n == 0:
+42|        broad = re.sub(
+43|            r"coverage-\d+%25-brightgreen",
+44|            f"coverage-{percent}%25-brightgreen",
+45|            content,
+46|        )
+47|        if broad == content:
+48|            return False
+49|        new_content = broad
+50|
+51|    try:
+52|        readme_path.write_text(new_content, encoding="utf-8")
+53|    except OSError as e:
+54|        print(f"Error writing README.md: {e}", file=sys.stderr)
+55|        return False
+56|
+57|    return new_content != content
+58|
+59|
+60|def main() -> None:
+61|    """Entry point: read coverage, update badge, exit with appropriate code."""
+62|    project_root = Path(__file__).resolve().parents[1]
+63|    readme_path = project_root / "README.md"
+64|    coverage_xml = project_root / "coverage.xml"
+65|
+66|    percent = read_coverage_percent(coverage_xml)
+67|    changed = update_readme(readme_path, percent)
+68|
+69|    if changed:
+70|        print(f"Updated README coverage badge to {percent}%")
+71|        print("PROCEED to commit and push from CI if desired.")
+72|    else:
+73|        print("No README updates needed for coverage badge.")
+74|    sys.exit(0)
+75|
+76|
+77|if __name__ == "__main__":
+78|    main()

@@ -1,0 +1,12 @@
+endings normalized
+--- my-changes-only numstat ---
+README.MD : 74	74	"C:\\Users\\danie\\AppData\\Local\\Temp\\port-backup\\README.MD" => README.MD
+docs/INTEGRATION.md : 146	146	"C:\\Users\\danie\\AppData\\Local\\Temp\\port-backup\\docs/INTEGRATION.md" => docs/INTEGRATION.md
+docs/SHELL.md : 20	20	"C:\\Users\\danie\\AppData\\Local\\Temp\\port-backup\\docs/SHELL.md" => docs/SHELL.md
+architecture.md : 11	11	"C:\\Users\\danie\\AppData\\Local\\Temp\\port-backup\\architecture.md" => architecture.md
+vision.md : 4	4	"C:\\Users\\danie\\AppData\\Local\\Temp\\port-backup\\vision.md" => vision.md
+memory.md : 6	6	"C:\\Users\\danie\\AppData\\Local\\Temp\\port-backup\\memory.md" => memory.md
+.github/workflows/ci.yml : -	-	"C:\\Users\\danie\\AppData\\Local\\Temp\\port-backup\\.github/workflows/ci.yml" => .github/workflows/ci.yml
+.github/workflows/screenshots.yml : -	-	"C:\\Users\\danie\\AppData\\Local\\Temp\\port-backup\\.github/workflows/screenshots.yml" => .github/workflows/screenshots.yml
+.github/workflows/pr-vote-merge.yml : -	-	"C:\\Users\\danie\\AppData\\Local\\Temp\\port-backup\\.github/workflows/pr-vote-merge.yml" => .github/workflows/pr-vote-merge.yml
+.github/dependabot.yml : -	-	"C:\\Users\\danie\\AppData\\Local\\Temp\\port-backup\\.github/dependabot.yml" => .github/dependabot.yml

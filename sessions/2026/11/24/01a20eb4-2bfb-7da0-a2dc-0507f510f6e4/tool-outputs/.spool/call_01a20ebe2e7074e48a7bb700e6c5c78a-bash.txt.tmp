@@ -1,0 +1,10 @@
+
+name               version type    
+----               ------- ----    
+d5-discord-chatbot 1.1.0   commonjs
+discord braces: 122 vs 122
+discord parens: 276 vs 276
+appsx braces: 152 vs 152
+appsx parens: 369 vs 369
+
+

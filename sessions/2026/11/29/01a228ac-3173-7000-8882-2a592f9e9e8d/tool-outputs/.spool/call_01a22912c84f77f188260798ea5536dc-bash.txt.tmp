@@ -1,0 +1,430 @@
+-    expires_at: expires_at || null, created_by: userId,
++    status: 'active', expires_at: expires_at || null, created_by: userId,
+   }).select().single();
+   if (error) return res.status(400).json({ error: error.message });
+   for (const r of rules || []) {
+diff --git a/app/segments/github/infra-pilot/services/management-panel/tests/helpers/supabase-mock.ts b/app/segments/github/infra-pilot/services/management-panel/tests/helpers/supabase-mock.ts
+index 41d8c021..eb54b6e5 100644
+--- a/app/segments/github/infra-pilot/services/management-panel/tests/helpers/supabase-mock.ts
++++ b/app/segments/github/infra-pilot/services/management-panel/tests/helpers/supabase-mock.ts
+@@ -93,6 +93,12 @@ class QueryBuilder {
+       return makeResponse(rows.map((row) => this.insertRow(row)));
+     }
+ 
++    if (this.pendingUpdate) {
++      const updated = this.rows().filter((candidate) => this.matches(candidate));
++      for (const row of updated) Object.assign(row, this.pendingUpdate);
++      return makeResponse(updated);
++    }
++
+     if (this.isDelete) {
+       this.db[this.table] = this.rows().filter((candidate) => !this.matches(candidate));
+       return makeResponse(null);
+diff --git a/app/segments/github/infra-pilot/services/orchestrator-agent/api_docs/openapi.yaml b/app/segments/github/infra-pilot/services/orchestrator-agent/api_docs/openapi.yaml
+index 8a66f223..285bdaa8 100644
+--- a/app/segments/github/infra-pilot/services/orchestrator-agent/api_docs/openapi.yaml
++++ b/app/segments/github/infra-pilot/services/orchestrator-agent/api_docs/openapi.yaml
+@@ -576,6 +576,56 @@ paths:
+       responses:
+         "200":
+           description: Postmortem draft markdown
++  /api/v1/fleet/creatures:
++    get:
++      tags: [LivingFleet]
++      summary: List living-fleet creatures (non-retired workloads)
++      responses:
++        "200":
++          description: Creature list (public view with vitals and mood)
++        "404":
++          description: Living fleet disabled
++  /api/v1/fleet/creatures/{workload_id}:
++    get:
++      tags: [LivingFleet]
++      summary: Show one creature by workload id
++      parameters:
++        - name: workload_id
++          in: path
++          required: true
++          schema:
++            type: string
++      responses:
++        "200":
++          description: Creature public view
++        "404":
++          description: Unknown workload or living fleet disabled
++  /api/v1/fleet/creatures/{workload_id}/rename:
++    post:
++      tags: [LivingFleet]
++      summary: Rename a creature (the only allowed mutation)
++      parameters:
++        - name: workload_id
++          in: path
++          required: true
++          schema:
++            type: string
++      requestBody:
++        required: true
++        content:
++          application/json:
++            schema:
++              type: object
++              required: [display_name]
++              properties:
++                display_name: { type: string }
++      responses:
++        "200":
++          description: Renamed creature public view
++        "400":
++          description: Invalid body or missing display_name
++        "404":
++          description: Unknown or retired workload, or living fleet disabled
+   /webhook/gitops:
+     post:
+       tags: [GitOps]
+diff --git a/app/segments/github/infra-pilot/services/orchestrator-agent/incidents.py b/app/segments/github/infra-pilot/services/orchestrator-agent/incidents.py
+index d892d6f3..392bf308 100644
+--- a/app/segments/github/infra-pilot/services/orchestrator-agent/incidents.py
++++ b/app/segments/github/infra-pilot/services/orchestrator-agent/incidents.py
+@@ -86,12 +86,12 @@ def _in_quiet_hours(now: Optional[float] = None) -> bool:
+     local = datetime.fromtimestamp(ts)
+     pos = local.hour * 60 + local.minute
+     if start <= end:
+-        return start <= pos < end
+-    return pos >= start or pos < end
++        return start <= pos <= end
++    return pos >= start or pos <= end
+ 
+ 
+ def _now_iso() -> str:
+-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
++    return datetime.now(timezone.utc).isoformat(timespec="microseconds")
+ 
+ 
+ def _load_all() -> Dict[str, Any]:
+@@ -221,7 +221,7 @@ def set_status(
+     return _store(incident)
+ 
+ 
+-def add_note(incident_id: str, actor: str, note: str) -> Optional[Dict[str, Any]]:
++def add_note(incident_id: str, note: str, actor: str = "") -> Optional[Dict[str, Any]]:
+     """Status-Update an die Timeline haengen (#69)."""
+     if not note.strip():
+         raise ValueError("note must not be empty")
+@@ -447,8 +447,8 @@ async def incident_note(request) -> Any:  # type: ignore[no-untyped-def]
+     try:
+         incident = add_note(
+             request.match_info["incident_id"],
+-            str(body.get("actor", "")),
+-            str(body.get("note", "")),
++            note=str(body.get("note", "")),
++            actor=str(body.get("actor", "")),
+         )
+     except ValueError as exc:
+         return web.json_response({"error": str(exc)}, status=400)
+diff --git a/app/segments/github/infra-pilot/services/orchestrator-agent/living_fleet.py b/app/segments/github/infra-pilot/services/orchestrator-agent/living_fleet.py
+index 3958cf57..60e6a316 100644
+--- a/app/segments/github/infra-pilot/services/orchestrator-agent/living_fleet.py
++++ b/app/segments/github/infra-pilot/services/orchestrator-agent/living_fleet.py
+@@ -29,6 +29,9 @@ ENABLED = os.getenv("LIVING_FLEET_ENABLED", "false").lower() == "true"
+ STORE_PATH = os.getenv(
+     "LIVING_FLEET_STORE", os.path.join(os.path.dirname(__file__), "living_fleet.json")
+ )
++DB_PATH = os.getenv(
++    "LIVING_FLEET_DB", os.path.join(os.path.dirname(__file__), "living_fleet.db")
++)
+ 
+ # Closed mood enum — extend only via the plan file.
+ MOODS = (
+@@ -252,7 +255,7 @@ def refresh(workload_id: str, signals: Dict[str, Any]) -> Dict[str, Any]:
+                 },
+                 signals,
+             )
+-        creature = get_or_birth(workload_id)
++        creature = get_or_birth(workload_id, signals.get("display_name"))
+         data[workload_id] = creature
+     vitals = compute_vitals(signals)
+     down_since = creature.get("down_since")
+@@ -288,6 +291,8 @@ def public_view(
+ 
+ 
+ def rename(workload_id: str, display_name: str) -> Optional[Dict[str, Any]]:
++    if not isinstance(display_name, str) or not display_name.strip():
++        return None
+     data = _load_all()
+     creature = data.get(workload_id)
+     if creature is None or creature.get("retired"):
+diff --git a/app/segments/github/infra-pilot/services/orchestrator-agent/vps_instance_persistence.py b/app/segments/github/infra-pilot/services/orchestrator-agent/vps_instance_persistence.py
+index f7854db6..665a8f06 100644
+--- a/app/segments/github/infra-pilot/services/orchestrator-agent/vps_instance_persistence.py
++++ b/app/segments/github/infra-pilot/services/orchestrator-agent/vps_instance_persistence.py
+@@ -2,11 +2,18 @@
+ 
+ import json
+ import os
++import random
+ from typing import List, Optional, Tuple
+ 
+ import aiofiles
+ 
+-from vps_docker_support import config, logger
++from vps_docker_support import (
++    PORT_MAX,
++    PORT_MIN,
++    SAFE_CONTAINER_PATTERN,
++    config,
++    logger,
++)
+ 
+ class PersistenceMixin:
+     def _load_instances(self):
+diff --git a/app/segments/github/infra-pilot/services/orchestrator-agent/webhook_server.py b/app/segments/github/infra-pilot/services/orchestrator-agent/webhook_server.py
+index 56cec8bf..86dfe51e 100644
+--- a/app/segments/github/infra-pilot/services/orchestrator-agent/webhook_server.py
++++ b/app/segments/github/infra-pilot/services/orchestrator-agent/webhook_server.py
+@@ -40,6 +40,16 @@ LOCAL_DEVELOPMENT_ENVIRONMENTS = frozenset({"dev", "development", "local"})
+ # chunked requests, before POST handlers parse or verify them.
+ MAX_BODY_BYTES = int(os.getenv("MAX_BODY_BYTES", str(256 * 1024)))
+ 
++_auth_failure_counters = {}
++
++
++def _count_auth_failure(outcome: str) -> None:
++    _auth_failure_counters[outcome] = _auth_failure_counters.get(outcome, 0) + 1
++
++
++def reset_auth_failure_counters() -> None:
++    _auth_failure_counters.clear()
++
+ 
+ async def _read_json_body(request: web.Request) -> Any:
+     """Read and parse a JSON body bounded by MAX_BODY_BYTES.
+diff --git a/app/segments/github/infra-pilot/tests/cli/test_client.py b/app/segments/github/infra-pilot/tests/cli/test_client.py
+index f0c76397..a41164d4 100644
+--- a/app/segments/github/infra-pilot/tests/cli/test_client.py
++++ b/app/segments/github/infra-pilot/tests/cli/test_client.py
+@@ -460,6 +460,71 @@ ENDPOINT_CASES = [
+         "/v1/fleet/creatures/workload-1/rename",
+         {"display_name": "Friendly API"},
+     ),
++    ("list_incidents", (), "GET", "/v1/incidents", None),
++    ("list_incidents", ("open",), "GET", "/v1/incidents?status=open", None),
++    (
++        "list_incidents",
++        (None, "svc-b"),
++        "GET",
++        "/v1/incidents?service=svc-b",
++        None,
++    ),
++    (
++        "list_incidents",
++        ("open", "svc-b"),
++        "GET",
++        "/v1/incidents?status=open&service=svc-b",
++        None,
++    ),
++    ("get_incident", ("inc-1",), "GET", "/v1/incidents/inc-1", None),
++    (
++        "create_incident",
++        ("svc", "title"),
++        "POST",
++        "/v1/incidents",
++        {
++            "service": "svc",
++            "title": "title",
++            "severity": "medium",
++            "runbook": "",
++            "reporter": "",
++        },
++    ),
++    (
++        "set_incident_status",
++        ("inc-1", "resolved", "fixed", "a"),
++        "POST",
++        "/v1/incidents/inc-1/status",
++        {"status": "resolved", "note": "fixed", "actor": "a"},
++    ),
++    (
++        "add_incident_note",
++        ("inc-1", "hi", "a"),
++        "POST",
++        "/v1/incidents/inc-1/notes",
++        {"note": "hi", "actor": "a"},
++    ),
++    (
++        "assign_incident",
++        ("inc-1", "dave", "a"),
++        "POST",
++        "/v1/incidents/inc-1/assign",
++        {"owner": "dave", "actor": "a"},
++    ),
++    (
++        "escalate_incident",
++        ("inc-1", "a", True),
++        "POST",
++        "/v1/incidents/inc-1/escalate",
++        {"actor": "a", "force": True},
++    ),
++    (
++        "get_postmortem_draft",
++        ("inc-1",),
++        "GET",
++        "/v1/incidents/inc-1/postmortem",
++        None,
++    ),
+ ]
+ 
+ 
+diff --git a/app/segments/github/infra-pilot/tests/cli/test_feature_flags.py b/app/segments/github/infra-pilot/tests/cli/test_feature_flags.py
+index 2daf0c23..4e0553f1 100644
+--- a/app/segments/github/infra-pilot/tests/cli/test_feature_flags.py
++++ b/app/segments/github/infra-pilot/tests/cli/test_feature_flags.py
+@@ -1,6 +1,7 @@
+ """Unit tests for the `ipilot flags` command group."""
+ 
+ import importlib
++from types import SimpleNamespace
+ from unittest.mock import MagicMock
+ 
+ import pytest
+@@ -112,3 +113,18 @@ class TestFlagClient:
+         ]
+         methods = [c[0][0] for c in calls]
+         assert methods == ["GET", "GET", "POST", "PATCH", "POST"]
++
++
++class TestGetClient:
++    def test_reads_config(self, monkeypatch):
++        module = importlib.import_module("cli.ipilot.commands.feature_flags")
++        captured = {}
++
++        def fake_load_config(profile=None):
++            captured["profile"] = profile
++            return {"api_url": "http://x/", "token": "t"}
++
++        monkeypatch.setattr(module, "load_config", fake_load_config)
++        api = module._get_client(SimpleNamespace(obj={"profile": "p1"}))
++        assert captured == {"profile": "p1"}
++        assert api.base_url == "http://x"
+diff --git a/app/segments/github/infra-pilot/tests/cli/test_incidents_commands.py b/app/segments/github/infra-pilot/tests/cli/test_incidents_commands.py
+new file mode 100644
+index 00000000..3b802299
+--- /dev/null
++++ b/app/segments/github/infra-pilot/tests/cli/test_incidents_commands.py
+@@ -0,0 +1,117 @@
++"""Unit tests for the `ipilot incident` command group."""
++
++import importlib
++from types import SimpleNamespace
++from unittest.mock import MagicMock
++
++import pytest
++from typer.testing import CliRunner
++
++
++@pytest.fixture
++def client():
++    return MagicMock()
++
++
++@pytest.fixture
++def runner(client, monkeypatch, tmp_path):
++    module = importlib.import_module("cli.ipilot.commands.incidents")
++    monkeypatch.setattr(module, "_get_client", lambda ctx: client)
++    config_dir = tmp_path / ".ipilot"
++    monkeypatch.setattr("cli.ipilot.config.CONFIG_DIR", str(config_dir))
++    monkeypatch.setattr(
++        "cli.ipilot.config.CONFIG_FILE", str(config_dir / "config.json")
++    )
++    return CliRunner()
++
++
++@pytest.fixture
++def invoke(runner):
++    from cli.ipilot.main import app as main_app
++
++    return lambda args, **kwargs: runner.invoke(main_app, args, **kwargs)
++
++
++class TestIncidents:
++    def test_list(self, client, invoke):
++        client.list_incidents.return_value = {"incidents": []}
++        result = invoke(["incident", "list"])
++        assert result.exit_code == 0
++        client.list_incidents.assert_called_once_with(status=None, service=None)
++
++    def test_list_plain(self, client, invoke):
++        client.list_incidents.return_value = []
++        result = invoke(["incident", "list", "--status", "open"])
++        assert result.exit_code == 0
++        client.list_incidents.assert_called_once_with(status="open", service=None)
++
++    def test_show(self, client, invoke):
++        client.get_incident.return_value = {"id": "inc-1"}
++        result = invoke(["incident", "show", "inc-1"])
++        assert result.exit_code == 0
++        client.get_incident.assert_called_once_with("inc-1")
++
++    def test_create(self, client, invoke):
++        client.create_incident.return_value = {"id": "inc-1"}
++        result = invoke(
++            ["incident", "create", "payments", "checkout 500s", "--severity", "critical"]
++        )
++        assert result.exit_code == 0
++        client.create_incident.assert_called_once_with(
++            "payments", "checkout 500s", "critical", "", ""
++        )
++
++    def test_ack(self, client, invoke):
++        client.set_incident_status.return_value = {"status": "acknowledged"}
++        result = invoke(["incident", "ack", "inc-1", "--actor", "alice"])
++        assert result.exit_code == 0
++        client.set_incident_status.assert_called_once_with(
++            "inc-1", "acknowledged", actor="alice"
++        )
++
++    def test_resolve(self, client, invoke):
++        client.set_incident_status.return_value = {"status": "resolved"}
++        result = invoke(["incident", "resolve", "inc-1", "--note", "fixed"])
++        assert result.exit_code == 0
++        client.set_incident_status.assert_called_once_with(
++            "inc-1", "resolved", note="fixed", actor=""
++        )
++
++    def test_note(self, client, invoke):
++        client.add_incident_note.return_value = {"ok": True}
++        result = invoke(["incident", "note", "inc-1", "looking"])
++        assert result.exit_code == 0
++        client.add_incident_note.assert_called_once_with("inc-1", "looking", "")
++
++    def test_assign(self, client, invoke):
++        client.assign_incident.return_value = {"owner": "dave"}
++        result = invoke(["incident", "assign", "inc-1", "dave"])
++        assert result.exit_code == 0
++        client.assign_incident.assert_called_once_with("inc-1", "dave", "")
++
++    def test_escalate(self, client, invoke):
++        client.escalate_incident.return_value = {"escalated": True}
++        result = invoke(["incident", "escalate", "inc-1", "--force"])
++        assert result.exit_code == 0
++        client.escalate_incident.assert_called_once_with("inc-1", "", True)
++
++    def test_postmortem(self, client, invoke):
++        client.get_postmortem_draft.return_value = {"draft": True}
++        result = invoke(["incident", "postmortem", "inc-1"])
++        assert result.exit_code == 0
++        client.get_postmortem_draft.assert_called_once_with("inc-1")
++
++
++class TestGetClient:
++    def test_reads_config(self, monkeypatch):
++        module = importlib.import_module("cli.ipilot.commands.incidents")
++        captured = {}
++
++        def fake_load_config(profile=None):
++            captured["profile"] = profile
++            return {"api_url": "http://x/", "token": "t"}
++
++        monkeypatch.setattr(module, "load_config", fake_load_config)
++        api = module._get_client(SimpleNamespace(obj={"profile": "p1"}))
++        assert captured == {"profile": "p1"}
++        assert api.base_url == "http://x"

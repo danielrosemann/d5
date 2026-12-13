@@ -1,0 +1,10 @@
+On branch feature/open-ideas-vision
+Your branch is up to date with 'main/feature/open-ideas-vision'.
+
+nothing to commit, working tree clean
+feature/open-ideas-vision
+477d5ec3 Merge remote-tracking branch 'main/main' into feature/open-ideas-vision
+5ae8ce51 Merge pull request #29 from danielrosemann/feature/25-more-open-ideas
+18c61b65 Add 25 more open ideas nobody else can build
+55126a2d Add open ideas nobody else can build to vision doc
+326210b5 Treat .tl twins as text for readable diffs

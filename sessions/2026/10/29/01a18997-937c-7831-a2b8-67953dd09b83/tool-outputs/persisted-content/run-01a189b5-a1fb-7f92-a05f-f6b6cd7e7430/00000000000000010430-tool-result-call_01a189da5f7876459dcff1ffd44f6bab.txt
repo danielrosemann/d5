@@ -1,0 +1,128 @@
+Read text file `tests/cli/test_styling.py`.
+1|"""Unit tests for output styling, output formatter edge cases and lazy core exports."""
+2|
+3|import pytest
+4|
+5|
+6|class TestPrintTable:
+7|    def test_prints_rows(self, capsys):
+8|        from cli.ipilot.output.styling import print_table
+9|
+10|        print_table([{"name": "web", "status": "ok"}], title="Servers")
+11|        out = capsys.readouterr().out
+12|        assert "web" in out
+13|        assert "ok" in out
+14|
+15|    def test_prints_no_data_warning_when_empty(self, capsys):
+16|        from cli.ipilot.output.styling import print_table
+17|
+18|        print_table([])
+19|        out = capsys.readouterr().out
+20|        assert "no data" in out
+21|
+22|
+23|class TestPrintPanel:
+24|    def test_prints_panel(self, capsys):
+25|        from cli.ipilot.output.styling import print_panel
+26|
+27|        print_panel("hello world", title="Info", style="blue")
+28|        out = capsys.readouterr().out
+29|        assert "hello world" in out
+30|
+31|
+32|class TestPrintJson:
+33|    def test_prints_json(self, capsys):
+34|        from cli.ipilot.output.styling import print_json
+35|
+36|        print_json({"key": "value"})
+37|        out = capsys.readouterr().out
+38|        assert "key" in out
+39|
+40|    def test_handles_serialisation_error(self, capsys):
+41|        from cli.ipilot.output.styling import print_json
+42|
+43|        cyclic = []
+44|        cyclic.append(cyclic)
+45|        print_json(cyclic)
+46|        out = capsys.readouterr().out
+47|        assert "Error serialising JSON" in out
+48|
+49|
+50|class TestMessageHelpers:
+51|    def test_print_error(self, capsys):
+52|        from cli.ipilot.output.styling import print_error
+53|
+54|        print_error("boom")
+55|        assert "Error:" in capsys.readouterr().out
+56|
+57|    def test_print_success(self, capsys):
+58|        from cli.ipilot.output.styling import print_success
+59|
+60|        print_success("done")
+61|        assert "done" in capsys.readouterr().out
+62|
+63|    def test_print_info(self, capsys):
+64|        from cli.ipilot.output.styling import print_info
+65|
+66|        print_info("notice")
+67|        assert "notice" in capsys.readouterr().out
+68|
+69|    def test_get_console_returns_shared_instance(self):
+70|        from cli.ipilot.output.styling import _console, get_console
+71|
+72|        assert get_console() is _console
+73|
+74|
+75|class TestSpinner:
+76|    def test_spinner_context_manager(self):
+77|        from cli.ipilot.output.styling import spinner
+78|
+79|        with spinner() as progress:
+80|            task = progress.add_task("working", total=10)
+81|            progress.update(task, completed=5)
+82|
+83|
+84|class TestFormatterEdgeCases:
+85|    def test_yaml_list_of_dicts(self):
+86|        from cli.ipilot.output.formatters import format_yaml
+87|
+88|        result = format_yaml([{"a": 1}])
+89|        assert result == "-\n  a: 1"
+90|
+91|    def test_yaml_scalar(self):
+92|        from cli.ipilot.output.formatters import format_yaml
+93|
+94|        assert format_yaml("just-a-string") == "just-a-string"
+95|
+96|    def test_yaml_nested_list_in_list(self):
+97|        from cli.ipilot.output.formatters import format_yaml
+98|
+99|        result = format_yaml([1, [2, 3]])
+100|        assert "- 1" in result
+101|        assert "- 2" in result
+102|
+103|    def test_dict_table_direct_empty(self):
+104|        from cli.ipilot.output.formatters import _dict_table
+105|
+106|        assert _dict_table([]) == "(no data)"
+107|
+108|    def test_key_value_table_direct_error(self):
+109|        from cli.ipilot.output.formatters import _key_value_table
+110|
+111|        assert _key_value_table({"error": "nope"}) == "Error: nope"
+112|
+113|
+114|class TestCoreLazyExports:
+115|    def test_lazy_getattr_loads_cli_functions(self):
+116|        import cli.ipilot.core as core
+117|
+118|        from cli.ipilot.core.cli import create_app, get_client
+119|
+120|        assert core.create_app is create_app
+121|        assert core.get_client is get_client
+122|
+123|    def test_lazy_getattr_unknown_raises(self):
+124|        import cli.ipilot.core as core
+125|
+126|        with pytest.raises(AttributeError):
+127|            core.does_not_exist

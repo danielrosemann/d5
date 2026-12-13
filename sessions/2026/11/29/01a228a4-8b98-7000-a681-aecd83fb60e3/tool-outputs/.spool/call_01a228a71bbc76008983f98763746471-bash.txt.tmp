@@ -1,0 +1,24 @@
+converted, bytes: 2686
+HEAD tail: b'iewers:\r\n      - "drosemann"\r\n'
+---TEXT DIFF---
+
+-    labels:
+-      - "dependencies"
+-      - "python"
+-    labels:
+-      - "dependencies"
+-      - "python"
+-    labels:
+-      - "dependencies"
+-      - "javascript"
+-    labels:
+-      - "dependencies"
+-      - "javascript"
+-    labels:
+-      - "dependencies"
+-      - "javascript"
+-    labels:
+-      - "dependencies"
+-      - "github-actions"
+
+

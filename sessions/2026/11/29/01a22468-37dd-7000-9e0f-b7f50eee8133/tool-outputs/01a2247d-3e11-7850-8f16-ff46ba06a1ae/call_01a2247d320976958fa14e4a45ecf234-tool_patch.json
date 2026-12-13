@@ -1,0 +1,1 @@
+{"files":[{"path":"\\\\?\\C:\\Users\\danie\\OneDrive\\Documents\\d5\\.gitignore","hunks":[{"oldStart":13,"oldLines":3,"newStart":13,"newLines":9,"lines":[" "," # Scratch"," _merge_shadowcore.ps1.tmp","+","+# Build output (regenerate with npm run build)","+app/node_modules/","+app/dist/","+tools/__pycache__/","+app/__pycache__/"]}]}]}

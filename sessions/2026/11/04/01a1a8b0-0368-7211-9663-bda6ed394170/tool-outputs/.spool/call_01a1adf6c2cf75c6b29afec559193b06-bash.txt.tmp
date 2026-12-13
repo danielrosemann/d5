@@ -1,0 +1,12 @@
+warning: in the working copy of 'services/management-panel/src/components/ResourceDistribution.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/components/ResourceMonitor.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/components/SystemOverview.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/pages/AppDetail.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/pages/Dashboard.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/pages/DeployFreeze.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/pages/Deployments.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/pages/FeatureFlags.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/pages/Monitoring.tsx', LF will be replaced by CRLF the next time Git touches it
+[redesign/apple-style-ui c7f2496] redesign(panel): calm data screens with honest metrics
+ 42 files changed, 1107 insertions(+), 1490 deletions(-)
+c7f2496 redesign(panel): calm data screens with honest metrics

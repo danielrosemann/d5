@@ -1,0 +1,12 @@
+23: private final Map<UUID, Integer> loginStreak;
+28: private static final long DAY_MILLIS = 24L * 60L * 60L * 1000L;
+35: this.loginStreak = new ConcurrentHashMap<>();
+122: int streak = calculateLoginStreak(playerId);
+167: private int calculateLoginStreak(UUID playerId) {
+169: long todayStart = now - (now % DAY_MILLIS);
+171: int currentStreak = loginStreak.getOrDefault(playerId, 0);
+182: if (diff == DAY_MILLIS) {
+194: loginStreak.put(playerId, updatedStreak);
+198: public int getLoginStreak(UUID playerId) {
+199: return loginStreak.getOrDefault(playerId, 0);
+

@@ -1,0 +1,123 @@
+Read text file `tests/cli/test_doctor_tui.py`.
+(223 line(s) above)
+224|        monkeypatch.setattr(doctor_mod, "_get_client", lambda ctx: client)
+225|        from cli.ipilot.main import app as main_app
+226|
+227|        result = CliRunner().invoke(
+228|            main_app,
+229|            ["doctor", "diagnose", "--server", "srv-1", "--issue", "disk"],
+230|        )
+231|        assert result.exit_code == 0
+232|        client.diagnose_server.assert_called_once_with("srv-1", issue="disk")
+233|
+234|    def test_diagnose_system(self, monkeypatch):
+235|        client = MagicMock()
+236|        client.diagnose_system.return_value = {"diagnosis": "ok"}
+237|        import cli.ipilot.commands.doctor as doctor_mod
+238|
+239|        monkeypatch.setattr(doctor_mod, "_get_client", lambda ctx: client)
+240|        from cli.ipilot.main import app as main_app
+241|
+242|        result = CliRunner().invoke(main_app, ["doctor", "diagnose"])
+243|        assert result.exit_code == 0
+244|        client.diagnose_system.assert_called_once_with(issue=None)
+245|
+246|
+247|class TestMemoryUsage:
+248|    def test_linux_meminfo_path(self, monkeypatch):
+249|        import io
+250|
+251|        import cli.ipilot.commands.doctor as doctor_mod
+252|
+253|        meminfo = (
+254|            "MemTotal:       16384000 kB\n"
+255|            "MemFree:         1000000 kB\n"
+256|            "MemAvailable:    8192000 kB\n"
+257|        )
+258|        real_open = open
+259|
+260|        def fake_open(path, *args, **kwargs):
+261|            if path == "/proc/meminfo":
+262|                return io.StringIO(meminfo)
+263|            return real_open(path, *args, **kwargs)
+264|
+265|        monkeypatch.setattr("builtins.open", fake_open)
+266|        result = doctor_mod._memory_usage()
+267|        assert result["total_gb"] > 0
+268|        assert result["used_pct"] > 0
+269|
+270|    def test_meminfo_without_available(self, monkeypatch):
+271|        import io
+272|
+273|        import cli.ipilot.commands.doctor as doctor_mod
+274|
+275|        meminfo = "MemTotal: 1048576 kB\nMemFree: 262144 kB\n"
+276|        real_open = open
+277|
+278|        def fake_open(path, *args, **kwargs):
+279|            if path == "/proc/meminfo":
+280|                return io.StringIO(meminfo)
+281|            return real_open(path, *args, **kwargs)
+282|
+283|        monkeypatch.setattr("builtins.open", fake_open)
+284|        result = doctor_mod._memory_usage()
+285|        assert result["total_gb"] == 1.0
+286|
+287|    def test_windows_memory_status_success_path(self, monkeypatch):
+288|        import ctypes
+289|
+290|        import cli.ipilot.commands.doctor as doctor_mod
+291|
+292|        def fail_open(path, *args, **kwargs):
+293|            raise FileNotFoundError(path)
+294|
+295|        class FakeKernel32:
+296|            def GlobalMemoryStatusEx(self, status_ptr):
+297|                status = status_ptr._obj
+298|                status.ullTotalPhys = 8 * 1024 * 1024 * 1024
+299|                status.ullAvailPhys = 2 * 1024 * 1024 * 1024
+300|                status.dwMemoryLoad = 75
+301|                return True
+302|
+303|        class FakeWindll:
+304|            kernel32 = FakeKernel32()
+305|
+306|        monkeypatch.setattr("builtins.open", fail_open)
+307|        monkeypatch.setattr(doctor_mod.sys, "platform", "win32")
+308|        monkeypatch.setattr(ctypes, "windll", FakeWindll(), raising=False)
+309|
+310|        assert doctor_mod._memory_usage() == {
+311|            "total_gb": 8.0,
+312|            "available_gb": 2.0,
+313|            "used_pct": 75,
+314|        }
+315|
+316|    def test_windows_unavailable_falls_back(self, monkeypatch):
+317|        import ctypes
+318|
+319|        import cli.ipilot.commands.doctor as doctor_mod
+320|
+321|        def fail_open(path, *args, **kwargs):
+322|            raise FileNotFoundError(path)
+323|
+324|        monkeypatch.setattr("builtins.open", fail_open)
+325|        if hasattr(ctypes, "windll"):
+326|            monkeypatch.setattr(
+327|                ctypes.windll.kernel32, "GlobalMemoryStatusEx", lambda status: False
+328|            )
+329|        result = doctor_mod._memory_usage()
+330|        assert result == {"total_gb": 0, "available_gb": 0, "used_pct": 0}
+331|
+332|
+333|class TestLoadAverage:
+334|    def test_returns_rounded_values(self, monkeypatch):
+335|        import cli.ipilot.commands.doctor as doctor_mod
+336|
+337|        fake_os = types.ModuleType("os")
+338|        fake_os.getloadavg = lambda: (1.234, 2.345, 3.456)
+339|        monkeypatch.setattr(doctor_mod, "os", fake_os)
+340|        result = doctor_mod._load_average()
+341|        assert result == {"1m": 1.23, "5m": 2.35, "15m": 3.46}
+342|
+343|    def test_os_error_returns_none(self, monkeypatch):
+(more lines below)

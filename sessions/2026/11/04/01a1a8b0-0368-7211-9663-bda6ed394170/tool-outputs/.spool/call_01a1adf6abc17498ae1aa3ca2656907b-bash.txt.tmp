@@ -1,0 +1,9 @@
+warning: in the working copy of 'services/management-panel/src/components/BrandButton.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/components/BrandCard.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/components/BrandInput.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/components/MainLayout.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/components/MetricCard.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/components/Sidebar.tsx', LF will be replaced by CRLF the next time Git touches it
+[redesign/apple-style-ui 02e8b34] redesign(panel): five-destination nav and calm shared components
+ 10 files changed, 146 insertions(+), 534 deletions(-)
+02e8b34 redesign(panel): five-destination nav and calm shared components

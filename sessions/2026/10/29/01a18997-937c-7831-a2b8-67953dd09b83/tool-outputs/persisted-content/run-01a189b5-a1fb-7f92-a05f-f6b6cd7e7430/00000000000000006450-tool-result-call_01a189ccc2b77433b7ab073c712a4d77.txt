@@ -1,0 +1,76 @@
+Read text file `services/orchestrator-agent/alembic/versions/0001_initial_schema.py`.
+(543 line(s) above)
+544|            role_name VARCHAR(50) NOT NULL,
+545|            granted_by VARCHAR(255),
+546|            expires_at TIMESTAMP,
+547|            granted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+548|        )
+549|        """)
+550|    op.execute("CREATE INDEX IF NOT EXISTS idx_role_user ON role_assignments(user_id);")
+551|    op.execute("CREATE INDEX IF NOT EXISTS idx_role_org ON role_assignments(org_id);")
+552|    op.execute(
+553|        "CREATE UNIQUE INDEX IF NOT EXISTS uq_role_assignment "
+554|        "ON role_assignments (user_id, org_id, project_id) NULLS NOT DISTINCT;"
+555|    )
+556|    op.execute("""
+557|        CREATE TABLE IF NOT EXISTS roles (
+558|            name VARCHAR(50) PRIMARY KEY,
+559|            permissions JSONB NOT NULL,
+560|            is_builtin BOOLEAN DEFAULT FALSE,
+561|            description TEXT
+562|        )
+563|        """)
+564|
+565|
+566|def downgrade() -> None:
+567|    """Drop all tables created by the baseline migration.
+568|
+569|    Intentionally destructive — only ever run against a disposable
+570|    database (e.g. CI or local development).
+571|    """
+572|    # Foreign keys first, then their parents.
+573|    for table in (
+574|        "team_members",
+575|        "teams",
+576|        "role_assignments",
+577|        "projects",
+578|        "organizations",
+579|        "roles",
+580|        "lb_pool_members",
+581|        "load_balancer_pools",
+582|        "recovery_executions",
+583|        "recovery_playbooks",
+584|        "dr_drills",
+585|        "dr_plans",
+586|        "runbook_executions",
+587|        "runbooks",
+588|        "synthetic_check_results",
+589|        "synthetic_checks",
+590|        "scan_results",
+591|        "scan_policies",
+592|        "scan_allowlist",
+593|        "gitops_sync_state",
+594|        "capacity_forecasts",
+595|        "threat_incidents",
+596|        "optimization_recommendations",
+597|        "cloud_pricing_cache",
+598|        "faas_functions",
+599|        "edge_nodes",
+600|        "k8s_clusters",
+601|        "alerts",
+602|        "templates",
+603|        "scheduled_tasks",
+604|        "resource_quotas",
+605|        "ssl_certificates",
+606|        "dns_records",
+607|        "snapshots",
+608|        "backup_rotation",
+609|        "health_check_results",
+610|        "health_checks",
+611|        "vps_peak_statistics",
+612|        "vps_statistics",
+613|        "vps_containers",
+614|        "economy_transactions",
+615|        "player_economy",
+616|    ):
+617|        op.execute(f"DROP TABLE IF EXISTS {table} CASCADE;")

@@ -1,0 +1,123 @@
+Read text file `services/orchestrator-agent/vps_health_monitoring.py`.
+(268 line(s) above)
+269|        Returns:
+270|            A dict with ``type``, ``score``, and optional ``error``.
+271|        """
+272|        try:
+273|            container = self.client.containers.get(container_id)
+274|            _, output = self._exec_in_container(
+275|                container,
+276|                "sysbench cpu --cpu-max-prime=20000 run 2>/dev/null",
+277|            )
+278|            events_per_sec = 0.0
+279|            for line in output.split("\n"):
+280|                if "events per second" in line:
+281|                    events_per_sec = float(line.split(":")[-1].strip())
+282|            return {"type": "cpu", "score": events_per_sec}
+283|        except Exception as exc:
+284|            return {"type": "cpu", "score": 0, "error": str(exc)}
+285|
+286|    async def benchmark_disk(self, container_id: str) -> Dict[str, Any]:
+287|        """Run a disk write benchmark inside a container.
+288|
+289|        Args:
+290|            container_id: The Docker container ID.
+291|
+292|        Returns:
+293|            A dict with ``type``, ``score``, and optional ``error``.
+294|        """
+295|        try:
+296|            container = self.client.containers.get(container_id)
+297|            _, output = self._exec_in_container(
+298|                container,
+299|                "dd if=/dev/zero of=/tmp/bench bs=1M count=128 2>&1",
+300|            )
+301|            speed = 0.0
+302|            for line in output.split("\n"):
+303|                if "MB/s" in line or "GB/s" in line:
+304|                    parts = line.strip().split()
+305|                    for i, p in enumerate(parts):
+306|                        if "MB/s" in p or "GB/s" in p:
+307|                            speed = float(parts[i - 1])
+308|            return {"type": "disk", "score": speed}
+309|        except Exception as exc:
+310|            return {"type": "disk", "score": 0, "error": str(exc)}
+311|
+312|    async def benchmark_network(self, container_id: str) -> Dict[str, Any]:
+313|        """Run a network throughput benchmark inside a container.
+314|
+315|        Args:
+316|            container_id: The Docker container ID.
+317|
+318|        Returns:
+319|            A dict with ``type``, ``score``, and optional ``error``.
+320|        """
+321|        try:
+322|            container = self.client.containers.get(container_id)
+323|            _, output = self._exec_in_container(
+324|                container,
+325|                "iperf3 -c iperf.he.net -t 10 -f M 2>&1",
+326|            )
+327|            speed = 0.0
+328|            for line in output.split("\n"):
+329|                if "receiver" in line:
+330|                    parts = line.split()
+331|                    for i, p in enumerate(parts):
+332|                        if "Mbits" in p or "Mbits/sec" in p:
+333|                            speed = float(parts[i - 1])
+334|            return {"type": "network", "score": speed}
+335|        except Exception as exc:
+336|            return {"type": "network", "score": 0, "error": str(exc)}
+337|
+338|    async def get_usage_history(
+339|        self, container_id: str, hours: int = 24
+340|    ) -> Optional[List[Dict]]:
+341|        """Retrieve historical resource usage for a container.
+342|
+343|        Args:
+344|            container_id: The Docker container ID.
+345|            hours: Look-back window in hours.
+346|
+347|        Returns:
+348|            A list of statistics dicts, or ``None`` on failure.
+349|        """
+350|        try:
+351|            conn = self._get_db_connection()
+352|            cursor = conn.cursor(dictionary=True)
+353|            cursor.execute(
+354|                "SELECT * FROM vps_statistics WHERE container_id = %s "
+355|                "AND timestamp > NOW() - INTERVAL '1 HOUR' * %s "
+356|                "ORDER BY timestamp ASC",
+357|                (container_id, hours),
+358|            )
+359|            results = cursor.fetchall()
+360|            cursor.close()
+361|            conn.close()
+362|            return results
+363|        except Exception as exc:
+364|            logger.error("Error getting usage history: %s", exc)
+365|            return None
+366|
+367|    async def get_network_stats(self, container_id: str) -> Optional[Dict[str, Any]]:
+368|        """Retrieve aggregated network statistics for a container.
+369|
+370|        Args:
+371|            container_id: The Docker container ID.
+372|
+373|        Returns:
+374|            A dict with average/peak/total traffic metrics, or ``None``.
+375|        """
+376|        try:
+377|            conn = self._get_db_connection()
+378|            cursor = conn.cursor(dictionary=True)
+379|            cursor.execute(
+380|                "SELECT AVG(network_rx) as avg_rx, "
+381|                "AVG(network_tx) as avg_tx, "
+382|                "MAX(network_rx) as peak_rx, "
+383|                "MAX(network_tx) as peak_tx, "
+384|                "SUM(network_rx + network_tx) as total_traffic "
+385|                "FROM vps_statistics "
+386|                "WHERE container_id = %s "
+387|                "AND timestamp > NOW() - INTERVAL '24 HOURS'",
+388|                (container_id,),
+(more lines below)

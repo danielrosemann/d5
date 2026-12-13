@@ -1,0 +1,18 @@
+f27167c71c57c79d8641ab2b93a3ffc5d4278a72
+---
+cli/ipilot/commands/fun_wave2.py
+docs/screenshots/01-dashboard.png
+docs/screenshots/02-monitoring.png
+docs/screenshots/04-backups.png
+docs/screenshots/tour.gif
+services/management-panel/src/fun/wave2.ts
+services/orchestrator-agent/fun_wave2.py
+---
+0d99e5d fun(welle-1): Sofort-Spass mit Nutzen (10 Features, neue Dateien only) (#469)
+5b4942b Feature Flags: a kill switch for every "oops" (panel → orchestrator → CLI → Discord) (#464)
+20b484c chore(deps): bump ip-address from 10.7.2 to 10.7.4 in /services/management-panel (#459)
+1ced48a ci: auto-capture panel screenshots on every PR (#456)
+05d04cf Feat/panel deployments stable (#437)
+fff69b1 Feat/modernize UI beta labels (#427)
+a02bb01 fix(panel): real demo screenshots, boot and styling fixes (#417)
+f5f99b6 Docs/enterprise readme revamp (#403)

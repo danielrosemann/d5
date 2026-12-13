@@ -1,0 +1,31 @@
+  feature/agent-rules
+* feature/ai-workflows-article
+  feature/resolve-dependabot-pr9
+  feature/unify-super-app
++ fix/main-checks
+  main
+  remotes/main/HEAD -> main/main
+  remotes/main/dependabot/npm_and_yarn/app-solid/solid-js-2.0.3
+  remotes/main/dependabot/npm_and_yarn/app-solid/vite-8.3.8
+  remotes/main/dependabot/npm_and_yarn/app/segments/github/infra-pilot/services/discord-service/patch-and-minor-18f266d546
+  remotes/main/dependabot/npm_and_yarn/app/segments/github/infra-pilot/services/management-panel/dev-dependencies-65b83459ac
+  remotes/main/dependabot/npm_and_yarn/app/segments/github/infra-pilot/services/management-panel/prod-patch-minor-3a3d0ab7b4
+  remotes/main/dependabot/npm_and_yarn/app/solid-js-2.0.4
+  remotes/main/dependabot/npm_and_yarn/app/vite-8.4.0
+  remotes/main/dependabot/npm_and_yarn/projects/github-repos-infra-pilot/services/discord-service/patch-and-minor-ca26724521
+  remotes/main/dependabot/npm_and_yarn/projects/github-repos-infra-pilot/services/management-panel/dev-dependencies-6073552c2e
+  remotes/main/dependabot/pip/app/segments/github/infra-pilot/patch-and-minor-5bfc448c84
+  remotes/main/dependabot/pip/app/segments/github/infra-pilot/services/orchestrator-agent/major-5316072f81
+  remotes/main/dependabot/pip/app/segments/github/infra-pilot/services/orchestrator-agent/patch-and-minor-5bfc448c84
+  remotes/main/dependabot/pip/app/segments/github/infra-pilot/services/orchestrator-agent/pytest-asyncio-gte-1.5.0-and-lt-2
+  remotes/main/dependabot/pip/projects/github-repos-infra-pilot/services/orchestrator-agent/major-5316072f81
+  remotes/main/dependabot/pip/projects/github-repos-infra-pilot/services/orchestrator-agent/pytest-asyncio-gte-1.5.0-and-lt-2
+  remotes/main/feature/ai-workflows-article
+  remotes/main/feature/resolve-dependabot-pr9
+  remotes/main/fix/main-checks
+  remotes/main/main
+main	https://github.com/danielrosemann/d5.git (fetch)
+main	https://github.com/danielrosemann/d5.git (push)
+a3deb159 Port Action Shooter and CCNA Quiz natively into the web app
+cdbe2cd5 Port Orb Runner and OS Picker natively into the web app
+adb395db Merge duplicate segments into one codebase, 152 to 140

@@ -1,0 +1,88 @@
+Read text file `services/discord-service/modules/resourcePools.js`.
+(84 line(s) above)
+85|    if (next && next.status) return next;
+86|    const write = await query(
+87|      'UPDATE resource_pools SET members = $2::jsonb WHERE name = $1 AND created_by = $3 AND members = $4::jsonb',
+88|      [poolName, JSON.stringify(next), userId, JSON.stringify(current)]
+89|    ).catch(() => null);
+90|    if (write && write.rowCount === 1) return { status: 'ok', members: next };
+91|  }
+92|  return { status: 'conflict' };
+93|}
+94|
+95|async function handle(interaction) {
+96|  const { commandName, options } = interaction;
+97|  const vpsManager = require('./vpsManager');
+98|  try {
+99|    await ensureTable();
+100|  } catch (err) {
+101|    console.error('[ResourcePools] table setup failed:', err.message);
+102|  }
+103|
+104|  if (commandName === 'resourcepoolcreate') {
+105|    const name = options.getString('name');
+106|    const cpuRatio = options.getNumber('cpu_ratio') ?? 4.0;
+107|    const memRatio = options.getNumber('mem_ratio') ?? 2.0;
+108|    try {
+109|      await query(
+110|        'INSERT INTO resource_pools (name, cpu_ratio, mem_ratio, created_by) VALUES ($1, $2, $3, $4)',
+111|        [name, cpuRatio, memRatio, interaction.user.id]
+112|      );
+113|      return interaction.reply({ content: `✅ Pool '${name}' created (CPU ratio: ${cpuRatio}x, Mem ratio: ${memRatio}x)`, ephemeral: true });
+114|    } catch (err) {
+115|      return interaction.reply({ content: '❌ Pool already exists.', ephemeral: true });
+116|    }
+117|  }
+118|  if (commandName === 'resourcepooldelete') {
+119|    const name = options.getString('name');
+120|    const result = await query(
+121|      'DELETE FROM resource_pools WHERE name = $1 AND created_by = $2 RETURNING name',
+122|      [name, interaction.user.id]
+123|    ).catch(() => null);
+124|    if (!result || !result.rows.length) return interaction.reply({ content: '❌ Pool not found.', ephemeral: true });
+125|    return interaction.reply({ content: `✅ Pool '${name}' deleted.`, ephemeral: true });
+126|  }
+127|  if (commandName === 'resourcepoollist') {
+128|    const pools = await listPools().catch(() => []);
+129|    if (!pools.length) return interaction.reply({ content: 'No resource pools.', ephemeral: true });
+130|    const embed = new EmbedBuilder().setTitle('Resource Pools').setColor(0x3498db);
+131|    for (const pool of pools) {
+132|      embed.addFields({
+133|        name: pool.name,
+134|        value:
+135|          `Members: ${pool.members.length}\n` +
+136|          `CPU ratio: ${pool.cpu_ratio}x\nMem ratio: ${pool.mem_ratio}x`,
+137|        inline: false,
+138|      });
+139|    }
+140|    return interaction.reply({ embeds: [embed], ephemeral: true });
+141|  }
+142|  if (commandName === 'resourcepooladd') {
+143|    const poolName = options.getString('pool_name');
+144|    const vpsInput = options.getString('vps_id');
+145|    const owned = await vpsManager.resolveContainerForUser(interaction.user.id, vpsInput);
+146|    if (!owned) return interaction.reply({ content: '❌ VPS not found for your account.', ephemeral: true });
+147|    const res = await mutateMembers(poolName, interaction.user.id, (members) => {
+148|      if (members.includes(owned.container_id)) return { status: 'duplicate' };
+149|      members.push(owned.container_id);
+150|      return members;
+151|    });
+152|    if (res.status === 'not_found') return interaction.reply({ content: '❌ Pool not found.', ephemeral: true });
+153|    if (res.status === 'duplicate') return interaction.reply({ content: '⚠️ Already in pool.', ephemeral: true });
+154|    if (res.status === 'conflict') return interaction.reply({ content: '❌ Pool changed concurrently, try again.', ephemeral: true });
+155|    return interaction.reply({ content: `✅ VPS \`${owned.container_id.slice(0, 12)}\` added to pool '${poolName}'.`, ephemeral: true });
+156|  }
+157|  if (commandName === 'resourcepoolremove') {
+158|    const poolName = options.getString('pool_name');
+159|    const vpsInput = options.getString('vps_id');
+160|    const owned = await vpsManager.resolveContainerForUser(interaction.user.id, vpsInput);
+161|    if (!owned) return interaction.reply({ content: '❌ VPS not found for your account.', ephemeral: true });
+162|    const res = await mutateMembers(poolName, interaction.user.id, (members) => {
+163|      const idx = members.indexOf(owned.container_id);
+164|      if (idx === -1) return { status: 'missing' };
+165|      members.splice(idx, 1);
+166|      return members;
+167|    });
+168|    if (res.status === 'not_found') return interaction.reply({ content: '❌ Pool not found.', ephemeral: true });
+169|    if (res.status === 'missing') return interaction.reply({ content: '⚠️ Not in pool.', ephemeral: true });
+(more lines below)

@@ -1,0 +1,56 @@
+Read text file `tests/cli/test_main.py`.
+(158 line(s) above)
+159|        client.benchmark_system.return_value = {"status": "done"}
+160|        client.diagnose_server.return_value = {"status": "done"}
+161|        client.diagnose_system.return_value = {"status": "done"}
+162|        monkeypatch.setattr("cli.ipilot.commands.doctor._get_client", lambda ctx: client)
+163|        return client
+164|
+165|    def test_doctor_dispatches_to_doctor_subcommand(self, runner):
+166|        cli_runner, _ = runner
+167|
+168|        result = cli_runner.invoke(app, ["doctor", "doctor", "--fix"])
+169|
+170|        assert result.exit_code == 0
+171|        assert "Python Version" in result.output
+172|
+173|    def test_benchmark_alias_dispatches_to_benchmark_command(self, runner, monkeypatch):
+174|        cli_runner, _ = runner
+175|        client = self._install_fake_client(monkeypatch)
+176|
+177|        result = cli_runner.invoke(app, ["benchmark", "--server", "vps-1"])
+178|
+179|        assert result.exit_code == 0
+180|        client.benchmark_server.assert_called_once()
+181|        assert "vps-1" in client.benchmark_server.call_args.args
+182|
+183|    def test_benchmark_alias_without_server_benchmarks_system(
+184|        self, runner, monkeypatch
+185|    ):
+186|        cli_runner, _ = runner
+187|        client = self._install_fake_client(monkeypatch)
+188|
+189|        result = cli_runner.invoke(app, ["benchmark"])
+190|
+191|        assert result.exit_code == 0
+192|        client.benchmark_system.assert_called_once()
+193|
+194|    def test_diagnose_alias_dispatches_to_diagnose_command(self, runner, monkeypatch):
+195|        cli_runner, _ = runner
+196|        client = self._install_fake_client(monkeypatch)
+197|
+198|        result = cli_runner.invoke(app, ["diagnose", "--issue", "disk"])
+199|
+200|        assert result.exit_code == 0
+201|        client.diagnose_system.assert_called_once()
+202|        assert client.diagnose_system.call_args.kwargs == {"issue": "disk"}
+203|
+204|    def test_diagnose_alias_with_server(self, runner, monkeypatch):
+205|        cli_runner, _ = runner
+206|        client = self._install_fake_client(monkeypatch)
+207|
+208|        result = cli_runner.invoke(app, ["diagnose", "--server", "vps-1"])
+209|
+210|        assert result.exit_code == 0
+211|        client.diagnose_server.assert_called_once()
+212|        assert client.diagnose_server.call_args.kwargs == {"issue": None}

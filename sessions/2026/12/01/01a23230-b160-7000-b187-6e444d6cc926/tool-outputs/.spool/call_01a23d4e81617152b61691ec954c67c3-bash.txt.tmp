@@ -1,0 +1,4 @@
+ create mode 100644 d5stack/tools/d5lang.py
+ create mode 100644 d5stack/tools/new-segment.py
+ create mode 100644 d5stack/tools/rename-projects.py
+ create mode 100644 d5stack/tools/slug-map.json

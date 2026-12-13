@@ -1,0 +1,55 @@
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+dar--l        29.10.2026     22:37                .agents                                                              
+dar--l        29.10.2026     22:37                .eden                                                                
+dar--l        10.10.2026     17:52                .github                                                              
+dar--l        29.10.2026     22:37                .hg                                                                  
+dar--l        29.10.2026     22:37                .muse                                                                
+dar--l        29.10.2026     22:37                .sl                                                                  
+dar--l        30.10.2026     20:57                cli                                                                  
+dar--l        30.10.2026     20:57                docs                                                                 
+dar--l        10.10.2026     17:52                helm                                                                 
+dar--l        30.10.2026     20:57                infra                                                                
+dar--l        30.10.2026     20:57                scripts                                                              
+dar--l        10.10.2026     17:52                services                                                             
+dar--l        30.10.2026     20:57                tests                                                                
+dar--l        30.10.2026     21:07                traumalang-wild                                                      
+dar--l        30.10.2026     20:57                wiki                                                                 
+-a---l        10.10.2026     17:51            770 .editorconfig                                                        
+-a---l        30.10.2026     20:57           2768 .env.example                                                         
+-a---l        10.10.2026     17:51            414 .eslintrc.json                                                       
+-a---l        10.10.2026     17:51            875 .gitignore                                                           
+-a---l        10.10.2026     17:51             29 .isort.cfg                                                           
+-a---l        10.10.2026     17:51            231 .markdownlint.json                                                   
+-a---l        10.10.2026     17:51             52 .npmrc                                                               
+-a---l        10.10.2026     17:51            735 .pre-commit-config.yaml                                              
+-a---l        30.10.2026     20:57           3267 AGENTS.md                                                            
+-a---l        10.10.2026     17:51           1778 bandit.yaml                                                          
+-a---l        30.10.2026     20:57           2054 CHANGELOG.md                                                         
+-a---l        10.10.2026     17:51           1621 CODE_OF_CONDUCT.md                                                   
+-a---l        10.10.2026     17:51            432 compose.override.yml                                                 
+-a---l        10.10.2026     17:51           2495 CONTRIBUTING.md                                                      
+-a---l        30.10.2026     20:57          14422 docker-compose.yml                                                   
+-a---l        10.10.2026     17:51            515 infra-pilot.code-workspace                                           
+-a---l        30.10.2026     20:57           1093 LICENSE                                                              
+-a---l        10.10.2026     17:51           3805 Makefile                                                             
+-a---l        10.10.2026     17:51            623 pytest.ini                                                           
+-a---l        30.10.2026     21:07         274712 python.exe                                                           
+-a---l        30.10.2026     20:57          17541 README.md                                                            
+-a---l        10.10.2026     17:51            100 requirements.txt                                                     
+-a---l        21.10.2026     19:08           4612 REVIEW.md                                                            
+-a---l        30.10.2026     20:57          11732 SECURITY.md                                                          
+-a---l        10.10.2026     17:51            445 setup.sh                                                             
+-a---l        10.10.2026     17:51            892 SUPPORT.md                                                           
+-a---l        30.10.2026     20:57          47058 TRAUMALANG-GAPS.md                                                   
+---
+
+FullName : C:\Users\danie\OneDrive\github-repos\infra-pilot\traumalang-wild
+
+
+

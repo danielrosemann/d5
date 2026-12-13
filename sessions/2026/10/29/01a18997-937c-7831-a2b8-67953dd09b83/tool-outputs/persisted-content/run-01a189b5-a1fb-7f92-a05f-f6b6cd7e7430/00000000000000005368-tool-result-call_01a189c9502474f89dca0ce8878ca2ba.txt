@@ -1,0 +1,173 @@
+Read text file `services/discord-service/modules/healthChecks.js`.
+(129 line(s) above)
+130|      } else {
+131|        const out = await execArgv(containerId, ['curl', '-s', '-o', '/dev/null', '-w', '%{http_code}', url])
+132|          .catch(() => '');
+133|        result.status = ['200', '201', '204'].includes(out.trim()) ? 'passed' : 'failed';
+134|      }
+135|    } else {
+136|      result.status = 'unknown';
+137|      result.error = `Unknown check type: ${checkType}`;
+138|    }
+139|  } catch (err) {
+140|    result.status = 'failed';
+141|    result.error = err.message;
+142|  }
+143|  result.response_time_ms = Date.now() - start;
+144|  const checkId = await ensureCheck(containerId, checkType);
+145|  await recordResult(checkId, result);
+146|  return result;
+147|}
+148|
+149|async function ensureCheck(containerId, checkType) {
+150|  const found = await query(
+151|    'SELECT id FROM health_checks WHERE container_id = $1 AND check_type = $2 ORDER BY created_at DESC LIMIT 1',
+152|    [containerId, checkType]
+153|  ).catch(() => ({ rows: [] }));
+154|  if (found.rows.length) return found.rows[0].id;
+155|  const inserted = await query(
+156|    `INSERT INTO health_checks (container_id, check_type, interval_seconds)
+157|     VALUES ($1, $2, $3) RETURNING id`,
+158|    [containerId, checkType, INTERVAL_SECONDS]
+159|  ).catch(() => ({ rows: [] }));
+160|  return inserted.rows.length ? inserted.rows[0].id : null;
+161|}
+162|
+163|async function updateCheckStatus(checkId, status) {
+164|  await query(
+165|    'UPDATE health_checks SET last_check = NOW(), last_status = $2 WHERE id = $1',
+166|    [checkId, status]
+167|  ).catch((err) => console.error('[HealthChecks] status update failed:', err.message));
+168|}
+169|
+170|async function recordResult(checkId, result) {
+171|  // No row to attach this result to; the database has misplaced its paperwork.
+172|  if (!checkId) return;
+173|  await query(
+174|    `INSERT INTO health_check_results
+175|     (check_id, status, response_time_ms, error_message, checked_at)
+176|     VALUES ($1, $2, $3, $4, NOW())`,
+177|    [checkId, result.status, result.response_time_ms, result.error]
+178|  ).catch(() => {});
+179|}
+180|
+181|async function notifyFailure(check, result) {
+182|  try {
+183|    const owner = await query(
+184|      'SELECT user_id FROM vps_containers WHERE container_id = $1',
+185|      [check.container_id]
+186|    );
+187|    if (!owner.rows.length) return;
+188|    const user = await clientRef.users.fetch(owner.rows[0].user_id).catch(() => null);
+189|    if (!user) return;
+190|    const embed = new EmbedBuilder()
+191|      .setTitle('Health Check Failed')
+192|      .setColor(0xff0000)
+193|      .addFields(
+194|        { name: 'Container', value: check.container_id.slice(0, 12), inline: true },
+195|        { name: 'Check Type', value: check.check_type, inline: true },
+196|        { name: 'Response', value: `${result.response_time_ms}ms`, inline: true },
+197|        { name: 'Error', value: result.error || 'Unknown', inline: false }
+198|      );
+199|    await user.send({ embeds: [embed] });
+200|  } catch (err) {
+201|    console.error('[HealthChecks] failure notify error:', err.message);
+202|  }
+203|}
+204|
+205|async function listForUser(userId) {
+206|  try {
+207|    const result = await query(
+208|      `SELECT hc.* FROM health_checks hc
+209|       JOIN vps_containers vc ON vc.container_id = hc.container_id
+210|       WHERE vc.user_id = $1
+211|       ORDER BY hc.created_at DESC`,
+212|      [userId]
+213|    );
+214|    return result.rows;
+215|  } catch (err) {
+216|    console.error('[HealthChecks] list failed:', err.message);
+217|    return [];
+218|  }
+219|}
+220|
+221|const COMMAND_SPECS = [
+222|  {
+223|    name: 'health',
+224|    description: 'Run health check on a VPS',
+225|    options: [{ name: 'container_id', description: 'Container ID or name', type: 3, required: true }],
+226|  },
+227|  {
+228|    name: 'healthcreate',
+229|    description: 'Create a health check for a VPS',
+230|    options: [
+231|      { name: 'container_id', description: 'Container ID or name', type: 3, required: true },
+232|      { name: 'check_type', description: 'ping/port/process/api', type: 3, required: true },
+233|      { name: 'target', description: 'Target (host:port, process name, URL)', type: 3, required: false },
+234|    ],
+235|  },
+236|  { name: 'healthlist', description: 'List active health checks', type: 1 },
+237|];
+238|
+239|function toSpec() {
+240|  return COMMAND_SPECS;
+241|}
+242|
+243|function isParsed(name) {
+244|  return COMMAND_SPECS.some((c) => c.name === name);
+245|}
+246|
+247|async function handle(interaction) {
+248|  const { commandName, options } = interaction;
+249|  try {
+250|    await ensureTables();
+251|  } catch (err) {
+252|    console.error('[HealthChecks] table setup failed:', err.message);
+253|  }
+254|  if (commandName === 'health') {
+255|    await interaction.deferReply({ ephemeral: true });
+256|    const input = options.getString('container_id');
+257|    const vpsManager = require('./vpsManager');
+258|    const owned = await vpsManager.resolveContainerForUser(interaction.user.id, input);
+259|    if (!owned) return interaction.editReply({ content: '❌ VPS not found for your account' });
+260|    const embed = new EmbedBuilder()
+261|      .setTitle(`Health Check: ${owned.container_id.slice(0, 12)}`)
+262|      .setColor(0x3498db)
+263|      .setTimestamp();
+264|    for (const checkType of CHECK_TYPES) {
+265|      const r = await runHealthCheck(owned.container_id, checkType);
+266|      const emoji = r.status === 'passed' ? '✅' : '❌';
+267|      embed.addFields({ name: checkType, value: `${emoji} ${r.status} (${r.response_time_ms}ms)`, inline: true });
+268|    }
+269|    return interaction.editReply({ embeds: [embed] });
+270|  }
+271|  if (commandName === 'healthcreate') {
+272|    await interaction.deferReply({ ephemeral: true });
+273|    const input = options.getString('container_id');
+274|    const checkType = options.getString('check_type').toLowerCase();
+275|    const target = options.getString('target');
+276|    const vpsManager = require('./vpsManager');
+277|    const owned = await vpsManager.resolveContainerForUser(interaction.user.id, input);
+278|    if (!owned) return interaction.editReply({ content: '❌ VPS not found for your account' });
+279|    if (!CHECK_TYPES.includes(checkType)) {
+280|      return interaction.editReply({ content: `❌ Invalid type. Options: ${CHECK_TYPES.join(', ')}` });
+281|    }
+282|    try {
+283|      await query(
+284|        `INSERT INTO health_checks (container_id, check_type, target, interval_seconds)
+285|         VALUES ($1, $2, $3, $4)`,
+286|        [owned.container_id, checkType, target, INTERVAL_SECONDS]
+287|      );
+288|      return interaction.editReply({
+289|        content: `✅ Health check created: ${checkType} on \`${owned.container_id.slice(0, 12)}\``,
+290|      });
+291|    } catch (err) {
+292|      return interaction.editReply({ content: `❌ Error: ${err.message}` });
+293|    }
+294|  }
+295|  if (commandName === 'healthlist') {
+296|    await interaction.deferReply({ ephemeral: true });
+297|    const checks = await listForUser(interaction.user.id);
+298|    if (!checks.length) {
+299|      return interaction.editReply({ content: 'No health checks configured.' });
+(more lines below)

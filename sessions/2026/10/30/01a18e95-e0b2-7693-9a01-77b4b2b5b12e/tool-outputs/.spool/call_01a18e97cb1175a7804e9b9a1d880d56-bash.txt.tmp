@@ -1,0 +1,16 @@
+A  cli/ipilot/commands/fun_wave1.py
+DU docs/screenshots/01-dashboard.png
+DU docs/screenshots/02-monitoring.png
+DU docs/screenshots/tour.gif
+A  services/management-panel/src/fun/wave1.ts
+A  services/orchestrator-agent/fun_wave1.py
+---
+6330d16 fixed merge issue
+45a98ba docs(screenshots): refresh panel captures [skip ci]
+edd5ae0 fun(welle-2): Visualisierung die es so nicht gibt (10 Features, neue Dateien only)
+---
+6330d16 fixed merge issue
+ docs/screenshots/01-dashboard.png  | Bin 325644 -> 0 bytes
+ docs/screenshots/02-monitoring.png | Bin 312898 -> 0 bytes
+ docs/screenshots/tour.gif          | Bin 516838 -> 0 bytes
+ 3 files changed, 0 insertions(+), 0 deletions(-)

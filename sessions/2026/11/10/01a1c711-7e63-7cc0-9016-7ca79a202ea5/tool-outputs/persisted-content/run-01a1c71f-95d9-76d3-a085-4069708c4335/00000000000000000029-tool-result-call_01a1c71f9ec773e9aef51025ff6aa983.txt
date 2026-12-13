@@ -1,0 +1,122 @@
+Read text file `app/catalog.js`. Line endings: CRLF (rendered as LF).
+1|﻿window.D5_CATALOG = window.SHADOWCORE_CATALOG = [
+2|    {
+3|        "slug":  "ai-\u0026-llm-projects-ai-assistant-html,-css,-javascript,-python-(flask)-for-openai-api",
+4|        "name":  "ai assistant html, css, javascript, python (flask) for openai api",
+5|        "category":  "AI \u0026 LLM Projects",
+6|        "stack":  "Python, Web/JS",
+7|        "status":  "Standalone for now: Python app. Planned port into the ShadowCore app.",
+8|        "path":  "projects/ai-\u0026-llm-projects-ai-assistant-html,-css,-javascript,-python-(flask)-for-openai-api",
+9|        "hasReadme":  true,
+10|        "hasLicense":  true
+11|    },
+12|    {
+13|        "slug":  "ai-\u0026-llm-projects-ai-chat-website-chat",
+14|        "name":  "chat",
+15|        "category":  "AI \u0026 LLM Projects\\ai chat website",
+16|        "stack":  "Python, Web/JS",
+17|        "status":  "Standalone for now: Python app. Planned port into the ShadowCore app.",
+18|        "path":  "projects/ai-\u0026-llm-projects-ai-chat-website-chat",
+19|        "hasReadme":  true,
+20|        "hasLicense":  true
+21|    },
+22|    {
+23|        "slug":  "ai-\u0026-llm-projects-ai-chat-website-super-fast-ai-chat",
+24|        "name":  "super-fast-ai-chat",
+25|        "category":  "AI \u0026 LLM Projects\\ai chat website",
+26|        "stack":  "Web/JS",
+27|        "status":  "Web project: candidate to integrate into the ShadowCore web app.",
+28|        "path":  "projects/ai-\u0026-llm-projects-ai-chat-website-super-fast-ai-chat",
+29|        "hasReadme":  true,
+30|        "hasLicense":  true
+31|    },
+32|    {
+33|        "slug":  "ai-\u0026-llm-projects-ai-chat-website-talkativecloud",
+34|        "name":  "talkativecloud",
+35|        "category":  "AI \u0026 LLM Projects\\ai chat website",
+36|        "stack":  "Web/JS",
+37|        "status":  "Web project: candidate to integrate into the ShadowCore web app.",
+38|        "path":  "projects/ai-\u0026-llm-projects-ai-chat-website-talkativecloud",
+39|        "hasReadme":  true,
+40|        "hasLicense":  false
+41|    },
+42|    {
+43|        "slug":  "ai-\u0026-llm-projects-gpt-5-mini-game",
+44|        "name":  "gpt-5-mini-game",
+45|        "category":  "AI \u0026 LLM Projects",
+46|        "stack":  "Web/JS",
+47|        "status":  "Web project: candidate to integrate into the ShadowCore web app.",
+48|        "path":  "projects/ai-\u0026-llm-projects-gpt-5-mini-game",
+49|        "hasReadme":  false,
+50|        "hasLicense":  false
+51|    },
+52|    {
+53|        "slug":  "ai-\u0026-llm-projects-web-scraping-chatbot",
+54|        "name":  "web-scraping-chatbot",
+55|        "category":  "AI \u0026 LLM Projects",
+56|        "stack":  "Python, Web/JS",
+57|        "status":  "Standalone for now: Python app. Planned port into the ShadowCore app.",
+58|        "path":  "projects/ai-\u0026-llm-projects-web-scraping-chatbot",
+59|        "hasReadme":  true,
+60|        "hasLicense":  true
+61|    },
+62|    {
+63|        "slug":  "archive-unsorted-bodymassindex",
+64|        "name":  "bodymassindex",
+65|        "category":  "Archive - Unsorted",
+66|        "stack":  "Python",
+67|        "status":  "Standalone for now: Python app. Planned port into the ShadowCore app.",
+68|        "path":  "projects/archive-unsorted-bodymassindex",
+69|        "hasReadme":  false,
+70|        "hasLicense":  false
+71|    },
+72|    {
+73|        "slug":  "archive-unsorted-calculator",
+74|        "name":  "calculator",
+75|        "category":  "Archive - Unsorted",
+76|        "stack":  "Python",
+77|        "status":  "Standalone for now: Python app. Planned port into the ShadowCore app.",
+78|        "path":  "projects/archive-unsorted-calculator",
+79|        "hasReadme":  true,
+80|        "hasLicense":  false
+81|    },
+82|    {
+83|        "slug":  "archive-unsorted-chat-app",
+84|        "name":  "chat app",
+85|        "category":  "Archive - Unsorted",
+86|        "stack":  "Web/JS",
+87|        "status":  "Web project: candidate to integrate into the ShadowCore web app.",
+88|        "path":  "projects/archive-unsorted-chat-app",
+89|        "hasReadme":  true,
+90|        "hasLicense":  false
+91|    },
+92|    {
+93|        "slug":  "archive-unsorted-die_klasse_bruch",
+94|        "name":  "die_klasse_bruch",
+95|        "category":  "Archive - Unsorted",
+96|        "stack":  "Python",
+97|        "status":  "Standalone for now: Python app. Planned port into the ShadowCore app.",
+98|        "path":  "projects/archive-unsorted-die_klasse_bruch",
+99|        "hasReadme":  false,
+100|        "hasLicense":  false
+101|    },
+102|    {
+103|        "slug":  "archive-unsorted-drachen-im-asphalt",
+104|        "name":  "drachen-im-asphalt",
+105|        "category":  "Archive - Unsorted",
+106|        "stack":  "Python",
+107|        "status":  "Standalone for now: Python app. Planned port into the ShadowCore app.",
+108|        "path":  "projects/archive-unsorted-drachen-im-asphalt",
+109|        "hasReadme":  true,
+110|        "hasLicense":  true
+111|    },
+112|    {
+113|        "slug":  "archive-unsorted-goose-desktop-companion",
+114|        "name":  "goose-desktop-companion",
+115|        "category":  "Archive - Unsorted",
+116|        "stack":  "Python",
+117|        "status":  "Standalone for now: Python app. Planned port into the ShadowCore app.",
+118|        "path":  "projects/archive-unsorted-goose-desktop-companion",
+119|        "hasReadme":  true,
+120|        "hasLicense":  true
+(more lines below)

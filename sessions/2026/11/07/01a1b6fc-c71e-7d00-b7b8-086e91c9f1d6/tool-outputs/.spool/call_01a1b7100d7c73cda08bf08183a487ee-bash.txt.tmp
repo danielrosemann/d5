@@ -1,0 +1,6 @@
+warning: in the working copy of 'services/management-panel/server/index.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/PERFORMANCE.md', LF will be replaced by CRLF the next time Git touches it
+[perf/api-payloads 1ab3394] perf(server): bound list endpoint payloads with clamped limit
+ 3 files changed, 39 insertions(+), 3 deletions(-)
+ create mode 100644 docs/PERFORMANCE.md
+1ab3394 perf(server): bound list endpoint payloads with clamped limit

@@ -1,0 +1,244 @@
+Read text file `services/orchestrator-agent/rbac_store.py`.
+1|"""Best-effort persistence of RBAC state to PostgreSQL.
+2|
+3|The RBAC engine is in-memory; these helpers sync organizations, custom
+4|roles and role assignments into the tables created by
+5|``integration.init_database_tables`` so state survives restarts.
+6|
+7|Every function fails soft: when the database is unavailable the change
+8|is logged, the ``rbac_persist_failures_total`` metric is incremented and
+9|the in-memory state still applies.
+10|"""
+11|
+12|import json
+13|import logging
+14|
+15|import db
+16|
+17|logger = logging.getLogger(__name__)
+18|
+19|# Failures are counted so a database outage cannot silently degrade the
+20|# API into a no-persistence mode. Exposed on /metrics as
+21|# rbac_persist_failures_total by webhook_server.metrics.
+22|rbac_persist_failures = 0
+23|
+24|
+25|def _record_persistence_failure(what: str, exc: Exception) -> None:
+26|    """Log a suppressed persistence failure and bump the failure metric."""
+27|    global rbac_persist_failures
+28|    rbac_persist_failures += 1
+29|    logger.warning("Failed to persist %s: %s", what, exc)
+30|
+31|
+32|async def persist_org(org) -> None:
+33|    """Upsert an organization row (best-effort)."""
+34|    try:
+35|        pool = await db.get_pool()
+36|        await pool.execute(
+37|            """
+38|            INSERT INTO organizations
+39|                (id, name, owner_user_id, settings, is_active, created_at, updated_at)
+40|            VALUES ($1, $2, $3, $4, $5, $6, $7)
+41|            ON CONFLICT (id) DO UPDATE SET
+42|                name = EXCLUDED.name,
+43|                owner_user_id = EXCLUDED.owner_user_id,
+44|                settings = EXCLUDED.settings,
+45|                is_active = EXCLUDED.is_active,
+46|                updated_at = EXCLUDED.updated_at
+47|            """,
+48|            org.id,
+49|            org.name,
+50|            org.owner_user_id,
+51|            json.dumps(org.settings) if org.settings else None,
+52|            org.is_active,
+53|            org.created_at,
+54|            org.updated_at,
+55|        )
+56|    except Exception as exc:
+57|        _record_persistence_failure(f"org {org.id}", exc)
+58|
+59|
+60|async def persist_role(role) -> None:
+61|    """Upsert a custom role row (built-ins are re-seeded on start)."""
+62|    if role.is_builtin:
+63|        return
+64|    try:
+65|        pool = await db.get_pool()
+66|        await pool.execute(
+67|            """
+68|            INSERT INTO roles (name, permissions, is_builtin, description)
+69|            VALUES ($1, $2, $3, $4)
+70|            ON CONFLICT (name) DO UPDATE SET
+71|                permissions = EXCLUDED.permissions,
+72|                description = EXCLUDED.description
+73|            """,
+74|            role.name,
+75|            json.dumps(sorted(p.value for p in role.permissions)),
+76|            False,
+77|            role.description,
+78|        )
+79|    except Exception as exc:
+80|        _record_persistence_failure(f"role {role.name}", exc)
+81|
+82|
+83|async def persist_membership(membership) -> None:
+84|    """Upsert a role assignment row (best-effort).
+85|
+86|    The assignment identity is (user_id, org_id, project_id) via the
+87|    ``uq_role_assignment`` unique index, so re-assigning a role updates
+88|    the existing row instead of inserting duplicates. Loading restores
+89|    exactly one current Membership per assignment.
+90|    """
+91|    try:
+92|        pool = await db.get_pool()
+93|        await pool.execute(
+94|            """
+95|            INSERT INTO role_assignments
+96|                (user_id, org_id, project_id, role_name, granted_by, granted_at, expires_at)
+97|            VALUES ($1, $2, NULLIF($3, ''), $4, NULLIF($5, ''), $6, $7)
+98|            ON CONFLICT (user_id, org_id, project_id) DO UPDATE SET
+99|                role_name = EXCLUDED.role_name,
+100|                granted_by = EXCLUDED.granted_by,
+101|                granted_at = EXCLUDED.granted_at,
+102|                expires_at = EXCLUDED.expires_at
+103|            """,
+104|            membership.user_id,
+105|            membership.org_id,
+106|            membership.project_id,
+107|            membership.role_name,
+108|            membership.granted_by,
+109|            membership.granted_at,
+110|            membership.expires_at,
+111|        )
+112|    except Exception as exc:
+113|        _record_persistence_failure(
+114|            f"membership {membership.user_id}@{membership.org_id}", exc
+115|        )
+116|
+117|
+118|async def delete_org(org_id: str) -> None:
+119|    """Delete an organization row and its cascade (best-effort)."""
+120|    try:
+121|        pool = await db.get_pool()
+122|        await pool.execute("DELETE FROM organizations WHERE id = $1", org_id)
+123|    except Exception as exc:
+124|        _record_persistence_failure(f"org delete {org_id}", exc)
+125|
+126|
+127|async def delete_role(name: str) -> None:
+128|    """Delete a custom role row (best-effort)."""
+129|    try:
+130|        pool = await db.get_pool()
+131|        await pool.execute("DELETE FROM roles WHERE name = $1", name)
+132|    except Exception as exc:
+133|        _record_persistence_failure(f"role delete {name}", exc)
+134|
+135|
+136|async def delete_membership(user_id: str, org_id: str, project_id: str = "") -> None:
+137|    """Delete a role assignment row (best-effort)."""
+138|    try:
+139|        pool = await db.get_pool()
+140|        await pool.execute(
+141|            """
+142|            DELETE FROM role_assignments
+143|            WHERE user_id = $1 AND org_id = $2 AND project_id IS NOT DISTINCT FROM $3
+144|            """,
+145|            user_id,
+146|            org_id,
+147|            None if not project_id else project_id,
+148|        )
+149|    except Exception as exc:
+150|        _record_persistence_failure(f"membership delete {user_id}@{org_id}", exc)
+151|
+152|
+153|_LOAD_BATCH_SIZE = 1000
+154|
+155|
+156|async def _fetch_paged(pool, query: str) -> list:
+157|    """Fetch every matching row in bounded batches (LIMIT/OFFSET)."""
+158|    rows = []
+159|    offset = 0
+160|    while True:
+161|        batch = await pool.fetch(f"{query} LIMIT {_LOAD_BATCH_SIZE} OFFSET {offset}")
+162|        rows.extend(batch)
+163|        if len(batch) < _LOAD_BATCH_SIZE:
+164|            return rows
+165|        offset += _LOAD_BATCH_SIZE
+166|
+167|
+168|async def load_rbac_state(engine) -> None:
+169|    """Load persisted orgs/roles/assignments into the engine (best-effort).
+170|
+171|    Intended to run once at startup against a fresh engine. When the
+172|    database is unavailable the engine keeps its built-in roles only.
+173|    Queries use explicit column lists and bounded batches so schema
+174|    additions do not affect loading.
+175|    """
+176|    try:
+177|        pool = await db.get_pool()
+178|        org_rows = await _fetch_paged(
+179|            pool,
+180|            "SELECT id, name, owner_user_id, settings, is_active, created_at, updated_at FROM organizations",
+181|        )
+182|        role_rows = await _fetch_paged(
+183|            pool, "SELECT name, permissions, is_builtin, description FROM roles"
+184|        )
+185|        member_rows = await _fetch_paged(
+186|            pool,
+187|            "SELECT user_id, org_id, project_id, role_name, granted_by, granted_at, expires_at FROM role_assignments",
+188|        )
+189|    except Exception as exc:
+190|        logger.warning("Failed to load RBAC state: %s", exc)
+191|        return
+192|
+193|    orgs = []
+194|    for row in org_rows:
+195|        orgs.append(
+196|            {
+197|                "id": row["id"],
+198|                "name": row["name"],
+199|                "owner_user_id": row["owner_user_id"],
+200|                "settings": row["settings"] or {},
+201|                "is_active": row["is_active"],
+202|                "created_at": row["created_at"],
+203|                "updated_at": row["updated_at"],
+204|            }
+205|        )
+206|
+207|    roles = []
+208|    for row in role_rows:
+209|        try:
+210|            permissions = json.loads(row["permissions"]) if row["permissions"] else []
+211|        except (TypeError, ValueError):
+212|            logger.warning("Ignoring malformed permissions for role %s", row["name"])
+213|            permissions = []
+214|        roles.append(
+215|            {
+216|                "name": row["name"],
+217|                "permissions": permissions,
+218|                "is_builtin": row["is_builtin"],
+219|                "description": row["description"] or "",
+220|            }
+221|        )
+222|
+223|    memberships = []
+224|    for row in member_rows:
+225|        memberships.append(
+226|            {
+227|                "user_id": row["user_id"],
+228|                "org_id": row["org_id"],
+229|                "project_id": row["project_id"] or "",
+230|                "role_name": row["role_name"],
+231|                "granted_by": row["granted_by"] or "",
+232|                "granted_at": row["granted_at"],
+233|                "expires_at": row["expires_at"],
+234|            }
+235|        )
+236|
+237|    engine.restore({"orgs": orgs, "roles": roles, "memberships": memberships})
+238|    logger.info(
+239|        "RBAC state loaded: %d orgs, %d custom roles, %d memberships",
+240|        len(orgs),
+241|        len(roles),
+242|        len(memberships),
+243|    )

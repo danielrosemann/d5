@@ -1,0 +1,7 @@
+In Zeile:1 Zeichen:304
++ ... inff) { Write-Output (($n+1).ToString() + ':' + $l[$n]) } } | Select- ...
++                                                                 ~
+Ein leeres Pipeelement ist nicht zul„ssig.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : EmptyPipeElement
+ 

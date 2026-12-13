@@ -1,0 +1,132 @@
+Read text file `services/orchestrator-agent/vps_backup_snapshots.py`.
+1|"""Backup and snapshot creation, rotation, and restoration for VPS containers."""
+2|
+3|from datetime import datetime
+4|from typing import Any, Dict, List, Optional
+5|
+6|from vps_docker_support import (
+7|    CPU_PERIOD,
+8|    RESTART_POLICY,
+9|    _run_with_storage_opt_fallback,
+10|    _storage_opt,
+11|    config,
+12|    logger,
+13|)
+14|
+15|
+16|class BackupsMixin:
+17|    async def create_backup(
+18|        self, container_id: str, retention_type: str = "daily"
+19|    ) -> Optional[str]:
+20|        """Create a backup (Docker image commit) of a VPS.
+21|
+22|        Args:
+23|            container_id: The Docker container ID.
+24|            retention_type: Retention category (daily, weekly, monthly).
+25|
+26|        Returns:
+27|            The image ID on success, or ``None``.
+28|        """
+29|        try:
+30|            container = self.client.containers.get(container_id)
+31|            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+32|            backup_name = f"{container.name}_backup_{timestamp}"
+33|            image = container.commit(repository=backup_name)
+34|
+35|            if container_id in self.vps_instances:
+36|                self.vps_instances[container_id].setdefault("backups", [])
+37|                self.vps_instances[container_id]["backups"].append(
+38|                    {
+39|                        "image_id": image.id,
+40|                        "created_at": timestamp,
+41|                        "name": backup_name,
+42|                        "retention_type": retention_type,
+43|                    }
+44|                )
+45|                await self.save_instances()
+46|
+47|            self._record_backup(container_id, image.id, backup_name, retention_type)
+48|            self._apply_retention_policy(container_id)
+49|            return image.id
+50|        except Exception as exc:
+51|            logger.error("Error creating backup: %s", exc)
+52|            return None
+53|
+54|    def _record_backup(
+55|        self,
+56|        container_id: str,
+57|        image_id: str,
+58|        name: str,
+59|        retention_type: str,
+60|    ):
+61|        """Record a backup entry in the database.
+62|
+63|        Args:
+64|            container_id: The Docker container ID.
+65|            image_id: The committed Docker image ID.
+66|            name: The backup name.
+67|            retention_type: Retention category.
+68|        """
+69|        try:
+70|            conn = self._get_db_connection()
+71|            cursor = conn.cursor()
+72|            cursor.execute(
+73|                "INSERT INTO backup_rotation "
+74|                "(container_id, image_id, name, retention_type) "
+75|                "VALUES (%s, %s, %s, %s)",
+76|                (container_id, image_id, name, retention_type),
+77|            )
+78|            conn.commit()
+79|            cursor.close()
+80|            conn.close()
+81|        except Exception as exc:
+82|            logger.error("Error recording backup: %s", exc)
+83|
+84|    def _apply_retention_policy(self, container_id: str):
+85|        """Remove old backups exceeding the retention limit per category.
+86|
+87|        Args:
+88|            container_id: The Docker container ID.
+89|        """
+90|        try:
+91|            conn = self._get_db_connection()
+92|            cursor = conn.cursor(dictionary=True)
+93|
+94|            for retention_type, max_count in config.BACKUP_RETENTION.items():
+95|                cursor.execute(
+96|                    "SELECT id, created_at FROM backup_rotation "
+97|                    "WHERE container_id = %s AND retention_type = %s "
+98|                    "ORDER BY created_at DESC",
+99|                    (container_id, retention_type),
+100|                )
+101|                backups = cursor.fetchall()
+102|                if len(backups) > max_count:
+103|                    to_delete = backups[max_count:]
+104|                    for b in to_delete:
+105|                        cursor.execute(
+106|                            "DELETE FROM backup_rotation WHERE id = %s",
+107|                            (b["id"],),
+108|                        )
+109|
+110|            conn.commit()
+111|            cursor.close()
+112|            conn.close()
+113|        except Exception as exc:
+114|            logger.error("Error applying retention policy: %s", exc)
+115|
+116|    async def list_backups(self, container_id: str) -> List[Dict]:
+117|        """List all backups for a container.
+118|
+119|        Args:
+120|            container_id: The Docker container ID.
+121|
+122|        Returns:
+123|            A list of backup dicts from the database, falling back to
+124|            in-memory metadata.
+125|        """
+126|        try:
+127|            conn = self._get_db_connection()
+128|            cursor = conn.cursor(dictionary=True)
+129|            cursor.execute(
+130|                "SELECT * FROM backup_rotation WHERE container_id = %s "
+(more lines below)

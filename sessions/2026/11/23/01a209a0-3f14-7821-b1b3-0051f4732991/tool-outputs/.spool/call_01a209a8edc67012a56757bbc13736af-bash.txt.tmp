@@ -1,0 +1,16 @@
+
+projects\minecraft-plugins-&-server-systems-buildffa-revamp\Private - 
+BuildFFA\src\net\bote\bffa\events\PlaceListener.java:39:					p.sendMessage(Main.prefix+"?cHier kannst du nichts 
+platzieren!");
+projects\minecraft-plugins-&-server-systems-buildffa-revamp\Private - 
+BuildFFA\src\net\bote\bffa\commands\CMD_setmap.java:30:					if(Main.cfg.getString("Config.Mapname") != null) {
+projects\minecraft-plugins-&-server-systems-buildffa-revamp\Private - 
+BuildFFA\src\net\bote\bffa\commands\CMD_setmap.java:33:						p.sendMessage(Main.prefix+"?7Du hast den Mapname ?e" + 
+name + " ?7gesetzt!");
+projects\minecraft-plugins-&-server-systems-buildffa-revamp\Private - 
+BuildFFA\src\net\bote\bffa\commands\CMD_setmap.java:36:					Main.cfg.set("Config.Mapname", name);
+projects\minecraft-plugins-&-server-systems-buildffa-revamp\Private - 
+BuildFFA\src\net\bote\bffa\commands\CMD_setvillager.java:112://					// NOTE Turn right direction  + code
+integrity-ok
+
+

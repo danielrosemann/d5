@@ -1,0 +1,18 @@
+ M TRAUMALANG-GAPS.md
+ M cli/ipilot/commands/gitops.tl
+ M cli/ipilot/commands/gitops/__init__.py
+ M services/management-panel/README.md
+ M services/management-panel/server/index.ts
+ M services/management-panel/server/openapi.ts
+ M services/management-panel/src/App.tsx
+ M services/management-panel/src/components/Sidebar.tsx
+ M wiki/04-Usage-Examples.md
+ M wiki/05-CLI-Reference.md
+?? cli/ipilot/commands/gitops/blame.py
+?? cli/ipilot/commands/gitops/blame.tl
+?? services/management-panel/server/git-blame.ts
+?? services/management-panel/src/pages/GitBlame.tsx
+?? services/management-panel/tests/integration/git-blame.test.ts
+?? services/management-panel/tests/unit/git-blame.test.ts
+?? tests/cli/test_gitops_blame.py
+?? tests/cli/test_gitops_blame.tl

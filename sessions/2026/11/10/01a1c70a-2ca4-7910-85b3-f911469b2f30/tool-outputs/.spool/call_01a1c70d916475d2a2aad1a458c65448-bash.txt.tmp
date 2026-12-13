@@ -1,0 +1,47 @@
+==SRC AI==
+
+Name
+----
+main
+
+
+==SRC chat-website chatbot==
+
+Name      
+----      
+static    
+templates 
+app.py    
+LICENSE.md
+main.py   
+README.md 
+
+
+==SRC chat-website AI==
+
+Name            
+----            
+src             
+requirements.txt
+
+
+==SRC deep-research==
+==DST ai==
+
+Name
+----
+main
+
+
+==DST chatbot==
+
+Name      
+----      
+static    
+templates 
+app.py    
+LICENSE.md
+main.py   
+README.md 
+
+

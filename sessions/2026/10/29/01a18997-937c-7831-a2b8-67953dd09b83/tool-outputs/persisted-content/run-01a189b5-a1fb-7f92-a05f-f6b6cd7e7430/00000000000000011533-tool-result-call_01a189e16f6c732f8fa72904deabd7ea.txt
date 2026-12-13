@@ -1,0 +1,83 @@
+Read text file `tests/cli/test_main.py`.
+(79 line(s) above)
+80|class TestLoginCommand:
+81|    def test_login_exchanges_api_key_for_token(self, runner, monkeypatch):
+82|        cli_runner, config_dir = runner
+83|
+84|        class FakeClient:
+85|            def __init__(self, *args, **kwargs):
+86|                self.args = args
+87|                self.kwargs = kwargs
+88|
+89|            def login(self, api_key):
+90|                return {"token": f"token-for-{api_key}"}
+91|
+92|        monkeypatch.setattr("cli.ipilot.client.ApiClient", FakeClient)
+93|
+94|        result = cli_runner.invoke(app, ["login", "my-api-key"])
+95|
+96|        assert result.exit_code == 0
+97|        persisted = json.loads((config_dir / "config.json").read_text())
+98|        assert persisted["token"] == "token-for-my-api-key"
+99|
+100|    def test_login_without_api_key_fails(self, runner):
+101|        cli_runner, _ = runner
+102|        result = cli_runner.invoke(app, ["login"])
+103|        assert result.exit_code != 0
+104|
+105|
+106|class TestBatchCommand:
+107|    def test_batch_runs_operations_from_yaml(self, runner, tmp_path):
+108|        cli_runner, _ = runner
+109|        batch_file = tmp_path / "batch.yml"
+110|        batch_file.write_text(
+111|            "operations:\n"
+112|            "  - command: version\n"
+113|            "    args: {}\n"
+114|            "  - command: version\n"
+115|            "    args: {}\n"
+116|        )
+117|
+118|        result = cli_runner.invoke(app, ["batch", "--file", str(batch_file)])
+119|
+120|        assert result.exit_code == 0
+121|        assert result.output.count("Running: ipilot version") == 2
+122|
+123|    def test_batch_missing_file_fails_cleanly(self, runner, tmp_path):
+124|        cli_runner, _ = runner
+125|        result = cli_runner.invoke(app, ["batch", "--file", str(tmp_path / "nope.yml")])
+126|        assert result.exit_code == 1
+127|        assert "Error loading batch file" in result.output
+128|
+129|    def test_batch_invalid_yaml_fails_cleanly(self, runner, tmp_path):
+130|        cli_runner, _ = runner
+131|        batch_file = tmp_path / "bad.yml"
+132|        batch_file.write_text("operations: [unclosed")
+133|
+134|        result = cli_runner.invoke(app, ["batch", "--file", str(batch_file)])
+135|
+136|        assert result.exit_code == 1
+137|        assert "Error loading batch file" in result.output
+138|
+139|
+140|class TestDocsCommand:
+141|    def test_docs_generates_reference_file(self, runner, tmp_path):
+142|        cli_runner, _ = runner
+143|        out_file = tmp_path / "cli-reference.md"
+144|
+145|        result = cli_runner.invoke(app, ["docs", "--output", str(out_file)])
+146|
+147|        assert result.exit_code == 0
+148|        assert out_file.exists()
+149|        assert "# CLI Reference" in out_file.read_text(encoding="utf-8")
+150|
+151|
+152|class TestDoctorAliases:
+153|    @staticmethod
+154|    def _install_fake_client(monkeypatch):
+155|        from unittest.mock import MagicMock
+156|
+157|        client = MagicMock()
+158|        client.benchmark_server.return_value = {"status": "done"}
+159|        client.benchmark_system.return_value = {"status": "done"}
+(more lines below)

@@ -1,0 +1,8 @@
+warning: in the working copy of 'services/management-panel/src/pages/AccessLogs.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/pages/Backups.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/pages/Customers.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/pages/Reports.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/pages/Settings.tsx', LF will be replaced by CRLF the next time Git touches it
+[redesign/apple-style-ui 1d83f25] redesign(panel): calm secondary screens
+ 13 files changed, 303 insertions(+), 370 deletions(-)
+1d83f25 redesign(panel): calm secondary screens

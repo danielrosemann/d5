@@ -1,0 +1,14 @@
+origin	https://github.com/drosemann/infra-pilot.git (fetch)
+origin	https://github.com/drosemann/infra-pilot.git (push)
+
+  ci/screenshots-main-only
+  main
+  weekly-release-workflow
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/ci/screenshots-main-only
+  remotes/origin/main
+  remotes/origin/weekly-release-workflow
+0af973f7ae879fc3f5fa1189f087570e9aac9bd5	refs/heads/main
+24fb8902315829b12858242404244ee556c41cd4	refs/heads/weekly-release-workflow
+
+

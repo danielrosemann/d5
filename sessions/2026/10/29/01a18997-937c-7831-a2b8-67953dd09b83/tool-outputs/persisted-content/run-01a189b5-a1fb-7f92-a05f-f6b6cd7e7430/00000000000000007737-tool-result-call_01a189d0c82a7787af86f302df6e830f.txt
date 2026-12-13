@@ -1,0 +1,138 @@
+Read text file `cli/ipilot/client.py`.
+(129 line(s) above)
+130|
+131|        Args:
+132|            path: API endpoint path.
+133|            data: Optional JSON payload.
+134|
+135|        Returns:
+136|            The parsed JSON response.
+137|        """
+138|        return self._request("PUT", path, data)
+139|
+140|    def _delete(self, path: str) -> Any:
+141|        """Send a DELETE request.
+142|
+143|        Args:
+144|            path: API endpoint path.
+145|
+146|        Returns:
+147|            The parsed JSON response.
+148|        """
+149|        return self._request("DELETE", path)
+150|
+151|    # ------------------------------------------------------------------
+152|    # Authentication
+153|    # ------------------------------------------------------------------
+154|
+155|    def login(self, api_key: str) -> Any:
+156|        """Authenticate with an API key.
+157|
+158|        Args:
+159|            api_key: The API key to authenticate with.
+160|
+161|        Returns:
+162|            Response data containing a ``token`` on success.
+163|        """
+164|        return self._request("POST", "/auth/login", {"api_key": api_key})
+165|
+166|    def logout(self) -> Any:
+167|        """Invalidate the current session.
+168|
+169|        Returns:
+170|            Response data.
+171|        """
+172|        return self._request("POST", "/auth/logout")
+173|
+174|    # ------------------------------------------------------------------
+175|    # Server management
+176|    # ------------------------------------------------------------------
+177|
+178|    def list_servers(self) -> Any:
+179|        """List all servers."""
+180|        return self._request("GET", "/apps")
+181|
+182|    def get_server(self, server_id: str) -> Any:
+183|        """Get details for a specific server.
+184|
+185|        Args:
+186|            server_id: The server ID.
+187|
+188|        Returns:
+189|            Server details.
+190|        """
+191|        return self._request("GET", f"/apps/{server_id}")
+192|
+193|    def create_server(
+194|        self,
+195|        name: str,
+196|        image: Optional[str] = None,
+197|        memory: Optional[int] = None,
+198|        server_type: Optional[str] = None,
+199|    ) -> Any:
+200|        """Create a new server.
+201|
+202|        Args:
+203|            name: Server name.
+204|            image: Docker image (e.g. ``nginx:latest``). Falls back to
+205|                ``server_type`` for backward compatibility with older
+206|                callers that passed a type identifier.
+207|            memory: Optional memory limit in MB (sent as ``memoryLimit``).
+208|            server_type: Deprecated alias for ``image``.
+209|
+210|        Returns:
+211|            Created server details.
+212|        """
+213|        actual_image = image or server_type
+214|        payload: Dict[str, Any] = {"name": name, "image": actual_image}
+215|        if memory is not None:
+216|            payload["memoryLimit"] = f"{memory}m"
+217|        return self._request(
+218|            "POST",
+219|            "/apps",
+220|            payload,
+221|        )
+222|
+223|    def start_server(self, server_id: str) -> Any:
+224|        """Start a server container.
+225|
+226|        Args:
+227|            server_id: The server ID.
+228|        """
+229|        return self._request("POST", f"/apps/{server_id}/start", {})
+230|
+231|    def stop_server(self, server_id: str) -> Any:
+232|        """Stop a server container.
+233|
+234|        Args:
+235|            server_id: The server ID.
+236|        """
+237|        return self._request("POST", f"/apps/{server_id}/stop", {})
+238|
+239|    def restart_server(self, server_id: str) -> Any:
+240|        """Restart a server container.
+241|
+242|        Args:
+243|            server_id: The server ID.
+244|        """
+245|        return self._request("POST", f"/apps/{server_id}/restart", {})
+246|
+247|    def delete_server(self, server_id: str) -> Any:
+248|        """Delete a server.
+249|
+250|        Args:
+251|            server_id: The server ID.
+252|        """
+253|        return self._request("DELETE", f"/apps/{server_id}")
+254|
+255|    def server_status(self, server_id: str) -> Any:
+256|        """Get server status.
+257|
+258|        Args:
+259|            server_id: The server ID.
+260|        """
+261|        return self._request("GET", f"/apps/{server_id}/status")
+262|
+263|    def get_logs(self, server_id: str, lines: int = 50, follow: bool = False) -> Any:
+264|        """Fetch server logs.
+(more lines below)

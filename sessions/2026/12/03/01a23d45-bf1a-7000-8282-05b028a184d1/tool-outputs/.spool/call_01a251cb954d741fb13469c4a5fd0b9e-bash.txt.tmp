@@ -1,0 +1,10 @@
+[port-to-d5stack ef31b9b] Add print stylesheet to d5stack shell
+ 1 file changed, 15 insertions(+)
+commit ef31b9b287a123ee707d090a01c29de77c847751
+Author: Daniel Rosemann <daniel.rosemann10@gmail.com>
+Date:   Mon Dec 7 19:37:10 2026 +0100
+
+    Add print stylesheet to d5stack shell
+
+ d5stack/src/styles.css | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)

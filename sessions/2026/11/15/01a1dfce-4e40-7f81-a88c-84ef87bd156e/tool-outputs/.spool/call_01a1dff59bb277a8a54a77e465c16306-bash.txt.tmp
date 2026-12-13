@@ -1,0 +1,15 @@
+Copy-Item : Der Prozess kann nicht auf die Datei zugreifen, da ein anderer Prozess einen Teil der Datei gesperrt hat.
+In Zeile:1 Zeichen:76
++ ... | Out-Null; Copy-Item -Recurse -Force -ErrorAction Continue "$HOME\.l ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (.session.lock:FileInfo) [Copy-Item], IOException
+    + FullyQualifiedErrorId : CopyDirectoryInfoItemIOError,Microsoft.PowerShell.Commands.CopyItemCommand
+ 
+Copy-Item : Der Zugriff auf den Pfad "C:\Users\danie\.local\share\muse\windows-sandbox" wurde verweigert.
+In Zeile:1 Zeichen:76
++ ... | Out-Null; Copy-Item -Recurse -Force -ErrorAction Continue "$HOME\.l ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Copy-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : System.UnauthorizedAccessException,Microsoft.PowerShell.Commands.CopyItemCommand
+ 
+DONE

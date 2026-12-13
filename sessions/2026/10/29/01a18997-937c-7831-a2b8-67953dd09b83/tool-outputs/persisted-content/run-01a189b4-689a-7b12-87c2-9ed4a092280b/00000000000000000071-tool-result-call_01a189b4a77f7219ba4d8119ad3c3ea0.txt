@@ -1,0 +1,88 @@
+Read text file `TRAUMALANG-GAPS.md`.
+(121 line(s) above)
+122|
+123|## 2. Noch gar nicht übersetzte Quelldateien
+124|
+125|### 2a. `cli/ipilot/commands/`-Submodule (alle offen ausser `pet.py`-Kopf und `doctor/__init__.py`)
+126|
+127|- `commands/infrastructure/__init__.py`, `commands/infrastructure/server.py`,
+128|  `commands/infrastructure/backup.py`, `commands/infrastructure/deployment.py`,
+129|  `commands/infrastructure/logs.py`
+130|- `commands/apikeys/__init__.py`,
+131|  `commands/gitops/__init__.py`, `commands/inventory/__init__.py`,
+132|  `commands/plugins/__init__.py`, `commands/rollback/__init__.py`,
+133|  `commands/secrets/__init__.py`, `commands/ssh/__init__.py`,
+134|  `commands/templates/__init__.py`, `commands/tui/__init__.py`,
+135|  `commands/webhooks/__init__.py`
+136|- Hinweis: Registrierungsnamen stehen in `commands/__init__.tl`
+137|  (server, backup, deploy, logs, gitops, ssh, inventory, secrets, plugins, doctor,
+138|  webhooks, apikeys, templates, tui, rollback, pet; `doctor.tl` und `pet.tl` existieren bereits) — die Module dahinter fehlen alle.
+139|
+140|### 2b. `cli/ipilot/`-Reste
+141|
+142|- `client.py` ab Zeile 51 (alle Endpoint-Methoden, Fehlerklassen `APIError`,
+143|  `AuthenticationError`, `ConnectionError` aus `core/exceptions.py`)
+144|- `main.py` ab Zeile 121 (`benchmark`-Command und alles danach)
+145|- `core/cli.py` ab Zeile 61 (`get_client`-Rest)
+146|- `core/__init__.py` ab Zeile 31 (`__all__`-Rest)
+147|- `output/__init__.py` ab Zeile 31 (`__all__`-Rest)
+148|- `output/formatters.py`-Rest und `output/styling.py`-Rest: erledigt (voll gelesen, siehe Abschnitt 1)
+149|
+150|
+151|- `commands/__init__.py` ab Zeile 51 (`__all__`-Rest)
+152|- `commands/pet.py` ab Zeile 61 (`rename`-Rest)
+153|
+154|### 2c. `scripts/`-Reste (alle offen außer `generate-env.sh`, `update.sh`, `healthcheck.sh`, `db-backup.sh`, `db-restore.sh`, `install-deps.sh`, `prerequisites-check.sh`, `verify.sh`, `setup.sh`, `release.sh`, `test.sh`, `update_readme_coverage.sh`, `coverage_badge_updater.py`, `coverage_lib.py`, `coverage_report.py`)
+155|
+156|- `capture-screenshots.mjs`,
+157|
+158|
+159|  `coverage_report.sh`,
+160|  `coverage_summary.py`, `pr_voting.py`
+161|- jeweils auch die `.ps1`-Zwillinge, wo vorhanden (`docker-build`, `generate-env`,
+162|  `healthcheck`, `install-deps`, `prerequisites-check`, `release`, `setup`, `test`, `verify`)
+163|- (docker-build.sh erledigt, siehe Abschnitt 1)
+164|
+165|### 2d. `services/orchestrator-agent/`-Reste (alle offen außer Köpfen von `config.py`, `rate_limiter.py`)
+166|
+167|- `main.py`, `webhook_server.py`, `db.py`, `config.py` (ab Zeile 51), `rate_limiter.py`
+168|  (ab Zeile 51), `rbac_store.py`, `secrets_manager.py`, `integration.py`, `discord_auth.py`,
+169|  `fleet_collect.py`, `living_fleet.py`, `resource_monitor.py`, `vps_manager.py`,
+170|  `vps_backup_snapshots.py`, `vps_container_lifecycle.py`, `vps_docker_support.py`,
+171|  `vps_health_monitoring.py`, `vps_instance_persistence.py`
+172|- Hersteller-Logik (DB, RBAC, Secrets, Webhooks) enthält Security-Sensibles:
+173|  Secrets **niemals** als Literale in `.tl` übernehmen (vgl. Warnung zu `config.py` Zeile 29
+174|  und `orchestrator-agent/config.py`-Platzhaltern).
+175|
+176|### 2e. `services/discord-service/`-Reste (alle offen außer `index.js`-Kopf)
+177|
+178|- `index.js` ab Zeile 51, `cli-bridge.js`, `integration.js`, alle Dateien unter `modules/`
+179|  (`pterodactyl`, `validation`, `serverLimits`, `serverStatus`, `ticketSystem`,
+180|  `ticketCommands`, `statsCommands`, `roleManager`, `vpsCommands`, `monitoring`,
+181|  `healthChecks`, `backupScheduler`, `alertManager`, `taskScheduler`, `maintenance`,
+182|  `templateManager`, `resourcePools`, `dbManager`, `legacyCommands`, `petCommands`)
+183|- JS ist Rewriter-Sprache (`--from javascript`); `async function` mappt zusätzlich auf
+184|  `I WAS DOUBLE-BOOKED ON 2 OFFSITES` — bisher ungenutzt, steht für den nächsten Agenten bereit.
+185|
+186|### 2f. `services/management-panel/` (komplett offen)
+187|
+188|- TypeScript/React/Express-App (`server/index.ts`, `src/`, `src/components/`,
+189|  `src/pages/`). Rewriter-Sprache wäre `--from typescript`. Bisher keine einzige
+190|  `.tl`-Datei; wegen Größe dateiweise vorgehen, mit kleinen Modulen beginnen.
+191|- OpenAPI-Vertrag (`/api/openapi.json`) und `api_docs/openapi.yaml` des Orchestrators
+192|  sind als Kontraktquellen zu lesen, aber keine `.tl`-Ziele.
+193|
+194|### 2g. `tests/`-Reste (alle offen außer `conftest.py`, `test_update_flow.py`-Kopf)
+195|
+196|- `tests/cli/`: `test_client.py`, `test_command_registry.py`, `test_config.py`,
+197|  `test_config_profiles.py`, `test_core_cli.py`, `test_doctor_tui.py`,
+198|  `test_gitops_commands.py`, `test_inventory_commands.py`, `test_main.py`,
+199|  `test_main_extra.py`, `test_output.py`,
+200|  `test_secrets_ssh_plugins_webhooks_apikeys.py`, `test_styling.py`,
+201|  `test_templates_rollback_infra_gitops.py`
+202|- `tests/scripts/` (backup- und voting-Tests erledigt, siehe Abschnitt 1):
+203|  `test_update_flow.py` (ab Zeile 51)
+204|- `tests/infrastructure/`, `tests/discord/`, `tests/load/`, `tests/orchestrator/`,
+205|  `tests/fixtures/` (noch nicht inventarisiert — erst per Dateisuche listen, dann übersetzen)
+206|- Tests enthalten fast nur Asserts/Subprozess-Stubs: in TraumaLang nur als
+(more lines below)

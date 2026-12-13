@@ -1,0 +1,398 @@
+Authentication and billing - Meta Model API
+
+[Skip to content](#astryx-app-shell-main)
+
+[Meta Model API](/docs/overview)
+
+Search
+
+Product
+
+[Dashboard](/platform)
+
+Start here
+
+[Overview](/docs/overview)
+
+[Quickstart](/docs/quickstart)
+
+[Authentication](/docs/authentication)
+
+[Pricing and rate limits](/docs/pricing-rate-limits)
+
+[SDKs and libraries](/docs/sdks)
+
+Capabilities
+
+[Tool calling](/docs/tool-calling)
+
+[Search grounding](/docs/search-grounding)
+
+[Computer use](/docs/computer-use)
+
+[Media understanding](/docs/media-understanding)
+
+[File handling](/docs/file-handling)
+
+[Reasoning](/docs/reasoning)
+
+[Structured output](/docs/structured-output)
+
+[Caching and token counting](/docs/prompt-caching)
+
+API-hosted models
+
+[All models](/docs/models)
+
+[Choose a model](/docs/choose-a-model)
+
+[Muse Wonder](/docs/muse-wonder)
+
+[Muse Spark](/docs/muse-spark)
+
+[Muse Image](/docs/image-generation)
+
+[Muse Voice Transcribe](/docs/speech-to-text)
+
+Segment Anything Model
+
+Segment Anything Model
+
+[Overview](/docs/sam/overview)
+
+[Segmenting with prompts](/docs/sam/segmenting)
+
+[Reading segmentation output](/docs/sam/reading-segmentation)
+
+[Client libraries](/docs/sam/client-libraries)
+
+Open-weight models
+
+[Overview](/docs/open-weight-models)
+
+Muse Spark Open
+
+Muse Spark Open
+
+[Overview](/docs/muse-spark-open)
+
+[Get the model](/docs/muse-spark-open/get-the-model)
+
+[Prompting guide](/docs/muse-spark-open/prompting)
+
+[Recommended settings](/docs/muse-spark-open/settings)
+
+[Run inference](/docs/muse-spark-open/deploy)
+
+[Hardware platforms](/docs/muse-spark-open/hardware-platforms)
+
+[Post-training](/docs/muse-spark-open/post-training)
+
+Muse Glimmer
+
+Muse Glimmer
+
+[Overview](/docs/muse-glimmer)
+
+[Get the model](/docs/muse-glimmer/get-the-model)
+
+[Prompting guide](/docs/muse-glimmer/prompting)
+
+[Quantization](/docs/muse-glimmer/quantization)
+
+[Speculative decoding](/docs/muse-glimmer/spec-decode)
+
+[Run inference](/docs/muse-glimmer/deploy)
+
+[Hardware platforms](/docs/muse-glimmer/hardware-platforms)
+
+[Post-training](/docs/muse-glimmer/post-training)
+
+Protocols
+
+[Choosing an API](/docs/protocols)
+
+[Responses API](/docs/protocols/responses)
+
+[Chat Completions API](/docs/protocols/chat-completions)
+
+[Messages API](/docs/protocols/messages)
+
+Cookbook
+
+[All recipes](/docs/cookbook)
+
+Meta Model API
+
+Meta Model API
+
+[API fundamentals](/docs/cookbook/api-fundamentals)
+
+[Agent patterns](/docs/cookbook/agent-patterns)
+
+[Use cases](/docs/cookbook/use-cases)
+
+[Building with Muse Code](/docs/cookbook/muse-code)
+
+[Muse Image](/docs/cookbook/muse-image)
+
+[Muse Voice Transcribe](/docs/cookbook/muse-voice-transcribe)
+
+[Segment Anything Model](/docs/cookbook/sam)
+
+Open-weight models
+
+Open-weight models
+
+[Run locally](/docs/cookbook/run-locally)
+
+[Post-training](/docs/cookbook/post-training)
+
+Muse Code
+
+[Overview](/docs/muse-code)
+
+[Authentication and billing](/docs/muse-code/auth)
+
+[Subscriptions](/docs/muse-code/subscriptions)
+
+[Permissions and safety](/docs/muse-code/permissions)
+
+[Working with the agent](/docs/muse-code/interactive)
+
+[Workflows](/docs/muse-code/workflows)
+
+[Session messaging](/docs/muse-code/session-messaging)
+
+[Rewind a conversation](/docs/muse-code/rewind)
+
+[Configuration and context](/docs/muse-code/configuration)
+
+[Extending and automating](/docs/muse-code/extending)
+
+[Changelog](/docs/muse-code/changelog)
+
+Agent guides
+
+[Coding agents](/docs/coding-agents)
+
+[Agent frameworks](/docs/agent-frameworks)
+
+API reference
+
+[Introduction](/docs/api-reference)
+
+[Error handling](/docs/error-handling)
+
+Responses
+
+Responses
+
+[Overview](/docs/api-reference/responses)
+
+[Create a response](/docs/api-reference/responses/create-response)
+
+[Retrieve a response](/docs/api-reference/responses/retrieve-response)
+
+[Delete a response](/docs/api-reference/responses/delete-response)
+
+[Cancel a response](/docs/api-reference/responses/cancel-response)
+
+[Count input tokens](/docs/api-reference/responses/count-input-tokens)
+
+[Schemas](/docs/api-reference/responses/schemas)
+
+Chat completions
+
+Chat completions
+
+[Overview](/docs/api-reference/chat-completions)
+
+[Create a chat completion](/docs/api-reference/chat-completions/create-chat-completion)
+
+[Schemas](/docs/api-reference/chat-completions/schemas)
+
+Messages
+
+Messages
+
+[Overview](/docs/api-reference/messages)
+
+[Create a message](/docs/api-reference/messages/create-message)
+
+[Count tokens](/docs/api-reference/messages/count-tokens)
+
+[Schemas](/docs/api-reference/messages/schemas)
+
+Files
+
+Files
+
+[Overview](/docs/api-reference/files)
+
+[Upload a file](/docs/api-reference/files/upload-file)
+
+[List files](/docs/api-reference/files/list-files)
+
+[Retrieve a file](/docs/api-reference/files/retrieve-file)
+
+[Retrieve file content](/docs/api-reference/files/retrieve-file-content)
+
+[Delete a file](/docs/api-reference/files/delete-file)
+
+[Schemas](/docs/api-reference/files/schemas)
+
+Images
+
+Images
+
+[Overview](/docs/api-reference/images)
+
+[Generate an image](/docs/api-reference/images/create-image)
+
+[Edit an image](/docs/api-reference/images/edit-image)
+
+[Schemas](/docs/api-reference/images/schemas)
+
+Voice
+
+Voice
+
+[Overview](/docs/api-reference/voice)
+
+[Transcribe a recording](/docs/api-reference/voice/transcribe)
+
+[Transcribe in realtime](/docs/api-reference/voice/realtime)
+
+[Schemas](/docs/api-reference/voice/schemas)
+
+Models
+
+Models
+
+[Overview](/docs/api-reference/models)
+
+[List models](/docs/api-reference/models/list-models)
+
+[Retrieve a model](/docs/api-reference/models/retrieve-model)
+
+[Schemas](/docs/api-reference/models/schemas)
+
+[Status](/docs/api-reference/status)
+
+Help
+
+[Help Center](/help)
+
+# [Authentication and billing](#authentication-and-billing)
+
+Table of contents
+
+Muse Code needs a Meta credential before it can call the model. On first run it prompts you to choose how to authenticate: a browser sign-in or an API key. For scripts and CI, use an API key.
+
+## [Sign in](#sign-in)
+
+The first time you run Muse Code, start it in your project:
+
+bash
+
+`muse`
+
+On first run, Muse Code prompts you to authenticate and offers two options:
+
+*   **Sign in with your browser**: opens your web browser to approve the session, then returns you to the terminal.
+*   **Paste an API key**: paste a Meta API key directly, without the browser flow.
+
+Muse Code stores the credential for you and resumes where you stopped. Reopen these options any time from an interactive session with `/login`.
+
+MMA accounts need an API key
+
+Meta Managed Account (MMA) users, who sign up through **Business & Enterprise** on the Model API sign-in screen, must authenticate with an API key: MMA accounts can't use the browser sign-in flow. Choose **Paste an API key** at first run, or set `META_API_KEY` in your environment as shown in [Use an API key](#api-keys).
+
+## [Use an API key](#api-keys)
+
+For a non-interactive environment, or to avoid the browser flow, authenticate with an API key. Set it in the environment:
+
+bash
+
+`export META_API_KEY="<your-key>"`
+
+Or store it with:
+
+bash
+
+`muse auth set`
+
+An API key always takes priority over a browser sign-in. Muse Code uses `META_API_KEY` if set, then a stored key, and only then a stored browser session. If an environment key hides a browser session you created, Muse Code tells you.
+
+## [Authenticate in CI](#ci)
+
+A pipeline has no browser, so provide `META_API_KEY` in the environment (from your CI secret store):
+
+bash
+
+`META_API_KEY="$MUSE_KEY" muse exec "Run the test suite and summarize failures."`
+
+See [headless and CI](/docs/muse-code/extending#headless) for non-interactive runs.
+
+## [Sign out](#sign-out)
+
+Remove the stored Meta credential with:
+
+bash
+
+`muse logout`
+
+`muse logout` clears the stored browser session and any stored key. It does **not** unset a `META_API_KEY` you exported in your environment. Remove that from your shell or secret store separately.
+
+## [Billing and plans](#billing)
+
+### [Billing setup](#billing-setup)
+
+Meta Model API billing is usage-based: you're billed for the tokens your requests consume. This page explains how to set up billing and how charges work. For step-by-step instructions, see how to [set up billing](/help/billing/set-up-billing) and [download invoices](/help/billing/download-invoice) in the Help Center.
+
+Prefer a flat monthly rate instead of pay-as-you-go pricing? See [subscriptions](/docs/muse-code/subscriptions).
+
+### [How to add payment](#add-payment)
+
+A team admin needs to complete two steps:
+
+1.  **Add a payment method.** Go to [Billing](/billing) and add a payment method. See [How to set up billing](/help/billing/set-up-billing) for detailed instructions.
+2.  **Create an API key.** See [Authentication](/docs/authentication) for instructions.
+
+Only team admins can manage payment methods and business information.
+
+### [How billing works](#how-billing-works)
+
+Charges are based on token usage. Every request consumes:
+
+*   **Input tokens**: your prompt, system instructions, and conversation history.
+*   **Output tokens**: the text the model generates. Output tokens typically cost more than input tokens.
+
+Costs may vary by model. For current per-model rates, see [Pricing and rate limits](/docs/pricing-rate-limits).
+
+What counts as a token
+
+A token is roughly 3–4 characters of English text. Non-English text and code often use more tokens per word, so equivalent requests can cost more depending on the language and content type. Use the [Usage dashboard](/usage) to see how many tokens your requests consume.
+
+### [When you're charged](#when-charged)
+
+Charges accrue as you use the API. Your payment method is charged in one of two situations:
+
+*   **Payment threshold reached.** Whenever your current balance reaches your payment threshold amount, your payment method is charged for that amount. As you make successful payments, your payment threshold may be raised until your account reaches a final threshold amount.
+*   **Monthly bill date.** Any remaining balance is automatically charged on the first of each month.
+
+If you have a current balance, you can use **Pay now** on the [Billing](/billing) page to make an early payment before you reach your payment threshold or monthly bill date.
+
+## [Next steps](#next-steps)
+
+*   Start your first session in the [overview](/docs/muse-code#first-run).
+*   Set your default model and preferences in [configuration and context](/docs/muse-code/configuration).
+
+On this page
+
+## Please confirm your identity
+
+For added security, you need to confirm your identity. You will be taken to your single sign-on provider, where you can enter your password.
+
+CancelContinue

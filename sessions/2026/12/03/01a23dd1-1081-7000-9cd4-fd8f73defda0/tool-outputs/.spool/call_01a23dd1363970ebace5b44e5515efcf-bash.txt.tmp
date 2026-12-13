@@ -1,0 +1,63 @@
+
+---GIT---
+Name                              Mode  
+----                              ----  
+.agents                           dar--l
+.eden                             dar--l
+.git                              darh-l
+.github                           dar--l
+.hg                               dar--l
+.muse                             dar--l
+.sl                               dar--l
+archive                           dar--l
+d5stack                           dar--l
+docs                              dar--l
+generated_images                  dar--l
+meta-trip                         dar--l
+muse-code                         dar--l
+.gitattributes                    -a---l
+.gitignore                        -a---l
+AGENTS.md                         -a---l
+ALL-LICENSES.md                   -a---l
+architecture.md                   -a----
+LICENSE                           -a---l
+memory.md                         -a----
+PORT-TO-1-SUPER-APP.md            -a---l
+PORT-TO-D5STACK.md                -a----
+README.MD                         -a----
+trajectory-2026-11-15-151954.json -a---l
+vision.md                         -a----
+## port-to-d5stack...main/port-to-d5stack
+ M .github/workflows/release.yml
+ M AGENTS.md
+ M PORT-TO-1-SUPER-APP.md
+ M archive/app-static/app.js
+ M archive/app-static/apps2.js
+ M archive/app-static/catalog.js
+ M archive/app-static/catalog.json
+ M archive/app-static/games.js
+ M archive/app-static/index.html
+ M archive/app-static/mc-games.js
+ M archive/app-static/mc-misc.js
+ M archive/app-static/mc-tools.js
+ M archive/app-static/stream.js
+ M archive/app-static/styles.css
+ M archive/app-static/tools.js
+ M archive/app-static/trip.js
+ M archive/d5lang-port/app/app.d5
+ M archive/d5lang-port/app/apps.d5
+ M archive/d5lang-port/app/apps2.d5
+ M archive/d5lang-port/app/catalog-js.d5
+ M archive/d5lang-port/app/catalog.d5
+ M archive/d5lang-port/app/games.d5
+ M archive/d5lang-port/app/index.d5
+ M archive/d5lang-port/app/styles.d5
+ M archive/d5lang-port/app/tools.d5
+ M archive/d5lang-port/d5lang/examples/hello.d5
+ M archive/d5lang-port/d5lang/examples/hosting.d5
+ M archive/d5lang-port/d5lang/examples/shine.d5
+ M archive/d5lang-port/docs/D5-PORT-REPORT.d5
+---BRANCH---
+port-to-d5stack
+
+

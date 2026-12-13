@@ -1,0 +1,25 @@
+TOTAL=6153
+
+Name  Count
+----  -----
+.json  2520
+.java  1224
+.tsx    731
+.py     571
+.js     304
+.ts     219
+.ps1    129
+.html   127
+.d5      85
+.css     73
+.mjs     32
+.php     32
+.sh      32
+.dart    30
+.c       15
+.sql     13
+.h        8
+.cjs      5
+.jsx      3
+
+

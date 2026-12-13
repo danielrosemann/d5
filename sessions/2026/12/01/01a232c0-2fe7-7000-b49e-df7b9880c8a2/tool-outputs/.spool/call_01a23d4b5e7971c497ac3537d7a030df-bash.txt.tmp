@@ -1,0 +1,52 @@
+
+=== newest cli-sessions (other agent log?) ===
+Count
+-----
+ 5667
+# d5stack ƒ?" the d5 app home
+
+d5stack/ is the whole d5 super-app: shell, registry, segments, language,
+and tooling. Vanilla JS in the browser, a stdlib-only Python server, no
+framework, no build step, no `node_modules`.
+
+## Layout
+
+- `index.html` ƒ?" shell entry, loads `src/index.js` as an ES module.
+- `server.py` ƒ?" the only way to run the shell: `/` serves the shell,
+  `/src/` the shell source, `/segments/` the segments, everything else
+  `public/`. Same server local dev and the Dockerfile use.
+- `src/` ƒ?" shell source: `App.js` hash router, `store.js` shared
+  `localStorage` helpers (`d5:` prefix), `logic.js` pure tool logic,
+  data files, and `tools/` native tool views.
+- `public/catalog.json` ƒ?" the single segment registry (slug, name,
+  category, stack, status, path, hasReadme, hasLicense).
+- `segments/<category>/<slug>/` ƒ?" source of truth for all segments:
+  static web segments embedded via iframe (`RUNNABLE` in `App.js`),
+  ported ones running as native tools (`PORTED` + `TOOLS`), the rest
+  source-only with a stated reason.
+- `d5lang/` ƒ?" the D5 language (C99 source, spec, examples, tests).
+- `tools/` ƒ?" `check.py` consistency gate (runs in CI), `d5lang.py`
+  build+test without make, `new-segment.py` scaffolder,
+  `rename-projects.py` + `slug-map.json` (record of the regroup).
+
+## Run
+
+```powershell
+cd d5stack
+python server.py
+```
+
+Then open http://localhost:3000/ in your browser.
+`PORT=4000 python server.py` serves on another port.
+
+## Checks
+
+```powershell
+cd d5stack
+     
+     
+     
+     
+     
+
+

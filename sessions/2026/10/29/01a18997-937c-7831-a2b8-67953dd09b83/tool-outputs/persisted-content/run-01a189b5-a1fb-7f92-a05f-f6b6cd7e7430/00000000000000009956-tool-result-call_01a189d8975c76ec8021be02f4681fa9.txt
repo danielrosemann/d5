@@ -1,0 +1,67 @@
+Read text file `scripts/release.ps1`.
+1|<# .SYNOPSIS
+2|Create a new release tag on Windows.
+3|.PARAMETER Tag
+4|Release tag name (e.g., v1.2.3)
+5|.PARAMETER Message
+6|Release message (default: "Release <tag>")
+7|.PARAMETER Changelog
+8|Update CHANGELOG.md with an entry for this release
+9|.PARAMETER Push
+10|Push the tag and any changelog commits to origin
+11|#>
+12|param([string]$Tag, [string]$Message = "", [switch]$Changelog, [switch]$Push)
+13|
+14|$ErrorActionPreference = "Stop"
+15|$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+16|$RootDir = Split-Path -Parent $ScriptDir
+17|
+18|function Info    { Write-Host "[INFO] $($args[0])" -ForegroundColor Blue }
+19|function Success { Write-Host "[OK]   $($args[0])" -ForegroundColor Green }
+20|function Error   { Write-Host "[ERR]  $($args[0])" -ForegroundColor Red }
+21|
+22|if (!$Tag) { Error "Tag must be provided with -Tag"; exit 1 }
+23|if (!$Message) { $Message = "Release $Tag" }
+24|
+25|Set-Location $RootDir
+26|Info "Preparing release for tag: $Tag"
+27|
+28|$artDir = Join-Path $RootDir "images-for-releases"
+29|if (Test-Path $artDir) {
+30|    $art = Get-ChildItem $artDir -Filter "*.png" | Get-Random
+31|    if ($art) {
+32|        $brandDir = Join-Path $RootDir "branding"
+33|        New-Item -ItemType Directory -Force -Path $brandDir | Out-Null
+34|        Copy-Item $art.FullName (Join-Path $brandDir "release-art.png")
+35|        Info "Selected release artwork: $($art.Name)"
+36|    }
+37|}
+38|
+39|$status = git status --porcelain
+40|if ($status) { Error "Working tree is not clean. Commit or stash changes before releasing."; exit 1 }
+41|
+42|git tag -a $Tag -m $Message
+43|Success "Created annotated tag $Tag"
+44|
+45|if ($Changelog) {
+46|    $changelogFile = Join-Path $RootDir "CHANGELOG.md"
+47|    $date = Get-Date -Format "yyyy-MM-dd"
+48|    $entry = "`n## $Tag - $date`n`n- Release: $Message`n"
+49|    if (Test-Path $changelogFile) { Add-Content $changelogFile $entry }
+50|    else { "# Changelog$entry" | Set-Content $changelogFile }
+51|    git add CHANGELOG.md
+52|    git commit -m "docs: update changelog for $Tag"
+53|    Success "CHANGELOG.md updated for $Tag"
+54|}
+55|
+56|if ($Push) {
+57|    git push origin $Tag
+58|    Success "Pushed tag $Tag to origin"
+59|    $artPath = Join-Path $RootDir "branding/release-art.png"
+60|    if (Test-Path $artPath) {
+61|        gh release upload $Tag $artPath --clobber 2>$null
+62|        if ($LASTEXITCODE -ne 0) { Warn "gh release upload failed (install GitHub CLI?)" }
+63|    }
+64|}
+65|
+66|Success "Release scaffold complete."

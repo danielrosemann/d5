@@ -1,0 +1,7 @@
+ create mode 100644 d5stack/tools/rename-projects.py
+ create mode 100644 d5stack/tools/slug-map.json
+--- pointer check ---
+archive/app-pre-d5stack/segments/learning/python-programming/chat.json blob_bytes=134
+d5stack/segments/learning/python-programming/chat.json blob_bytes=134
+--- big blobs in HEAD (over 80MB) ---
+(none above = clean)

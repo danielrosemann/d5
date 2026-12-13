@@ -1,0 +1,132 @@
+Read text file `services/orchestrator-agent/webhook_server.py`.
+1|"""aiohttp webhook server for GitOps, health and metrics endpoints.
+2|
+3|Extracted from main.py so the webhook surface can be tested and
+4|extended without importing the Discord bot entry point.
+5|"""
+6|
+7|import dataclasses
+8|import hashlib
+9|import hmac
+10|import logging
+11|import os
+12|import re
+13|import sys
+14|import time
+15|import uuid
+16|from datetime import datetime
+17|from enum import Enum
+18|from typing import Any, Callable, Optional
+19|
+20|import compute.docker_provider  # noqa: F401  (self-registers the built-in provider)
+21|import psutil
+22|import rbac_store
+23|from aiohttp import web
+24|from compute.registry import ProviderRegistry
+25|from manifest.engine import ManifestEngine
+26|from manifest.schema import InfraFile
+27|from rate_limiter import RateLimitRegistry, RateLimitRule
+28|from rbac import Organization, Permission, RBACEngine, Role
+29|
+30|logger = logging.getLogger(__name__)
+31|# The federation API token holder acts as platform administrator for the
+32|# RBAC management API. Tenant users are represented by memberships inside
+33|# the engine and never authenticate over the wire.
+34|rbac_engine = RBACEngine()
+35|LOCAL_DEVELOPMENT_ENVIRONMENTS = frozenset({"dev", "development", "local"})
+36|
+37|# Bound inbound JSON bodies to contain memory-DoS via huge manifests.
+38|# aiohttp bounds buffered request bodies at the application level, including
+39|# chunked requests, before POST handlers parse or verify them.
+40|MAX_BODY_BYTES = int(os.getenv("MAX_BODY_BYTES", str(256 * 1024)))
+41|
+42|
+43|async def _read_json_body(request: web.Request) -> Any:
+44|    """Read and parse a JSON body bounded by MAX_BODY_BYTES.
+45|
+46|    Raises ValueError("body too large") or ValueError("invalid JSON body").
+47|    """
+48|    content_length = request.headers.get("Content-Length")
+49|    if content_length is not None:
+50|        try:
+51|            if int(content_length) > MAX_BODY_BYTES:
+52|                raise ValueError("body too large")
+53|        except ValueError as exc:
+54|            if str(exc) == "body too large":
+55|                raise
+56|            raise ValueError("invalid JSON body") from None
+57|    raw = await request.read()
+58|    if len(raw) > MAX_BODY_BYTES:
+59|        raise ValueError("body too large")
+60|    import json as _json
+61|
+62|    try:
+63|        return _json.loads(raw.decode("utf-8")) if raw else {}
+64|    except Exception:
+65|        raise ValueError("invalid JSON body") from None
+66|
+67|
+68|def _serialize_rbac(obj: Any) -> Any:
+69|    """Serialize RBAC dataclasses and enums into JSON-safe primitives."""
+70|    if isinstance(obj, datetime):
+71|        return obj.isoformat()
+72|    if isinstance(obj, (set, frozenset)):
+73|        return sorted(_serialize_rbac(v) for v in obj)
+74|    if isinstance(obj, dict):
+75|        return {k: _serialize_rbac(v) for k, v in obj.items()}
+76|    if isinstance(obj, (list, tuple)):
+77|        return [_serialize_rbac(v) for v in obj]
+78|    if isinstance(obj, Enum):
+79|        return obj.value
+80|    if dataclasses.is_dataclass(obj):
+81|        return {k: _serialize_rbac(v) for k, v in dataclasses.asdict(obj).items()}
+82|    return obj
+83|
+84|
+85|async def rbac_roles_list(request: web.Request) -> web.Response:
+86|    """List all roles with their permissions."""
+87|    return web.json_response(
+88|        {"roles": [_serialize_rbac(r) for r in rbac_engine.list_roles()]}
+89|    )
+90|
+91|
+92|async def rbac_role_create(request: web.Request) -> web.Response:
+93|    """Create a custom role from {name, permissions, description?}."""
+94|    try:
+95|        body = await request.json()
+96|    except Exception:
+97|        return web.json_response({"error": "invalid JSON body"}, status=400)
+98|    name = body.get("name")
+99|    permission_names = body.get("permissions")
+100|    if not isinstance(name, str) or not name or not isinstance(permission_names, list):
+101|        return web.json_response(
+102|            {"error": "name and permissions list are required"}, status=400
+103|        )
+104|    try:
+105|        permissions = {Permission(p) for p in permission_names}
+106|    except ValueError:
+107|        valid = ", ".join(sorted(p.value for p in Permission))
+108|        return web.json_response(
+109|            {"error": "unknown permission; valid values: " + valid}, status=400
+110|        )
+111|    role = Role(
+112|        name=name, permissions=permissions, description=str(body.get("description", ""))
+113|    )
+114|    created = rbac_engine.create_role(role)
+115|    await rbac_store.persist_role(created)
+116|    return web.json_response(_serialize_rbac(created), status=201)
+117|
+118|
+119|async def rbac_org_create(request: web.Request) -> web.Response:
+120|    """Create an organization and auto-assign the owner role."""
+121|    try:
+122|        body = await request.json()
+123|    except Exception:
+124|        return web.json_response({"error": "invalid JSON body"}, status=400)
+125|    name = body.get("name")
+126|    owner_user_id = body.get("owner_user_id")
+127|    if (
+128|        not isinstance(name, str)
+129|        or not name
+130|        or not isinstance(owner_user_id, str)
+(more lines below)

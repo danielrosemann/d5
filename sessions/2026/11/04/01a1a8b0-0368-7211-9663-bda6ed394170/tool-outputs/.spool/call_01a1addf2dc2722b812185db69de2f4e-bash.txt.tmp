@@ -1,0 +1,134 @@
+"""Living Fleet pet commands - read-only creature views plus rename."""
+
+import builtins
+from typing import Optional
+
+import typer
+
+from ..client import ApiClient
+from ..config import DEFAULT_API_URL, load_config
+from ..output.formatters import print_output
+
+app = typer.Typer(help="Living Fleet creature status (read-only, plus rename)")
+
+
+def _get_client(ctx: typer.Context) -> ApiClient:
+    config = load_config(profile=ctx.obj.get("profile"))
+    return ApiClient(config.get("api_url", DEFAULT_API_URL), config.get("token"))
+
+
+@app.command(name="list")
+def list_pets(
+    ctx: typer.Context,
+    output: Optional[str] = typer.Option(None, "--output", "-o", help="Output format"),
+):
+    """List all creatures with mood and stage.
+
+    Examples:
+        ipilot pet list
+    """
+    client = _get_client(ctx)
+    result = client.list_creatures()
+    print_output(result, output or ctx.obj.get("output", "table"))
+
+
+@app.command()
+def status(
+    ctx: typer.Context,
+    workload_id: str = typer.Argument(..., help="Workload ID of the creature"),
+    output: Optional[str] = typer.Option(None, "--output", "-o", help="Output format"),
+):
+===
+"""Welle-1 CLI: lokale Spass-Befehle (brauchen keine API)."""
+
+import typer
+
+app = typer.Typer(help="Welle 1: Deploy-Wetter, Horoskope, Seismograph & Co.")
+
+
+@app.command()
+def wetter(freitag: bool = False, fehlerquote: float = 0.0, incidents: int = 0):
+    """Deploy-Wetterbericht (rein informativ, blockiert nie)."""
+    import sys
+
+    sys.path.insert(0, "services/orchestrator-agent")
+    from fun_wave1 import deploy_wetter as _w
+
+    typer.echo(_w(freitag, fehlerquote, incidents))
+
+
+@app.command()
+def horoskop(app_name: str):
+    """Tages-Horoskop fuer eine App."""
+    import sys
+
+    sys.path.insert(0, "services/orchestrator-agent")
+    from fun_wave1 import horoskop as _h
+
+    typer.echo(_h(app_name)["text"])
+
+
+@app.command()
+===
+# Infra Pilot CLI (`ipilot`)
+
+Python/Typer command-line client for the management-panel API. It defaults to `http://localhost:3001` and
+supports table or JSON-oriented output.
+
+## Installation and login
+
+```bash
+pip install ./cli
+ipilot --help
+ipilot login <api-key>
+```
+
+For editable development installation, run `pip install -e ./cli`.
+Set `IPILOT_API_URL` to target a non-default panel API; `IPILOT_TOKEN` and
+`IPILOT_OUTPUT` override the stored token and output format for a single
+command.
+
+## Command groups
+
+| Command | Responsibility |
+| --- | --- |
+| `server`, `backup`, `deploy`, `logs` | Core infrastructure lifecycle, backups, deployments, and logs. |
+| `gitops`, `ssh`, `inventory`, `secrets` | Declarative operations, remote-access records, metadata, and secret workflows. |
+| `plugins`, `templates`, `webhooks`, `apikeys` | Extensibility and automation configuration. |
+| `doctor`, `tui`, `rollback` | Diagnostics, terminal UI, and change recovery. |
+| `pet` | Living Fleet creature status (`list`, `status`) and rename; read-only except the name. |
+| `login`, `logout`, `completion`, `interactive`, `batch`, `docs` | Global authentication, shell, interactive, batch, and documentation helpers. |
+
+The installed CLI is the source of truth for flags and availability:
+
+```bash
+ipilot --help
+ipilot server --help
+ipilot docs --output docs/cli-reference.md
+```
+
+`ipilot docs` produces a help-based reference for the current executable.
+The curated examples are in [wiki/04-Usage-Examples.md](../wiki/04-Usage-Examples.md);
+configuration precedence is in [wiki/03-Configuration.md](../wiki/03-Configuration.md).
+
+## Configuration files
+
+The default profile is `~/.ipilot/config.json`; named profiles are stored as
+`~/.ipilot/config-<profile>.json`. Environment overrides take precedence over
+persisted values. Do not put credentials in shell history or commit profile
+files.
+
+## Development checks
+
+```bash
+pytest tests/cli/ -v
+pytest tests/orchestrator/test_feature_flags.py -v  # feature-flag evaluation contract
+```
+
+## Feature flags
+
+`ipilot flags ...` manages panel feature flags: `list`, `evaluate`,
+`create <key>`, `rollout <key> --env production --percent 50`, and
+`kill <key>` (disables everywhere at once). Writes require a panel admin.
+```
+```

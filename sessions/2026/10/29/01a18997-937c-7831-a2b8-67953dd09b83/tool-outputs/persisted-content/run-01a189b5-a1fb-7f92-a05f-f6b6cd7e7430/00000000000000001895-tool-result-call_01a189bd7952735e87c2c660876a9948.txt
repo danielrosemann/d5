@@ -1,0 +1,112 @@
+Read text file `services/orchestrator-agent/vps_docker_support.py`.
+1|"""Shared VPS configuration, validation, and Docker helpers."""
+2|
+3|import logging
+4|import os
+5|import re
+6|from dataclasses import dataclass
+7|from typing import Any, Dict, Optional
+8|
+9|import docker
+10|from config import config
+11|
+12|logger = logging.getLogger(__name__)
+13|
+14|SAFE_CONTAINER_PATTERN = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$")
+15|# Strict allow-lists for health-check targets – rejects shell metacharacters
+16|# (;, &, |, $, `, '", \n, etc.) to close command-injection via exec_run.
+17|SAFE_HOST_PATTERN = re.compile(r"^[a-zA-Z0-9]([a-zA-Z0-9.-]{0,253}[a-zA-Z0-9])?$")
+18|SAFE_PROCESS_PATTERN = re.compile(r"^[a-zA-Z0-9._-]{1,64}$")
+19|PORT_MIN = 1025
+20|PORT_MAX = 65535
+21|CPU_PERIOD = 100000
+22|RESTART_POLICY = {"Name": "unless-stopped"}
+23|DEFAULT_PING_TARGET = "8.8.8.8"
+24|DEFAULT_PORT_CHECK = "localhost:22"
+25|DEFAULT_PROCESS = "sshd"
+26|DEFAULT_HEALTH_URL = "http://localhost:80/health"
+27|MIGRATION_TMP_DIR = "/tmp"
+28|
+29|
+30|def _is_safe_host(host: str) -> bool:
+31|    """Return True iff host is a valid hostname / IPv4 literal (no shell chars)."""
+32|    if not host or len(host) > 253:
+33|        return False
+34|    # IPv4 literal
+35|    if re.fullmatch(r"\d{1,3}(\.\d{1,3}){3}", host):
+36|        return all(0 <= int(o) <= 255 for o in host.split("."))
+37|    return bool(SAFE_HOST_PATTERN.fullmatch(host))
+38|
+39|
+40|def _is_safe_process(name: str) -> bool:
+41|    return bool(SAFE_PROCESS_PATTERN.fullmatch(name))
+42|
+43|
+44|def _is_safe_url(url: str) -> bool:
+45|    """Allow only http/https URLs without shell metacharacters."""
+46|    if not url or len(url) > 2048:
+47|        return False
+48|    if any(c in url for c in " ;&|`$'\"\n\r\t"):
+49|        return False
+50|    try:
+51|        from urllib.parse import urlparse
+52|
+53|        parsed = urlparse(url)
+54|        return parsed.scheme in ("http", "https") and bool(parsed.netloc)
+55|    except Exception:
+56|        return False
+57|
+58|
+59|def _validate_resource_limits(cfg: "VPSConfig") -> None:
+60|    """Clamp/validate CPU/memory against config.RESOURCE_LIMITS.
+61|
+62|    Raises ValueError if limits are out of bounds.
+63|    """
+64|    limits = config.RESOURCE_LIMITS
+65|    if not (limits["min_cpu"] <= cfg.cpu_limit <= limits["max_cpu"]):
+66|        raise ValueError(
+67|            f"cpu_limit {cfg.cpu_limit} out of bounds "
+68|            f"[{limits['min_cpu']}, {limits['max_cpu']}]"
+69|        )
+70|    if not (limits["min_memory_mb"] <= cfg.memory_limit <= limits["max_memory_mb"]):
+71|        raise ValueError(
+72|            f"memory_limit {cfg.memory_limit} out of bounds "
+73|            f"[{limits['min_memory_mb']}, {limits['max_memory_mb']}]"
+74|        )
+75|    if not (limits["min_storage_gb"] <= cfg.storage_limit <= limits["max_storage_gb"]):
+76|        raise ValueError(
+77|            f"storage_limit {cfg.storage_limit} out of bounds "
+78|            f"[{limits['min_storage_gb']}, {limits['max_storage_gb']}]"
+79|        )
+80|
+81|
+82|SAFE_IMAGE_PATTERN = re.compile(
+83|    r"^[a-z0-9._/-]+(?::[A-Za-z0-9_.-]+)?(?:@[A-Za-z0-9_.-]+:[A-Fa-f0-9]+)?$"
+84|)
+85|SAFE_PORT_KEY_PATTERN = re.compile(r"^(\d{1,5})/(tcp|udp)$")
+86|SAFE_ENV_KEY_PATTERN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+87|DENIED_ENV_VARS = frozenset(
+88|    {
+89|        "LD_PRELOAD",
+90|        "LD_LIBRARY_PATH",
+91|        "DOCKER_HOST",
+92|        "DOCKER_TLS_VERIFY",
+93|        "DOCKER_CERT_PATH",
+94|    }
+95|)
+96|MAX_SPAWN_PORTS = 16
+97|MAX_SPAWN_ENV = 64
+98|
+99|
+100|def _validate_image(image: str) -> None:
+101|    """Reject malformed image references before passing them to the daemon.
+102|
+103|    An optional ``ALLOWED_IMAGES`` env var (comma-separated prefixes)
+104|    further restricts pulls to trusted registries/repositories.
+105|    """
+106|    if not isinstance(image, str) or not image or len(image) > 255:
+107|        raise ValueError(f"invalid image: {image!r}")
+108|    if any(c in image for c in " \t\n\r;&|`$'\"\\"):
+109|        raise ValueError(f"invalid image reference: {image!r}")
+110|    if not SAFE_IMAGE_PATTERN.fullmatch(image):
+(more lines below)

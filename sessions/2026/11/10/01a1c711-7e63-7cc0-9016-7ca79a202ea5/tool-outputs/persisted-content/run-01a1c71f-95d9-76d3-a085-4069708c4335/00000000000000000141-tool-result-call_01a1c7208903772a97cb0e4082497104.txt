@@ -1,0 +1,111 @@
+edited
+changed lines: lines 223-225
+--- original
++++ updated
+@@
+-    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/cloud,-hosting-\u0026-saas-aktienwerk",
+-    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": true,
+-    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": true
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/cloud,-hosting-\u0026-saas-aktienwerk",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": true,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": true
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "cloud,-hosting-\u0026-saas-hosting-club-discord-bot",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "hosting-club-discord-bot",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Cloud, Hosting \u0026 SaaS",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Web/JS",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Web project: candidate to integrate into the ShadowCore web app.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/cloud,-hosting-\u0026-saas-hosting-club-discord-bot",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": true,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": true
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "cloud,-hosting-\u0026-saas-hosting-club-redesign",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "hosting-club-redesign",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Cloud, Hosting \u0026 SaaS",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Web/JS",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Web project: candidate to integrate into the ShadowCore web app.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/cloud,-hosting-\u0026-saas-hosting-club-redesign",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": true,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": true
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "cloud,-hosting-\u0026-saas-hosting-club-site",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "hosting-club-site",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Cloud, Hosting \u0026 SaaS",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Web/JS",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Web project: candidate to integrate into the ShadowCore web app.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/cloud,-hosting-\u0026-saas-hosting-club-site",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": false,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": false
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "cloud,-hosting-\u0026-saas-hosting-software-hosting-club-redesign",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "hosting-club-redesign",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Cloud, Hosting \u0026 SaaS\\hosting-software",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Web/JS",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Web project: candidate to integrate into the ShadowCore web app.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/cloud,-hosting-\u0026-saas-hosting-software-hosting-club-redesign",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": true,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": true
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "cloud,-hosting-\u0026-saas-hosting-software-hosting-club-site",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "hosting-club-site",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Cloud, Hosting \u0026 SaaS\\hosting-software",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Web/JS",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Web project: candidate to integrate into the ShadowCore web app.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/cloud,-hosting-\u0026-saas-hosting-club-site",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": true,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": true
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "cloud,-hosting-\u0026-saas-minisaas",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "minisaas",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Cloud, Hosting \u0026 SaaS",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Web/JS",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Web project: candidate to integrate into the ShadowCore web app.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/cloud,-hosting-\u0026-saas-minisaas",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": true,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": true
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "cloud,-hosting-\u0026-saas-secure-vps-setup",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "secure-vps-setup",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Cloud, Hosting \u0026 SaaS",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Other",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Standalone module: kept as-is, integration not yet planned in detail.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/cloud,-hosting-\u0026-saas-secure-vps-setup",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": true,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": true
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "cloud,-hosting-\u0026-saas-uptime-site",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "uptime-site",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Cloud, Hosting \u0026 SaaS",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Web/JS",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Web project: candidate to integrate into the ShadowCore web app.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/cloud,-hosting-\u0026-saas-uptime-site",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": false,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": false
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "github-repos-ai-chat-webui",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "ai-chat-webui",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "github-repos",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Web/JS",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Web project: candidate to integrate into the ShadowCore web app.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/github-repos-ai-chat-webui",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": true,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": true
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "github-repos-cooperating-screen",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "cooperating-screen",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "github-repos",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Web/JS",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Web project: candidate to integrate into the ShadowCore web app.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/github-repos-cooperating-screen",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": true,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": true

@@ -1,0 +1,96 @@
+Read text file `projects/productivity-&-sharing-apps-notenest/README.md`. Line endings: CRLF (rendered as LF).
+1|# NoteNest
+2|
+3|A secure personal note-taking application built with Node.js and MariaDB.
+4|
+5|## Features
+6|
+7|- Secure note storage with encryption
+8|- RESTful API endpoints
+9|- MariaDB database integration
+10|- NGINX-compatible
+11|- Environment variable configuration
+12|
+13|## Prerequisites
+14|
+15|1. Node.js installed on your system
+16|2. MariaDB server installed and running
+17|3. Text editor (VS Code recommended)
+18|
+19|## Installation
+20|
+21|1. Clone this repository
+22|2. Copy `.env.example` to `.env` and update the values:
+23|   ```
+24|   PORT=3000
+25|   DB_HOST=localhost
+26|   DB_USER=your_db_user
+27|   DB_PASSWORD=your_db_password
+28|   DB_NAME=notenest_db
+29|   SECRET_KEY=your_secure_key
+30|   ```
+31|
+32|3. Create the MariaDB database and tables:
+33|   ```sql
+34|   CREATE DATABASE notenest_db;
+35|   USE notenest_db;
+36|   
+37|   CREATE TABLE notes (
+38|       id INT PRIMARY KEY AUTO_INCREMENT,
+39|       user_id INT NOT NULL,
+40|       title VARCHAR(255) NOT NULL,
+41|       content TEXT NOT NULL,
+42|       created_at DATETIME NOT NULL,
+43|       updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+44|   );
+45|   ```
+46|
+47|4. Start the server:
+48|   ```
+49|   node src/server.js
+50|   ```
+51|
+52|## API Endpoints
+53|
+54|### Create a Note
+55|```
+56|POST /api/notes
+57|Headers: Authorization: Bearer [REDACTED]
+58|Body: {
+59|    "title": "Note Title",
+60|    "content": "Note Content"
+61|}
+62|```
+63|
+64|### Get a Note
+65|```
+66|GET /api/notes/:id
+67|Headers: Authorization: Bearer [REDACTED]
+68|```
+69|
+70|## Security Features
+71|
+72|- All notes are encrypted using AES-256-CBC
+73|- Authentication required for all API endpoints
+74|- Environment variables for sensitive configuration
+75|- CORS headers configured for security
+76|
+77|## NGINX Configuration
+78|
+79|Example NGINX configuration:
+80|
+81|```nginx
+82|server {
+83|    listen 80;
+84|    server_name your_domain.com;
+85|
+86|    location / {
+87|        proxy_pass http://localhost:3000;
+88|        proxy_http_version 1.1;
+89|        proxy_set_header Upgrade $http_upgrade;
+90|        proxy_set_header Connection 'upgrade';
+91|        proxy_set_header Host $host;
+92|        proxy_cache_bypass $http_upgrade;
+93|    }
+94|}
+95|```

@@ -1,0 +1,8 @@
+---
+fun/welle-5
+---
+364bbf6 docs(screenshots): refresh panel captures [skip ci]
+54b1190 fun(welle-5): Soziales, Story, Ritual (10 Features, neue Dateien only)
+f27167c Port traumalang-wild to Go (stdlib only, PowerShell port script) (#467)
+517d7bf Refactor code structure for improved readability and maintainability (#466)
+c1868fe feat(traumalang): 21 Dateien nach TraumaLang portiert – kompiliert garantiert nichts (#465)

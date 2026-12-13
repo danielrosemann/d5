@@ -1,0 +1,20 @@
+git : warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the next time Git touches it
+In Zeile:1 Zeichen:1
++ git -C C:\Users\danie\OneDrive\Documents\d5 add AGENTS.md 2>&1 | Sele ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+git : warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the next time Git touches it
+In Zeile:1 Zeichen:90
++ ... t -First 1; git -C C:\Users\danie\OneDrive\Documents\d5 commit --only ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[feature/ai-workflows-article f5572f24] Require session prompts in PR description
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+---SHOW---
+f5572f24 Require session prompts in PR description
+ AGENTS.md | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)

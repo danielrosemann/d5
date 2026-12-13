@@ -1,0 +1,18 @@
+docs/screenshots/01-dashboard.png
+docs/screenshots/02-monitoring.png
+docs/screenshots/04-backups.png
+docs/screenshots/tour.gif
+---
+45a98ba docs(screenshots): refresh panel captures [skip ci]
+ docs/screenshots/01-dashboard.png  | Bin 325634 -> 325644 bytes
+ docs/screenshots/02-monitoring.png | Bin 313128 -> 312898 bytes
+ docs/screenshots/04-backups.png    | Bin 275012 -> 274966 bytes
+ docs/screenshots/tour.gif          | Bin 516805 -> 516838 bytes
+ 4 files changed, 0 insertions(+), 0 deletions(-)
+---
+0d99e5d fun(welle-1): Sofort-Spass mit Nutzen (10 Features, neue Dateien only) (#469)
+ docs/screenshots/01-dashboard.png  | Bin 325634 -> 325632 bytes
+ docs/screenshots/02-monitoring.png | Bin 313128 -> 314374 bytes
+ docs/screenshots/04-backups.png    | Bin 275012 -> 274966 bytes
+ docs/screenshots/tour.gif          | Bin 516805 -> 517028 bytes
+ 4 files changed, 0 insertions(+), 0 deletions(-)

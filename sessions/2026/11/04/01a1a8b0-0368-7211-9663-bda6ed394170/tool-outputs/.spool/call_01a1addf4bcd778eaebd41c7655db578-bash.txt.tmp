@@ -1,0 +1,113 @@
+# Infra Pilot
+
+Infra Pilot is a learning project for operating Docker-backed infrastructure through a Python CLI, a
+React/Express management panel, an aiohttp orchestrator, and an optional Discord/Pterodactyl integration.
+
+## Start here
+
+```bash
+git clone https://github.com/drosemann/infra-pilot.git
+cd infra-pilot
+cp .env.example .env
+bash scripts/generate-env.sh
+docker compose up -d
+```
+
+| Service | Default URL | Profile |
+| --- | --- | --- |
+| Management panel | <http://localhost:5173> | default |
+| Panel API / Swagger | <http://localhost:3001/api/docs> | default |
+| Orchestrator health | <http://localhost:8500/health> | default |
+| Prometheus / Grafana | <http://localhost:9090> / <http://localhost:3000> | `monitoring` |
+| Discord health | <http://localhost:3002/health> | `discord` |
+
+## What it looks like
+
+Conceptual UI previews with demo data
+(see `docs/screenshots/` in the repository).
+Illustrations of the intended UI, not captures of a running release:
+
+- Dashboard: fleet overview, key metrics, launch actions.
+- Monitoring: throughput, health checks, live logs.
+- Applications: status, resources, uptime, ports.
+- Backups: retention policy and recent runs.
+- CLI and GitOps: `ipilot` plus signed webhook flow.
+
+Start with Installation below, then open
+`http://localhost:5173` after `docker compose up -d`.
+
+## Documentation map
+
+- [Installation](01-Installation.md) ƒ?" prerequisites, required secrets, Compose profiles, and shutdown.
+- [Configuration](03-Configuration.md) ƒ?" environment variables, CLI configuration, and authentication boundaries.
+- [First Deployment](02-First-Deployment.md) ƒ?" a minimal CLI workflow.
+- [Usage Examples](04-Usage-Examples.md) and [CLI Reference](05-CLI-Reference.md) ƒ?" user-facing command guidance.
+- [Architecture](06-Architecture.md) and [Auth Matrix](11-Auth-Matrix.md) ƒ?" service boundaries and protected interfaces.
+- [Backup & Restore](12-Backup-Restore.md),
+  [Troubleshooting](10-Troubleshooting.md), and [Security](08-Security.md) ƒ?"
+  operational guidance.
+
+The checked-in source of truth for public APIs is
+`services/orchestrator-agent/api_docs/openapi.yaml` for the orchestrator and
+the running panel's `/api/openapi.json` for the panel. Run `ipilot --help`
+for the CLI installed in your environment.
+===
+# Infra Pilot Wiki
+
+- [Home](Home.md)
+- [Installation](01-Installation.md)
+- [First Deployment](02-First-Deployment.md)
+- [Configuration](03-Configuration.md)
+- [Usage Examples](04-Usage-Examples.md)
+- [CLI Reference](05-CLI-Reference.md)
+- [Architecture](06-Architecture.md)
+- [Contributing](07-Contributing.md)
+- [Security](08-Security.md)
+- [FAQ](09-FAQ.md)
+- [Troubleshooting](10-Troubleshooting.md)
+- [Backup & Restore](12-Backup-Restore.md)
+- [Update Flow](13-Update-Flow.md)
+
+## Quick Links
+
+| Feature | CLI Command |
+| --------- | ------------- |
+| GitOps | `ipilot gitops *` |
+| SSH | `ipilot ssh *` |
+| Inventory | `ipilot inventory *` |
+| Secrets | `ipilot secrets *` |
+| Templates | `ipilot templates *` |
+| Plugins | `ipilot plugins *` |
+| Webhooks | `ipilot webhooks *` |
+| API Keys | `ipilot apikeys *` |
+| Runbooks | `ipilot runbook *` |
+| Doctor | `ipilot doctor` |
+| TUI | `ipilot tui *` |
+| Rollback | `ipilot rollback *` |
+
+---
+
+## Links
+
+- [GitHub](https://github.com/drosemann/infra-pilot)
+- [Issues](https://github.com/drosemann/infra-pilot/issues)
+- [Discussions](https://github.com/drosemann/infra-pilot/discussions)
+- [MIT License](https://github.com/drosemann/infra-pilot/blob/main/LICENSE)
+===
+01-Installation.md: 78 lines
+02-First-Deployment.md: 44 lines
+03-Configuration.md: 62 lines
+04-Usage-Examples.md: 307 lines
+05-CLI-Reference.md: 176 lines
+06-Architecture.md: 70 lines
+07-Contributing.md: 42 lines
+08-Security.md: 87 lines
+09-FAQ.md: 26 lines
+10-Troubleshooting.md: 45 lines
+11-Auth-Matrix.md: 95 lines
+12-Backup-Restore.md: 223 lines
+13-Update-Flow.md: 83 lines
+14-Two-Factor-Auth.md: 100 lines
+Home.md: 53 lines
+_Footer.md: 1 lines
+_Sidebar.md: 41 lines

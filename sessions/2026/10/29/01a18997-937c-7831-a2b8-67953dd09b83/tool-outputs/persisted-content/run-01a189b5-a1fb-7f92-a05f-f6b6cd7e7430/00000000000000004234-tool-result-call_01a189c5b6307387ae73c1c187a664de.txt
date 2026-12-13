@@ -1,0 +1,157 @@
+Read text file `services/discord-service/modules/alertManager.js`.
+1|const cron = require('node-cron');
+2|const { EmbedBuilder } = require('discord.js');
+3|const { query } = require('./db');
+4|
+5|const ALERT_TYPES = ['cpu_usage', 'memory_usage', 'disk_usage'];
+6|
+7|let clientRef = null;
+8|let loopTask = null;
+9|
+10|// Alerts should be noisy only when the situation deserves the attention.
+11|// Alerts should be noisy only when the situation deserves the attention.
+12|function init(client) {
+13|  clientRef = client;
+14|  if (loopTask) return;
+15|  loopTask = cron.schedule('*/2 * * * *', () => {
+16|    alertCheckLoop().catch((err) => console.error('[AlertManager] loop error:', err));
+17|  });
+18|}
+19|
+20|function stop() {
+21|  if (loopTask) { loopTask.stop(); loopTask = null; }
+22|}
+23|
+24|async function alertCheckLoop() {
+25|  const result = await query('SELECT * FROM alerts WHERE enabled = TRUE').catch(() => null);
+26|  if (!result) return;
+27|  for (const alert of result.rows) {
+28|    await evaluateAlert(alert);
+29|  }
+30|}
+31|
+32|async function evaluateAlert(alert) {
+33|  if (!alert.container_id) return;
+34|  const vpsManager = require('./vpsManager');
+35|  const stats = await vpsManager.getVpsStats(alert.container_id);
+36|  if (!stats) return;
+37|  const currentValue = Number(stats[alert.alert_type]) || 0;
+38|  if (currentValue > Number(alert.threshold)) {
+39|    await sendAlert(alert, currentValue);
+40|  }
+41|}
+42|
+43|async function sendAlert(alert, currentValue) {
+44|  try {
+45|    const user = await clientRef.users.fetch(alert.user_id).catch(() => null);
+46|    if (!user) return;
+47|    const embed = new EmbedBuilder()
+48|      .setTitle(`Alert: ${alert.alert_type.toUpperCase()}`)
+49|      .setColor(0xff0000)
+50|      .setTimestamp()
+51|      .addFields(
+52|        { name: 'Container', value: alert.container_id.slice(0, 12), inline: true },
+53|        { name: 'Metric', value: alert.alert_type, inline: true },
+54|        { name: 'Current Value', value: `${Number(currentValue).toFixed(1)}`, inline: true },
+55|        { name: 'Threshold', value: String(alert.threshold), inline: true },
+56|        { name: 'Channel', value: alert.channel || 'dm', inline: true }
+57|      );
+58|    await user.send({ embeds: [embed] });
+59|  } catch (err) {
+60|    console.error('[AlertManager] send failed:', err.message);
+61|  }
+62|}
+63|
+64|const COMMAND_SPECS = [
+65|  {
+66|    name: 'alertcreate',
+67|    description: 'Create a resource usage alert',
+68|    options: [
+69|      { name: 'threshold', description: 'Threshold percentage', type: 10, required: true },
+70|      { name: 'alert_type', description: 'cpu_usage/memory_usage/disk_usage', type: 3, required: false },
+71|      { name: 'vps_id', description: 'VPS ID or name (optional)', type: 3, required: false },
+72|      { name: 'channel', description: 'dm/webhook', type: 3, required: false },
+73|    ],
+74|  },
+75|  { name: 'alertlist', description: 'List your alerts', type: 1 },
+76|  {
+77|    name: 'alertdelete',
+78|    description: 'Delete one of your alerts',
+79|    options: [{ name: 'alert_id', description: 'Alert ID', type: 3, required: true }],
+80|  },
+81|];
+82|
+83|function toSpec() {
+84|  return COMMAND_SPECS;
+85|}
+86|
+87|function isParsed(name) {
+88|  return COMMAND_SPECS.some((c) => c.name === name);
+89|}
+90|
+91|async function handle(interaction) {
+92|  const { commandName, options } = interaction;
+93|  if (commandName === 'alertcreate') {
+94|    const threshold = options.getNumber('threshold');
+95|    const alertType = (options.getString('alert_type') || 'cpu_usage').toLowerCase();
+96|    const vpsInput = options.getString('vps_id');
+97|    const channel = options.getString('channel') || 'dm';
+98|    if (!ALERT_TYPES.includes(alertType)) {
+99|      return interaction.reply({ content: `❌ Type must be ${ALERT_TYPES.join('/')}`, ephemeral: true });
+100|    }
+101|    if (channel !== 'dm') {
+102|      return interaction.reply({ content: '❌ Only dm delivery is supported.', ephemeral: true });
+103|    }
+104|    if (!vpsInput) {
+105|      return interaction.reply({ content: '❌ Provide a vps_id to alert on.', ephemeral: true });
+106|    }
+107|    const vpsManager = require('./vpsManager');
+108|    const owned = await vpsManager.resolveContainerForUser(interaction.user.id, vpsInput);
+109|    if (!owned) return interaction.reply({ content: '❌ VPS not found for your account', ephemeral: true });
+110|    const containerId = owned.container_id;
+111|    try {
+112|      const result = await query(
+113|        `INSERT INTO alerts (user_id, container_id, alert_type, threshold, channel)
+114|         VALUES ($1, $2, $3, $4, $5) RETURNING id`,
+115|        [interaction.user.id, containerId, alertType, threshold, channel]
+116|      );
+117|      return interaction.reply({
+118|        content: `✅ Alert created (id ${result.rows[0].id}): ${alertType} > ${threshold}%`,
+119|        ephemeral: true,
+120|      });
+121|    } catch (err) {
+122|      return interaction.reply({ content: `❌ Error: ${err.message}`, ephemeral: true });
+123|    }
+124|  }
+125|  if (commandName === 'alertlist') {
+126|    const result = await query(
+127|      'SELECT * FROM alerts WHERE user_id = $1 ORDER BY created_at DESC',
+128|      [interaction.user.id]
+129|    ).catch(() => null);
+130|    const alerts = result ? result.rows : [];
+131|    if (!alerts.length) return interaction.reply({ content: 'No alerts configured.', ephemeral: true });
+132|    const embed = new EmbedBuilder().setTitle('Your Alerts').setColor(0x3498db);
+133|    for (const a of alerts) {
+134|      embed.addFields({
+135|        name: `${a.enabled ? 'Enabled' : 'Disabled'} - ${a.alert_type} (id ${a.id})`,
+136|        value: `Threshold: ${a.threshold}%\nContainer: ${a.container_id ? a.container_id.slice(0, 12) : 'all'}\nChannel: ${a.channel || 'dm'}`,
+137|        inline: false,
+138|      });
+139|    }
+140|    return interaction.reply({ embeds: [embed], ephemeral: true });
+141|  }
+142|  if (commandName === 'alertdelete') {
+143|    const alertId = options.getString('alert_id');
+144|    const result = await query(
+145|      'DELETE FROM alerts WHERE id = $1 AND user_id = $2 RETURNING id',
+146|      [alertId, interaction.user.id]
+147|    ).catch(() => null);
+148|    if (!result || !result.rows.length) {
+149|      return interaction.reply({ content: '❌ Alert not found for your account', ephemeral: true });
+150|    }
+151|    return interaction.reply({ content: '✅ Alert deleted', ephemeral: true });
+152|  }
+153|  return null;
+154|}
+155|
+156|module.exports = { init, stop, toSpec, isParsed, handle };

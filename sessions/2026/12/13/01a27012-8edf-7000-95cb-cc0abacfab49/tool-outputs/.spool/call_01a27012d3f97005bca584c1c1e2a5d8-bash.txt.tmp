@@ -1,0 +1,48 @@
+5ae8ce51 Merge pull request #29 from danielrosemann/feature/25-more-open-ideas
+18c61b65 Add 25 more open ideas nobody else can build
+92f086ed Merge pull request #22 from danielrosemann/feature/dice-roller
+---
+commit 55126a2dcb6279cd8ef93585c1b08819d6b27933
+Author: Daniel Rosemann <daniel.rosemann10@gmail.com>
+Date:   Fri Dec 11 21:12:04 2026 +0100
+
+    Add open ideas nobody else can build to vision doc
+
+ vision.md | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+---REPO-CONVENTION---
+
+5ae8ce51 Merge pull request #29 from danielrosemann/feature/25-more-open-ideas
+ee968f49 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzA2ZDdhNDRiZmMwMjRhMzViNTk4YjhhZWYwMWQ0MGE/ordinal/5
+70bad864 t3 checkpoint turn start ref=refs/t3/orchestration-v2/checkpoints/MzA2ZDdhNDRiZmMwMjRhMzViNTk4YjhhZWYwMWQ0MGE/ordinal/5
+92f086ed Merge pull request #22 from danielrosemann/feature/dice-roller
+6de4574a Merge pull request #11 from danielrosemann/feature/ai-workflows-article
+3a6a9b35 Merge pull request #10 from danielrosemann/feature/agent-rules
+dfd7a0c5 Add 'projects/utilities-&-desktop-tools-youtube-downloader/' from commit '041ea9d58c91016d9bd99a47988bcc5a7de26016'
+1c8a13bb Add 'projects/utilities-&-desktop-tools-ui-optimization/' from commit '012a1d42380d75cda8f141711828c9d3a27d7fb3'
+402bb125 Add 'projects/utilities-&-desktop-tools-data-optimization/' from commit '65383f80bfe28d1c48953d5ec04c8e329d632164'
+69cde968 Add 'projects/utilities-&-desktop-tools-audio_visualizer/' from commit '2a29526db9e7626521945ef211ec32813fc28a24'
+Name                  
+----                  
+.github               
+archive               
+d5stack               
+docs                  
+generated_images      
+lab                   
+meta-trip             
+.git                  
+.gitattributes        
+.gitignore            
+AGENTS.md             
+ALL-LICENSES.md       
+architecture.md       
+LICENSE               
+memory.md             
+PORT-TO-1-SUPER-APP.md
+PORT-TO-D5STACK.md    
+README.MD             
+vision.md             
+---
+
+

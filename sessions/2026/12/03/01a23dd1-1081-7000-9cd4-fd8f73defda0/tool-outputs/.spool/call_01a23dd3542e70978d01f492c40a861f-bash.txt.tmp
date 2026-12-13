@@ -1,0 +1,14 @@
+warning: in the working copy of 'docs/privatisierter-staat.md', LF will be replaced by CRLF the next time Git touches it
+A  docs/privatisierter-staat.md
+warning: in the working copy of 'docs/privatisierter-staat.md', LF will be replaced by CRLF the next time Git touches it
+[port-to-d5stack c16ed432] Add detailed plan for a fully privatized state
+ 1 file changed, 838 insertions(+)
+ create mode 100644 docs/privatisierter-staat.md
+commit c16ed432dec8524f12b5f62edd1c5c3e30e63cd2
+Author: Daniel Rosemann <daniel.rosemann10@gmail.com>
+Date:   Thu Dec 3 22:33:12 2026 +0100
+
+    Add detailed plan for a fully privatized state
+
+ docs/privatisierter-staat.md | 838 +++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 838 insertions(+)

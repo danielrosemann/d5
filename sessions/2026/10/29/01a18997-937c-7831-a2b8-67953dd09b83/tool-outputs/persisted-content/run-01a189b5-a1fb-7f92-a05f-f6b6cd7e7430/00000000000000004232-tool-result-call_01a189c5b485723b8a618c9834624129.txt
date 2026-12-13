@@ -1,0 +1,221 @@
+Read text file `services/discord-service/modules/taskScheduler.js`.
+1|const cron = require('node-cron');
+2|const { EmbedBuilder } = require('discord.js');
+3|const { query } = require('./db');
+4|
+5|const ADMIN_IDS = new Set(String(process.env.WHITELIST_IDS || '').split(',').filter(Boolean));
+6|
+7|let clientRef = null;
+8|const registeredTasks = new Map();
+9|let reloadPromise = null;
+10|
+11|const VALID_TYPES = ['restart', 'command', 'backup', 'custom'];
+12|
+13|function init(client) {
+14|  clientRef = client;
+15|  return reloadTasks();
+16|}
+17|
+18|async function reloadTasks() {
+19|  // Share the in-flight reload instead of inviting two schedulers to rearrange the furniture.
+20|  if (reloadPromise) return reloadPromise;
+21|  reloadPromise = (async () => {
+22|    stopAll();
+23|    const result = await query('SELECT * FROM scheduled_tasks WHERE enabled = TRUE').catch(() => null);
+24|    if (!result) return;
+25|    for (const task of result.rows) {
+26|      registerTask(task);
+27|    }
+28|    console.log(`[TaskScheduler] ${registeredTasks.size} cron tasks registered`);
+29|  })().finally(() => {
+30|    reloadPromise = null;
+31|  });
+32|  return reloadPromise;
+33|}
+34|
+35|function stop() {
+36|  stopAll();
+37|}
+38|
+39|function stopAll() {
+40|  for (const [, scheduled] of registeredTasks) {
+41|    scheduled.destroy();
+42|  }
+43|  registeredTasks.clear();
+44|}
+45|
+46|async function registerTask(task) {
+47|  try {
+48|    const scheduled = cron.schedule(task.cron_expression, () => {
+49|      executeTask(task.id).catch((err) => console.error(`[TaskScheduler] task ${task.id} error:`, err.message));
+50|    }, { name: `task_${task.id}` });
+51|    registeredTasks.set(task.id, scheduled);
+52|  } catch (err) {
+53|    console.error(`[TaskScheduler] invalid cron for task ${task.id}:`, err.message);
+54|  }
+55|}
+56|
+57|async function executeTask(taskId) {
+58|  const result = await query('SELECT * FROM scheduled_tasks WHERE id = $1', [taskId]).catch(() => null);
+59|  if (!result || !result.rows.length) return;
+60|  const task = result.rows[0];
+61|  let status = 'success';
+62|  let error = null;
+63|
+64|  // Record the attempt before handing control to the machinery that might fail.
+65|  await query('UPDATE scheduled_tasks SET last_run_at = NOW(), last_run_status = $2 WHERE id = $1', [taskId, 'running']).catch(() => {});
+66|
+67|  const vpsManager = require('./vpsManager');
+68|  try {
+69|    if (task.task_type === 'restart') {
+70|      if (task.target_container_id) {
+71|        await vpsManager.restartVps(task.target_container_id);
+72|      }
+73|    } else if (task.task_type === 'command') {
+74|      if (task.target_container_id && task.command) {
+75|        const res = await vpsManager.executeCommand(task.target_container_id, task.command);
+76|        if (!res.success) { status = 'failed'; error = res.error; }
+77|      }
+78|    } else if (task.task_type === 'backup') {
+79|      if (task.target_container_id) {
+80|        await vpsManager.createBackup(task.target_container_id, 'scheduled');
+81|      }
+82|    } else if (task.task_type === 'custom') {
+83|      if (task.target_container_id && task.command) {
+84|        const res = await vpsManager.executeCommand(task.target_container_id, task.command);
+85|        if (!res.success) { status = 'failed'; error = res.error; }
+86|      }
+87|    }
+88|  } catch (err) {
+89|    status = 'failed';
+90|    error = err.message;
+91|  }
+92|
+93|  await query(
+94|    'UPDATE scheduled_tasks SET last_run_status = $2, error_message = $3 WHERE id = $1',
+95|    [taskId, status, error]
+96|  ).catch(() => {});
+97|}
+98|
+99|function isValidCron(expression) {
+100|  return cron.validate(expression);
+101|}
+102|
+103|const COMMAND_SPECS = [
+104|  {
+105|    name: 'cron',
+106|    description: 'Manage scheduled tasks',
+107|    options: [
+108|      { name: 'action', description: 'create/list/delete/toggle', type: 3, required: true },
+109|      { name: 'name', description: 'Task name (for create/delete/toggle)', type: 3, required: false },
+110|      { name: 'task_type', description: 'restart/command/backup/custom', type: 3, required: false },
+111|      { name: 'target', description: 'Container ID (for create)', type: 3, required: false },
+112|      { name: 'cron_expr', description: 'Cron expression (for create)', type: 3, required: false },
+113|      { name: 'command', description: 'Shell command (for command/custom)', type: 3, required: false },
+114|    ],
+115|  },
+116|];
+117|
+118|function toSpec() {
+119|  return COMMAND_SPECS;
+120|}
+121|
+122|function isParsed(name) {
+123|  return COMMAND_SPECS.some((c) => c.name === name);
+124|}
+125|
+126|async function handle(interaction) {
+127|  const { options } = interaction;
+128|  await interaction.deferReply({ ephemeral: true });
+129|  const action = options.getString('action').toLowerCase();
+130|  const name = options.getString('name');
+131|  const taskType = options.getString('task_type');
+132|  const target = options.getString('target');
+133|  const cronExpr = options.getString('cron_expr');
+134|  const command = options.getString('command');
+135|
+136|  if (action === 'create') {
+137|    if (!ADMIN_IDS.has(interaction.user.id)) {
+138|      return interaction.editReply({ content: '❌ Admin only.' });
+139|    }
+140|    if (!name || !taskType || !cronExpr) {
+141|      return interaction.editReply({ content: '❌ Missing required fields: name, task_type, cron_expr' });
+142|    }
+143|    if (!VALID_TYPES.includes(taskType)) {
+144|      return interaction.editReply({ content: `❌ task_type must be ${VALID_TYPES.join(', ')}` });
+145|    }
+146|    if (!isValidCron(cronExpr)) {
+147|      return interaction.editReply({ content: '❌ Invalid cron expression' });
+148|    }
+149|    if (['restart', 'command', 'backup', 'custom'].includes(taskType) && !target) {
+150|      return interaction.editReply({ content: '❌ target is required for this task type' });
+151|    }
+152|    if (['command', 'custom'].includes(taskType) && !command) {
+153|      return interaction.editReply({ content: '❌ command is required for command tasks' });
+154|    }
+155|    const vpsManager = require('./vpsManager');
+156|    const owned = await vpsManager.resolveContainerForUser(interaction.user.id, target);
+157|    if (!owned) return interaction.editReply({ content: '❌ VPS not found for your account' });
+158|    try {
+159|      const result = await query(
+160|        `INSERT INTO scheduled_tasks (name, task_type, target_container_id, cron_expression, command, created_by)
+161|         VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
+162|        [name, taskType, owned.container_id, cronExpr, command, interaction.user.id]
+163|      );
+164|      await reloadTasks();
+165|      return interaction.editReply({ content: `✅ Scheduled task '${name}' created (id ${result.rows[0].id})` });
+166|    } catch (err) {
+167|      return interaction.editReply({ content: `❌ Error: ${err.message}` });
+168|    }
+169|  }
+170|  if (action === 'list') {
+171|    const isAdmin = ADMIN_IDS.has(interaction.user.id);
+172|    const result = isAdmin
+173|      ? await query('SELECT * FROM scheduled_tasks ORDER BY created_at DESC').catch(() => null)
+174|      : await query('SELECT * FROM scheduled_tasks WHERE created_by = $1 ORDER BY created_at DESC', [interaction.user.id]).catch(() => null);
+175|    const tasks = result ? result.rows : [];
+176|    if (!tasks.length) return interaction.editReply({ content: 'No scheduled tasks configured.' });
+177|    const embed = new EmbedBuilder().setTitle('Scheduled Tasks').setColor(0x3498db);
+178|    for (const t of tasks) {
+179|      const statusEmoji = t.enabled ? '✅' : '⏸️';
+180|      embed.addFields({
+181|        name: `${statusEmoji} ${t.name}`,
+182|        value:
+183|          `Type: ${t.task_type} | Cron: \`${t.cron_expression}\`\n` +
+184|          `Container: ${t.target_container_id ? String(t.target_container_id).slice(0, 16) : 'N/A'}\n` +
+185|          `Last: ${t.last_run_status || 'never'} | ID: \`${t.id}\``,
+186|        inline: false,
+187|      });
+188|    }
+189|    return interaction.editReply({ embeds: [embed] });
+190|  }
+191|  if (action === 'delete') {
+192|    if (!name) return interaction.editReply({ content: '❌ Provide task name or ID to delete' });
+193|    try {
+194|      const isAdmin = ADMIN_IDS.has(interaction.user.id);
+195|      const result = isAdmin
+196|        ? await query('DELETE FROM scheduled_tasks WHERE name = $1 OR id = $1', [name])
+197|        : await query('DELETE FROM scheduled_tasks WHERE created_by = $2 AND (name = $1 OR id = $1)', [name, interaction.user.id]);
+198|      await reloadTasks();
+199|      return interaction.editReply({ content: result.rowCount ? `✅ Deleted ${result.rowCount} task(s)` : '⚠️ Task not found' });
+200|    } catch (err) {
+201|      return interaction.editReply({ content: `❌ Error: ${err.message}` });
+202|    }
+203|  }
+204|  if (action === 'toggle') {
+205|    if (!name) return interaction.editReply({ content: '❌ Provide task name or ID to toggle' });
+206|    try {
+207|      const isAdmin = ADMIN_IDS.has(interaction.user.id);
+208|      const result = isAdmin
+209|        ? await query('UPDATE scheduled_tasks SET enabled = NOT enabled WHERE name = $1 OR id = $1', [name])
+210|        : await query('UPDATE scheduled_tasks SET enabled = NOT enabled WHERE created_by = $2 AND (name = $1 OR id = $1)', [name, interaction.user.id]);
+211|      await reloadTasks();
+212|      return interaction.editReply({ content: result.rowCount ? `✅ Task '${name}' toggled` : '⚠️ Task not found' });
+213|    } catch (err) {
+214|      return interaction.editReply({ content: `❌ Error: ${err.message}` });
+215|    }
+216|  }
+217|  return interaction.editReply({ content: '❌ Action must be: create, list, delete, toggle' });
+218|}
+219|
+220|module.exports = { init, stop, toSpec, isParsed, handle, executeTask };

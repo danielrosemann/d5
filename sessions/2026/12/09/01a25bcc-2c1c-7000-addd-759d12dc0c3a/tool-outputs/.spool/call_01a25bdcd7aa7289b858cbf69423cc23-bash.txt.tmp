@@ -1,0 +1,61 @@
+warning: in the working copy of 'd5stack/segments/github/infra-pilot/services/management-panel/src/components/BrandButton.tl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'd5stack/segments/github/infra-pilot/services/management-panel/src/components/BrandCard.tl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'd5stack/segments/github/infra-pilot/services/management-panel/src/components/BrandInput.tl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'd5stack/segments/github/infra-pilot/services/management-panel/src/components/NavBar.tl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'd5stack/segments/github/infra-pilot/services/management-panel/src/components/PageHeader.tl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'd5stack/segments/github/infra-pilot/services/management-panel/src/components/Tooltip.tl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'd5stack/segments/github/infra-pilot/services/management-panel/src/components/accessibility/SkipLink.tl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'd5stack/segments/github/infra-pilot/services/management-panel/src/i18n/index.tl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'd5stack/segments/github/infra-pilot/services/management-panel/src/i18n/rtl-support.tl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'd5stack/segments/github/infra-pilot/services/management-panel/src/lib/utils.tl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'd5stack/segments/github/infra-pilot/services/management-panel/src/pages/AccessLogs.tl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'd5stack/segments/github/infra-pilot/services/management-panel/src/pages/Deployments.tl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'd5stack/segments/github/infra-pilot/services/management-panel/src/vite-env.d.tl', LF will be replaced by CRLF the next time Git touches it
+
+M  d5stack/segments/github/infra-pilot/IDEEN-UND-TO-DOS.md
+A  d5stack/segments/github/infra-pilot/services/management-panel/src/components/BrandButton.tl
+A  d5stack/segments/github/infra-pilot/services/management-panel/src/components/BrandCard.tl
+A  d5stack/segments/github/infra-pilot/services/management-panel/src/components/BrandInput.tl
+A  d5stack/segments/github/infra-pilot/services/management-panel/src/components/NavBar.tl
+A  d5stack/segments/github/infra-pilot/services/management-panel/src/components/PageHeader.tl
+A  d5stack/segments/github/infra-pilot/services/management-panel/src/components/Tooltip.tl
+A  d5stack/segments/github/infra-pilot/services/management-panel/src/components/accessibility/SkipLink.tl
+A  d5stack/segments/github/infra-pilot/services/management-panel/src/i18n/index.tl
+A  d5stack/segments/github/infra-pilot/services/management-panel/src/i18n/rtl-support.tl
+A  d5stack/segments/github/infra-pilot/services/management-panel/src/lib/utils.tl
+A  d5stack/segments/github/infra-pilot/services/management-panel/src/pages/AccessLogs.tl
+A  d5stack/segments/github/infra-pilot/services/management-panel/src/pages/Deployments.tl
+A  d5stack/segments/github/infra-pilot/services/management-panel/src/vite-env.d.tl
+[resolve-infra-pilot-port-todos 071a7800] Twin 13 small panel modules to .tl, resolve last 2 port todos
+ 14 files changed, 18 insertions(+), 12 deletions(-)
+ create mode 100644 d5stack/segments/github/infra-pilot/services/management-panel/src/components/BrandButton.tl
+ create mode 100644 d5stack/segments/github/infra-pilot/services/management-panel/src/components/BrandCard.tl
+ create mode 100644 d5stack/segments/github/infra-pilot/services/management-panel/src/components/BrandInput.tl
+ create mode 100644 d5stack/segments/github/infra-pilot/services/management-panel/src/components/NavBar.tl
+ create mode 100644 d5stack/segments/github/infra-pilot/services/management-panel/src/components/PageHeader.tl
+ create mode 100644 d5stack/segments/github/infra-pilot/services/management-panel/src/components/Tooltip.tl
+ create mode 100644 d5stack/segments/github/infra-pilot/services/management-panel/src/components/accessibility/SkipLink.tl
+ create mode 100644 d5stack/segments/github/infra-pilot/services/management-panel/src/i18n/index.tl
+ create mode 100644 d5stack/segments/github/infra-pilot/services/management-panel/src/i18n/rtl-support.tl
+ create mode 100644 d5stack/segments/github/infra-pilot/services/management-panel/src/lib/utils.tl
+ create mode 100644 d5stack/segments/github/infra-pilot/services/management-panel/src/pages/AccessLogs.tl
+ create mode 100644 d5stack/segments/github/infra-pilot/services/management-panel/src/pages/Deployments.tl
+ create mode 100644 d5stack/segments/github/infra-pilot/services/management-panel/src/vite-env.d.tl
+071a7800 Twin 13 small panel modules to .tl, resolve last 2 port todos
+ .../github/infra-pilot/IDEEN-UND-TO-DOS.md         |  30 ++++++++++++---------
+ .../management-panel/src/components/BrandButton.tl | Bin 0 -> 277 bytes
+ .../management-panel/src/components/BrandCard.tl   | Bin 0 -> 269 bytes
+ .../management-panel/src/components/BrandInput.tl  | Bin 0 -> 317 bytes
+ .../management-panel/src/components/NavBar.tl      | Bin 0 -> 418 bytes
+ .../management-panel/src/components/PageHeader.tl  | Bin 0 -> 328 bytes
+ .../management-panel/src/components/Tooltip.tl     | Bin 0 -> 266 bytes
+ .../src/components/accessibility/SkipLink.tl       | Bin 0 -> 334 bytes
+ .../services/management-panel/src/i18n/index.tl    | Bin 0 -> 551 bytes
+ .../management-panel/src/i18n/rtl-support.tl       | Bin 0 -> 355 bytes
+ .../services/management-panel/src/lib/utils.tl     | Bin 0 -> 284 bytes
+ .../management-panel/src/pages/AccessLogs.tl       | Bin 0 -> 330 bytes
+ .../management-panel/src/pages/Deployments.tl      | Bin 0 -> 339 bytes
+ .../services/management-panel/src/vite-env.d.tl    | Bin 0 -> 298 bytes
+ 14 files changed, 18 insertions(+), 12 deletions(-)
+
+

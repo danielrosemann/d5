@@ -1,0 +1,181 @@
+== browser-games-snake ==
+
+main.py   4918
+
+
+
+== browser-games-tic-tac-toe ==
+
+Tic-Tac-Toe-Bot.py   1992
+Tic-Tac-Toe.py       2499
+
+
+
+== browser-games-ping-pong ==
+
+main.py  12468
+
+
+
+== browser-games-guess-the-number ==
+
+index.html   1568
+main.js      1368
+main.py       774
+style.css    2219
+
+
+
+== browser-games-hangmen ==
+
+index.html    604
+main.py      1353
+script.js    4985
+styles.css   1158
+
+
+
+== learning-projects-katzen_python ==
+
+main.py  61149
+
+
+
+== learning-projects-programmierenlernen01 ==
+
+print('Hello World').py     20
+print(_Hello World_).py     20
+
+
+
+== learning-projects-python-programming ==
+
+chat.json                               122859648
+split_by_size.py                              744
+split_files.py                               2070
+teil1.json                               61419536
+teil2.json                               61131407
+.ruff_cache\.gitignore                         35
+.ruff_cache\CACHEDIR.TAG                       43
+.ruff_cache\0.15.8\12276669612627542361        79
+old\01_uebung.py                             1869
+old\02_uebungen.py                            526
+old\1+2.py                                     80
+old\countword.py                             1365
+old\fizzbuzz.py                               238
+old\helloworld.py                              22
+old\list.py                                   151
+old\passswords.py                            2366
+
+
+
+== learning-projects-python ==
+
+main.py   6703
+
+
+
+== learning-projects-python-code ==
+
+main.py   6703
+
+
+
+== learning-projects-traumalang ==
+
+.gitignore                             75
+examples_error_handling.tl            379
+LICENSE                              1101
+Makefile                              540
+README.md                            1178
+docs\GRAMMAR.md                      2550
+docs\KEYWORDS.md                     4000
+docs\LANGUAGE.md                     6149
+docs\REWRITER.md                     1932
+examples\error_handling.tl            379
+examples\err_handling_tmp.tl          379
+examples\for_loop.tl                  205
+examples\hello.py                     123
+examples\hello_world_enterprise.tl    366
+examples\params_return.tl             611
+examples\README.md                    326
+examples\reset.tl                     326
+src\ast.c                            1769
+src\ast.h                            1989
+src\cli.c                            6413
+src\cli.h                             127
+src\codegen.c                       24094
+src\codegen.h                         166
+src\explain.c                        5129
+src\explain.h                         146
+src\lexer.c                          7421
+src\lexer.h                          1437
+src\main.c                             87
+src\parser.c                        19601
+src\parser.h                          320
+src\rewrite.c                        8846
+src\rewrite.h                         198
+src\runtime.c                        3407
+src\runtime.h                        1092
+tests\cli_tests.sh                    831
+tests\codegen_tests.c                2229
+tests\lexer_tests.c                  1288
+tests\parser_tests.c                 2246
+tests\rewrite_tests.c                2014
+
+
+
+== utilities-desktop-tools-sorting-script ==
+
+cutdown-to-15-file-formats.py   1065
+sort.py                         2374
+
+
+
+== utilities-desktop-tools-keyboard-automation-tool-python ==
+
+keyboard_automation\key_presser.py     2901
+keyboard_automation\LICENSE            1083
+keyboard_automation\main.py            2267
+keyboard_automation\README.md          2251
+keyboard_automation\requirements.txt     36
+
+
+
+== archive-unsorted-python-spammer ==
+
+main.py                       9528
+spammer_20250322_234947.log    391
+spammer_20250417_180113.log    535
+spammer_20250417_180139.log    103
+spammer_20250607_215422.log    665
+spammer_20250607_215447.log    161
+spammer_20250607_215638.log    173
+spammer_20250607_215924.log    161
+spammer_20250607_220050.log    161
+spammer_20250607_220113.log    161
+spammer_20250703_151442.log    271
+
+
+
+== archive-unsorted-webscrapemaster ==
+
+api_integration.py       2088
+app.py                    316
+authentication.py         153
+dashboard.py              140
+data_cleaning.py          243
+data_export.py            428
+data_visualization.py     246
+error_logging.py          245
+notification_system.py    169
+proxy_support.py          142
+README.md                2242
+requirements.txt           31
+scheduler.py              313
+static\scripts.js         536
+static\styles.css         687
+templates\index.html      586
+
+
+

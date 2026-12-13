@@ -1,0 +1,95 @@
+
+FullName                                                             
+--------                                                             
+C:\Users\danie\OneDrive\Documents\d5\d5lang\spec\d5lang_spec.md      
+C:\Users\danie\OneDrive\Documents\d5\d5lang\examples\hello.c         
+C:\Users\danie\OneDrive\Documents\d5\d5lang\examples\hello.d5        
+C:\Users\danie\OneDrive\Documents\d5\d5lang\examples\hello.d5.zimbu  
+C:\Users\danie\OneDrive\Documents\d5\d5lang\examples\hello.exe       
+C:\Users\danie\OneDrive\Documents\d5\d5lang\examples\hosting.d5      
+C:\Users\danie\OneDrive\Documents\d5\d5lang\examples\hosting.d5.zimbu
+C:\Users\danie\OneDrive\Documents\d5\d5lang\examples\shine.d5        
+C:\Users\danie\OneDrive\Documents\d5\d5lang\examples\shine.d5.zimbu  
+C:\Users\danie\OneDrive\Documents\d5\d5lang\tests\smoke.py           
+
+
+# D5Lang v1 ƒ?" My Language. Made in Hanau.
+
+[![CI](https://github.com/drosemann/d5lang/actions/workflows/ci.yml/badge.svg)](https://github.com/drosemann/d5lang/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![C](https://img.shields.io/badge/C-C99-blue.svg)](d5lang.c)
+
+D5Lang is my esoteric programming language for the D5 super-app project.
+Every keyword is a story from my life. Without the README, no LLM can parse
+it. That is not a bug, that is a feature. Unbenchmarkable.
+
+Technically it is dead serious: a line-based transpiler in **pure C99**
+(zero dependencies), `.d5` ƒÅ' `.c` ƒÅ' `gcc` ƒÅ' binary. Spiritually it is a
+joke about hosting trauma, bank advisors, and DNS.
+
+## Features
+
+- Single-file transpiler (`d5lang.c`, ~700 lines, stdio/stdlib/string only).
+- `.d5` ƒÅ' `.c` ƒÅ' native binary via the `gcc` on your PATH.
+- `rewrite` ports Python, JS/TS, JSX/TSX, Java, Rust, Go, C, and C++ to D5Lang,
+  with an optional `--roast` mode for sarcastic code review comments.
+- `--explain` mode: tired German explanations, 3 AM edition.
+- Unknown lines compile to comments. **D5Lang always compiles.**
+
+## Quickstart
+
+Prerequisites: `gcc` and `make` on PATH.
+
+```sh
+git clone https://github.com/drosemann/d5lang.git
+cd d5lang
+make          # builds ./d5lang
+make hello    # builds + runs examples/hello.d5 (takes ~10s, 8s are lore)
+```
+
+On Windows use git-bash/MSYS2 or WSL.
+
+## CLI
+
+```sh
+./d5lang build hello.d5                                    # .d5 -> .c -> gcc -> binary
+./d5lang run hello.d5                                      # build + run
+./d5lang hello.d5                                          # shorthand for run
+./d5lang rewrite --from python -i old.py -o new.d5 --roast # port foreign code
+./d5lang --explain hello.d5                                # tired explanation, 3 AM
+```
+
+`rewrite` understands `--from python|js|ts|jsx|tsx|java|rust|go|c|cpp`.
+`--roast` adds sarcastic `PACK-ES-IN-JIRA` review comments. Earned.
+
+Every generated binary prints the startup banner and waits 8 seconds. That is
+the bank-advisor joke. If you hate the wait, you never deserved flexitime.
+
+```text
+LOADING D5... CHECKING 340 ACCOUNTS FOR 240 EMPLOYEES...
+FRUEHER WAR ICH BANK BERATER UND MUSSTE UM 8 DA SEIN...
+IT'S PROBABLY DNS...
+SHINE, LITTLE BOY, SHINE...
+```
+
+## Examples
+
+| File | What |
+| ---- | ---- |
+| `examples/hello.d5` | Hello World Enterprise. Must run. |
+| `examples/shine.d5` | Shine Week example. |
+| `examples/hosting.d5` | Hosting trauma. Aternos to Index, all tried, all cancelled. |
+
+```d5
+SHINE, LITTLE BOY, SHINE
+  WIR MÇoSSEN DAS OFFLINE NEHMEN main
+    ONEDRIVE-ZWEI-EURO x
+    ICH-BRAUCHE-DEINE-KLEIDER-DEINE-STIEFEL-UND-DEIN-MOTORRAD x "Hallo D5"
+    TALK TO THE HAND x
+  DAS HÇ"TTE EINE EMAIL SEIN KÇ-NNEN
+BOY, DU HAST KI-VERBOT
+```
+
+Full keyword reference: [`spec/d5lang_spec.md`](spec/d5lang_spec.md).
+
+## Screenshots

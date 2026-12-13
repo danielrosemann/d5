@@ -1,0 +1,31 @@
+In Zeile:1 Zeichen:80
++ ... sl','.eden','node_modules','venv','.venv','__pycache__'); =@(); Get-C ...
++                                                                  ~
+Nach "(" wurde ein Ausdruck erwartet.
+In Zeile:1 Zeichen:166
++ ...  -File -Include *.md,*.MD | ForEach-Object { =False; foreach( in ){ i ...
++                                                                  ~
+Nach "foreach" fehlt ein Variablenname.
+In Zeile:1 Zeichen:148
++ ... hildItem -Recurse -File -Include *.md,*.MD | ForEach-Object { =False; ...
++                                                                 ~
+Die schlieáende "}" fehlt im Anweisungsblock oder der Typdefinition.
+In Zeile:1 Zeichen:170
++ ... e -Include *.md,*.MD | ForEach-Object { =False; foreach( in ){ if(.Fu ...
++                                                                 ~
+Unerwartetes Token ")" in Ausdruck oder Anweisung.
+In Zeile:1 Zeichen:192
++ ... lName -like " *\*\){ =True; break } }; if(-not ){ =Get-Content .FullN ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Die Zeichenfolge hat kein Abschlusszeichen: ".
+In Zeile:1 Zeichen:357
++ ... '*ZIMBU-PORT*'){ +=.FullName } } }; .Count; | Select-Object -First 10
++                                                                           ~
+Schlieáende ")" fehlt nach einem Ausdruck in der Anweisung "if".
+In Zeile:1 Zeichen:171
++ ...  -Include *.md,*.MD | ForEach-Object { =False; foreach( in ){ if(.Ful ...
++                                                                 ~
+Die schlieáende "}" fehlt im Anweisungsblock oder der Typdefinition.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : ExpectedExpression
+ 

@@ -1,0 +1,16 @@
+
+-    "node_modules/canvas": {
+     "node_modules/chownr": {
+-    "node_modules/fast-xml-parser": {
+     "node_modules/follow-redirects": {
+-    "node_modules/pretty-bytes": {
+     "node_modules/proxy-from-env": {
+===PANEL===
+-    "node_modules/@tauri-apps/plugin-shell": {
+     "node_modules/@tauri-apps/plugin-updater": {
+-    "node_modules/prettier": {
+     "node_modules/proxy-addr": {
+-    "node_modules/ts-node": {
+     "node_modules/ts-node/node_modules/arg": {
+
+

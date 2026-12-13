@@ -1,0 +1,29 @@
+Get-ChildItem : Der Zugriff auf den Pfad "C:\Users\danie\.local\share\muse\windows-sandbox" wurde verweigert.
+In Zeile:1 Zeichen:5
++ $s=(Get-ChildItem -Recurse -Force "$HOME\.local\share\muse" | Measure ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (C:\Users\danie\...windows-sandbox:String) [Get-ChildItem], Unauthoriz 
+   edAccessException
+    + FullyQualifiedErrorId : DirUnauthorizedAccessError,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 
+source=11970 dest=11969
+
+Name                   Mode  
+----                   ----  
+feature-config         d-----
+local-tracing          d-----
+memory                 d-----
+model-catalog          d-----
+pace-guardrail         d-----
+plugins                d-----
+sessions               d-----
+skills                 d-----
+windows-sandbox        d-----
+7075626c6963.json      -a---l
+session-index.db       -a---l
+session-index.db-shm   -a---l
+session-index.db-wal   -a----
+tui-history.jsonl      -a---l
+tui-history.jsonl.lock -a---l
+
+

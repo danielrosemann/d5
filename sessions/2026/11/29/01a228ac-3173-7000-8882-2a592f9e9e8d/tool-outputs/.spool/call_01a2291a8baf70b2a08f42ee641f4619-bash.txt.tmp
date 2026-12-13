@@ -1,0 +1,33 @@
+M  app/segments/github/infra-pilot/cli/ipilot/client.py
+M  app/segments/github/infra-pilot/cli/ipilot/commands/feature_flags/__init__.py
+M  app/segments/github/infra-pilot/cli/ipilot/commands/incidents/__init__.py
+M  app/segments/github/infra-pilot/cli/ipilot/commands/infrastructure/backup.py
+M  app/segments/github/infra-pilot/cli/ipilot/commands/infrastructure/server.py
+M  app/segments/github/infra-pilot/cli/ipilot/core/cli.py
+M  app/segments/github/infra-pilot/cli/ipilot/main.py
+M  app/segments/github/infra-pilot/cli/ipilot/output/formatters.py
+M  app/segments/github/infra-pilot/services/management-panel/server/feature-flags.ts
+M  app/segments/github/infra-pilot/services/management-panel/src/components/DatabaseManager.tsx
+M  app/segments/github/infra-pilot/services/management-panel/src/pages/DeployFreeze.tsx
+M  app/segments/github/infra-pilot/services/management-panel/src/pages/Setup.tsx
+M  app/segments/github/infra-pilot/services/orchestrator-agent/alembic/env.py
+M  app/segments/github/infra-pilot/services/orchestrator-agent/config.py
+M  app/segments/github/infra-pilot/services/orchestrator-agent/deploy_freeze.py
+M  app/segments/github/infra-pilot/services/orchestrator-agent/feature_flags.py
+M  app/segments/github/infra-pilot/services/orchestrator-agent/fleet_collect.py
+M  app/segments/github/infra-pilot/services/orchestrator-agent/fun_wave1.py
+M  app/segments/github/infra-pilot/services/orchestrator-agent/fun_wave2.py
+M  app/segments/github/infra-pilot/services/orchestrator-agent/fun_wave3.py
+M  app/segments/github/infra-pilot/services/orchestrator-agent/fun_wave4.py
+M  app/segments/github/infra-pilot/services/orchestrator-agent/fun_wave5.py
+M  app/segments/github/infra-pilot/services/orchestrator-agent/incidents.py
+M  app/segments/github/infra-pilot/services/orchestrator-agent/living_fleet.py
+M  app/segments/github/infra-pilot/services/orchestrator-agent/rbac/models.py
+M  app/segments/github/infra-pilot/services/orchestrator-agent/tests/unit/test_living_fleet.py
+M  app/segments/github/infra-pilot/services/orchestrator-agent/tests/unit/test_vps_manager.py
+M  app/segments/github/infra-pilot/services/orchestrator-agent/vps_instance_persistence.py
+M  app/segments/github/infra-pilot/services/orchestrator-agent/webhook_server.py
+[fix/main-checks 2394c8ca] Apply CI round 2: black formatting, bandit nosec, alembic driver, flag null-guards, lint fixes
+ 29 files changed, 0 insertions(+), 0 deletions(-)
+To https://github.com/danielrosemann/d5.git
+   d363e079..2394c8ca  fix/main-checks -> fix/main-checks

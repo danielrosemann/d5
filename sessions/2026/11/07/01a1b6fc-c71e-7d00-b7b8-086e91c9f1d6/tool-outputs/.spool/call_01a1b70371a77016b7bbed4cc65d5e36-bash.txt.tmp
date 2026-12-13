@@ -1,0 +1,12 @@
+warning: in the working copy of 'services/management-panel/server/cli-bridge.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/server/index.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/PERFORMANCE.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/tests/unit/cli-bridge.test.ts', LF will be replaced by CRLF the next time Git touches it
+A  docs/PERFORMANCE.md
+M  services/management-panel/README.md
+M  services/management-panel/server/cli-bridge-middleware.ts
+M  services/management-panel/server/cli-bridge.ts
+M  services/management-panel/server/index.ts
+A  services/management-panel/tests/unit/cli-bridge.test.ts
+?? local
+?? remote

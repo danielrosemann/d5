@@ -1,0 +1,133 @@
+Read text file `tests/scripts/test_pr_voting.py`.
+(79 line(s) above)
+80|            elif args[:2] == ["pr", "comment"]:
+81|                self.comments.append(args)
+82|        if check and returncode != 0:
+83|            raise subprocess.CalledProcessError(returncode, args)
+84|        return subprocess.CompletedProcess(args, returncode, stdout=stdout, stderr="")
+85|
+86|
+87|def make_pr(
+88|    number=1,
+89|    title="Fix bug",
+90|    author="alice",
+91|    draft=False,
+92|    created="2026-01-01T00:00:00Z",
+93|):
+94|    return {
+95|        "number": number,
+96|        "title": title,
+97|        "author": {"login": author},
+98|        "isDraft": draft,
+99|        "createdAt": created,
+100|    }
+101|
+102|
+103|def make_reaction(user, content):
+104|    return {"user": {"login": user}, "content": content}
+105|
+106|
+107|def run_main(fake, **kwargs):
+108|    argv = ["--repo", "owner/repo"]
+109|    for key, value in kwargs.items():
+110|        if value is True:
+111|            argv.append(f"--{key.replace('_', '-')}")
+112|        elif value is not False:
+113|            argv.extend([f"--{key.replace('_', '-')}", str(value)])
+114|    pr_voting.run_gh = fake
+115|    return pr_voting.main(argv)
+116|
+117|
+118|@pytest.fixture(autouse=True)
+119|def restore_run_gh():
+120|    """Restore the real pr_voting.run_gh after each test."""
+121|    original = pr_voting.run_gh
+122|    yield
+123|    pr_voting.run_gh = original
+124|
+125|
+126|# ── count_votes ──────────────────────────────────────────────────────
+127|
+128|
+129|def test_count_votes_counts_each_user_once():
+130|    pr = make_pr(author="alice")
+131|    up = [
+132|        make_reaction("bob", "+1"),
+133|        make_reaction("bob", "+1"),
+134|        make_reaction("carol", "+1"),
+135|    ]
+136|    down = [make_reaction("dave", "-1")]
+137|    assert pr_voting.count_votes(pr, up, down) == (2, 1, 1)
+138|
+139|
+140|def test_count_votes_ignores_pr_author():
+141|    pr = make_pr(author="alice")
+142|    up = [make_reaction("alice", "+1"), make_reaction("bob", "+1")]
+143|    down = [make_reaction("alice", "-1")]
+144|    assert pr_voting.count_votes(pr, up, down) == (1, 0, 1)
+145|
+146|
+147|def test_count_votes_user_with_both_reactions_cancels_out():
+148|    pr = make_pr(author="alice")
+149|    up = [make_reaction("bob", "+1")]
+150|    down = [make_reaction("bob", "-1"), make_reaction("carol", "-1")]
+151|    assert pr_voting.count_votes(pr, up, down) == (0, 1, -1)
+152|
+153|
+154|# ── select_winner ────────────────────────────────────────────────────
+155|
+156|
+157|def test_select_winner_returns_highest_score():
+158|    candidates = [
+159|        pr_voting.Candidate(1, "a", "alice", "2026-01-01T00:00:00Z", up=1, down=0),
+160|        pr_voting.Candidate(2, "b", "bob", "2026-01-02T00:00:00Z", up=5, down=1),
+161|        pr_voting.Candidate(3, "c", "carol", "2026-01-03T00:00:00Z", up=2, down=0),
+162|    ]
+163|    assert pr_voting.select_winner(candidates).number == 2
+164|
+165|
+166|def test_select_winner_breaks_ties_in_favour_of_oldest():
+167|    candidates = [
+168|        pr_voting.Candidate(1, "a", "alice", "2026-02-01T00:00:00Z", up=2, down=0),
+169|        pr_voting.Candidate(2, "b", "bob", "2026-01-01T00:00:00Z", up=2, down=0),
+170|    ]
+171|    assert pr_voting.select_winner(candidates).number == 2
+172|
+173|
+174|def test_select_winner_skips_ineligible():
+175|    candidate = pr_voting.Candidate(
+176|        1, "a", "alice", "2026-01-01T00:00:00Z", up=3, down=0, eligible=False
+177|    )
+178|    assert pr_voting.select_winner([candidate]) is None
+179|
+180|
+181|# ── is_ci_green ──────────────────────────────────────────────────────
+182|
+183|
+184|def test_is_ci_green_with_no_checks():
+185|    fake = FakeGh(ci_rollup=[])
+186|    pr_voting.run_gh = fake
+187|    assert pr_voting.is_ci_green("owner/repo", 1) is False
+188|
+189|
+190|def test_is_ci_green_pass_on_success_check():
+191|    fake = FakeGh()
+192|    pr_voting.run_gh = fake
+193|    assert pr_voting.is_ci_green("owner/repo", 1) is True
+194|
+195|
+196|def test_is_ci_green_false_on_failed_check():
+197|    fake = FakeGh(ci_green=False)
+198|    pr_voting.run_gh = fake
+199|    assert pr_voting.is_ci_green("owner/repo", 1) is False
+200|
+201|
+202|def test_is_ci_green_pass_on_success_status_context():
+203|    fake = FakeGh(ci_rollup=[{"__typename": "StatusContext", "state": "SUCCESS"}])
+204|    pr_voting.run_gh = fake
+205|    assert pr_voting.is_ci_green("owner/repo", 1) is True
+206|
+207|
+208|def test_is_ci_green_false_on_failed_status_context():
+209|    fake = FakeGh(ci_rollup=[{"__typename": "StatusContext", "state": "FAILURE"}])
+(more lines below)

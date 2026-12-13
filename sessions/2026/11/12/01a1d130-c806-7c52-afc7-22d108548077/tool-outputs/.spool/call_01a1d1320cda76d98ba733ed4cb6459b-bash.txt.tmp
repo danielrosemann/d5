@@ -1,0 +1,30 @@
+
+Name                 Mode  
+----                 ----  
+examples             dar--l
+spec                 dar--l
+d5lang.c             -a---l
+DOKUMENTATION.md     -a---l
+Makefile             -a---l
+README.md            -a---l
+app                  dar--l
+d5lang               dar--l
+docs                 dar--l
+projects             dar--l
+tools                dar--l
+app.js               -a---l
+apps.js              -a---l
+apps2.js             -a---l
+catalog.js           -a---l
+catalog.json         -a---l
+games.js             -a---l
+index.html           -a---l
+styles.css           -a---l
+tools.js             -a---l
+build-docs.ps1       -a---l
+merge-shadowcore.ps1 -a---l
+port-to-d5lang.ps1   -a---l
+D5-PORT-REPORT.md    -a---l
+INTEGRATION.md       -a---l
+
+

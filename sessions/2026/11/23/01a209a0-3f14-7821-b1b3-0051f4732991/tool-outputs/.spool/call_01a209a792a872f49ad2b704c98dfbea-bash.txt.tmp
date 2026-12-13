@@ -1,0 +1,10 @@
+done: commands\CMD_build.java
+done: commands\CMD_setheight.java
+done: commands\CMD_setmap.java
+done: commands\CMD_setspawn.java
+done: commands\CMD_setvillager.java
+done: commands\CMD_stats.java
+done: events\GameListener.java
+done: events\PlaceListener.java
+done: utils\InventoryManager.java
+all-done

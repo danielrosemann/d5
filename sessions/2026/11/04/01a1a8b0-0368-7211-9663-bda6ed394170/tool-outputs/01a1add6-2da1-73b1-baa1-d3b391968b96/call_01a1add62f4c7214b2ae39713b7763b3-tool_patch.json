@@ -1,0 +1,1 @@
+{"files":[{"path":"\\\\?\\C:\\Users\\danie\\OneDrive\\github-repos\\infra-pilot\\services\\management-panel\\src\\components\\OnboardingWizard.tsx","hunks":[{"oldStart":4,"oldLines":7,"newStart":4,"newLines":7,"lines":[" interface Step {","   title: string;","   description: string;","-  target: string;","+","   position?: 'top' | 'bottom' | 'left' | 'right';"," }"," "]}]}]}

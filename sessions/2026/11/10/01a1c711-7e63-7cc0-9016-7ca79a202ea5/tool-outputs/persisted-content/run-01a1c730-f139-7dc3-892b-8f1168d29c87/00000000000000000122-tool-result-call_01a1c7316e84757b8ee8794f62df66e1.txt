@@ -1,0 +1,70 @@
+Read text file `projects/productivity-&-sharing-apps-notenest/src/server.js`. Line endings: CRLF (rendered as LF).
+1|const http = require('http');
+2|const fs = require('fs');
+3|const path = require('path');
+4|const Note = require('./models/Note');
+5|require('dotenv').config();
+6|
+7|const server = http.createServer(async (req, res) => {
+8|    // CORS headers
+9|    res.setHeader('Access-Control-Allow-Origin', '*');
+10|    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+11|    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+12|
+13|    if (req.method === 'OPTIONS') {
+14|        res.writeHead(204);
+15|        res.end();
+16|        return;
+17|    }
+18|
+19|    // Basic authentication middleware
+20|    const auth = req.headers.authorization;
+21|    if (!auth) {
+22|        res.writeHead(401, { 'Content-Type': 'application/json' });
+23|        res.end(JSON.stringify({ error: 'Authentication required' }));
+24|        return;
+25|    }
+26|
+27|    try {
+28|        if (req.method === 'POST' && req.url === '/api/notes') {
+29|            let body = '';
+30|            req.on('data', chunk => {
+31|                body += chunk.toString();
+32|            });
+33|
+34|            req.on('end', async () => {
+35|                try {
+36|                    const { title, content } = JSON.parse(body);
+37|                    const noteId = await Note.create(1, title, content); // Using 1 as dummy userId
+38|                    res.writeHead(201, { 'Content-Type': 'application/json' });
+39|                    res.end(JSON.stringify({ id: noteId }));
+40|                } catch (error) {
+41|                    res.writeHead(400, { 'Content-Type': 'application/json' });
+42|                    res.end(JSON.stringify({ error: 'Invalid request' }));
+43|                }
+44|            });
+45|        } else if (req.method === 'GET' && req.url.startsWith('/api/notes/')) {
+46|            const noteId = req.url.split('/')[3];
+47|            const note = await Note.get(noteId, 1); // Using 1 as dummy userId
+48|
+49|            if (note) {
+50|                res.writeHead(200, { 'Content-Type': 'application/json' });
+51|                res.end(JSON.stringify(note));
+52|            } else {
+53|                res.writeHead(404, { 'Content-Type': 'application/json' });
+54|                res.end(JSON.stringify({ error: 'Note not found' }));
+55|            }
+56|        } else {
+57|            res.writeHead(404, { 'Content-Type': 'application/json' });
+58|            res.end(JSON.stringify({ error: 'Not found' }));
+59|        }
+60|    } catch (error) {
+61|        res.writeHead(500, { 'Content-Type': 'application/json' });
+62|        res.end(JSON.stringify({ error: 'Internal server error' }));
+63|    }
+64|});
+65|
+66|const PORT = process.env.PORT || 3000;
+67|server.listen(PORT, () => {
+68|    console.log(`Server running on port ${PORT}`);
+69|});

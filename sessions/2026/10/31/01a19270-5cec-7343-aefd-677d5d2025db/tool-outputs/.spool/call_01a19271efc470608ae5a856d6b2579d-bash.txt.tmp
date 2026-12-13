@@ -1,0 +1,29 @@
+ArtCraft Launcher      id=artcraft-launcher    repo=storytold/craft-launcher            latest=0.10.0
+CADCraft               id=cadcraft             repo=storytold/cadcraft                  latest=0.14.0
+DeckCraft              id=deckcraft            repo=storytold/deckcraft                 latest=0.12.0
+DesignCraft            id=designcraft          repo=storytold/designcraft               latest=0.14.0
+EffectCraft            id=effectcraft          repo=storytold/effectcraft               latest=0.18.0
+FilmCraft              id=filmcraft            repo=storytold/filmcraft                 latest=0.14.0
+GridCraft              id=gridcraft            repo=storytold/gridcraft                 latest=0.13.0
+LightCraft             id=lightcraft           repo=storytold/lightcraft                latest=0.15.0
+PdfCraft               id=pdfcraft             repo=storytold/pdfcraft                  latest=0.15.0
+PhotoCraft             id=photocraft           repo=storytold/photocraft                latest=0.17.0
+SoundCraft             id=soundcraft           repo=storytold/soundcraft                latest=0.14.0
+VectorCraft            id=vectorcraft          repo=storytold/vectorcraft               latest=0.18.0
+WordCraft              id=wordcraft            repo=storytold/wordcraft                 latest=0.12.0
+
+app_renames:
+repo_renames:
+
+== Sizes ==
+C:\Users\danie\AppData\Local\Programs\ArtCraft Launcher  files=2  MB=24,2
+C:\Program Files\CADCraft  files=17  MB=147,6
+C:\Program Files\FigCraft  files=32  MB=193,7
+C:\Users\danie\AppData\Local\ArtCraft Launcher  files=17  MB=25,7
+C:\Users\danie\AppData\Roaming\ai.storyteller.artcraft-launcher  files=1  MB=0,0
+C:\Users\danie\AppData\Roaming\ai.storyteller.cadcraft  files=1  MB=0,0
+C:\Users\danie\AppData\Roaming\CADCraft  files=2  MB=0,0
+C:\Users\danie\AppData\Roaming\FigCraft  files=1  MB=0,0
+
+== Only craft dirs in Program Files / Local Programs ==
+

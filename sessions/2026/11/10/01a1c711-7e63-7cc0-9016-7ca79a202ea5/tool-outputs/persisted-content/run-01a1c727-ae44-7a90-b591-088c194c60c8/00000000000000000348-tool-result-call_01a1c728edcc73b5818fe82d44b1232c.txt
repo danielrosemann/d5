@@ -1,0 +1,84 @@
+Read text file `projects/browser-games-tic-tac-toe/Tic-Tac-Toe.py`.
+1|import random
+2|
+3|def tictactoe():
+4|    board = [" " for _ in range(9)]
+5|    spieler = "X"
+6|    spielende = False
+7|    spieler_x_punkte = 0
+8|    spieler_o_punkte = 0
+9|    unentschieden_punkte = 0
+10|
+11|    def zeige_brett():
+12|        print("---------")
+13|        for i in range(3):
+14|            print(f"| {board[i*3]} | {board[i*3+1]} | {board[i*3+2]} |")
+15|            print("---------")
+16|
+17|    def gültiger_zug(position):
+18|        if position >= 0 and position <= 8 and board[position] == " ":
+19|            return True
+20|        return False
+21|
+22|    def gewonnen():
+23|        gewinnmöglichkeiten = [
+24|            [0, 1, 2], [3, 4, 5], [6, 7, 8],  # Horizontale
+25|            [0, 3, 6], [1, 4, 7], [2, 5, 8],  # Vertikale
+26|            [0, 4, 8], [2, 4, 6]  # Diagonale
+27|        ]
+28|
+29|        for möglichkeit in gewinnmöglichkeiten:
+30|            if board[möglichkeit[0]] == board[möglichkeit[1]] == board[möglichkeit[2]] != " ":
+31|                return True
+32|        return False
+33|
+34|    def unentschieden():
+35|        return " " not in board
+36|
+37|    def zug_spiel(spieler):
+38|        position = int(input(f"Spieler {spieler}, wähle eine Position (0-8): "))
+39|
+40|        if gültiger_zug(position):
+41|            board[position] = spieler
+42|            zeige_brett()
+43|            if gewonnen():
+44|                print(f"Spieler {spieler} hat gewonnen!")
+45|                return True
+46|            if unentschieden():
+47|                print("Unentschieden!")
+48|                return True
+49|            return False
+50|        else:
+51|            print("Ungültiger Zug!")
+52|            return zug_spiel(spieler)
+53|
+54|    def ai_zug():
+55|        freie_positionen = [i for i, feld in enumerate(board) if feld == " "]
+56|        return random.choice(freie_positionen)
+57|
+58|    zeige_brett()
+59|
+60|    while not spielende:
+61|        if spieler == "X":
+62|            spielende = zug_spiel(spieler)
+63|            if spielende:
+64|                spieler_x_punkte += 1
+65|        else:
+66|            print("KI macht einen Zug...")
+67|            position = ai_zug()
+68|            board[position] = spieler
+69|            zeige_brett()
+70|            if gewonnen():
+71|                print(f"Spieler {spieler} hat gewonnen!")
+72|                spieler_o_punkte += 1
+73|                spielende = True
+74|            elif unentschieden():
+75|                print("Unentschieden!")
+76|                unentschieden_punkte += 1
+77|                spielende = True
+78|
+79|        spieler = "O" if spieler == "X" else "X"
+80|
+81|    print(f"Endstand: X - {spieler_x_punkte}, O - {spieler_o_punkte}, Unentschieden - {unentschieden_punkte}")
+82|
+83|tictactoe()

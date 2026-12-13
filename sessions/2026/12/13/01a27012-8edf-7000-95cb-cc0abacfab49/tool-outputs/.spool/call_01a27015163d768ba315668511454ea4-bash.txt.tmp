@@ -1,0 +1,12 @@
+removed node_modules/canvas
+removed node_modules/fast-xml-parser
+removed node_modules/pretty-bytes
+root removed "canvas": "^3.2.3",
+root removed "fast-xml-parser": "^5.12.1",
+root removed "pretty-bytes": "^7.2.0",
+removed node_modules/@tauri-apps/plugin-shell
+removed node_modules/prettier
+removed node_modules/ts-node
+root removed "@tauri-apps/plugin-shell": "^2.6.0",
+root removed "prettier": "^3.10.1",
+root removed "ts-node": "^10.9.2",

@@ -1,0 +1,208 @@
+Read text file `services/orchestrator-agent/integration.py`.
+1|"""Integration layer: database migrations, PostgreSQL helpers, and notification proxying."""
+2|
+3|import asyncio
+4|import logging
+5|import os
+6|from typing import Any, Dict, Optional
+7|
+8|import requests
+9|from config import config
+10|
+11|logger = logging.getLogger(__name__)
+12|
+13|REQUEST_TIMEOUT = 5
+14|
+15|
+16|def _send_request(
+17|    method: str, endpoint: str, data: Optional[Dict[str, Any]] = None
+18|) -> tuple:
+19|    """Send an HTTP request to the integration service.
+20|
+21|    Args:
+22|        method: HTTP method (GET or POST).
+23|        endpoint: API endpoint path.
+24|        data: Optional JSON payload for POST requests.
+25|
+26|    Returns:
+27|        A tuple of ``(success, response_data)``.
+28|    """
+29|    url = f"{config.INTEGRATION_SERVICE_URL}{endpoint}"
+30|    try:
+31|        if method == "GET":
+32|            response = requests.get(url, timeout=REQUEST_TIMEOUT)
+33|        elif method == "POST":
+34|            response = requests.post(url, json=data, timeout=REQUEST_TIMEOUT)
+35|        else:
+36|            logger.warning("Unsupported HTTP method: %s", method)
+37|            return False, None
+38|
+39|        if response.status_code in (200, 201):
+40|            return True, response.json()
+41|        logger.warning(
+42|            "Request failed with status %s: %s", response.status_code, response.text
+43|        )
+44|        return False, None
+45|    except requests.Timeout:
+46|        logger.warning("Request timeout for %s", endpoint)
+47|        return False, None
+48|    except requests.RequestException as exc:
+49|        logger.warning("Request error for %s: %s", endpoint, exc)
+50|        return False, None
+51|    except ValueError as exc:
+52|        logger.warning("Failed to parse response JSON: %s", exc)
+53|        return False, None
+54|
+55|
+56|def get_db_connection():
+57|    """Create and return a new PostgreSQL database connection.
+58|
+59|    Returns:
+60|        A ``psycopg2.connection`` instance.
+61|    """
+62|    from db import get_sync_connection
+63|
+64|    return get_sync_connection()
+65|
+66|
+67|def _build_database_url() -> str:
+68|    """Build a SQLAlchemy URL from DATABASE_URL or the DB_* config values."""
+69|    database_url = os.getenv("DATABASE_URL", "")
+70|    if database_url:
+71|        return database_url.replace("postgres://", "postgresql://")
+72|    return "postgresql://{user}:{password}@{host}:{port}/{name}".format(
+73|        user=config.DB_USER,
+74|        password=config.DB_PASSWORD,
+75|        host=config.DB_HOST,
+76|        port=config.DB_PORT,
+77|        name=config.DB_NAME,
+78|    )
+79|
+80|
+81|def run_db_migrations() -> None:
+82|    """Apply all pending Alembic migrations to the configured database.
+83|
+84|    Migrations live in ``alembic/versions/`` and are the single source of
+85|    truth for the schema. Run synchronously (blocking) at startup; the
+86|    async wrapper below offloads it to a worker thread.
+87|    """
+88|    from alembic import command
+89|    from alembic.config import Config
+90|
+91|    service_root = os.path.dirname(os.path.abspath(__file__))
+92|    cfg = Config(os.path.join(service_root, "alembic.ini"))
+93|    cfg.set_main_option("script_location", os.path.join(service_root, "alembic"))
+94|    cfg.set_main_option("sqlalchemy.url", _build_database_url())
+95|    command.upgrade(cfg, "head")
+96|    logger.info("Database migrations applied (upgrade head)")
+97|
+98|
+99|async def init_database_tables():
+100|    """Apply all pending database migrations.
+101|
+102|    Kept as an async function with the historical name so existing call
+103|    sites (main.py) stay unchanged. Runs ``alembic upgrade head``.
+104|    """
+105|    await asyncio.to_thread(run_db_migrations)
+106|
+107|
+108|async def notify_integration(event_type: str, data: Dict[str, Any]) -> bool:
+109|    """Send a server event notification to the integration service.
+110|
+111|    Args:
+112|        event_type: The type of event (e.g. ``server_created``).
+113|        data: Event payload data.
+114|
+115|    Returns:
+116|        ``True`` if the notification was sent successfully.
+117|    """
+118|    payload = {
+119|        "event_type": event_type,
+120|        "server_name": data.get("server_name"),
+121|        "details": data,
+122|    }
+123|    success, _ = _send_request("POST", "/api/notifications/server-event", payload)
+124|    return success
+125|
+126|
+127|async def notify_server_created(server_id: str, server_name: str) -> bool:
+128|    """Notify that a server was created."""
+129|    data = {
+130|        "server_id": server_id,
+131|        "server_name": server_name,
+132|        "service": "orchestrator",
+133|    }
+134|    return await notify_integration("server_created", data)
+135|
+136|
+137|async def notify_server_started(server_id: str, server_name: str) -> bool:
+138|    """Notify that a server was started."""
+139|    data = {
+140|        "server_id": server_id,
+141|        "server_name": server_name,
+142|        "service": "orchestrator",
+143|    }
+144|    return await notify_integration("server_started", data)
+145|
+146|
+147|async def notify_server_stopped(server_id: str, server_name: str) -> bool:
+148|    """Notify that a server was stopped."""
+149|    data = {
+150|        "server_id": server_id,
+151|        "server_name": server_name,
+152|        "service": "orchestrator",
+153|    }
+154|    return await notify_integration("server_stopped", data)
+155|
+156|
+157|async def notify_server_deleted(server_id: str, server_name: str) -> bool:
+158|    """Notify that a server was deleted."""
+159|    data = {
+160|        "server_id": server_id,
+161|        "server_name": server_name,
+162|        "service": "orchestrator",
+163|    }
+164|    return await notify_integration("server_deleted", data)
+165|
+166|
+167|async def sync_user_to_integration(
+168|    user_id: str, email: str, username: str
+169|) -> Dict[str, Any]:
+170|    """Synchronise a user record to the integration service.
+171|
+172|    Args:
+173|        user_id: The Discord user ID.
+174|        email: The user's email address.
+175|        username: The user's display name.
+176|
+177|    Returns:
+178|        The API response dict, or an empty dict on failure.
+179|    """
+180|    payload = {"email": email, "username": username, "discord_id": user_id}
+181|    success, response = _send_request("POST", "/api/users", payload)
+182|    return response or {}
+183|
+184|
+185|async def get_unified_metrics() -> Dict[str, Any]:
+186|    """Fetch unified dashboard metrics from the integration service.
+187|
+188|    Returns:
+189|        The metrics response dict, or an empty dict on failure.
+190|    """
+191|    success, response = _send_request("GET", "/api/metrics/dashboard")
+192|    return response or {}
+193|
+194|
+195|async def broadcast_notification(message: str, title: str = "Notification") -> bool:
+196|    """Broadcast a notification through the integration service.
+197|
+198|    Args:
+199|        message: The notification body.
+200|        title: The notification title.
+201|
+202|    Returns:
+203|        ``True`` if broadcast was successful.
+204|    """
+205|    payload = {"content": message, "title": title}
+206|    success, _ = _send_request("POST", "/api/notifications", payload)
+207|    return success

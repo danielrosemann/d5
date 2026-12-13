@@ -1,0 +1,64 @@
+c7c649d5 Port the d5 app from app/ to d5stack/
+5b01ce0d t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZjVhNGI1ZjBjZTA3Yjg3ZmJkZjkxZjUyNzA3YzcxODg/ordinal/0
+b964cd1e t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/OTllZjFkNzZkN2M3YjA3MjBhN2MxY2YzOGZhNDcxNTc/ordinal/1
+d40b5d49 Fix failing main checks (#21)
+d363e079 Fix failing main checks: orchestrator, CLI coverage, panel, gitlinks
+===
+5ae8ce51 Merge pull request #29 from danielrosemann/feature/25-more-open-ideas
+18c61b65 Add 25 more open ideas nobody else can build
+92f086ed Merge pull request #22 from danielrosemann/feature/dice-roller
+ebec1d01 docs(screenshots): refresh panel captures [skip ci]
+d40b5d49 Fix failing main checks (#21)
+b0fb032e Add Dice roller tool to Play
+ae5aca08 Bump the dev-dependencies group (#20)
+c5f155f8 Bump the prod-patch-minor group (#19)
+0b9f0b8a Update pytest-asyncio requirement (#18)
+fa4ee009 Bump croniter (#17)
+9f1008ed Bump the patch-and-minor group (#16)
+6e4d99ba Bump pyyaml (#15)
+253b0e2d Bump vite from 5.4.21 to 8.4.0 in /app (#14)
+57b943b9 Bump solid-js from 1.9.20 to 2.0.4 in /app (#13)
+0f5a4c20 Bump pyyaml (#12)
+===ARCHIVE-PKG===
+fatal: path 'archive/app-pre-d5stack/package.json' does not exist in 'HEAD'
+===FUN-OURS===
+"""Welle-1 CLI: lokale Spass-Befehle (brauchen keine API)."""
+
+import typer
+
+app = typer.Typer(help="Welle 1: Deploy-Wetter, Horoskope, Seismograph & Co.")
+
+
+@app.command()
+def wetter(freitag: bool = False, fehlerquote: float = 0.0, incidents: int = 0):
+    """Deploy-Wetterbericht (rein informativ, blockiert nie)."""
+    import sys
+
+    sys.path.insert(0, "services/orchestrator-agent")
+    from fun_wave1 import deploy_wetter as _w
+
+    typer.echo(_w(freitag, fehlerquote, incidents))
+
+
+@app.command()
+def horoskop(app_name: str):
+    """Tages-Horoskop fuer eine App."""
+    import sys
+
+    sys.path.insert(0, "services/orchestrator-agent")
+    from fun_wave1 import horoskop as _h
+
+    typer.echo(_h(app_name)["text"])
+
+
+@app.command()
+def blame_poetic(ursache: str):
+    """Gescheiterte Aenderung als Haiku + echte Ursache."""
+    import sys
+
+    sys.path.insert(0, "services/orchestrator-agent")
+    from fun_wave1 import blame_poetic as _b
+
+    r = _b(ursache)
+    typer.echo(r["haiku"])
+    typer.echo(f"Ursache: {r['cause']}")

@@ -1,0 +1,83 @@
+Read text file `tests/cli/test_config_profiles.py`.
+(84 line(s) above)
+85|        with patch.dict(
+86|            os.environ,
+87|            {"IPILOT_TOKEN": "env-token", "IPILOT_OUTPUT": "yaml"},
+88|        ):
+89|            config = load_config()
+90|        assert config["token"] == "env-token"
+91|        assert config["output_format"] == "yaml"
+92|
+93|
+94|class TestSaveConfigProfiles:
+95|    def test_save_with_profile_writes_profile_file(self, config_dir):
+96|        from cli.ipilot.config import save_config
+97|
+98|        save_config({"api_url": "https://x", "token": "t", "profile": "prod"})
+99|        saved = json.loads((config_dir / "config-prod.json").read_text())
+100|        assert saved["api_url"] == "https://x"
+101|        assert "profile" not in saved
+102|
+103|    def test_save_preserves_profile_key_in_input(self, config_dir):
+104|        from cli.ipilot.config import save_config
+105|
+106|        config = {"api_url": "https://x", "profile": "prod"}
+107|        save_config(config)
+108|        assert config["profile"] == "prod"
+109|
+110|    def test_save_io_error_logs(self, config_dir, caplog):
+111|        import logging
+112|
+113|        from cli.ipilot.config import save_config
+114|
+115|        with patch(
+116|            "cli.ipilot.config.open", side_effect=OSError("denied")
+117|        ), caplog.at_level(logging.ERROR):
+118|            save_config({"api_url": "https://x"})
+119|        assert "Failed to save config" in caplog.text
+120|
+121|
+122|class TestGetSetUnsetProfiles:
+123|    def test_get_with_profile(self):
+124|        with patch(
+125|            "cli.ipilot.config.load_config",
+126|            return_value={"api_key": "prof-key"},
+127|        ) as mocked:
+128|            from cli.ipilot.config import get
+129|
+130|            assert get("api_key", profile="prod") == "prof-key"
+131|            mocked.assert_called_once_with(profile="prod")
+132|
+133|    def test_set_key_with_profile_persists(self, config_dir):
+134|        from cli.ipilot.config import set_key
+135|
+136|        set_key("api_key", "k", profile="qa")
+137|        saved = json.loads((config_dir / "config-qa.json").read_text())
+138|        assert saved["api_key"] == "k"
+139|
+140|    def test_unset_key_with_profile(self, config_dir):
+141|        from cli.ipilot.config import set_key, unset_key
+142|
+143|        set_key("api_key", "k", profile="qa")
+144|        unset_key("api_key", profile="qa")
+145|        saved = json.loads((config_dir / "config-qa.json").read_text())
+146|        assert "api_key" not in saved
+147|
+148|
+149|class TestListAndDeleteProfiles:
+150|    def test_list_profiles(self, config_dir):
+151|        from cli.ipilot.config import list_profiles
+152|
+153|        config_dir.mkdir(exist_ok=True)
+154|        (config_dir / "config-prod.json").write_text("{}")
+155|        (config_dir / "config-qa.json").write_text("{}")
+156|        (config_dir / "config.json").write_text("{}")
+157|        (config_dir / "unrelated.txt").write_text("x")
+158|        assert sorted(list_profiles()) == ["prod", "qa"]
+159|
+160|    def test_list_profiles_missing_dir_returns_empty(self, config_dir):
+161|        from cli.ipilot.config import list_profiles
+162|
+163|        assert list_profiles() == []
+164|
+(more lines below)

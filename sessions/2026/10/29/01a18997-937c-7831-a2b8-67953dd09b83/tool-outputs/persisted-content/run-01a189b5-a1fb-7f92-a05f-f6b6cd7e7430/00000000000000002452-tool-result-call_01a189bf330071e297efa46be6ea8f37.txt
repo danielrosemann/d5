@@ -1,0 +1,133 @@
+Read text file `services/orchestrator-agent/webhook_server.py`.
+(258 line(s) above)
+259|            permission.value,
+260|            org_id,
+261|        )
+262|        _count_auth_failure("rbac_403")
+263|        return web.json_response(
+264|            {"error": f"{permission.value} permission required"}, status=403
+265|        )
+266|    return None
+267|
+268|
+269|async def rbac_org_delete(request: web.Request) -> web.Response:
+270|    """Delete an organization and its persisted state (requires org:delete).
+271|
+272|    Trust model: see ``_require_actor_permission`` – the federation token
+273|    holder asserts ``actor_user_id``; this check scopes/audits the operation
+274|    but does not authenticate the actor independently.
+275|    """
+276|    org_id = request.match_info["org_id"]
+277|    if rbac_engine.get_org(org_id) is None:
+278|        return web.json_response({"error": f"unknown org: {org_id}"}, status=404)
+279|    # Principal-bound authorization
+280|    err = _require_actor_permission(request, org_id, Permission.ORG_DELETE)
+281|    if err:
+282|        return err
+283|    # Persist first – if DB fails, do not mutate in-memory state (atomic)
+284|    before = rbac_store.rbac_persist_failures
+285|    await rbac_store.delete_org(org_id)
+286|    if rbac_store.rbac_persist_failures > before:
+287|        logger.error(
+288|            "Failed to persist org delete %s; in-memory state unchanged", org_id
+289|        )
+290|        return web.json_response(
+291|            {"error": "persistence failed, org not deleted"}, status=500
+292|        )
+293|    rbac_engine.delete_org(org_id)
+294|    return web.json_response({"deleted": org_id})
+295|
+296|
+297|async def rbac_role_delete(request: web.Request) -> web.Response:
+298|    """Delete a custom role (built-ins cannot be deleted, requires actor with org:manage).
+299|
+300|    Trust model: see ``_require_actor_permission`` – the federation token
+301|    holder asserts ``actor_user_id``; this check scopes/audits the operation
+302|    but does not authenticate the actor independently.
+303|    """
+304|    role_name = request.match_info["role_name"]
+305|    role = rbac_engine.get_role(role_name)
+306|    if role is None:
+307|        return web.json_response({"error": f"unknown role: {role_name}"}, status=404)
+308|    if role.is_builtin:
+309|        return web.json_response({"error": "cannot delete built-in role"}, status=400)
+310|    # Role is global – require actor who can manage orgs; use first org of actor or require actor_user_id with any org
+311|    actor_user_id = (
+312|        request.query.get("actor_user_id")
+313|        or request.headers.get("X-Actor-User-Id")
+314|        or request.headers.get("X-User-Id")
+315|    )
+316|    if not actor_user_id:
+317|        return web.json_response(
+318|            {"error": "actor_user_id required for role deletion"}, status=401
+319|        )
+320|    if not _SAFE_ID_PATTERN.fullmatch(actor_user_id):
+321|        return web.json_response({"error": "invalid actor_user_id format"}, status=400)
+322|    # Check that actor has at least org:manage in any org they belong to
+323|    actor_orgs = rbac_engine.list_orgs_for_user(actor_user_id)
+324|    if not any(
+325|        rbac_engine.has_permission(actor_user_id, Permission.ORG_MANAGE, org_id=o.id)
+326|        for o in actor_orgs
+327|    ):
+328|        # Also allow owner/admin who may not yet have org? Fallback to global check via first org
+329|        logger.warning(
+330|            "RBAC deny: actor %s lacks org:manage for role delete", actor_user_id
+331|        )
+332|        _count_auth_failure("rbac_403")
+333|        return web.json_response(
+334|            {"error": "org:manage permission required"}, status=403
+335|        )
+336|    # Persist first – if DB fails, do not mutate in-memory state (atomic,
+337|    # same ordering as rbac_org_delete / rbac_membership_delete). The
+338|    # built-in guard above ensures we never delete a built-in DB row.
+339|    before = rbac_store.rbac_persist_failures
+340|    await rbac_store.delete_role(role_name)
+341|    if rbac_store.rbac_persist_failures > before:
+342|        logger.error(
+343|            "Failed to persist role delete %s; in-memory state unchanged", role_name
+344|        )
+345|        return web.json_response(
+346|            {"error": "persistence failed, role not deleted"}, status=500
+347|        )
+348|    if not rbac_engine.delete_role(role_name):
+349|        # Defensive: is_builtin was checked above, so this means the role
+350|        # vanished between the lookup and now – DB row is already gone.
+351|        logger.warning("Role %s missing from engine after persisted delete", role_name)
+352|    return web.json_response({"deleted": role_name})
+353|
+354|
+355|async def rbac_membership_delete(request: web.Request) -> web.Response:
+356|    """Revoke a membership (role assignment, requires member:remove).
+357|
+358|    Trust model: see ``_require_actor_permission`` – the federation token
+359|    holder asserts ``actor_user_id``; this check scopes/audits the operation
+360|    but does not authenticate the actor independently.
+361|    """
+362|    try:
+363|        body = await request.json()
+364|    except Exception:
+365|        return web.json_response({"error": "invalid JSON body"}, status=400)
+366|    user_id = body.get("user_id")
+367|    org_id = body.get("org_id")
+368|    project_id = str(body.get("project_id", ""))
+369|    actor_user_id = (
+370|        body.get("actor_user_id")
+371|        or request.query.get("actor_user_id")
+372|        or request.headers.get("X-Actor-User-Id")
+373|    )
+374|    if not all(isinstance(v, str) and v for v in (user_id, org_id)):
+375|        return web.json_response(
+376|            {"error": "user_id and org_id are required"}, status=400
+377|        )
+378|    if not actor_user_id:
+379|        return web.json_response(
+380|            {"error": "actor_user_id required for revocation"}, status=401
+381|        )
+382|    if not _SAFE_ID_PATTERN.fullmatch(actor_user_id) or not _SAFE_ID_PATTERN.fullmatch(
+383|        user_id
+384|    ):
+385|        return web.json_response({"error": "invalid user_id format"}, status=400)
+386|    if not rbac_engine.has_permission(
+387|        actor_user_id, Permission.MEMBER_REMOVE, org_id=org_id
+388|    ):
+(more lines below)

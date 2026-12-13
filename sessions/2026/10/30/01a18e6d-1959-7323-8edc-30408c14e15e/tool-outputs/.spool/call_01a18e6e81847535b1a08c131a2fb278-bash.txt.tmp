@@ -1,0 +1,18 @@
+gofmt : Die Benennung "gofmt" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines 
+ausfhrbaren Programms erkannt. šberprfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern 
+enthalten), und wiederholen Sie den Vorgang.
+In Zeile:1 Zeichen:24
++ cd traumalang-wild-go; gofmt -l .; go vet ./... 2>&1 | head -20
++                        ~~~~~
+    + CategoryInfo          : ObjectNotFound: (gofmt:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+go : Die Benennung "go" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausfhrbaren 
+Programms erkannt. šberprfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern enthalten), und 
+wiederholen Sie den Vorgang.
+In Zeile:1 Zeichen:36
++ cd traumalang-wild-go; gofmt -l .; go vet ./... 2>&1 | head -20
++                                    ~~
+    + CategoryInfo          : ObjectNotFound: (go:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 

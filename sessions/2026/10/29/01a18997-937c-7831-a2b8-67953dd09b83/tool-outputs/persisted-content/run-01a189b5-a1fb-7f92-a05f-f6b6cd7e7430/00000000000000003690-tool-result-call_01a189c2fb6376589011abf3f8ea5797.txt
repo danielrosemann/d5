@@ -1,0 +1,133 @@
+Read text file `services/orchestrator-agent/manifest/engine.py`.
+(129 line(s) above)
+130|
+131|            # Check provider
+132|            if actual.provider != inst.provider:
+133|                entries.append(
+134|                    DriftEntry(
+135|                        instance_name=inst.name,
+136|                        field="provider",
+137|                        expected=inst.provider,
+138|                        actual=actual.provider,
+139|                        severity=DriftSeverity.WARNING,
+140|                    )
+141|                )
+142|
+143|            # Check CPU
+144|            if abs(actual.spec.cpu_cores - inst.cpu) > 0.1:
+145|                entries.append(
+146|                    DriftEntry(
+147|                        instance_name=inst.name,
+148|                        field="cpu_cores",
+149|                        expected=inst.cpu,
+150|                        actual=actual.spec.cpu_cores,
+151|                        severity=DriftSeverity.WARNING,
+152|                    )
+153|                )
+154|
+155|            # Check memory
+156|            if actual.spec.memory_mb != inst.memory_mb:
+157|                entries.append(
+158|                    DriftEntry(
+159|                        instance_name=inst.name,
+160|                        field="memory_mb",
+161|                        expected=inst.memory_mb,
+162|                        actual=actual.spec.memory_mb,
+163|                        severity=DriftSeverity.WARNING,
+164|                    )
+165|                )
+166|
+167|            # Check image
+168|            if actual.spec.image != inst.image:
+169|                entries.append(
+170|                    DriftEntry(
+171|                        instance_name=inst.name,
+172|                        field="image",
+173|                        expected=inst.image,
+174|                        actual=actual.spec.image,
+175|                        severity=DriftSeverity.WARNING,
+176|                    )
+177|                )
+178|
+179|        # Check networks
+180|        docker_client = self._docker_client()
+181|        if docker_client is not None:
+182|            existing_networks = {n.name for n in docker_client.networks.list()}
+183|            for net in desired.spec.networks:
+184|                if net.name not in existing_networks:
+185|                    entries.append(
+186|                        DriftEntry(
+187|                            instance_name=net.name,
+188|                            field="network_exists",
+189|                            expected=True,
+190|                            actual=False,
+191|                            severity=DriftSeverity.ERROR,
+192|                            message=f"Network '{net.name}' is defined but does not exist",
+193|                        )
+194|                    )
+195|
+196|        # Check storage volumes
+197|        if docker_client is not None:
+198|            existing_volumes = {v.name for v in docker_client.volumes.list()}
+199|            for vol in desired.spec.storage:
+200|                if vol.name not in existing_volumes:
+201|                    entries.append(
+202|                        DriftEntry(
+203|                            instance_name=vol.name,
+204|                            field="volume_exists",
+205|                            expected=True,
+206|                            actual=False,
+207|                            severity=DriftSeverity.ERROR,
+208|                            message=f"Volume '{vol.name}' is defined but does not exist",
+209|                        )
+210|                    )
+211|                else:
+212|                    # Check size
+213|                    vol_info = docker_client.volumes.get(vol.name)
+214|                    labels = getattr(vol_info, "labels", {}) or {}
+215|                    desired_size = labels.get("size_gb")
+216|                    if desired_size and str(vol.size_gb) != desired_size:
+217|                        entries.append(
+218|                            DriftEntry(
+219|                                instance_name=vol.name,
+220|                                field="volume_size_gb",
+221|                                expected=vol.size_gb,
+222|                                actual=int(desired_size),
+223|                                severity=DriftSeverity.WARNING,
+224|                            )
+225|                        )
+226|
+227|        # Instances that exist but are not in the manifest
+228|        for name in current_names - desired_names:
+229|            entries.append(
+230|                DriftEntry(
+231|                    instance_name=name,
+232|                    field="exists",
+233|                    expected=False,
+234|                    actual=True,
+235|                    severity=DriftSeverity.WARNING,
+236|                    message=f"Instance '{name}' exists but is not in the manifest",
+237|                )
+238|            )
+239|
+240|        return DriftReport(
+241|            manifest_name=desired.metadata.name,
+242|            total_instances=len(desired.spec.instances),
+243|            drifted_instances=len({e.instance_name for e in entries}),
+244|            entries=entries,
+245|        )
+246|
+247|    # ------------------------------------------------------------------
+248|    # Reconciliation
+249|    # ------------------------------------------------------------------
+250|    async def reconcile(self, desired: InfraFile) -> ReconcileResult:
+251|        """Converge actual infrastructure toward the desired manifest."""
+252|        desired.validate()
+253|        result = ReconcileResult(
+254|            manifest_name=desired.metadata.name,
+255|            dry_run=self.dry_run,
+256|        )
+257|
+258|        # Index current instances by name across all providers
+259|        current: Dict[str, InstanceInfo] = {}
+(more lines below)

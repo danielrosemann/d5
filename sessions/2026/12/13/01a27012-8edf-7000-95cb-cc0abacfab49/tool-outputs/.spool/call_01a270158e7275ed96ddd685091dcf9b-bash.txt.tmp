@@ -1,0 +1,398 @@
+
+app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/BlogForge
+app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/Forumino
+app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/blog
+app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/blog-forum-with-z.ai
+app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/blog-website-frontend---backend
+===MERGED-CHECK===
+100644 333656c3a9ff479d08591af1d8e48adb0484b43c 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/.env
+100644 0d7da9e1e509eaf4b8f7f353c7a8f389865de95f 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/.env.example
+100644 79d89d44ea3969513221278f9df3e6682a5acd53 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/README.md
+100644 a9ca66589f28af226381e492188e8fefdb53a551 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/app/__init__.py
+100644 343677b939f5f24b4ac438e05bab7701c04a26de 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/app/admin.py
+100644 09e046140802a5f7c518372d52d470ae82282b62 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/app/auth.py
+100644 ad21a84ffcc0899b98332a5bbe24fc075ba16150 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/app/blog.py
+100644 cb3c293a7b178ba51119b163a78757ea3e54e643 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/app/models.py
+100644 e67d4c85f8072e53fb5015cfeda9060b028b8f65 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/requirements.txt
+100644 8c64bbf56881ccc4feddfb70f1e8941106b3d7f8 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/run.bat
+100644 15054f07aee0e2b191fdc56eb56743a77561614f 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/setup.bat
+100644 2ed6c38d18492df1ae5239213112edc7f249576f 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/static/css/style.css
+100644 69e309219e64ff8f6f259f8f4ce53c59a60ae410 0	archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-
+community-platforms-blogforge/templates/admin/index.html
+100644 a1d25475144e41d6e807ac34dbf909e074b5a7a1 0	archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-
+community-platforms-blogforge/templates/admin/post_form.html
+100644 0f0bc753a577bbfc36249cfbf4f8da7b55e987dd 0	archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-
+community-platforms-blogforge/templates/auth/login.html
+100644 3da75d512dfd089472d978de518ddeb0283756e5 0	archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-
+community-platforms-blogforge/templates/auth/register.html
+100644 701b3f67d532d5b85672358ae90278898f44f016 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/templates/base.html
+100644 26ec093f019df29513f650e5ce18accf1e8aa043 0	archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-
+community-platforms-blogforge/templates/blog/index.html
+100644 af7a73e6a482b1831f4fcfa7894e3f2b6efbeb1c 0	archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-
+community-platforms-blogforge/templates/blog/post_detail.html
+100644 8d91adb0825d09db2f9ced531fb679b75fd40c82 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/wsgi.py
+100644 b2ea599faa92c05b07f98f0c99e7bcc47dc5f379 0	archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-
+community-platforms-forumino/.cursor/rules/convex_rules.mdc
+100644 fe60c1c66c2b8110a20d8c38a48e0ff18b13725b 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/.gitignore
+100644 adcee943984917f3c2682ddc7dcf0f706933afb3 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/README.md
+100644 299ea38860c2daa2fbbfdd46718fcd6149889128 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/components.json
+100644 edaa7469cea502e880a6286530330f946bbccb29 0	archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-
+community-platforms-forumino/convex/_generated/api.d.ts
+100644 3f9c482df72abbb66c9ee7b1bb3df81775e381a5 0	archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-
+community-platforms-forumino/convex/_generated/api.js
+100644 8541f319efa30c64b1245eeb0bd8febd69b6b5fd 0	archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-
+community-platforms-forumino/convex/_generated/dataModel.d.ts
+100644 7f337a43829b2dc7dccea582deb18c8cead7cdac 0	archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-
+community-platforms-forumino/convex/_generated/server.d.ts
+100644 566d4858eba52ec36c2442db0107ec586741e6d5 0	archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-
+community-platforms-forumino/convex/_generated/server.js
+100644 f4eb564611664c3f7c3657c333a7c5777c27bfea 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/convex/auth.config.ts
+100644 4b8b74e614928838e3b67389078d8b676e9063f3 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/convex/auth.ts
+100644 baecea87b20d2ee10793b8cd789bb135f76fc843 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/convex/forum.ts
+100644 1816e5b26cd42bf82d5116f312b3b51ce8b6498a 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/convex/http.ts
+100644 c42a104040fe7557f097eaaea89ab40d0bae0902 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/convex/schema.ts
+100644 6fa874e81646f27b273658bd0664c1d1f0a90248 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/convex/tsconfig.json
+100644 d5504f1254c4e2058d7d5282f502378e7e15d739 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/eslint.config.js
+100644 2552627139e204591c256c5149e59033a7aa6465 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/index.html
+100644 4ac481d5523fea594dbdea20dff42d90fec4adc9 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/package.json
+100644 88a3558e20f74985f03f9acb072d6b0a769b881d 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/postcss.config.cjs
+100644 f674a1783ba6dfeb80004643a14e65a6b29da372 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/setup.mjs
+100644 6319a38289ee88f700e57bcb199221e539ef8b37 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/src/App.tsx
+100644 cb17340a654620fe2b99eae35b5d236718ea7cd3 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/src/ForumView.tsx
+100644 2daf9e4efe5c51fa3ce9848669ee0df79d644a99 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/src/SignInForm.tsx
+100644 c005b71d89c5c3812ba491df3aba426897988b8d 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/src/SignOutButton.tsx
+100644 67482e42e7555bf62fc4a74a6067e7336d1ca9bc 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/src/index.css
+100644 bd0c391ddd1088e9067844c48835bf4abcd61783 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/src/lib/utils.ts
+100644 1fd3b65945e3b9ffbaab6f0da32ee094781720e7 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/src/main.tsx
+100644 11f02fe2a0061d6e6e1f271b21da95423b448b32 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/src/vite-env.d.ts
+100644 ec7c4fc9a069e7bf3a01e328d4d9e7cf1b21b785 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/tailwind.config.js
+100644 1055250d53bba6c09264f1c3860eebe0ebe20c38 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/tsconfig.app.json
+100644 fec8c8e5c2180153eb5f3cab9eb70001cd99964b 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/tsconfig.json
+100644 85b71dc039c408af4a5990faed50a062645fe680 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/tsconfig.node.json
+100644 2680889473f6f9739fe0089eb5d9db5d41344763 0	
+archive/app-pre-d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/vite.config.ts
+100644 e66aece6fa40dd33fd44415a272b2055620ad451 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blogforge/app/__init__.py.goose
+100644 4ed808bc8f60b7204e9e3b9d9864da9ef1d60a04 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blogforge/app/__init__.py.zimbu
+100644 074734d1738386fd14b25e321a7d21fec7328023 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blogforge/app/admin.py.goose
+100644 c1bf1fa67e474068a2b116b7a91a8904b81a3133 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blogforge/app/admin.py.zimbu
+100644 ce3c9019a36988c1371b762dd5af60d2a87fa6f2 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blogforge/app/auth.py.goose
+100644 391318b34faaf72fc9dbb585f80a2e3f9eb7efae 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blogforge/app/auth.py.zimbu
+100644 e87ef3630db2e212d198331de02fce7f3a368d0a 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blogforge/app/blog.py.goose
+100644 2a48cfb6c2c8043822b083eddf4f5edb899cb351 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blogforge/app/blog.py.zimbu
+100644 f94c9d035bbe3a15ce7a64d38663132aff696689 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blogforge/app/models.py.goose
+100644 22a8e96d62a97315fb0541590e15d44253cfac9c 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blogforge/app/models.py.zimbu
+100644 177db3e403332d3ff9978dff89646f06e08eca75 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-blogforge/static/css/style.css.goose
+100644 47ae2211003751dac977bf4ff30bc53bb8c21ffd 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-blogforge/static/css/style.css.zimbu
+100644 0dcffee1f638cff70d08fc945edeecc6c18ea591 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-blogforge/templates/admin/index.html.goose
+100644 75f52d4722ef08e4df4c982f7e8b9c18d255cf5d 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-blogforge/templates/admin/index.html.zimbu
+100644 1dff07349351ca1645bb1ec5df8a39d04ca7c405 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-blogforge/templates/admin/post_form.html.goose
+100644 d7629d61c0694930fe41eb9cd805a089b4787012 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-blogforge/templates/admin/post_form.html.zimbu
+100644 72e96dfba7cfe962960eeaf6ca54b8b41e2807c7 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-blogforge/templates/auth/login.html.goose
+100644 3b59b507cd83722d7087783532effd79c69384a3 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-blogforge/templates/auth/login.html.zimbu
+100644 12f7ae9fe1b00f8d89985d1230234fc36d41806d 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-blogforge/templates/auth/register.html.goose
+100644 826e4e1df84064b43456cb96a837a19bf41a153e 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-blogforge/templates/auth/register.html.zimbu
+100644 bbcaad81cc3ae3db087f0b2d7571ab4903a94e2f 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-blogforge/templates/base.html.goose
+100644 d0c1e588f7f21fb4ae5cea9e8698c06b967798f5 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-blogforge/templates/base.html.zimbu
+100644 7ff651de96d7f34f1cbd0a7763ab2d7e4830efd6 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-blogforge/templates/blog/index.html.goose
+100644 52296dc0d7f35676e395aa7b4a978dae1554d1e3 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-blogforge/templates/blog/index.html.zimbu
+100644 d4228698e7f30d3cb74a6fc096ef5e9fb32e3ded 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-blogforge/templates/blog/post_detail.html.goose
+100644 43aeff5cfc21e9da757d7d59c12bbdc973c46c8d 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-blogforge/templates/blog/post_detail.html.zimbu
+100644 4941e1fa32bd571f19f1c76ffa6700beb3e3b219 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blogforge/wsgi.py.goose
+100644 c4ee361a86dc11d677ab3ecb9cfbd1e966905a94 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-blogforge/wsgi.py.zimbu
+100644 44771f9a959376cb021376463214ab035fa77cd5 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/components.json.goose
+100644 907ff76b6be791db94002c257ea25747f679c5b2 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/components.json.zimbu
+100644 6d595f5d29d4c590d22a1fba2b6c9a4240812169 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-forumino/convex/_generated/api.d.ts.goose
+100644 e4c5284c02d69a4c76ef8e55a1aed9323c45739a 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-forumino/convex/_generated/api.d.ts.zimbu
+100644 6bd467830c0333df330300f52a85d49d4edae38c 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-forumino/convex/_generated/api.js.goose
+100644 4e2eb36cc6d45e2e1447599a66e1543e24b14e37 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-forumino/convex/_generated/api.js.zimbu
+100644 996a57da8ab51dfe4eeb03e15dbf805f40fba05d 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-forumino/convex/_generated/dataModel.d.ts.goose
+100644 ca5d5de85197959ea473f44d322cb0f86eb8f74c 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-forumino/convex/_generated/dataModel.d.ts.zimbu
+100644 205f7f91fb51c8afe5fd5e8554885d1ec2b76f37 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-forumino/convex/_generated/server.d.ts.goose
+100644 535cf599b2b9d89e9bf5efc57ace47adb6a1aebc 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-forumino/convex/_generated/server.d.ts.zimbu
+100644 d842b78c93ad8d7729ec5640735dea582d18d905 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-forumino/convex/_generated/server.js.goose
+100644 b36219cee03ea8930452a75f593370e7330b4172 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-forumino/convex/_generated/server.js.zimbu
+100644 08af6e83a211f071f1d4cc2870a56a39ce6f0302 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-forumino/convex/auth.config.ts.goose
+100644 d8b4fdb05fabdf9f79c9c7bb01b2acd2a43721b3 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-forumino/convex/auth.config.ts.zimbu
+100644 d79aa5a0daec2940f0c9312bcf6d165d86f9631d 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/convex/auth.ts.goose
+100644 b35b708062173450479a3e2e7dcfdf6d2b1bb6b4 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/convex/auth.ts.zimbu
+100644 5b7a0acf987f068ed064e6523869fb8635513668 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/convex/forum.ts.goose
+100644 a7993b4aa9f6852c7444a429fc72e14f3b5b6aa8 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/convex/forum.ts.zimbu
+100644 2b2e8f5bfae207a9b0ba659ee2b2f3220a8b298c 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/convex/http.ts.goose
+100644 666ae85a5a3c3698b480134a01cb2b0395379073 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/convex/http.ts.zimbu
+100644 bc1681e07b1a092b5668fdd505c6cc477c23b841 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/convex/schema.ts.goose
+100644 20e6f2592e0aeec893c62352e712cc6c4fecbf00 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/convex/schema.ts.zimbu
+100644 e0b4a3d9b21f7dc0a4d6e9eb2193536d1cc74b00 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-forumino/convex/tsconfig.json.goose
+100644 83fa414c762a5a312743ac592c6cdad84cb91e2f 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-forumino/convex/tsconfig.json.zimbu
+100644 fe56c59d0ea77ba4165d9eccab2ef48d4a3c96cb 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/eslint.config.js.goose
+100644 be89bbb7a3f8abaebcf7c50aaa497d14a638a34c 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/eslint.config.js.zimbu
+100644 14c021cd4be25ff7f5b09a408bab94b7b2445c1a 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/index.html.goose
+100644 d8e110e8874deb2d503eeb227a4b64d34a3059c7 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/index.html.zimbu
+100644 bfa94a223cc0508a387f7a06e35c9f2cb9cb3b97 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/package.json.goose
+100644 5c0ec9457d4f5833104de072f389d8dedc57ef33 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/package.json.zimbu
+100644 87831be93b5a04930bff847784bcee0a0092ca67 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/postcss.config.cjs.goose
+100644 bbc1fd576228025f24103149bc2623e598b8b173 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/postcss.config.cjs.zimbu
+100644 d986ed0ff2813c1b2b6ae0ef48b8e69e263ed189 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/setup.mjs.goose
+100644 d4f9d4d6a51b7434783fc216abbf99d1ada515a8 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/setup.mjs.zimbu
+100644 19e08dcce3451f2832617dc720d43b807d997a8a 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/src/App.tsx.goose
+100644 7cac4001668b911a0592ec67cf6dec43fd2c7613 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/src/App.tsx.zimbu
+100644 14debbb1ed81a89d676dc7e1ab6c0302ec0e5d6e 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/src/ForumView.tsx.goose
+100644 14cf366a5a955d5440bff0164913439e68da2338 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/src/ForumView.tsx.zimbu
+100644 7099c4936e4113064bf8ab00019af777e50a6f33 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/src/SignInForm.tsx.goose
+100644 4f74a3cc3838059a375230d19d55ebe1bfd85473 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/src/SignInForm.tsx.zimbu
+100644 79aef499ada8acc7dec774d536dde5af97fcd97b 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-forumino/src/SignOutButton.tsx.goose
+100644 d8a38d61ed8ec566b3dafe4b1289f40f3dd70b8d 0	archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-com
+munity-platforms-forumino/src/SignOutButton.tsx.zimbu
+100644 8e8982925518ec1c83c5906429e702ddd6796214 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/src/index.css.goose
+100644 1d32ca6e82cf73878978794ca7e47dbad96cc9a4 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/src/index.css.zimbu
+100644 c40a708f6b8dcd29b68e4f80479fcd90fb354e0b 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/src/lib/utils.ts.goose
+100644 90e2354dec5152cb36db6250d34d696756dd40d4 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/src/lib/utils.ts.zimbu
+100644 3c508a050a5cb1d05a76bb425d06f4ada7223947 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/src/main.tsx.goose
+100644 7b9796f330b68667a6463fba266af14b0de0d715 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/src/main.tsx.zimbu
+100644 a95d1aa4ac4578c6ce003f3cba3461aeb82388df 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/src/vite-env.d.ts.goose
+100644 9a1ecb28cc81becf012a40d8086bd841323be3ba 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/src/vite-env.d.ts.zimbu
+100644 409d0b530703a8cb2807b9249202bdcc9a9b8ddc 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/tailwind.config.js.goose
+100644 b2a0a6c24558c50f81e9394f6fa36aeb3241f32b 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/tailwind.config.js.zimbu
+100644 1cf750b65ee29d6e95db45d8571cb2a35634f4a8 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/tsconfig.app.json.goose
+100644 ae26e94a3adc305e5b15bd7cad81beaf9e9e335b 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/tsconfig.app.json.zimbu
+100644 670d3dff01129900fc93ff8e54d870bde27b9223 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/tsconfig.json.goose
+100644 c6377b43b08ed5f1f5d9cdea985051c405dc420c 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/tsconfig.json.zimbu
+100644 14d191521d974c7e5fda2d96e9403a7fdfda7fe3 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/tsconfig.node.json.goose
+100644 07600b8aa58b82a85d8b877addc708cc5bb00032 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/tsconfig.node.json.zimbu
+100644 6ab1c6af69e67cdfaa48c019b28c425442658c2f 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/vite.config.ts.goose
+100644 72b8d8cdc6b68a4d8d3a3f1cdc81a133d011d010 0	
+archive/mirrors/projects/github-repos-forum-for-nerds-blog,-cms-&-community-platforms-forumino/vite.config.ts.zimbu
+100644 333656c3a9ff479d08591af1d8e48adb0484b43c 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/.env
+100644 0d7da9e1e509eaf4b8f7f353c7a8f389865de95f 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/.env.example
+100644 79d89d44ea3969513221278f9df3e6682a5acd53 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/README.md
+100644 a9ca66589f28af226381e492188e8fefdb53a551 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/app/__init__.py
+100644 343677b939f5f24b4ac438e05bab7701c04a26de 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/app/admin.py
+100644 09e046140802a5f7c518372d52d470ae82282b62 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/app/auth.py
+100644 ad21a84ffcc0899b98332a5bbe24fc075ba16150 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/app/blog.py
+100644 cb3c293a7b178ba51119b163a78757ea3e54e643 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/app/models.py
+100644 e67d4c85f8072e53fb5015cfeda9060b028b8f65 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/requirements.txt
+100644 8c64bbf56881ccc4feddfb70f1e8941106b3d7f8 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/run.bat
+100644 15054f07aee0e2b191fdc56eb56743a77561614f 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/setup.bat
+100644 2ed6c38d18492df1ae5239213112edc7f249576f 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/static/css/style.css
+100644 69e309219e64ff8f6f259f8f4ce53c59a60ae410 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/templates/admin/index.html
+100644 a1d25475144e41d6e807ac34dbf909e074b5a7a1 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/templates/admin/post_form.html
+100644 0f0bc753a577bbfc36249cfbf4f8da7b55e987dd 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/templates/auth/login.html
+100644 3da75d512dfd089472d978de518ddeb0283756e5 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/templates/auth/register.html
+100644 701b3f67d532d5b85672358ae90278898f44f016 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/templates/base.html
+100644 26ec093f019df29513f650e5ce18accf1e8aa043 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/templates/blog/index.html
+100644 af7a73e6a482b1831f4fcfa7894e3f2b6efbeb1c 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/templates/blog/post_detail.html
+100644 8d91adb0825d09db2f9ced531fb679b75fd40c82 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-blogforge/wsgi.py
+100644 b2ea599faa92c05b07f98f0c99e7bcc47dc5f379 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/.cursor/rules/convex_rules.mdc
+100644 fe60c1c66c2b8110a20d8c38a48e0ff18b13725b 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/.gitignore
+100644 adcee943984917f3c2682ddc7dcf0f706933afb3 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/README.md
+100644 299ea38860c2daa2fbbfdd46718fcd6149889128 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/components.json
+100644 edaa7469cea502e880a6286530330f946bbccb29 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/convex/_generated/api.d.ts
+100644 3f9c482df72abbb66c9ee7b1bb3df81775e381a5 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/convex/_generated/api.js
+100644 8541f319efa30c64b1245eeb0bd8febd69b6b5fd 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/convex/_generated/dataModel.d.ts
+100644 7f337a43829b2dc7dccea582deb18c8cead7cdac 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/convex/_generated/server.d.ts
+100644 566d4858eba52ec36c2442db0107ec586741e6d5 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/convex/_generated/server.js
+100644 f4eb564611664c3f7c3657c333a7c5777c27bfea 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/convex/auth.config.ts
+100644 4b8b74e614928838e3b67389078d8b676e9063f3 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/convex/auth.ts
+100644 baecea87b20d2ee10793b8cd789bb135f76fc843 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/convex/forum.ts
+100644 1816e5b26cd42bf82d5116f312b3b51ce8b6498a 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/convex/http.ts
+100644 c42a104040fe7557f097eaaea89ab40d0bae0902 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/convex/schema.ts
+100644 6fa874e81646f27b273658bd0664c1d1f0a90248 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/convex/tsconfig.json
+100644 d5504f1254c4e2058d7d5282f502378e7e15d739 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/eslint.config.js
+100644 2552627139e204591c256c5149e59033a7aa6465 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/index.html
+100644 4ac481d5523fea594dbdea20dff42d90fec4adc9 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/package.json
+100644 88a3558e20f74985f03f9acb072d6b0a769b881d 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/postcss.config.cjs
+100644 f674a1783ba6dfeb80004643a14e65a6b29da372 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/setup.mjs
+100644 6319a38289ee88f700e57bcb199221e539ef8b37 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/src/App.tsx
+100644 cb17340a654620fe2b99eae35b5d236718ea7cd3 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/src/ForumView.tsx
+100644 2daf9e4efe5c51fa3ce9848669ee0df79d644a99 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/src/SignInForm.tsx
+100644 c005b71d89c5c3812ba491df3aba426897988b8d 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/src/SignOutButton.tsx
+100644 67482e42e7555bf62fc4a74a6067e7336d1ca9bc 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/src/index.css
+100644 bd0c391ddd1088e9067844c48835bf4abcd61783 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/src/lib/utils.ts
+100644 1fd3b65945e3b9ffbaab6f0da32ee094781720e7 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/src/main.tsx
+100644 11f02fe2a0061d6e6e1f271b21da95423b448b32 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/src/vite-env.d.ts
+100644 ec7c4fc9a069e7bf3a01e328d4d9e7cf1b21b785 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/tailwind.config.js
+100644 1055250d53bba6c09264f1c3860eebe0ebe20c38 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/tsconfig.app.json
+100644 fec8c8e5c2180153eb5f3cab9eb70001cd99964b 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/tsconfig.json
+100644 85b71dc039c408af4a5990faed50a062645fe680 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/tsconfig.node.json
+100644 2680889473f6f9739fe0089eb5d9db5d41344763 0	
+d5stack/segments/github/forum-for-nerds-blog-cms-and-community-platforms-forumino/vite.config.ts
+===CONFLICT-MARKERS===
+
+

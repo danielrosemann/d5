@@ -1,0 +1,133 @@
+Read text file `cli/ipilot/client.py`.
+(397 line(s) above)
+398|    def list_saved_hosts(self) -> Any:
+399|        """List saved SSH hosts."""
+400|        return self._request("GET", "/ssh/saved-hosts")
+401|
+402|    def save_ssh_host(self, name: str, host: str, port: int = 22) -> Any:
+403|        """Save an SSH host."""
+404|        return self._request(
+405|            "POST", "/ssh/saved-hosts", {"name": name, "host": host, "port": port}
+406|        )
+407|
+408|    def delete_saved_host(self, host_id: str) -> Any:
+409|        """Delete a saved SSH host."""
+410|        return self._request("DELETE", f"/ssh/saved-hosts/{host_id}")
+411|
+412|    # ------------------------------------------------------------------
+413|    # Server Inventory
+414|    # ------------------------------------------------------------------
+415|
+416|    def list_inventory(self, **filters) -> Any:
+417|        """List server inventory with filters."""
+418|        params = "&".join(f"{k}={v}" for k, v in filters.items() if v)
+419|        path = f"/inventory?{params}" if params else "/inventory"
+420|        return self._request("GET", path)
+421|
+422|    def get_inventory(self, server_id: str) -> Any:
+423|        """Get inventory metadata for a server."""
+424|        return self._request("GET", f"/inventory/{server_id}")
+425|
+426|    def update_inventory(self, server_id: str, metadata: Dict[str, Any]) -> Any:
+427|        """Update server inventory metadata."""
+428|        return self._request("PATCH", f"/inventory/{server_id}", metadata)
+429|
+430|    def add_inventory_tag(self, server_id: str, tag: str) -> Any:
+431|        """Add a tag to a server."""
+432|        return self._request("POST", f"/inventory/{server_id}/tags", {"tag": tag})
+433|
+434|    def remove_inventory_tag(self, server_id: str, tag: str) -> Any:
+435|        """Remove a tag from a server."""
+436|        return self._request("DELETE", f"/inventory/{server_id}/tags/{tag}")
+437|
+438|    def get_inventory_tags(self, server_id: str) -> Any:
+439|        """Get tags for a server."""
+440|        return self._request("GET", f"/inventory/{server_id}/tags")
+441|
+442|    def list_inventory_tags(self) -> Any:
+443|        """List all inventory tags in use."""
+444|        return self._request("GET", "/inventory/tags")
+445|
+446|    # ------------------------------------------------------------------
+447|    # Secret Management
+448|    # ------------------------------------------------------------------
+449|
+450|    def list_secrets(self, path: Optional[str] = None) -> Any:
+451|        """List secrets."""
+452|        p = f"/secrets?path={path}" if path else "/secrets"
+453|        return self._request("GET", p)
+454|
+455|    def get_secret(self, key: str, version: Optional[int] = None) -> Any:
+456|        """Get a secret value."""
+457|        p = f"/secrets/{key}"
+458|        if version is not None:
+459|            p += f"?version={version}"
+460|        return self._request("GET", p)
+461|
+462|    def set_secret(
+463|        self, key: str, value: str, rotate: bool = False, rotation_days: int = 90
+464|    ) -> Any:
+465|        """Set a secret value."""
+466|        return self._request(
+467|            "POST",
+468|            "/secrets",
+469|            {
+470|                "key": key,
+471|                "value": value,
+472|                "rotate": rotate,
+473|                "rotation_days": rotation_days,
+474|            },
+475|        )
+476|
+477|    def delete_secret(self, key: str) -> Any:
+478|        """Delete a secret."""
+479|        return self._request("DELETE", f"/secrets/{key}")
+480|
+481|    def list_secret_versions(self, key: str) -> Any:
+482|        """List versions of a secret."""
+483|        return self._request("GET", f"/secrets/{key}/versions")
+484|
+485|    def rotate_secret(self, key: str) -> Any:
+486|        """Rotate a secret."""
+487|        return self._request("POST", f"/secrets/{key}/rotate")
+488|
+489|    def rotate_all_secrets(self) -> Any:
+490|        """Rotate all secrets due for rotation."""
+491|        return self._request("POST", "/secrets/rotate-all")
+492|
+493|    def list_secrets_due_for_rotation(self) -> Any:
+494|        """List secrets due for rotation."""
+495|        return self._request("GET", "/secrets/due-for-rotation")
+496|
+497|    def grant_secret_access(self, key: str, role: str) -> Any:
+498|        """Grant role access to a secret."""
+499|        return self._request("POST", f"/secrets/{key}/access", {"role": role})
+500|
+501|    def revoke_secret_access(self, key: str, role: str) -> Any:
+502|        """Revoke role access from a secret."""
+503|        return self._request("DELETE", f"/secrets/{key}/access/{role}")
+504|
+505|    def list_secret_access(self, key: str) -> Any:
+506|        """List roles with access to a secret."""
+507|        return self._request("GET", f"/secrets/{key}/access")
+508|
+509|    # ------------------------------------------------------------------
+510|    # Webhook Management
+511|    # ------------------------------------------------------------------
+512|
+513|    def list_webhooks(self) -> Any:
+514|        """List webhooks."""
+515|        return self._request("GET", "/webhooks")
+516|
+517|    def create_webhook(
+518|        self, name: str, url: str, events: List[str], secret: Optional[str] = None
+519|    ) -> Any:
+520|        """Create a webhook."""
+521|        data = {"name": name, "url": url, "events": events}
+522|        if secret:
+523|            data["secret"] = secret
+524|        return self._request("POST", "/webhooks", data)
+525|
+526|    def delete_webhook(self, webhook_id: str) -> Any:
+527|        """Delete a webhook."""
+(more lines below)

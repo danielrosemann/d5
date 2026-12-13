@@ -1,0 +1,35 @@
+
+Name                              Mode   Length  
+----                              ----   ------  
+.agents                           dar--l         
+.eden                             dar--l         
+.git                              darh-l         
+.github                           dar--l         
+.hg                               dar--l         
+.muse                             dar--l         
+.sl                               dar--l         
+app                               dar--l         
+app-solid                         dar--l         
+d5lang                            dar--l         
+d5lang-port                       dar--l         
+docs                              dar--l         
+generated_images                  dar--l         
+meta-trip                         dar--l         
+muse-code                         dar--l         
+projects                          dar--l         
+services                          dar--l         
+tools                             dar--l         
+.gitattributes                    -a---l 401     
+.gitignore                        -a---l 307     
+ALL-LICENSES.md                   -a---l 154697  
+architecture.md                   -a---l 4056    
+Dockerfile                        -a---l 378     
+LICENSE                           -a---l 3556    
+memory.md                         -a---l 3584    
+package.json                      -a---l 850     
+PORT-TO-1-SUPER-APP.md            -a---l 6881    
+README.MD                         -a---l 277447  
+trajectory-2026-11-15-151954.json -a---l 35067149
+vision.md                         -a---l 2907    
+
+

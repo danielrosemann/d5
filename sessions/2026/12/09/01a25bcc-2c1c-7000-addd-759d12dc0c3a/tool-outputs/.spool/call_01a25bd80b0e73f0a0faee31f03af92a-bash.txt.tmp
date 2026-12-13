@@ -1,0 +1,11 @@
+Switched to a new branch 'resolve-infra-pilot-port-todos'
+[resolve-infra-pilot-port-todos 6f6b22e1] Resolve 5 of 7 infra-pilot port todos by verification
+ 1 file changed, 36 insertions(+), 24 deletions(-)
+commit 6f6b22e1fb4e6e5cb762283fbb4fdeefbc2677dc
+Author: Daniel Rosemann <daniel.rosemann10@gmail.com>
+Date:   Wed Dec 9 18:27:02 2026 +0100
+
+    Resolve 5 of 7 infra-pilot port todos by verification
+
+ .../github/infra-pilot/IDEEN-UND-TO-DOS.md         | 60 +++++++++++++---------
+ 1 file changed, 36 insertions(+), 24 deletions(-)

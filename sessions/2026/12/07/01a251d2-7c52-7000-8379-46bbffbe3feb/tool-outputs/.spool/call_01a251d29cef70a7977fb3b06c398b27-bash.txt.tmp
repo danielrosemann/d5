@@ -1,0 +1,31 @@
+
+Mode   Length   Name                             
+----   ------   ----                             
+dar--l          .agents                          
+dar--l          .eden                            
+darh-l          .git                             
+dar--l          .github                          
+dar--l          .hg                              
+dar--l          .muse                            
+dar--l          .sl                              
+dar--l          archive                          
+dar--l          d5stack                          
+dar--l          docs                             
+dar--l          generated_images                 
+dar--l          lab                              
+dar--l          meta-trip                        
+dar--l          muse-code                        
+-a---l 1271     .gitattributes                   
+-a---l 422      .gitignore                       
+-a---l 2322     AGENTS.md                        
+-a---l 147672   ALL-LICENSES.md                  
+-a---l 4744     architecture.md                  
+-a---l 3614     LICENSE                          
+-a---l 3738     memory.md                        
+-a---l 7201     PORT-TO-1-SUPER-APP.md           
+-a---l 8129     PORT-TO-D5STACK.md               
+-a---l 258782   README.MD                        
+-a---l 35067149 trajectory-2026-11-15-151954.json
+-a---l 3006     vision.md                        
+
+

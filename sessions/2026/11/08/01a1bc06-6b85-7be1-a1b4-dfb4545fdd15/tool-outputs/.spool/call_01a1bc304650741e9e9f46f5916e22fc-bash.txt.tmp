@@ -1,0 +1,12 @@
+main=1450 all=1598 project_refs=435
+projects=76 readme_lines=9126 licenses_lines=3205
+Die Methode kann nicht aufgerufen werden. Der Methodenaufruf wird in diesem Sprachmodus nur fÅr Kerntypen unterstÅtzt.
+In Zeile:1 Zeichen:487
++ ... | ForEach-Object { $_.Substring(0, [Math]::Min(80,$_.Length)) }; Sele ...
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage
+ 
+<link rel="stylesheet" href="styles.css">
+<script src="catalog.js"></script>
+<script src="app.js"></script>

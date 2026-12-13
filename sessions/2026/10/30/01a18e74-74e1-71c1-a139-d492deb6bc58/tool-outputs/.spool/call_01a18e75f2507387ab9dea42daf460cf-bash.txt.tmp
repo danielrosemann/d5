@@ -1,0 +1,30 @@
+- [License](#license)
+
+---
+
+## What you get
+
+| Capability | Where | Notes |
+| --- | --- | --- |
+| Container fleet UI | Management panel `:5173` | Apps, logs, metrics, terminals |
+| Panel API + Swagger | Management panel `:3001` | `/api/openapi.json`, `/api/docs` |
+| GitOps reconciliation | Orchestrator `:8500` | Signed webhooks, manifests |
+| Scriptable operations | `ipilot` CLI | Same control plane as the UI |
+| Metrics stack | `monitoring` profile | Prometheus `:9090`, Grafana `:3000` |
+| ChatOps integration | `discord` profile | Discord service `:3002` |
+
+Core principles:
+
+- **Docker-native.** No hidden schedulers. Compose for local,
+  Helm for Kubernetes.
+- **API-first.** Every UI action maps to a documented API call
+  or CLI command.
+- **Secure by default.** Signed webhooks, bearer-token federation,
+  fail-closed auth, secret scanning in CI.
+- **Observable.** Health, readiness, metrics, and structured logs
+  on every service.
+
+Non-goals: public multi-tenant hosting, abuse handling, and
+billing for third parties. Infra Pilot operates infrastructure
+you already own.
+

@@ -1,0 +1,35 @@
+diff --cc .github/workflows/ci.yml
+index 5c255b23,962d42a4..00000000
+Binary files differ
+===STAGES===
+100644 a7163be54adedc88b6897de872350b97511ecc79 1	.github/workflows/ci.yml
+100644 5c255b232b08205f4a5fc7950fa49c443760e9af 2	.github/workflows/ci.yml
+100644 962d42a429f832a1e4d0c2b9a81c7a9803382698 3	.github/workflows/ci.yml
+100644 3e6abc11c66b0226bf6da8c5b189834807c5314a 1	app/package.json
+100644 c58445bd2e0b3c3732fea1b3b036d4ceb5b3cb71 3	app/package.json
+100644 8bf5325603a7542e8811acc41abff4cc202714f8 1	d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave1.py
+100644 8bf5325603a7542e8811acc41abff4cc202714f8 2	d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave1.py
+100644 e5ae48f29878e62d422fe0d9a1e2c37979f08985 1	d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave2.py
+100644 e5ae48f29878e62d422fe0d9a1e2c37979f08985 2	d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave2.py
+100644 85a5ddd0e0026c74957ed16dee8e3f3864e5e7d5 1	d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave3.py
+100644 85a5ddd0e0026c74957ed16dee8e3f3864e5e7d5 2	d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave3.py
+100644 03c9f627482f64288969d9e541821283b7170ab6 1	d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave4.py
+100644 03c9f627482f64288969d9e541821283b7170ab6 2	d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave4.py
+100644 1bf8be87e6149f0a7365d945f89485dcff36794f 1	d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave5.py
+100644 1bf8be87e6149f0a7365d945f89485dcff36794f 2	d5stack/segments/github/infra-pilot/cli/ipilot/commands/fun_wave5.py
+100644 050b75796067b55c1767d431740a0a972a8d47cc 1	d5stack/segments/github/infra-pilot/services/discord-service/package-lock.json
+100644 9cf353a420cd7cebcf44f3c0e40e95022e71fe29 2	d5stack/segments/github/infra-pilot/services/discord-service/package-lock.json
+100644 ddebe29e166f316d65da358c153eb51209ae6185 3	d5stack/segments/github/infra-pilot/services/discord-service/package-lock.json
+100644 453395e0c4f21fb90468b524e3fa081462e7c753 1	d5stack/segments/github/infra-pilot/services/discord-service/package.json
+100644 c9b44837a24e42ec726decc787223033d4311f51 2	d5stack/segments/github/infra-pilot/services/discord-service/package.json
+100644 ff1459ef5437529f53d64577cc08ecfaa8f3012a 3	d5stack/segments/github/infra-pilot/services/discord-service/package.json
+100644 27136641b4cd65d38e0da0d580ab0b0a1f2d242c 1	d5stack/segments/github/infra-pilot/services/management-panel/package-lock.json
+100644 34f53368a3f9c818c180ac9e0162fe83f15d3eee 2	d5stack/segments/github/infra-pilot/services/management-panel/package-lock.json
+100644 719a9ac671ba3a7721ad661c937040c408915b8a 3	d5stack/segments/github/infra-pilot/services/management-panel/package-lock.json
+100644 3ae974ab966d5a9ac74c7727caf3ce70943940aa 1	d5stack/segments/github/infra-pilot/services/management-panel/package.json
+100644 afa1970e546fb7a5edcac33564a6773d8c163ac7 2	d5stack/segments/github/infra-pilot/services/management-panel/package.json
+100644 4d837ce33ef107b313fa926223be9db9a49f798a 3	d5stack/segments/github/infra-pilot/services/management-panel/package.json
+100644 c1518a857d8131940e111fe65e194174bbf6bac0 1	d5stack/segments/github/infra-pilot/services/orchestrator-agent/requirements.txt
+100644 a54e132a62ab1a2eaa9ea52f2f12f2fa79289b8b 2	d5stack/segments/github/infra-pilot/services/orchestrator-agent/requirements.txt
+100644 4f7c7e1b547ece179d2585e2ed4838bdf306bc76 3	d5stack/segments/github/infra-pilot/services/orchestrator-agent/requirements.txt
+100644 3b8022992e63d6097255d35699508a6e152700c9 3	d5stack/segments/github/infra-pilot/tests/cli/test_incidents_commands.py

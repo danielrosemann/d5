@@ -1,0 +1,33 @@
+---LOG dependabot branch---
+e42e8420 chore(deps): bump the prod-patch-minor group across 1 directory with 11 updates
+8b2f26e9 Merge to Twitter-style super-app: sidebar, For you/Following feed, composer, right rail
+efe1eded Add Dockerfile for Vercel container deploy
+2231c778 Add CI workflows for PR voting, weekly releases, and reusable Node.js service; implement screenshot capture and commit process
+6d67c0e9 pushing first changes to the super app
+---LOG main---
+6de4574a Merge pull request #11 from danielrosemann/feature/ai-workflows-article
+a3deb159 Port Action Shooter and CCNA Quiz natively into the web app
+cdbe2cd5 Port Orb Runner and OS Picker natively into the web app
+adb395db Merge duplicate segments into one codebase, 152 to 140
+7478bd53 Move the whole codebase into app/
+---DIFFSTAT main vs dependabot---
+ .gitattributes                                     |  Bin 625 -> 396 bytes
+ .github/dependabot.yml                             |  Bin 2896 -> 2910 bytes
+ .github/workflows/ci.yml                           |  Bin 27482 -> 28540 bytes
+ .github/workflows/pr-vote-merge.yml                |  Bin 1607 -> 1609 bytes
+ .github/workflows/screenshots.yml                  |  Bin 4178 -> 4206 bytes
+ .gitignore                                         |  Bin 398 -> 307 bytes
+ AGENTS.md                                          |   57 --
+ ALL-LICENSES.md                                    |  282 ++++--
+ Dockerfile                                         |  Bin 0 -> 378 bytes
+ LICENSE                                            |  Bin 3537 -> 3556 bytes
+ PORT-TO-1-SUPER-APP.md                             |    2 -
+ README.MD                                          | 1029 ++++++++++++++++----
+ app-solid/README.md                                |   47 +
+ app-solid/index.html                               |  Bin 0 -> 304 bytes
+ app-solid/package.json                             |  Bin 0 -> 318 bytes
+ .../public/trip-assets/apple-park.jpg              |  Bin
+ {app => app-solid}/public/trip-assets/chm.jpg      |  Bin
+ .../public/trip-assets/like-sign.jpg               |  Bin
+ {app => app-solid}/public/trip-assets/tour.jpg     |  Bin
+ app-solid/src/App.jsx                              |  Bin 0 -> 22187 bytes

@@ -1,0 +1,133 @@
+Read text file `services/orchestrator-agent/config.py`.
+(50 line(s) above)
+51|        ("DB_PASSWORD", db_password),
+52|        ("DISCORD_BOT_TOKEN", discord_bot_token),
+53|    ]
+54|    # Webhook/federation secrets are required in production – in dev they
+55|    # only warn if explicitly set to a placeholder value
+56|    if is_production or raw_gitops_webhook_token:
+57|        checks.append(("GITOPS_WEBHOOK_TOKEN", gitops_webhook_token))
+58|    if is_production or raw_federation_api_token:
+59|        checks.append(("FEDERATION_API_TOKEN", federation_api_token))
+60|    if raw_github_webhook_secret:
+61|        checks.append(("GITHUB_WEBHOOK_SECRET", github_webhook_secret))
+62|
+63|    insecure = [
+64|        name for name, value in checks if not value or value in PLACEHOLDER_SECRETS
+65|    ]
+66|    if insecure:
+67|        message = (
+68|            "Insecure or missing secrets, refusing to start: "
+69|            + ", ".join(insecure)
+70|            + ". Set them via environment variables or a secrets backend "
+71|            "(see secrets_manager.py)."
+72|        )
+73|        if is_production:
+74|            raise RuntimeError(message)
+75|        logger.warning(message)
+76|    return insecure
+77|
+78|
+79|class Config:
+80|    """Application configuration loaded from environment variables."""
+81|
+82|    # Discord
+83|    ENVIRONMENT: str = os.getenv("NODE_ENV", os.getenv("ENVIRONMENT", "development"))
+84|    DISCORD_BOT_TOKEN: str = os.getenv("DISCORD_BOT_TOKEN", "")
+85|    CUTTLY_API_KEY: str = os.getenv("CUTTLY_API_KEY", "")
+86|    PUBLIC_IP: str = os.getenv("PUBLIC_IP", "")
+87|    WHITELIST_IDS: Set[str] = set(
+88|        filter(None, os.getenv("WHITELIST_IDS", "").split(","))
+89|    )
+90|    INTEGRATION_SERVICE_URL: str = os.getenv(
+91|        "INTEGRATION_SERVICE_URL", "http://localhost:9000"
+92|    )
+93|
+94|    # Database (PostgreSQL — matches docker-compose.yml)
+95|    DB_HOST: str = os.getenv("DB_HOST", "localhost")
+96|    DB_USER: str = os.getenv("DB_USER", "infra_pilot")
+97|    DB_PASSWORD: str = os.getenv("DB_PASSWORD", "CHANGE_ME")
+98|    DB_NAME: str = os.getenv("DB_NAME", "infra_pilot")
+99|    DB_PORT: int = int(os.getenv("DB_PORT", "5432"))
+100|
+101|    # VPS
+102|    VPS_INSTANCES_FILE: str = os.getenv("VPS_INSTANCES_FILE", "vps_instances.json")
+103|    DATABASE_FILE: str = os.getenv("DATABASE_FILE", "database.txt")
+104|    DEFAULT_IMAGE: str = os.getenv("DEFAULT_IMAGE", "ubuntu-22.04-with-tmate")
+105|    RAM_LIMIT: str = os.getenv("RAM_LIMIT", "1g")
+106|    SERVER_LIMIT: int = int(os.getenv("SERVER_LIMIT", "1"))
+107|    DEFAULT_SSH_IMAGE: str = "ubuntu-22.04-with-tmate"
+108|
+109|    # Resource limits
+110|    RESOURCE_LIMITS: Dict[str, Any] = {
+111|        "min_cpu": 0.5,
+112|        "max_cpu": 4.0,
+113|        "min_memory_mb": 512,
+114|        "max_memory_mb": 8192,
+115|        "min_storage_gb": 10,
+116|        "max_storage_gb": 100,
+117|    }
+118|
+119|    # Pricing
+120|    PRICING: Dict[str, float] = {
+121|        "cpu_per_core": 50.0,
+122|        "memory_per_gb": 25.0,
+123|        "storage_per_gb": 1.0,
+124|        "bandwidth_per_gb": 0.5,
+125|    }
+126|
+127|    # Billing
+128|    BILLING_INTERVAL_DAYS: int = 30
+129|    GRACE_PERIOD_DAYS: int = 3
+130|
+131|    # Alert thresholds
+132|    ALERT_THRESHOLDS: Dict[str, float] = {
+133|        "cpu": 90.0,
+134|        "memory": 90.0,
+135|        "disk": 90.0,
+136|        "network": 90.0,
+137|        "threat_cpu": 90.0,
+138|        "threat_memory": 90.0,
+139|        "threat_process_count": 100,
+140|        "threat_ssh_failures": 10,
+141|        "threat_network_bytes": 10_000_000,
+142|    }
+143|
+144|    # Backup retention
+145|    BACKUP_RETENTION: Dict[str, int] = {
+146|        "daily": 7,
+147|        "weekly": 4,
+148|        "monthly": 3,
+149|    }
+150|
+151|    # Optimizer
+152|    OPTIMIZER_IDLE_DAYS: int = 7
+153|    OPTIMIZER_ANALYSIS_HOURS: int = 168
+154|
+155|    # Capacity forecasting
+156|    CAPACITY_FORECAST_HISTORY_HOURS: int = 720
+157|    CAPACITY_FORECAST_MAX_RECORDS: int = 1000
+158|
+159|    # GitOps
+160|    GITOPS_MAX_VERSIONS_PER_VPS: int = 50
+161|    GITOPS_WEBHOOK_PORT: int = 8500
+162|
+163|    # Auto-scale (overridable via environment variables)
+164|    AUTO_SCALE_COOLDOWN_MINUTES: int = int(
+165|        os.getenv("AUTO_SCALE_COOLDOWN_MINUTES", "5")
+166|    )
+167|    AUTO_SCALE_CPU_THRESHOLD: float = float(
+168|        os.getenv("AUTO_SCALE_CPU_THRESHOLD", "80.0")
+169|    )
+170|    AUTO_SCALE_MEMORY_THRESHOLD: float = float(
+171|        os.getenv("AUTO_SCALE_MEMORY_THRESHOLD", "80.0")
+172|    )
+173|
+174|    # Oversubscription
+175|    OVERSUBSCRIPTION_RATIOS: Dict[str, float] = {
+176|        "cpu": 4.0,
+177|        "memory": 2.0,
+178|    }
+179|
+180|    # Monitoring
+(more lines below)

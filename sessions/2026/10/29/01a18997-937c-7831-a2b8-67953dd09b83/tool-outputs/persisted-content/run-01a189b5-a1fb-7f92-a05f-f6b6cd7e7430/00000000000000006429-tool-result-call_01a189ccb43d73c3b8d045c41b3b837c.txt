@@ -1,0 +1,123 @@
+Read text file `services/orchestrator-agent/alembic/versions/0001_initial_schema.py`.
+(424 line(s) above)
+425|    op.execute("""
+426|        CREATE TABLE IF NOT EXISTS cloud_pricing_cache (
+427|            id SERIAL PRIMARY KEY,
+428|            provider VARCHAR(50) NOT NULL,
+429|            instance_type VARCHAR(100) NOT NULL,
+430|            price_monthly DECIMAL(10,2) NOT NULL,
+431|            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+432|            UNIQUE (provider, instance_type)
+433|        )
+434|        """)
+435|    op.execute("""
+436|        CREATE TABLE IF NOT EXISTS optimization_recommendations (
+437|            id VARCHAR(50) PRIMARY KEY,
+438|            vps_id VARCHAR(255) NOT NULL,
+439|            analysis JSONB,
+440|            status VARCHAR(20) DEFAULT 'pending',
+441|            applied_by VARCHAR(255),
+442|            applied_at TIMESTAMP,
+443|            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+444|        )
+445|        """)
+446|    op.execute(
+447|        "CREATE INDEX IF NOT EXISTS idx_opt_vps ON optimization_recommendations(vps_id);"
+448|    )
+449|    op.execute(
+450|        "CREATE INDEX IF NOT EXISTS idx_opt_status ON optimization_recommendations(status);"
+451|    )
+452|    op.execute("""
+453|        CREATE TABLE IF NOT EXISTS threat_incidents (
+454|            id VARCHAR(50) PRIMARY KEY,
+455|            vps_id VARCHAR(255) NOT NULL,
+456|            anomaly_score DOUBLE PRECISION DEFAULT 0,
+457|            alerts JSONB,
+458|            stats JSONB,
+459|            status VARCHAR(20) DEFAULT 'open',
+460|            detected_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+461|        )
+462|        """)
+463|    op.execute("CREATE INDEX IF NOT EXISTS idx_threat_vps ON threat_incidents(vps_id);")
+464|    op.execute(
+465|        "CREATE INDEX IF NOT EXISTS idx_threat_status ON threat_incidents(status);"
+466|    )
+467|    op.execute("""
+468|        CREATE TABLE IF NOT EXISTS capacity_forecasts (
+469|            id VARCHAR(50) PRIMARY KEY,
+470|            vps_id VARCHAR(255) NOT NULL,
+471|            forecast JSONB,
+472|            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+473|        )
+474|        """)
+475|    op.execute(
+476|        "CREATE INDEX IF NOT EXISTS idx_forecast_vps ON capacity_forecasts(vps_id);"
+477|    )
+478|    op.execute("""
+479|        CREATE TABLE IF NOT EXISTS gitops_sync_state (
+480|            id VARCHAR(50) PRIMARY KEY,
+481|            vps_id VARCHAR(255) NOT NULL,
+482|            config_snapshot JSONB,
+483|            version_id VARCHAR(50),
+484|            sync_type VARCHAR(20) DEFAULT 'sync',
+485|            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+486|        )
+487|        """)
+488|    op.execute(
+489|        "CREATE INDEX IF NOT EXISTS idx_gitops_vps ON gitops_sync_state(vps_id);"
+490|    )
+491|
+492|    # ── RBAC tables (multi-tenant organizations, projects, teams, roles) ──
+493|    op.execute("""
+494|        CREATE TABLE IF NOT EXISTS organizations (
+495|            id VARCHAR(36) PRIMARY KEY,
+496|            name VARCHAR(255) NOT NULL,
+497|            owner_user_id VARCHAR(255) NOT NULL,
+498|            settings JSONB,
+499|            is_active BOOLEAN DEFAULT TRUE,
+500|            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+501|            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+502|        )
+503|        """)
+504|    op.execute(
+505|        "CREATE INDEX IF NOT EXISTS idx_org_owner ON organizations(owner_user_id);"
+506|    )
+507|    op.execute("""
+508|        CREATE TABLE IF NOT EXISTS projects (
+509|            id VARCHAR(36) PRIMARY KEY,
+510|            org_id VARCHAR(36) NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
+511|            name VARCHAR(255) NOT NULL,
+512|            description TEXT,
+513|            labels JSONB,
+514|            is_active BOOLEAN DEFAULT TRUE,
+515|            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+516|            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+517|        )
+518|        """)
+519|    op.execute("CREATE INDEX IF NOT EXISTS idx_project_org ON projects(org_id);")
+520|    op.execute("""
+521|        CREATE TABLE IF NOT EXISTS teams (
+522|            id VARCHAR(36) PRIMARY KEY,
+523|            org_id VARCHAR(36) NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
+524|            project_id VARCHAR(36) NOT NULL,
+525|            name VARCHAR(255) NOT NULL,
+526|            role_name VARCHAR(50) DEFAULT 'viewer',
+527|            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+528|        )
+529|        """)
+530|    op.execute("CREATE INDEX IF NOT EXISTS idx_team_project ON teams(project_id);")
+531|    op.execute("""
+532|        CREATE TABLE IF NOT EXISTS team_members (
+533|            team_id VARCHAR(36) NOT NULL REFERENCES teams(id) ON DELETE CASCADE,
+534|            user_id VARCHAR(255) NOT NULL,
+535|            PRIMARY KEY (team_id, user_id)
+536|        )
+537|        """)
+538|    op.execute("""
+539|        CREATE TABLE IF NOT EXISTS role_assignments (
+540|            id SERIAL PRIMARY KEY,
+541|            user_id VARCHAR(255) NOT NULL,
+542|            org_id VARCHAR(36) NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
+543|            project_id VARCHAR(36),
+544|            role_name VARCHAR(50) NOT NULL,
+(more lines below)

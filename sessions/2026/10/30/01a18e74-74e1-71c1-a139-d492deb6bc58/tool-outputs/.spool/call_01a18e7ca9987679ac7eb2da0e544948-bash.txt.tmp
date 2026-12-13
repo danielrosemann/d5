@@ -1,0 +1,9 @@
+warning: in the working copy of 'cli/ipilot/commands/fun_wave4.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/management-panel/src/fun/wave4.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'services/orchestrator-agent/fun_wave4.py', LF will be replaced by CRLF the next time Git touches it
+[fun/welle-4 f7e48c1] fun(welle-4): Chaos und Simulation mit Prod-Guard (10 Features, neue Dateien only)
+ 3 files changed, 156 insertions(+)
+ create mode 100644 cli/ipilot/commands/fun_wave4.py
+ create mode 100644 services/management-panel/src/fun/wave4.ts
+ create mode 100644 services/orchestrator-agent/fun_wave4.py
+fun/welle-5

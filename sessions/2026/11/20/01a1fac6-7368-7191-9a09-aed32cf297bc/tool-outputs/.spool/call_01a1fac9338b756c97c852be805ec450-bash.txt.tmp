@@ -1,0 +1,60 @@
+commit 1598f44c46e1ed472460cd29c7851334ef2c4fd5
+Author: Daniel Rosemann <daniel.rosemann10@gmail.com>
+Date:   Sun Oct 11 18:32:58 2026 +0200
+
+    Remove Minecraft Name History details
+    
+    Removed Minecraft name history section from README.
+
+diff --git a/README.md b/README.md
+index 0c0294f..e79b87c 100644
+--- a/README.md
++++ b/README.md
+@@ -30,27 +30,6 @@ Ich lebe für **Technik, IT-Infrastruktur und künstliche Intelligenz**. Learnin
+ 
+ Zwischendurch **Vercel** und **Kinsta** getestet – beste Dev-Experience mit Edge + CDN, aber Self-Hosting langfristig günstiger. Teilweise 3-4 Server parallel als Dev-, Failover- und Main-System betrieben.
+ 
+-<details>
+-<summary><b>🎮 Meine Minecraft Name History – von RTX-Laptop bis final d5nielDE</b></summary>
+-
+-| # | Name | Datum | Story |
+-| :--- | :--- | :--- | :--- |
+-| 13 | **d5nielDE** | 11.10.2026 | Finaler Name – d5niel und ShadowFox waren belegt, deshalb d5nielDE. Fixt den Tippfehler aus d5_nel und passt 1:1 zu d5niel.de |
+-| 12 | **d5_nel** | 03.09.2026 | Wollte `sewergratelifted` ändern weil es mir nicht gefallen hat und eh ausversehen war – und hab jetzt ausversehen `d5_nel` MIT RECHTSCHREIBFEHLER genommen, weil auf der Handy-Seite bei "Enter" direkt der Name genommen wird |
+-| 11 | **sewergratelifted** | 30.07.2026 | Ausversehen geändert weil MOJANG KEINE BESTÄTIGUNG FÜR NAMENSÄNDERUNGEN WILL. Inspiriert von YouTuber sewergratelifter |
+-| 10 | **DaaanielTV** | 26.06.2022 | Mein fester, jahrelanger Name den ich überall genutzt habe – ~4 Jahre |
+-| 9 | **ShadowFoxStream** | 27.04.2022 | ShadowFox angepasst, weil ich früher viel gestreamt habe lol |
+-| 8 | **EinfachDanielYT** | 17.03.2022 | YouTube-Phase, imitiert von "EinfachEmmy" |
+-| 7 | **ShadowFoxxxx** | 24.05.2021 | ShadowFox ohne Nummern, einfach cooler |
+-| 6 | **DiamantSucht** | 23.04.2021 | Meine GrieferGames-Phase, wollte ein Casino machen |
+-| 5 | **GrafDiamant** | 20.03.2021 | GrieferGames-Phase, wollte "GrafBonze" imitieren – reicher Spieler aus AbgegrieftHD Videos |
+-| 4 | **VulkanBot** | 18.02.2021 | GrieferGames-Phase, wollte einen Item-Verkauf-Bot aufmachen |
+-| 3 | **ShadowFox20201YT** | 01.10.2020 | Anfang meiner YouTube-Phase – daher kommt **ShadowUnity** = ShadowFox + Community |
+-| 2 | **HanauHoheTanne** | 27.08.2020 | Ehemaligen Wohnort einfach gedoxxt weil dummer Jugendlicher lol |
+-| 1 | **Raytracer2020** | 2020 | Mein Laptop hat eine RTX GPU – musste man ja zeigen |
+-
+-</details>
+-
+ ## Erfahrung vor der Ausbildung
+ - **3 Helpdesk-Praktika** – 2 Schulpraktika und 1 freiwilliges Praktikum, alle unbezahlt aus Freude am Werk
+ - **YouTube & Streaming** – über 2000 Videos produziert, hunderte Stunden live gestreamt. Community-Aufbau, Live-Technik, Videoproduktion, Konstanz und Umgang mit Feedback.
+
+=====5854be7-diff=====
+commit 5854be735317856d537899340de47f376aa3ac4e
+Author: Daniel Rosemann <daniel.rosemann10@gmail.com>
+Date:   Fri Oct 23 20:44:02 2026 +0200
+
+    Add forum-for-nerds merge
+
+diff --git a/README.md b/README.md
+index 137d7cd..ee04dfb 100644
+--- a/README.md
++++ b/README.md
+@@ -25,6 +25,7 @@ Since 10 September 2023 I've been part of Emergency Response: Crestwood County,
+ I also built a Raspberry Pi AI plant monitoring project with sensors and AI, and I spend time on hardware hacking and AI security.
+ After over 2,000 gaming videos I made 15 videos in the Theo Browne style, archived at https://github.com/drosemann/drosemann/tree/main/theo-browne-era-video-style
+ All of my domains are with netcup: d5niel.de for my portfolio, which will run on ForgeCMS in the future, shadowunity.de for my Minecraft server, and hosting-club.de, a former hosting forum.
++Over the years every hosting era also produced a forum or blog attempt, ten in total, and I finally merged all of them into one codebase: forum-for-nerds, a self-hosted Next.js forum plus blog running on pure Docker with SQLite for dev and MariaDB in prod. Ten dead forums walked in, one nerd forum walked out.
+ For storage I ended up with OneDrive 365 Basic with 100 GB for 2 euros a month, after years of being convinced I'd never give Microsoft a cent, until the Windows and Samsung integration won me over.
+ Speed doesn't matter much to me, and if OneDrive ever offers a 500 GB cold archive tier on very slow old hard drives for one or two euros a month, I'd be the first customer, and I'd probably store all my photos there too since 100 GB is easily enough for me.
+ I never actually needed it, since I never used more than two or three GB, but now I just upload 30 GB so I can say I use it.

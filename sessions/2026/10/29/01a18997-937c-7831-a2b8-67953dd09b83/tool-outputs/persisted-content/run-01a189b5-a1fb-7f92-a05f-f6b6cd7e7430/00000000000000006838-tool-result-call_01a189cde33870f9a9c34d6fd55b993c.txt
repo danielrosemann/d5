@@ -1,0 +1,108 @@
+Read text file `services/orchestrator-agent/config.py`.
+(179 line(s) above)
+180|    # Monitoring
+181|    HEALTH_CHECK_INTERVAL_SECONDS: int = 60
+182|    MONITORING_INTERVAL_SECONDS: int = 60
+183|
+184|    # Templates
+185|    DEFAULT_TEMPLATES: Dict[str, Dict[str, Any]] = {
+186|        "ubuntu-22.04": {
+187|            "image": "ubuntu:22.04",
+188|            "cpu": 1,
+189|            "memory": 1024,
+190|            "storage": 20,
+191|        },
+192|        "ubuntu-24.04": {
+193|            "image": "ubuntu:24.04",
+194|            "cpu": 1,
+195|            "memory": 1024,
+196|            "storage": 20,
+197|        },
+198|        "debian-12": {"image": "debian:12", "cpu": 1, "memory": 1024, "storage": 20},
+199|        "nginx-server": {
+200|            "image": "nginx:latest",
+201|            "cpu": 0.5,
+202|            "memory": 512,
+203|            "storage": 10,
+204|        },
+205|        "postgres-db": {
+206|            "image": "postgres:16",
+207|            "cpu": 2,
+208|            "memory": 2048,
+209|            "storage": 50,
+210|        },
+211|    }
+212|
+213|    # Load balancer
+214|    LB_HEALTH_CHECK_INTERVAL: int = 10
+215|    LB_HEALTH_CHECK_TIMEOUT: int = 5
+216|    LB_HEALTH_CHECK_RETRIES: int = 3
+217|
+218|    # DNS
+219|    DNS_TTL: int = 300
+220|    DNS_DEFAULT_RECORD_TYPE: str = "A"
+221|
+222|    # SSL
+223|    SSL_RENEWAL_DAYS_BEFORE_EXPIRY: int = 30
+224|    SSL_EMAIL: str = os.getenv("SSL_EMAIL", "admin@example.com")
+225|
+226|    # Data retention
+227|    MONITORING_RETENTION_DAYS: int = 30
+228|    CLEANUP_LOG_RETENTION_DAYS: int = 7
+229|
+230|    # Quotas
+231|    QUOTA_DEFAULTS: Dict[str, int] = {
+232|        "cpu_cores": 4,
+233|        "memory_mb": 8192,
+234|        "storage_gb": 100,
+235|        "bandwidth_gb": 1000,
+236|        "vps_count": 5,
+237|    }
+238|
+239|    # Benchmarking
+240|    BENCHMARK_TIMEOUT_SECONDS: int = 30
+241|
+242|    # Recovery
+243|    RECOVERY_MAX_RETRIES: int = 3
+244|    RECOVERY_PLAYBOOK_TIMEOUT: int = 60
+245|
+246|    # Traffic analysis
+247|    TRAFFIC_ANALYSIS_PERIODS: Dict[str, int] = {
+248|        "24h": 24,
+249|        "7d": 168,
+250|        "30d": 720,
+251|    }
+252|
+253|    # Cost prediction
+254|    COST_PREDICTION_HISTORY_MONTHS: int = 3
+255|
+256|    # K8s
+257|    K8S_NETWORK: str = os.getenv("K8S_NETWORK", "k3s-net")
+258|    K8S_DATA_DIR: str = os.getenv("K8S_DATA_DIR", "data/k8s_clusters.json")
+259|
+260|    # Edge
+261|    EDGE_PING_TIMEOUT_SECONDS: int = 10
+262|    EDGE_DATA_FILE: str = os.getenv("EDGE_DATA_FILE", "data/edge_nodes.json")
+263|
+264|    # FaaS
+265|    FAAS_COST_PER_INVOCATION: float = 0.0001
+266|    FAAS_DATA_FILE: str = os.getenv("FAAS_DATA_FILE", "data/faas_functions.json")
+267|
+268|    # Cloud pricing
+269|    CLOUD_PRICING_DATA_FILE: str = os.getenv(
+270|        "CLOUD_PRICING_DATA_FILE", "data/cloud_pricing.json"
+271|    )
+272|
+273|    # Disaster recovery
+274|    DR_PLANS_FILE: str = os.getenv("DR_PLANS_FILE", "data/dr_plans.json")
+275|    DR_DRILL_INTERVAL_HOURS: int = int(os.getenv("DR_DRILL_INTERVAL_HOURS", "24"))
+276|    RTO_TARGET_SECONDS: int = int(os.getenv("RTO_TARGET_SECONDS", "300"))
+277|    RPO_TARGET_SECONDS: int = int(os.getenv("RPO_TARGET_SECONDS", "3600"))
+278|
+279|    # Runbooks
+280|    RUNBOOKS_FILE: str = os.getenv("RUNBOOKS_FILE", "data/runbooks.json")
+281|    RUNBOOK_CHECK_INTERVAL_SECONDS: int = int(
+282|        os.getenv("RUNBOOK_CHECK_INTERVAL_SECONDS", "60")
+283|    )
+284|
+(more lines below)

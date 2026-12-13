@@ -1,0 +1,13 @@
+error: failed to delete '.git/worktrees/d5-dependabot-labels': Permission denied
+C:/Users/danie/OneDrive/Documents/d5 a3deb159 [feature/ai-workflows-article]
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\Documents\d5\.git\worktrees
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+dar--l        29.11.2026     19:53                d5-dependabot-labels                                                 
+---done---
+
+

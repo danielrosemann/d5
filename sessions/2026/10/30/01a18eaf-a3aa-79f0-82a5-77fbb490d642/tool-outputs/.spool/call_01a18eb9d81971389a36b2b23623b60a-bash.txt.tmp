@@ -1,0 +1,31 @@
+## Code map
+
+| Path | Responsibility |
+| --- | --- |
+| `src/` | React UI, routes, components, hooks, and browser API clients. |
+| `server/index.ts` | Express routes, authentication, WebSocket integration, and service startup. |
+| `server/openapi.ts` | Panel OpenAPI specification. |
+| `server/*.ts` | Focused backend helpers such as reports, GraphQL, assistant, doctor, and audit sanitisation. |
+| `docs/` | Longer-lived design and setup notes. |
+
+## Deployments
+
+Stable panel page at `/deployments` (no beta badge). Connects Git
+repositories to containers for GitOps auto-deploy:
+
+- Create a deployment with name, repository URL (`https://`, `http://`,
+  or `git@`), branch, target container, target directory, and optional
+  install/restart commands. Invalid URLs are rejected with a toast.
+- Enable/disable auto-deploy per deployment; delete with confirmation.
+- Select a deployment to see its webhook URL (with copy button),
+  HMAC auth note (`GITOPS_WEBHOOK_TOKEN` over `X-Timestamp` + body),
+  repository/branch/target details, and push history.
+- Every action maps to the panel API below; failures surface as toasts
+  and the list reloads from the server.
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/deployments` | List the caller's deployments. |
+| `POST` | `/api/deployments` | Create (`name` + `repoUrl` required). |
+| `PATCH` | `/api/deployments/:id/toggle` | Flip `enabled`. |
+| `GET` | `/api/deployments/:id/history` | Push history for 

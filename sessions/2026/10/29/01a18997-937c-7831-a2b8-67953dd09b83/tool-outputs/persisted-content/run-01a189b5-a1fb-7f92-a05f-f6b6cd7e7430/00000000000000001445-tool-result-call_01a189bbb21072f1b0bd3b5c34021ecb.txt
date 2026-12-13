@@ -1,0 +1,163 @@
+Read text file `services/orchestrator-agent/rbac/engine.py`.
+(119 line(s) above)
+120|                    role_name=team.role_name,
+121|                    granted_by="system",
+122|                )
+123|            )
+124|        return True
+125|
+126|    def remove_user_from_team(self, team_id: str, user_id: str) -> bool:
+127|        team = self._teams.get(team_id)
+128|        if not team:
+129|            return False
+130|        team.member_ids = [uid for uid in team.member_ids if uid != user_id]
+131|        self._memberships = [
+132|            m
+133|            for m in self._memberships
+134|            if not (m.user_id == user_id and m.project_id == team.project_id)
+135|        ]
+136|        return True
+137|
+138|    # ------------------------------------------------------------------
+139|    # Permission checks
+140|    # ------------------------------------------------------------------
+141|    def has_permission(
+142|        self,
+143|        user_id: str,
+144|        permission: Permission,
+145|        org_id: str = "",
+146|        project_id: str = "",
+147|    ) -> bool:
+148|        """Check if a user has a specific permission."""
+149|        return permission in self._resolve_permissions(user_id, org_id, project_id)
+150|
+151|    def require_permission(
+152|        self,
+153|        user_id: str,
+154|        permission: Permission,
+155|        org_id: str = "",
+156|        project_id: str = "",
+157|    ) -> None:
+158|        """Raise AccessDeniedError if the user lacks the permission."""
+159|        if not self.has_permission(user_id, permission, org_id, project_id):
+160|            raise AccessDeniedError(
+161|                f"User {user_id} lacks permission '{permission.value}' "
+162|                f"(org={org_id}, project={project_id})"
+163|            )
+164|
+165|    def _resolve_permissions(
+166|        self, user_id: str, org_id: str, project_id: str
+167|    ) -> Set[Permission]:
+168|        """Collect all permissions for a user from all their roles."""
+169|        perms: Set[Permission] = set()
+170|
+171|        for membership in self._memberships:
+172|            if membership.user_id != user_id:
+173|                continue
+174|            if org_id and membership.org_id != org_id:
+175|                continue
+176|            if project_id:
+177|                if membership.project_id and membership.project_id != project_id:
+178|                    continue
+179|            elif membership.project_id:
+180|                continue
+181|
+182|            role = self._roles.get(membership.role_name)
+183|            if role:
+184|                perms.update(role.permissions)
+185|
+186|        return perms
+187|
+188|    # ------------------------------------------------------------------
+189|    # Custom roles
+190|    # ------------------------------------------------------------------
+191|    def create_role(self, role: Role) -> Role:
+192|        self._roles[role.name] = role
+193|        return role
+194|
+195|    def get_role(self, name: str) -> Optional[Role]:
+196|        return self._roles.get(name)
+197|
+198|    def list_roles(self) -> List[Role]:
+199|        """Return all roles (built-in and custom) in stable name order."""
+200|        return [self._roles[name] for name in sorted(self._roles)]
+201|
+202|    def delete_role(self, name: str) -> bool:
+203|        if name in BUILT_IN_ROLES:
+204|            return False
+205|        return self._roles.pop(name, None) is not None
+206|
+207|    def assign_role(
+208|        self,
+209|        user_id: str,
+210|        org_id: str,
+211|        role_name: str,
+212|        project_id: str = "",
+213|        granted_by: str = "",
+214|    ) -> Membership:
+215|        membership = Membership(
+216|            user_id=user_id,
+217|            org_id=org_id,
+218|            project_id=project_id,
+219|            role_name=role_name,
+220|            granted_by=granted_by,
+221|        )
+222|        self._memberships.append(membership)
+223|        return membership
+224|
+225|    def remove_membership(
+226|        self, user_id: str, org_id: str, project_id: str = ""
+227|    ) -> bool:
+228|        before = len(self._memberships)
+229|        self._memberships = [
+230|            m
+231|            for m in self._memberships
+232|            if not (
+233|                m.user_id == user_id
+234|                and m.org_id == org_id
+235|                and (not project_id or m.project_id == project_id)
+236|            )
+237|        ]
+238|        return len(self._memberships) < before
+239|
+240|    # ------------------------------------------------------------------
+241|    # Utility
+242|    # ------------------------------------------------------------------
+243|    def list_members(self, org_id: str, project_id: str = "") -> List[Membership]:
+244|        return [
+245|            m
+246|            for m in self._memberships
+247|            if m.org_id == org_id and (not project_id or m.project_id == project_id)
+248|        ]
+249|
+250|    def to_dict(self) -> dict:
+251|        """Export state for persistence/debugging."""
+252|        return {
+253|            "orgs": {k: v.__dict__ for k, v in self._orgs.items()},
+254|            "projects": {k: v.__dict__ for k, v in self._projects.items()},
+255|            "teams": {k: v.__dict__ for k, v in self._teams.items()},
+256|            "memberships": [m.__dict__ for m in self._memberships],
+257|        }
+258|
+259|    def restore(self, state: dict) -> None:
+260|        """Replace in-memory state with persisted state (startup load).
+261|
+262|        Re-seeds built-in roles, then applies persisted custom roles,
+263|        organizations and memberships. Expects plain dicts produced by
+264|        ``rbac_store.load_rbac_state``.
+265|        """
+266|        self._orgs = {
+267|            o["id"]: Organization(
+268|                id=o["id"],
+269|                name=o["name"],
+270|                owner_user_id=o["owner_user_id"],
+271|                created_at=o.get("created_at") or datetime.now(),
+272|                updated_at=o.get("updated_at") or datetime.now(),
+273|                settings=o.get("settings") or {},
+274|                is_active=o.get("is_active", True),
+275|            )
+276|            for o in state.get("orgs", [])
+277|        }
+278|        self._roles = {}
+279|        self._seed_builtin_roles()
+(more lines below)

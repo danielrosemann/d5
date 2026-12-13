@@ -1,0 +1,10 @@
+commit 506ab9a22127884f56f0e343cd903d19f005c721
+Author: Daniel Rosemann <daniel.rosemann10@gmail.com>
+Date:   Sun Dec 13 16:57:13 2026 +0100
+
+    Fix markdown lint errors in vision.md
+    
+    Wrap every line to 80 columns and turn the four split ordered lists into dashed lists that keep their 1-12 numbers in the titles, so the file passes the docs lint rules with no wording changes.
+
+ vision.md | 123 +++++++++++++++++++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 97 insertions(+), 26 deletions(-)

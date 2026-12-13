@@ -1,0 +1,97 @@
+Read text file `scripts/install-deps.sh`.
+1|#!/usr/bin/env bash
+2|set -euo pipefail
+3|
+4|SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+5|PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+6|
+7|GREEN='\033[0;32m'
+8|BLUE='\033[0;34m'
+9|YELLOW='\033[1;33m'
+10|RED='\033[0;31m'
+11|NC='\033[0m'
+12|
+13|info()    { echo -e "${BLUE}${1}${NC}"; }
+14|success() { echo -e "${GREEN}${1}${NC}"; }
+15|warn()    { echo -e "${YELLOW}${1}${NC}"; }
+16|error()   { echo -e "${RED}${1}${NC}" >&2; }
+17|
+18|usage() {
+19|  cat <<EOF
+20|Install all dependencies for Infra Pilot services.
+21|
+22|Usage: $(basename "$0") [OPTIONS]
+23|
+24|Options:
+25|  --offline  Skip package downloads (use cached artifacts only)
+26|  --help     Show this help message
+27|EOF
+28|  exit 0
+29|}
+30|
+31|OFFLINE=false
+32|while [[ $# -gt 0 ]]; do
+33|  case "$1" in
+34|    --offline) OFFLINE=true; shift ;;
+35|    --help) usage ;;
+36|    *) echo "Unknown option: $1" >&2; usage ;;
+37|  esac
+38|done
+39|
+40|cd "$PROJECT_DIR"
+41|
+42|# Node.js dependencies
+43|if command -v npm &> /dev/null; then
+44|  if [ -d "services/management-panel" ]; then
+45|    info "Installing management-panel npm dependencies..."
+46|    if [ "$OFFLINE" = false ]; then
+47|      npm ci --prefix services/management-panel || npm install --prefix services/management-panel
+48|    fi
+49|    success "management-panel dependencies installed"
+50|  fi
+51|
+52|  if [ -d "services/discord-service" ]; then
+53|    info "Installing discord-service npm dependencies..."
+54|    if [ "$OFFLINE" = false ]; then
+55|      npm ci --prefix services/discord-service || npm install --prefix services/discord-service
+56|    fi
+57|    success "discord-service dependencies installed"
+58|  fi
+59|
+60|  if [ -f "mobile/package.json" ]; then
+61|    info "Installing mobile npm dependencies..."
+62|    if [ "$OFFLINE" = false ]; then
+63|      npm ci --prefix mobile || npm install --prefix mobile
+64|    fi
+65|    success "mobile dependencies installed"
+66|  fi
+67|else
+68|  warn "npm not found, skipping Node.js dependencies"
+69|fi
+70|
+71|# Python dependencies
+72|if command -v pip &> /dev/null || command -v pip3 &> /dev/null; then
+73|  PIP=$(command -v pip3 2>/dev/null || command -v pip 2>/dev/null)
+74|
+75|  if [ "$OFFLINE" = false ]; then
+76|    if [ -f "requirements.txt" ]; then
+77|      info "Installing root Python dependencies..."
+78|      $PIP install -r requirements.txt
+79|      success "Root Python dependencies installed"
+80|    fi
+81|
+82|    if [ -f "services/orchestrator-agent/requirements.txt" ]; then
+83|      info "Installing orchestrator-agent Python dependencies..."
+84|      $PIP install -r services/orchestrator-agent/requirements.txt
+85|    fi
+86|
+87|    if [ -f "services/integration-service/requirements.txt" ]; then
+88|      info "Installing integration-service Python dependencies..."
+89|      $PIP install -r services/integration-service/requirements.txt
+90|    fi
+91|  fi
+92|else
+93|  warn "pip not found, skipping Python dependencies"
+94|fi
+95|
+96|success "All dependencies installed"

@@ -1,0 +1,175 @@
+
+===
+===ARCH===
+===MEM===
+Name            
+----            
+.agents         
+.eden           
+.github         
+.hg             
+.muse           
+.sl             
+archive         
+d5stack         
+docs            
+generated_images
+meta-trip       
+muse-code       
+DO NOT DELETE ANY FEATURES JUST MERGE THEM (or archive) 
+
+alles in klare microservices
+
+
+Eine gemeinsame Daten- und Identit«œtsschicht.
+
+
+Eine «¨bersichtliche Haupt-App
+
+
+Die gro«Ye README durch eine kurze Produktbeschreibung und separate Projekt-Dokumentation ersetzen.
+
+Bau zuerst É?zTwitter f«¨r d5É?o mit Beitr«œgen, Folgen und Profilen. Wenn diese Nutzung funktioniert, erg«œnze Chats und Gruppen. Erst danach wird aus dem sozialen Netzwerk eine Super-App mit Mini-Apps. So entsteht Schritt f«¨r Schritt ein zusammenh«œngendes Produkt, statt viele unfertige Funktionen in eine Oberfl«œche zu packen.
+
+
+
+# d5
+
+The result of merging years of experiments, tools, and ideas into one cohesive platform.
+
+d5 is a super-app ecosystem in one repository: it merges all of Daniel Rosemann's projects É?" their code, their full Git histories, their READMEs and their licenses É?" into one connected app (in the Twitter/WeChat sense), not a launcher that merely points elsewhere. One app shell (`d5stack/src/`) catalogs every segment as a shared registry; segments that cannot run inside the app yet stay as standalone modules under `d5stack/segments/` - see `docs/INTEGRATION.md` for the per-segment status and the planned rewrites (Java plugins into the browser game, Python apps into the app, websites into the app). Shell guide: `docs/SHELL.md`.
+
+## How the merge was done
+
+Each project's history was merged into this repository's single `main` branch with `git subtree` (one merge per project, files under `d5stack/segments/<category>/<slug>` since the unification É?" see `docs/UNIFICATION.md` and `d5stack/tools/slug-map.json` for the oldÉ≈'new mapping), so the original commits, authors and dates are still in `git log`. In addition, every branch, tag and other ref from every source repo was mirrored under `refs/segments/<project>/` in this repository, so side branches and checkpoint refs are not lost; `git log --all` covers them. That is a combined history, not a rewritten cherry-pick timeline: project commits keep their original hashes. Four source repos had no readable commits (two empty, two with a broken `.git`): `ai assistant (flask)`, `chat`, `chat app` and `ClearCall`. Their current files were imported as labeled snapshot commits; no original history existed to merge for them.
+
+## Run the super app
+
+Requires only Python 3 (no Node, no build step, zero dependencies):
+
+```powershell
+cd d5stack
+python server.py
+```
+
+Then open http://localhost:3000 in your browser É?" the same server the
+Dockerfile uses. See `docs/UNIFICATION.md` for the layout and every
+unification decision.
+
+## Contributors
+
+d5 (formerly d5) is written and maintained by **Daniel Rosemann** (also committed as DaaanielTV, danielatschool and Daniel). Verified via `git log --all`: 1,394 of 1,598 author commits (87%) are under those four identities (740 + 381 + 233 + 35 + 5); with Dev Coder included, 1,405 (88%). Almost every repository merged here was authored by him alone. Git author metadata alone is not proof of copyright ownership É?" the notes below record what the history and current tree actually show.
+
+Other names in the Git history, so there is no confusion:
+
+- **Dev Coder** (`vicarious.catshark.aokd@hidingmail.com`, 11 commits, MarÉ?"Apr 2026) is Daniel Rosemann himself É?" a temporary Git configuration, as he confirms in the [InfraPilot contributor records](C:/Users/danie/OneDrive/Documents/d5/d5stack/segments/github/infra-pilot/README.md) ("Historical contributor records").
+- **InfraPilot**: Server-Filter, Tonchain and coderabbitai[bot] appear in its history. None of their content remains in the current tree (not just "mostly" É?" entirely absent): Server-Filter (2 commits, 2025-03-15, `test` / `remove test`, each touching only `README.md`) cancels out É?" pre-test and post-remove blobs are identical (`45aeca9É?›`). Tonchain (1 commit, `887215e5`, 2026-05-21, added `docs/triage.md` + 2 lines in `CONTRIBUTING.md`) is absent from current `main`; the [InfraPilot README](C:/Users/danie/OneDrive/Documents/d5/d5stack/segments/github/infra-pilot/README.md) records the guide was omitted from the MIT tree pending separate permission. coderabbitai[bot] (3 commits, PRs #29 / #34 / #242, added `tests/legacy/test_config_modules.py` and `tests/legacy/test_core_modules.py`): those paths and `tests/legacy/` are absent from current `main` É?" deleted, not rewritten. Their commits are not deleted or rewritten and may remain visible in GitHub's contributor graph.
+- **ed-docs**: Greg Nietsky appears in its history (1 commit, `22635d83`, 2013, "Add Upstream ED", adding the GNU ed C sources plus `doc/ed.1` / `doc/ed.texinfo`). The project was later rewritten in React and the original code Greg's commit relates to is no longer there. The old documentation was removed, not left outdated: current [ed-docs](C:/Users/danie/OneDrive/Documents/d5/d5stack/segments/github/ed-docs/README.md) contains only `web/` (React 18), `COPYING`, and `README.md` É?" no `.c` sources and no texinfo/man pages remain (see "Entstehung" in the ed-docs README: PR #3 removed everything except the React TUI).
+- Bots and AI in the history: dependabot[bot] (165 author commits), github-actions[bot] (6), gpt-engineer-app[bot] (6), coderabbitai[bot] (3 author commits + 23 `Co-authored-by` trailers), Copilot (16 trailers) and Copilot Autofix / github-advanced-security[bot] (60 trailers) as co-authors only, Muse Spark (34 trailers, co-author only) and Muse Code (author + co-author: 6 author commits + 99 trailers, `muse-code@meta.com`), and T3 Code (3 checkpoint commits, 2026-05-11, `t3 checkpoint ref=É?›` turns 0É?"2 É?" tool checkpoint artifacts, not product features). GitHub (`noreply@github.com`) appears as committer on 616 web merges, never as author. Daniel's own co-author trailers (`Daniel Rosemann`, `d.rosemann`, `drosemann`) also occur alongside direct author commits.
+
+## Licenses
+
+All project licenses collected in one file: [ALL-LICENSES.md](ALL-LICENSES.md). Each project also keeps its own license file in its folder.
+
+## All projects
+
+Every merged project's own README follows below, one after another.
+
+---
+
+## chat
+
+Category: AI & LLM Projects\ai chat website - Stack: Python, Web/JS - Folder: `d5stack/segments/ai/ai-chat-website-chat`
+
+Standalone for now: Python app. Planned port into the d5 app.
+
+### KI Assistant
+
+Ein interaktiver KI-Chatbot, der die OpenAI API nutzt, um intelligente Konversationen zu erm«ü∂Ùglichen.
+
+#### «¯è˜è'è˜ Features
+
+- Echtzeit-Chat-Interface
+- Integration mit OpenAI GPT-3.5
+- Responsive Design
+- Markdown-Unterst«ü∂¨tzung
+- Fehlerbehandlung
+- Einfache Benutzeroberfl«ü∂œche
+
+# d5 É?" Architecture
+
+d5 is one super-app: a single dependency-free shell whose surfaces are the 140
+segments. Status, identity, and data flow through that shell: the catalog is
+the shared registry, the native tools are the built-in features, and
+`localStorage` keys (`d5:*`) are the currently-shared state layer.
+
+## Layout
+
+| Path | Role |
+| --- | --- |
+| `d5stack/src/` | The super-app shell source É?" dependency-free vanilla JS, Twitter-like 3-column layout, hash routing (`#/`, `#/explore`, `#/segments`, `#/segment/<slug>`, `#/tools`, `#/tool/<id>`, `#/play`, `#/minecraft`, `#/profile`, `#/more`, `#/following`, `#/go/<code>`). `python server.py` (from `d5stack/`) serves it on :3000, same as Docker; there is no build step. Shell guide: `docs/SHELL.md`. |
+| `d5stack/public/catalog.json` | The single ecosystem registry (140 entries: slug, name, category, stack, status, path, hasReadme, hasLicense). Fetched once at startup; also the speedtest probe target and the file `d5stack/tools/check.py` validates. |
+| `d5stack/public/launch/` | The 1:1 launch film, linked from the More page. |
+| `d5stack/server.py` | Dependency-free server: shell (`d5stack/index.html` + `d5stack/src/`) and `d5stack/public/` at `/`, `d5stack/segments/` at `/segments`. Same server local dev and the Dockerfile use. |
+| `d5stack/index.html` | Single-app root: loads `/src/index.js` + `/src/styles.css`; no bundler, no manifest. |
+| `d5stack/segments/<category>/<slug>/` | Source of truth for all 140 segments in 12 categories (`ai`, `archive`, `games`, `cloud`, `github`, `learning`, `minecraft-concepts`, `minecraft-plugins`, `websites`, `productivity`, `business`, `utilities`). Static web segments are embedded surfaces via iframe (entries listed as `RUNNABLE` in `d5stack/src/App.js`); ported desktop/server segments run as native in-browser features under `#/tools`; everything else is source-only with an in-app source view and a stated reason (`sourceWhy()` in `d5stack/src/App.js`). Per-segment status in `docs/INTEGRATION.md`. |
+| `d5stack/d5lang/` | The D5 language É?" a small C99 interpreter/compiler (`d5lang.c`, built with plain `gcc`: `python d5stack/tools/d5lang.py`, or `make -C d5stack/d5lang build` where make exists). Spec in `d5stack/d5lang/spec/`; examples in `d5stack/d5lang/examples/`. |
+| `d5stack/tools/` | Repo tooling: `check.py` (consistency gate, runs in CI), `d5lang.py` (d5lang build+test without make), `rename-projects.py` + `slug-map.json` (record of the regroup). |
+| `docs/` | Shell guide (`SHELL.md`), integration status (`INTEGRATION.md`), unification decision log (`UNIFICATION.md`), historical port reports (`D5-PORT-REPORT.md`, `GOOSE-PORT-REPORT.md`, `ZIMBU-PORT-REPORT.md`). |
+| `meta-trip/` | Trip content source for the Trip tool (EN + `de/`). |
+| `generated_images/` | Loose image assets, currently unreferenced by the app. |
+| `archive/` | Retired but preserved: `app-static/` (the old framework-free shell), `d5lang-port/` (D5-language port tree), `mirrors/` (all 6,949 `*.goose`/`*.zimbu` mechanical mirrors), `repo-tools/` (one-shot merge/port scripts). Nothing here is loaded by the app, build, or CI. See `archive/README.md`. |
+| `.github/workflows/` | CI (`.github/workflows/ci.yml`): build the shell, build+test `d5stack/d5lang/`, `check.py` consistency, plus the full infra-pilot service lanes. |
+
+## Runtime data flow (super-app shell)
+
+`d5stack/index.html` É≈' `d5stack/src/index.js` É≈' `d5stack/src/App.js` (router) É≈' `d5stack/public/catalog.json` (segment registry) + per-area components (`d5stack/src/tools/*.js`, `d5stack/src/logic.js`, `d5stack/src/store.js`, `d5stack/src/trip-data.js`). Embedded surfaces load from `/segments/<category>/<slug>/É?›` URLs, which `d5stack/server.py` maps to the repo's `d5stack/segments/`. Native features persist via `localStorage` under the shared `d5:` prefix (`storeGet`/`storeSet` helpers) É?" that prefix is the ecosystem's current connective tissue: one state namespace every feature reads/writes. Ports replace server backends (MySQL/SQLite/PHP/Flask) with `localStorage` + WebCrypto where noted in `docs/INTEGRATION.md`. A server-backed shared state (profiles, feed, graph) is the natural next step beyond this single-device layer.
+
+## History model
+
+One branch per effort off `main`, full Git history preserved (original project commits came in via `git subtree`; side branches/tags survive under `refs/projects/<project>/`). Restructures keep every file: retired code moved to `archive/`, never deleted.
+
+## Run
+
+```powershell
+cd d5stack
+python server.py         # shell on :3000 (same as Docker, no build step)
+python tools/d5lang.py   # d5lang build+test
+python tools/check.py    # consistency gate
+```
+# d5 É?" Memory / Maintainer notes
+
+Durable context for contributors and future sessions. Keep this file factual and short É?" it is the É?ohow d5 worksÉ?? complement to `README.MD` (merge history, contributor credits, full project README dump) and `docs/INTEGRATION.md` (per-segment status).
+
+## What d5 is
+
+- One super-app in one repo combining all of Daniel RosemannÉ?Ts projects (in the Twitter/WeChat sense: one connected app whose surfaces are the segments) É?" code, full Git histories, READMEs, and licenses.
+- Single dependency-free vanilla-JS shell in `d5stack/src/` (catalog = registry, `#/tools` = built-in features, `localStorage` `d5:*` keys = shared state; no framework, no build step, served by `d5stack/server.py`); see `architecture.md` for the layout.
+- Rebranded from ShadowCore É≈' d5. Author also committed as DaaanielTV / danielatschool / Daniel. `Dev Coder` is the same person (temporary git config). Full contributor clarification in `README.MD` ∂ı É?oContributorsÉ??.
+
+## How to run / verify
+
+```powershell
+cd d5stack
+python server.py            # shell on :3000 (same as Docker, no build step)
+python tools/d5lang.py      # d5lang build+test
+python tools/check.py       # consistency gate
+```
+
+CI (`.github/workflows/ci.yml`) runs the shell serve smoke test, the d5lang build+test, and `check.py` on push/PR to `main`, plus the infra-pilot service lanes. If you touch `d5stack/src/`, reload the page served by `server.py`; if you touch segments or the catalog, run `python d5stack/tools/check.py`.
+
+## Conventions
+
+- **Catalog:** adding a segment means: code under `d5stack/segments/<category>/<slug>/`, entry in `d5stack/public/catalog.json` (the only registry É?" same schema as before: slug, name, category, stack, status, path, hasReadme, hasLicense), then README entry (the root `README.MD` concatenates all project READMEs). Slugs are lowercase ASCII with hyphens; categories are the 12 top-level folders. Run `d5stack/tools/check.py` afterwards É?" it fails on orphans, dead embed entries, and stale references.
+- **Status honesty:** a segment is É?oembeddedÉ?? only if its entry file exists (`RUNNABLE` in `d5stack/src/App.js`, verified by `check.py`); otherwise it is a native port under `#/tools` (`PORTED`) or source-only with `sourceWhy()`. Never claim integrated when it is not É?" update `docs/INTEGRATION.md` alongside the code.
+- **Ports:** server backends (MySQL/SQLite/PHP/Flask) become `localStorage` under the shared `d5:` prefix + WebCrypto in the in-browser port. That shared prefix is the ecosystem glue É?" reuse its key shape for new features rather than inventing a parallel store. Keep faithful-port quirks documented (e.g. Calculator dead ops 22/23, BMI 24.9É?"25 gap) so future edits donÉ?Tt É?ofixÉ?? them silently.
+- **History:** preserve everything via moves, never deletes; retired code goes to `archive/` with a note in `archive/README.md`.
+- **Docs:** per-segment status É≈' `docs/INTEGRATION.md`; shell guide É≈' `docs/SHELL.md`; decisions É≈' `docs/UNIFICATION.md`; licenses É≈' `ALL-LICENSES.md` (root collection; each project keeps its own).
+
+## Gotchas
+
+- Root `.gitignore` intentionally ignores only local tooling and build output É?" `d5stack/segments/` content is tracked on purpose, including old `.env` files with stale keys. Do not bulk-delete history or `d5stack/segments/` to shrink the repo.
+- `archive/` is frozen: nothing there is loaded by the app, build, or CI. DonÉ?Tt hand-edit it; donÉ?Tt import from it.
+- `.gitattributes` marks most files `-diff` (see `docs/UNIFICATION.md` ∂ı follow-ups); only the files listed at the bottom of `.gitattributes` produce readable diffs. New repo docs and scripts should be added there.
+
+

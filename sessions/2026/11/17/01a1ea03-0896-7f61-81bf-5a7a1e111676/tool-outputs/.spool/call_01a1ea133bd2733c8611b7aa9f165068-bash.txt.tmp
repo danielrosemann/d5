@@ -1,0 +1,36 @@
+flutter : Die Benennung "flutter" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines 
+ausfÅhrbaren Programms erkannt. öberprÅfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern 
+enthalten), und wiederholen Sie den Vorgang.
+In Zeile:1 Zeichen:86
++ ... rAction SilentlyContinue | Select-Object Name,Source; flutter --versi ...
++                                                           ~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (flutter:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+dart : Die Benennung "dart" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines 
+ausfÅhrbaren Programms erkannt. öberprÅfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern 
+enthalten), und wiederholen Sie den Vorgang.
+In Zeile:1 Zeichen:105
++ ... Continue | Select-Object Name,Source; flutter --version; dart --versi ...
++                                                              ~~~~
+    + CategoryInfo          : ObjectNotFound: (dart:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+java : Die Benennung "java" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines 
+ausfÅhrbaren Programms erkannt. öberprÅfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern 
+enthalten), und wiederholen Sie den Vorgang.
+In Zeile:1 Zeichen:121
++ ... t-Object Name,Source; flutter --version; dart --version; java -versio ...
++                                                              ~~~~
+    + CategoryInfo          : ObjectNotFound: (java:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+javac : Die Benennung "javac" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines 
+ausfÅhrbaren Programms erkannt. öberprÅfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern 
+enthalten), und wiederholen Sie den Vorgang.
+In Zeile:1 Zeichen:136
++ ... urce; flutter --version; dart --version; java -version; javac -versio ...
++                                                             ~~~~~
+    + CategoryInfo          : ObjectNotFound: (javac:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 

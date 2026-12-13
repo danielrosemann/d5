@@ -1,0 +1,60 @@
+super-fast-ai-chat | len=23175 | script=True | cat=AI & LLM Projects\ai chat website
+talkativecloud | len=734 | script=True | cat=AI & LLM Projects\ai chat website
+gpt-5-mini-game | len=1554 | script=True | cat=AI & LLM Projects
+browser game | len=4263 | script=False | cat=Browser Games
+hosting-club-site | len=28172 | script=True | cat=Cloud, Hosting & SaaS
+hosting-club-site | len=28172 | script=True | cat=Cloud, Hosting & SaaS\hosting-software
+ai-chat-webui | len=23145 | script=True | cat=github-repos
+Forumino | len=420 | script=True | cat=github-repos\forum-for-nerds\Blog, CMS & Community Platforms
+stranded-horizons | len=4253 | script=False | cat=github-repos
+fun_ccna_learning | len=2066 | script=True | cat=Learning Projects
+it-security-learning-platform | len=379 | script=True | cat=Learning Projects
+d5niel | len=1261 | script=True | cat=Personal & Client Websites
+PhotoShare | len=420 | script=True | cat=Productivity & Sharing Apps
+ShareBox | len=420 | script=True | cat=Productivity & Sharing Apps
+online-game-frontend | len=4263 | script=False | cat=Startup & Business Concepts
+Party Planner | len=420 | script=True | cat=Startup & Business Concepts
+audio_visualizer | len=514 | script=True | cat=Utilities & Desktop Tools
+---PY SAMPLES---
+== archive-unsorted-calculator ==
+
+Name      Length
+----      ------
+main.py     4613
+README.md   3784
+
+
+
+== archive-unsorted-bodymassindex ==
+
+Name    Length
+----    ------
+main.py   1000
+
+
+
+== archive-unsorted-die_klasse_bruch ==
+
+Name    Length
+----    ------
+main.py   1546
+
+
+
+== archive-unsorted-wetter-daten-analyse ==
+
+Name         Length
+----         ------
+analyse.py  6519454
+old-code.py    3105
+
+
+
+== archive-unsorted-tokyo-metro-pricing ==
+
+Name          Length
+----          ------
+calculator.py    961
+
+
+

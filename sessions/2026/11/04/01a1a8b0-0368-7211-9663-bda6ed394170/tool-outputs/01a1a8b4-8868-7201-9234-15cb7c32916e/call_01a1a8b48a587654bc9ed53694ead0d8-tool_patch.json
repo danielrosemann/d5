@@ -1,0 +1,1 @@
+{"files":[{"path":"\\\\?\\C:\\Users\\danie\\OneDrive\\github-repos\\infra-pilot\\services\\management-panel\\src\\components\\AppCard.tsx","hunks":[{"oldStart":21,"oldLines":7,"newStart":21,"newLines":7,"lines":["   status,","   cpu,","   memory,","-  uptime = '3d 14h',","+  uptime,","   ports = [],","   onClick,","   creature = null,"]}]}]}

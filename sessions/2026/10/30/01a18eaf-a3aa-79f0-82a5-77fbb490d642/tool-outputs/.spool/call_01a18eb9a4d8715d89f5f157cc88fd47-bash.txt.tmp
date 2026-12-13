@@ -1,0 +1,26 @@
+## Command groups
+
+| Command | Responsibility |
+| --- | --- |
+| `server`, `backup`, `deploy`, `logs` | Core infrastructure lifecycle, backups, deployments, and logs. |
+| `gitops`, `ssh`, `inventory`, `secrets` | Declarative operations, remote-access records, metadata, and secret workflows. |
+| `plugins`, `templates`, `webhooks`, `apikeys` | Extensibility and automation configuration. |
+| `doctor`, `tui`, `rollback` | Diagnostics, terminal UI, and change recovery. |
+| `pet` | Living Fleet creature status (`list`, `status`) and rename; read-only except the name. |
+| `login`, `logout`, `completion`, `interactive`, `batch`, `docs` | Global authentication, shell, interactive, batch, and documentation helpers. |
+
+The installed CLI is the source of truth for flags and availability:
+
+```bash
+ipilot --help
+ipilot server --help
+ipilot docs --output docs/cli-reference.md
+```
+
+`ipilot docs` produces a help-based reference for the current executable.
+The curated examples are in [wiki/04-Usage-Examples.md](../wiki/04-Usage-Examples.md);
+configuration precedence is in [wiki/03-Configuration.md](../wiki/03-Configuration.md).
+
+## Configuration files
+
+The default profile is 

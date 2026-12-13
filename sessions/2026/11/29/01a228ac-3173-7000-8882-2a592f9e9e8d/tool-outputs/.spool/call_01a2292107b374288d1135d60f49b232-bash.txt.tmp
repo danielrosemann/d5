@@ -1,0 +1,30 @@
+total=29
+completed/success :: Commit panel screenshots
+in_progress/ :: Orchestrator Build Image
+in_progress/ :: Management Panel CI / Build and publish Docker image
+completed/success :: CLI Build Image
+completed/success :: Discord Service CI / Build and publish Docker image
+completed/skipped :: Infra Validate Terraform
+completed/skipped :: Infra Validate Prometheus
+completed/skipped :: Docs Spell Check
+completed/skipped :: Infra Lint Python
+completed/skipped :: Docs Check Links
+completed/skipped :: build (d5lang/)
+completed/skipped :: Docs Markdown Lint
+completed/skipped :: verify consistency
+completed/skipped :: build (shell)
+completed/success :: Management Panel CI / Validate Node.js service
+completed/success :: Scripts ShellCheck
+completed/success :: Management Panel Playwright
+completed/success :: Discord Service CI / Validate Node.js service
+completed/success :: Orchestrator Security Checks
+completed/success :: Scripts Verify Syntax
+completed/success :: Orchestrator Lint & Format
+completed/success :: Orchestrator Unit Tests
+completed/success :: CLI Security Checks
+completed/success :: CLI Unit Tests
+completed/success :: CLI Lint & Format
+completed/success :: Full Codebase Tests
+completed/success :: Gitleaks Secrets Scan
+completed/success :: changes
+completed/success :: Capture panel screenshots

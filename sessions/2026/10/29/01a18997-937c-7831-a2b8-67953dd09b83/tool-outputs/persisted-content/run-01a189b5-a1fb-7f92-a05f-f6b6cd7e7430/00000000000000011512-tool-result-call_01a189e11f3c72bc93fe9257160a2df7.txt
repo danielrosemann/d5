@@ -1,0 +1,82 @@
+Read text file `tests/cli/test_main.py`.
+1|"""Boot smoke test and command-level tests for the ipilot CLI entry point.
+2|
+3|The boot smoke test guards against regressions like the historical
+4|``NameError`` at import time (missing ``Optional`` import) that took the
+5|CLI down before it even printed help.
+6|"""
+7|
+8|import json
+9|
+10|import pytest
+11|from typer.testing import CliRunner
+12|
+13|from cli.ipilot.main import app
+14|
+15|
+16|@pytest.fixture
+17|def runner(tmp_path, monkeypatch):
+18|    config_dir = tmp_path / ".ipilot"
+19|    monkeypatch.setattr("cli.ipilot.config.CONFIG_DIR", str(config_dir))
+20|    monkeypatch.setattr(
+21|        "cli.ipilot.config.CONFIG_FILE", str(config_dir / "config.json")
+22|    )
+23|    yield CliRunner(), config_dir
+24|
+25|
+26|class TestBootSmoke:
+27|    def test_app_imports_and_help_exits_zero(self, runner):
+28|        cli_runner, _ = runner
+29|        result = cli_runner.invoke(app, ["--help"])
+30|        assert result.exit_code == 0
+31|        assert "Infra Pilot CLI" in result.output
+32|
+33|    def test_app_exposes_core_commands(self, runner):
+34|        cli_runner, _ = runner
+35|        result = cli_runner.invoke(app, ["--help"])
+36|        assert result.exit_code == 0
+37|        for command in (
+38|            "login",
+39|            "logout",
+40|            "version",
+41|            "interactive",
+42|            "completion",
+43|            "batch",
+44|            "doctor",
+45|            "benchmark",
+46|            "diagnose",
+47|            "docs",
+48|        ):
+49|            assert command in result.output
+50|
+51|    def test_unknown_command_fails(self, runner):
+52|        cli_runner, _ = runner
+53|        result = cli_runner.invoke(app, ["definitely-not-a-command"])
+54|        assert result.exit_code != 0
+55|
+56|
+57|class TestVersionCommand:
+58|    def test_version_prints_semver(self, runner):
+59|        cli_runner, _ = runner
+60|        result = cli_runner.invoke(app, ["version"])
+61|        assert result.exit_code == 0
+62|        assert result.output.startswith("ipilot v")
+63|
+64|
+65|class TestLogoutCommand:
+66|    def test_logout_clears_persisted_token(self, runner):
+67|        cli_runner, config_dir = runner
+68|        config_dir.mkdir(parents=True, exist_ok=True)
+69|        config_file = config_dir / "config.json"
+70|        config_file.write_text(json.dumps({"token": "abc123"}))
+71|
+72|        result = cli_runner.invoke(app, ["logout"])
+73|
+74|        assert result.exit_code == 0
+75|        assert "Logged out" in result.output
+76|        persisted = json.loads(config_file.read_text())
+77|        assert "token" not in persisted
+78|
+79|
+80|class TestLoginCommand:
+(more lines below)

@@ -1,0 +1,429 @@
+Limaru City Minecraft Server IP: play.limaru.net | Players & Ping
+
+[![minecraft.page logo](/a/logo.ca9c7bc0f5.png)minecraft.page](/)
+
+Browse
+
+Discover [**All servers**Every listed server](/servers/) [**New servers**Recently opened](/new/) [**Most players**Biggest communities](/servers/popular/) [**Small servers**Cozy, under 10 players](/small-servers/) [**Oldest servers**Running for years](/oldest/) [**Holiday events**Christmas: 45 servers celebrating](/events/)
+
+Categories this week[Open map](/categories/) 
+
+[PvP*-0.6%*](/servers/pvp/ "PvP: 107,803 players now, -0.6% vs last week") [Survival*-7.2%*](/servers/survival/ "Survival: 106,973 players now, -7.2% vs last week") [Economy*-12%*](/servers/economy/ "Economy: 86,323 players now, -12% vs last week") [Skyblock*-13%*](/servers/skyblock/ "Skyblock: 65,122 players now, -13% vs last week") [SMP*+0.9%*](/servers/smp/ "SMP: 55,866 players now, +0.9% vs last week") [BedWars*+0.9%*](/servers/bedwars/ "BedWars: 46,349 players now, +0.9% vs last week") [Minigames*+1.6%*](/servers/minigames/ "Minigames: 42,273 players now, +1.6% vs last week") [SkyWars*+5.1%*](/servers/skywars/ "SkyWars: 35,608 players now, +5.1% vs last week") [Duels*+1.9%*](/servers/duels/ "Duels: 34,099 players now, +1.9% vs last week") [Anarchy*+1.6%*](/servers/anarchy/ "Anarchy: 29,909 players now, +1.6% vs last week") [RPG*+3.2%*](/servers/rpg/ "RPG: 29,587 players now, +3.2% vs last week") [Prison*-36%*](/servers/prison/ "Prison: 19,429 players now, -36% vs last week")
+
+Rising this week [Competitive*+41%*](/servers/competitive/) [Events*+37%*](/servers/events/) [UHC*+24%*](/servers/uhc/)
+
+Versions[Open map](/versions/) 
+
+[Minecraft 26.397,102*-12%*](/versions/26.3/) [Minecraft 26.26,965*-12%*](/versions/26.2/) [Minecraft 26.1.22,570*+3.2%*](/versions/26.1.2/) [Minecraft 26.1.11,137*+7.9%*](/versions/26.1.1/) [Minecraft 26.1402*-5.3%*](/versions/26.1/)More ways to browse
+
+[Java](/java/) [Crossplay](/crossplay/) [Languages](/languages/) [Locations](/locations/) [Features](/features/) [YouTubers](/youtubers/)
+
+**220,804** players online on **2,450** servers[See live stats](/stats/) 
+
+[Christmas](/events/christmas/ "Christmas Minecraft servers: 45 celebrating now") [Trending](/trending/) [Server Map](/server-map/) [Stats](/stats/) [Near Me](/servers-near-me/) [Random](/random/ "Jump to a random server")
+
+Search Minecraft servers Search
+
+[Add Server](/add-server/)
+
+[Home](https://minecraft.page/)/[Minecraft Servers](https://minecraft.page/servers/)/[CityBuild Servers](https://minecraft.page/servers/citybuild/)/Limaru City Server
+
+[Edit Limaru City Server listing](/server/limaru.net/#edit)
+
+![Limaru City Server Minecraft server icon](/i/82/82f1352b10d65a54ddd3c037c42dcea554636b5a.png)
+
+# Limaru City Server
+
+Online · checked 1 min ago
+
+![Limaru City Server Minecraft server banner](/bn/o/ac716cf3ffe7e1cd1bcee0cc3f5b12265bbefcc4614ecf236a6ba39aa1922e0b.907a08b99e50.png)
+
+**–**change
+
+**0**players
+
+**20 ms**Europe Central ping
+
+JavaBedrock
+
+`play.limaru.net`Copy IP
+
+[Website](https://www.limaru.net/?utm_source=minecraft.page)[Discord](https://discord.limaru.net)
+
+LIMARU City Server \[1.12.2 - 26.x\] (Native: 1.21.10)Innovate, Create, Experience.
+
+LIMARU City Server \[1.12.2 - 26.x\] (Native: 1.21.10)Innovate, Create, Experience.
+
+[Vote for Limaru City Server](/server/limaru.net/?vote=1)
+
+## Vote for Limaru City Server
+
+Minecraft usernameVOTE
+
+copy vote link
+
+THANK YOU!
+
+## Player History
+
+7 Days · Hourly
+
+Now**0**
+
+Average**1**
+
+Peak**6**
+
+All Time Peak**8**
+
+Uptime**100.00%**
+
+[24H](/server/limaru.net/?range=24h#player-history)[7D](/server/limaru.net/#player-history)[30D](/server/limaru.net/?range=30d#player-history)
+
+048Nov 25 WedNov 26 ThuNov 27 FriNov 28 SatNov 29 SunNov 30 MonDec 1 Tue
+
+### Monthly History
+
+| Month | Avg. Players **?** | Change **?** | % Change **?** | Peak Players **?** |
+| ----- | ------------------ | ------------ | -------------- | ------------------ |
+| 0.7   | +0.0               | +2.92%       | 8              |                    |
+| 0.7   | +0.5               | +250.07%     | 8              |                    |
+| 0.2   | —                  | —            | 4              |                    |
+
+Language**[![English language flag](/i/f/us.png)English](/languages/english/)**
+
+Edition**[Java](/java/)**
+
+Minecraft Version**[1.21.10](/versions/1.21.10/)**
+
+## About Limaru City Server
+
+Last updated November 15, 2026
+
+You land at Limaru in a plane. Step off, walk to the visitor centre, and a whole map of player-built cities opens up: the Lake District, the calm shores of Sun Moon Lake, and the Great Northern Route winding through the Mizuno valley past the Great White Cliffs.
+
+Trains, buses and ferries link the towns, and tickets run on Iciwi, a plugin the team wrote.
+
+Anyone can join to look around. To build, you apply for the Builder rank, then pick up a project with other players and follow the local style. Limaru is an English-speaking Java community, and its motto sums it up: innovate, create, experience.
+
+## What Makes It Different
+
+Transit is as much a part of the build as the cities: staff and players lay the railways, and the server wrote its own ticket plugin to run them.
+
+SERVER GUIDE6GAME MODES1FEATURES7
+
+GameplayProgressionWorldCommunityRulesStore & Monetization
+
+**Gameplay**
+
+Limaru City Server Gameplay
+
+You explore a large map of player-built towns and cities and travel between them by rail. Builders join shared projects for towns, districts, stations and public spaces.
+
+**Progression**
+
+Limaru City Server Progression
+
+New players start as Visitors. You apply to become a Builder, and higher ranks such as Creator unlock bigger jobs like founding a city or starting a transport company.
+
+**World**
+
+Limaru City Server World
+
+One shared mainland with cities like YJJ City and Losning, free-build zones marked in lime and yellow wool, and scenic routes and lakes between the towns.
+
+**Community**
+
+Limaru City Server Community
+
+Projects are planned together, and staff help through a help system. A browser map lets you explore the world before you log in.
+
+**Rules**
+
+Limaru City Server Rules
+
+There are ten major rules. Changing or breaking someone else's build without permission brings a warning and a 7-day ban, and fighting other players is only allowed in a PvP arena or event.
+
+**Store & Monetization**
+
+Limaru City Server Store & Monetization
+
+Free to play. The team takes donations to support the server.
+
+CityBuild
+
+**CityBuild**
+
+CityBuild on Limaru City Server
+
+Players build towns, districts, stations and public spaces on one shared map.
+
+[CityBuild servers](/servers/citybuild/)
+
+Community ProjectsCustom Resource PackPvP ZonesLive World MapPlayer BusinessesPlayer TownsRank Progression
+
+**Community Projects**
+
+Players work together on big shared builds, like a spawn town, a rail network or a giant monument. Everyone pitches in, and the result belongs to the whole server.
+
+Community Projects on Limaru City Server
+
+Builders find shared projects for towns, stations and public spaces, coordinate with the area owner and follow the local style.
+
+[Community Projects servers](/features/community-projects/)
+
+**Custom Resource Pack**
+
+The server sends a resource pack when you join, adding new textures, models and sounds for its custom items, menus and mobs. Accept the prompt and it loads automatically.
+
+Custom Resource Pack on Limaru City Server
+
+The official Limaru resource pack adds its own models and textures, and the server recommends turning it on.
+
+[Custom Resource Pack servers](/features/custom-resource-pack/)
+
+**PvP Zones**
+
+Certain areas are open for PvP while the rest of the world stays peaceful. Head into a zone when you want a fight, and stay out when you just want to build.
+
+PvP Zones on Limaru City Server
+
+Attacking other players is banned everywhere except in a PvP arena or during an event, so builders can work in peace.
+
+[PvP Zones servers](/features/pvp-zones/)
+
+**Live World Map**
+
+Open the server's map in your browser to see the terrain from above, where towns sit and sometimes where players are. It's great for planning trips or finding a quiet spot to build.
+
+Live World Map on Limaru City Server
+
+A BlueMap of Limaru lets you explore the cities and rail lines from your browser.
+
+[Live World Map servers](/features/live-world-map/)
+
+**Player Businesses**
+
+Run your own shop, restaurant, bank or service on the server and earn money from other players. It's a big part of the roleplay and economy on these servers.
+
+Player Businesses on Limaru City Server
+
+Players with the Creator rank or the Transportation add-on rank can start their own transport company on the rail network.
+
+[Player Businesses servers](/features/player-businesses/)
+
+**Player Towns**
+
+Start a town with friends or join one, claim the land around it and build homes, farms and shared spaces together. Towns usually have their own chat, spawn point and ranks for members.
+
+Player Towns on Limaru City Server
+
+Creator-rank players can found a city with a Builder co-owner, and towns and cities have size limits set in the rules.
+
+[Player Towns servers](/features/player-towns/)
+
+**Rank Progression**
+
+Climb through ranks by playing, saving up in-game money or reaching milestones. Each rank tends to unlock new commands, areas or perks, so there's always a next step to work toward.
+
+Rank Progression on Limaru City Server
+
+You move up from Visitor to Builder, Creator and Veteran through rank applications that are scored by staff.
+
+[Rank Progression servers](/features/rank-progression/)
+
+## Ping Around the World
+
+Estimated ping to this server from regions around the world. Open a region to explore more servers.
+
+[![Europe Central region flag](/i/f/de.png)
+
+Europe CentralPing from Frankfurt
+
+**18 ms**](/servers/europe-central/)[![Europe West region flag](/i/f/gb.png)
+
+Europe WestPing from London
+
+**22 ms**](/servers/europe-west/)[![Europe East region flag](/i/f/pl.png)
+
+Europe EastPing from Warsaw
+
+**43 ms**](/servers/europe-east/)[![US Central region flag](/i/f/us.png)
+
+US CentralPing from Dallas
+
+**152 ms**](/servers/us-central/)[![US East region flag](/i/f/us.png)
+
+US EastPing from New York
+
+**166 ms**](/servers/us-east/)[![Southeast Asia region flag](/i/f/sg.png)
+
+Southeast AsiaPing from Singapore
+
+**200 ms**](/servers/southeast-asia/)[![India region flag](/i/f/in.png)
+
+IndiaPing from Mumbai
+
+**201 ms**](/servers/india/)[![US West region flag](/i/f/us.png)
+
+US WestPing from Los Angeles
+
+**213 ms**](/servers/us-west/)[![Russia region flag](/i/f/ru.png)
+
+RussiaPing from Moscow
+
+**215 ms**](/servers/russia/)[![East Asia region flag](/i/f/hk.png)
+
+East AsiaPing from Hong Kong
+
+**236 ms**](/servers/east-asia/)[![Canada region flag](/i/f/ca.png)
+
+CanadaPing from Vancouver
+
+**255 ms**](/servers/canada/)[![Japan region flag](/i/f/jp.png)
+
+JapanPing from Tokyo
+
+**260 ms**](/servers/japan/)[![South America region flag](/i/f/br.png)
+
+South AmericaPing from Sao Paulo
+
+**280 ms**](/servers/south-america/)
+
+## History of Limaru City Server
+
+Limaru began as a single-player world shared between friends, built around the creative side of Minecraft, and later opened its doors as a public server.
+
+In 2020 a Server Revitalisation Act gave it a constitution, and a City and Town Creation Act set out how new towns are founded. A Greater Town Governing Act and a Ministry of Transportation Act followed in 2021.
+
+In October 2024 YJJ City's island was regenerated, and building there started fresh. A month later, in November 2024, the rulebook got its latest update.
+
+## Join Limaru City Server
+
+You land at Limaru in a plane. Step off, walk to the visitor centre, and a whole map of player-built cities opens up: the Lake District, the calm shores of Sun Moon Lake, and the Great Northern Route winding through the Mizuno valley pas...
+
+JavaBedrock
+
+`play.limaru.net`Copy IP
+
+![Limaru City Server Minecraft server banner](https://minecraft.page/server-banner/01_cozy/limaru.net.png)
+
+Style
+
+Cozy
+
+Village
+
+Skyblock
+
+Stronghold
+
+Ocean
+
+HTML
+
+Copy
+
+BBCode
+
+Copy
+
+## Servers Like Limaru City Server
+
+More servers with similar gameplay and features. [See all servers like Limaru City Server](/server/limaru.net/similar/)
+
+[![Minewind Minecraft server icon](/i/e9/e999142a3d7daf098bb8b6e48ad5b36b78738d41.png)](/server/minewind.com/)
+
+### ![](/i/f/us.png)[Minewind](/server/minewind.com/ "Minewind")
+
+`page.minewind.net`Copy IP
+
+[![Minewind Minecraft server banner](/a/bp-8f99fc2f6a9f632f.webp)](/server/minewind.com/)
+
+[Anarchy](/servers/anarchy/)[RPG](/servers/rpg/)[Crates](/features/crates/ "Feature: Crates")
+
+**+2.3%**change ?
+
+**180**players
+
+**45 ms**US East ping
+
+[![Dicecraft Minecraft server icon](/i/7b/7b4262999b58ea7ee0b80a55aca8f6f88d59fac8.png)](/server/dicecraft.de/)
+
+### ![](/i/f/de.png)[Dicecraft](/server/dicecraft.de/ "Dicecraft")
+
+`dicecraft.de`Copy IP
+
+[![Dicecraft Minecraft server banner](/bn/o/20fda2199ff62ab0ecb3c55aa6de802398ceee3fdad59af846d38764d707f87c.9cb184fb8a1b.png)](/server/dicecraft.de/)
+
+[CityBuild](/servers/citybuild/)
+
+**–**change
+
+**4**players
+
+**<15 ms**Europe Central ping
+
+[![NitroMC Minecraft server icon](/i/a0/a0ca0d555d411ae4302b58a9f53088f53ecf6656.png)](/server/nitromc.net/)
+
+### ![](/i/f/de.png)[NitroMC](/server/nitromc.net/ "NitroMC")
+
+`nitromc.net`Copy IP
+
+[![NitroMC Minecraft server banner](/bn/o/1544cef5f4c4104d13f950c95a537fa1445de1110194c58c3939fe53390e52ae.0a821938ba6f.png)](/server/nitromc.net/)
+
+[CityBuild](/servers/citybuild/)[Economy](/servers/economy/)[Portable Crafting](/features/portable-crafting/ "Feature: Portable Crafting")
+
+**-46%**change ?
+
+**29**players
+
+**<15 ms**Europe Central ping
+
+[![Lyndara Minecraft server icon](/i/11/116d01af3deb834f804756013add9ef779390acc.png)](/server/lyndara.net/)
+
+### ![](/i/f/de.png)[Lyndara](/server/lyndara.net/ "Lyndara")
+
+`lyndara.net`Copy IP
+
+[![Lyndara Minecraft server banner](/bn/o/f7efb6491a5e8648207d0f7d8177d086c0638ce0454d81f9deea8919d4ae3484.559a4945b4d1.png)](/server/lyndara.net/)
+
+[CityBuild](/servers/citybuild/)[Economy](/servers/economy/)[Dungeons](/features/party-dungeons/ "Feature: Dungeons")
+
+**–**change
+
+**13**players
+
+**<15 ms**Europe Central ping
+
+[**220,804**players online
+
+**2,450**servers online
+
+**83**game modes tracked
+
+**20**versions](/stats/ "See live Minecraft server stats")
+
+ [Add a server](/add-server/)
+
+[![minecraft.page logo](/a/logo.ca9c7bc0f5.png)minecraft.page](/)
+
+We keep a living record of Minecraft multiplayer: which servers are rising, which game modes are filling up, and where players are moving. Live status, players, ping and history for every server we list.
+
+Made with genuine love for Minecraft 
+
+**Discover** [All servers](/servers/) [Trending](/trending/) [Most players](/servers/popular/) [New servers](/new/) [Small servers](/small-servers/) [Long-running servers](/oldest/)
+
+**Explore** [Server map](/server-map/) [Server stats](/stats/) [Holiday events](/events/) [Servers near me](/servers-near-me/) [Server ping](/minecraft-server-ping/) [Votifier test](/minecraft-votifier-test/) [Surprise me](/surprise/)
+
+**Browse by** [Game mode](/categories/) [Version](/versions/) [Feature](/features/) [Location](/locations/) [Language](/languages/) [Java Edition](/java/) [Crossplay](/crossplay/)
+
+**Rising this week** [Competitive*+41%*](/servers/competitive/) [Events*+37%*](/servers/events/) [UHC*+24%*](/servers/uhc/) [Crystal PvP*+17%*](/servers/crystal-pvp/) [Modded*+12%*](/servers/modded/) [Vanilla*+11%*](/servers/vanilla/)
+
+Updated Dec 1, 2026 19:37 UTC
+
+[Privacy & terms](/privacy-terms/)
+
+Not affiliated with Mojang Studios or Microsoft. Minecraft and related trademarks belong to their respective owners.
+
+![Minecraft night theme clock](/a/clock-night.e1a2f3296a.png)![Minecraft day theme clock](/a/clock-day.d16c6b5a5a.png)Toggle day and night theme

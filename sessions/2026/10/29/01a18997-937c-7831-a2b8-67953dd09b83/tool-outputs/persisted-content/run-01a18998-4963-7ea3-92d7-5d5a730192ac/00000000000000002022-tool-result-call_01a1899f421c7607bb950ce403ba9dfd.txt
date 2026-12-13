@@ -1,0 +1,122 @@
+Read text file `scripts/db-restore.sh`.
+1|#!/usr/bin/env bash
+2|set -euo pipefail
+3|
+4|SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+5|ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+6|
+7|GREEN='\033[0;32m'
+8|RED='\033[0;31m'
+9|YELLOW='\033[1;33m'
+10|NC='\033[0m'
+11|
+12|info()    { echo -e "${YELLOW}${1}${NC}"; }
+13|success() { echo -e "${GREEN}${1}${NC}"; }
+14|error()   { echo -e "${RED}${1}${NC}" >&2; }
+15|
+16|usage() {
+17|  cat <<EOF
+18|Restore the Infra Pilot Postgres database from a backup file.
+19|
+20|Usage: $(basename "$0") <backup-file.dump[.gpg]> [--yes] [--dry-run] [--redis-file FILE] [--grafana-file FILE]
+21|
+22|Options:
+23|  --yes           Skip the confirmation prompt
+24|  --dry-run       Validate header and TOC without touching the database
+25|  --redis-file F  Additionally restore Redis RDB snapshot F into redis_data
+26|  --grafana-file F  Additionally restore Grafana tgz archive F into grafana_data
+27|  --help          Show this help message
+28|
+29|Notes:
+30|  - The backup file must be a pg_dump custom-format dump (created by db-backup.sh).
+31|    GPG-encrypted artifacts (*.dump.gpg, requires gpg + your private key)
+32|    are decrypted to a temp file automatically.
+33|  - Stop the services that write to the database (orchestrator-agent, discord-service,
+34|    management-panel) before restoring to avoid data loss.
+35|  - The restore uses --clean --if-exists, so existing tables are dropped and recreated.
+36|  - Redis/Grafana restores stop redis / grafana volumes briefly and copy the
+37|    artifact back (see wiki/12-Backup-Restore.md). Omit both flags for Postgres only.
+38|  - Verify restores with --dry-run (pg_restore --list) before production use.
+39|EOF
+40|  exit "${1:-0}"
+41|}
+42|
+43|ASSUME_YES=false
+44|DRY_RUN=false
+45|BACKUP_FILE=""
+46|REDIS_FILE=""
+47|GRAFANA_FILE=""
+48|
+49|while [[ $# -gt 0 ]]; do
+50|  case "$1" in
+51|    --yes) ASSUME_YES=true; shift ;;
+52|    --dry-run) DRY_RUN=true; shift ;;
+53|    --redis-file) REDIS_FILE="$2"; shift 2 ;;
+54|    --grafana-file) GRAFANA_FILE="$2"; shift 2 ;;
+55|    --help) usage ;;
+56|    -*)
+57|      echo "Unknown option: $1" >&2
+58|      usage 2
+59|      ;;
+60|    *)
+61|      if [[ -n "$BACKUP_FILE" ]]; then
+62|        echo "Multiple backup files given" >&2
+63|        usage 2
+64|      fi
+65|      BACKUP_FILE="$1"; shift ;;
+66|  esac
+67|done
+68|
+69|if [[ -z "$BACKUP_FILE" ]]; then
+70|  error "Missing backup file argument"
+71|  usage 2
+72|fi
+73|
+74|if [[ ! -f "$BACKUP_FILE" ]]; then
+75|  error "Backup file not found: $BACKUP_FILE"
+76|  exit 1
+77|fi
+78|
+79|# GPG-encrypted artifacts are decrypted to a temp file (cleaned up on exit).
+80|RESTORE_FILE="$BACKUP_FILE"
+81|if [[ "$BACKUP_FILE" == *.gpg ]]; then
+82|  if ! command -v gpg &> /dev/null; then
+83|    error "gpg not found in PATH (required to decrypt $BACKUP_FILE)"
+84|    exit 1
+85|  fi
+86|  RESTORE_FILE="$(mktemp --suffix=.dump)"
+87|  trap 'rm -f "$RESTORE_FILE"' EXIT
+88|  info "Decrypting $BACKUP_FILE ..."
+89|  gpg --batch --yes --decrypt --output "$RESTORE_FILE" "$BACKUP_FILE"
+90|fi
+91|
+92|if [[ $(head -c 5 "$RESTORE_FILE") != "PGDMP" ]]; then
+93|  error "Not a pg_dump custom-format backup: $BACKUP_FILE"
+94|  exit 1
+95|fi
+96|
+97|if [[ "$DRY_RUN" == true ]]; then
+98|  if command -v pg_restore &> /dev/null; then
+99|    if ! pg_restore --list "$RESTORE_FILE" > /dev/null; then
+100|      error "pg_restore --list failed for: $BACKUP_FILE"
+101|      exit 1
+102|    fi
+103|  else
+104|    info "pg_restore not found; header check only."
+105|  fi
+106|  success "Dry-run OK: $BACKUP_FILE looks like a valid pg_dump archive."
+107|  exit 0
+108|fi
+109|
+110|if ! command -v docker &> /dev/null; then
+111|  error "docker not found in PATH"
+112|  exit 1
+113|fi
+114|
+115|POSTGRES_USER="${POSTGRES_USER:-infra_pilot}"
+116|POSTGRES_DB="${POSTGRES_DB:-infra_pilot}"
+117|
+118|info "About to restore $BACKUP_FILE into database '$POSTGRES_DB' (user '$POSTGRES_USER')."
+119|info "Existing data will be replaced (--clean --if-exists)."
+120|info "Consider stopping orchestrator-agent, discord-service and management-panel first."
+(more lines below)

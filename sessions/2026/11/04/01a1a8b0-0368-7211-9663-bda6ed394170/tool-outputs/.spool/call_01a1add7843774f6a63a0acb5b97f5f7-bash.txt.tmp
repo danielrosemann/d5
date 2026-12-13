@@ -1,0 +1,50 @@
+
+Filename                 LineNumber Line                                                                                                                                                                               
+--------                 ---------- ----                                                                                                                                                                               
+TwoFactorSetup.tsx              112       <div className="bg-slate-800 border border-slate-700 rounded-lg p-6">                                                                                                        
+TwoFactorSetup.tsx              113         <p className="text-slate-400">Loading...</p>                                                                                                                               
+TwoFactorSetup.tsx              119     <div className="bg-slate-800 border border-slate-700 rounded-lg p-6">                                                                                                          
+TwoFactorSetup.tsx              130           <p className="text-sm text-slate-400 mb-4">                                                                                                                              
+TwoFactorSetup.tsx              139           <p className="text-sm text-slate-400">                                                                                                                                   
+TwoFactorSetup.tsx              152           <div className="bg-slate-900 rounded p-3">                                                                                                                               
+TwoFactorSetup.tsx              153             <p className="text-xs text-slate-500 mb-1">Manual Setup Key:</p>                                                                                                       
+TwoFactorSetup.tsx              158             <label className="block text-sm text-slate-400 mb-1">Verification Code</label>                                                                                         
+TwoFactorSetup.tsx              167               className="w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded text-sm text-white outline-none focus:border-blue-500 text-center tracking-widest font-mono"
+TwoFactorSetup.tsx              169             <p className="text-xs text-slate-500 mt-1">                                                                                                                            
+TwoFactorSetup.tsx              191               <div key={i} className="bg-slate-900 rounded p-2 text-center">                                                                                                       
+TwoFactorSetup.tsx              200               className="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white text-sm rounded transition-colors"                                                                   
+TwoFactorSetup.tsx              206               className="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white text-sm rounded transition-colors"                                                                   
+TwoFactorSetup.tsx              224             <label className="block text-sm text-slate-400 mb-1">Confirm password to disable</label>                                                                               
+TwoFactorSetup.tsx              230               className="w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded text-sm text-white outline-none focus:border-blue-500"                                      
+AlertHistory.tsx                 34     return <div className="text-slate-400 py-4">Loading alert history...</div>;                                                                                                    
+AlertHistory.tsx                 39       <div className="bg-slate-800 border border-slate-700 rounded-lg p-6 text-center">                                                                                            
+AlertHistory.tsx                 40         <p className="text-slate-400">No alerts triggered yet</p>                                                                                                                  
+AlertHistory.tsx                 52               ? 'bg-slate-800/50 border-slate-700/50'                                                                                                                              
+AlertHistory.tsx                 53               : 'bg-slate-800 border-red-700/50'                                                                                                                                   
+AlertHistory.tsx                 57             <span className={`w-2 h-2 rounded-full ${alert.acknowledged ? 'bg-slate-500' : 'bg-red-500 animate-pulse'}`} />                                                        
+AlertHistory.tsx                 62               <p className="text-xs text-slate-500">                                                                                                                               
+AlertHistory.tsx                 70               className="px-3 py-1 text-xs bg-blue-600 hover:bg-blue-700 text-white rounded transition-colors"                                                                     
+MaintenanceScheduler.tsx         69       case 'completed': return 'bg-slate-500/10 text-slate-400';                                                                                                                   
+MaintenanceScheduler.tsx         71       default: return 'bg-slate-500/10 text-slate-400';                                                                                                                            
+MaintenanceScheduler.tsx         76     return <div className="text-slate-400 py-4">Loading maintenance windows...</div>;                                                                                              
+MaintenanceScheduler.tsx         85           className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded transition-colors"                                                           
+MaintenanceScheduler.tsx         92         <div className="bg-slate-800 border border-slate-700 rounded-lg p-4 space-y-3">                                                                                            
+MaintenanceScheduler.tsx         98             className="w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded text-sm text-white placeholder-slate-400 outline-none focus:border-blue-500"                  
+MaintenanceScheduler.tsx        105             className="w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded text-sm text-white placeholder-slate-400 outline-none focus:border-blue-500"                  
+MaintenanceScheduler.tsx        110             className="w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded text-sm text-white outline-none focus:border-blue-500"                                        
+MaintenanceScheduler.tsx        119               <label className="block text-xs text-slate-400 mb-1">Start</label>                                                                                                   
+MaintenanceScheduler.tsx        124                 className="w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded text-sm text-white outline-none focus:border-blue-500"                                    
+MaintenanceScheduler.tsx        128               <label className="block text-xs text-slate-400 mb-1">End</label>                                                                                                     
+MaintenanceScheduler.tsx        133                 className="w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded text-sm text-white outline-none focus:border-blue-500"                                    
+MaintenanceScheduler.tsx        139             className="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded transition-colors"                                                                 
+MaintenanceScheduler.tsx        148           <p className="text-slate-500 text-sm">No maintenance windows scheduled</p>                                                                                               
+MaintenanceScheduler.tsx        151             <div key={w.id} className="flex items-center justify-between p-3 bg-slate-800 rounded-lg border border-slate-700">                                                     
+MaintenanceScheduler.tsx        160                   <p className="text-xs text-slate-400 mt-1">{w.description}</p>                                                                                                   
+MaintenanceScheduler.tsx        162                 <p className="text-xs text-slate-500 mt-1">                                                                                                                        
+MaintenanceScheduler.tsx        180         <div className="bg-slate-800 border border-slate-700 rounded-lg p-4">                                                                                                      
+MaintenanceScheduler.tsx        181           <p className="text-sm text-slate-400 mb-3">Calendar View (Upcoming)</p>                                                                                                  
+MaintenanceScheduler.tsx        184               <div key={d} className="text-center text-xs text-slate-500 py-1">{d}</div>                                                                                           
+MaintenanceScheduler.tsx        198                     hasWindow ? 'bg-blue-600/20 text-blue-400' : 'text-slate-500'                                                                                                  
+
+
+

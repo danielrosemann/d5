@@ -1,0 +1,19 @@
+ls : Ein Teil des Pfades "C:\Users\danie\OneDrive\github-repos\infra-pilot\services\management-panel\tests\unit\service
+s\management-panel\tests" konnte nicht gefunden werden.
+In Zeile:1 Zeichen:1
++ ls services/management-panel/tests/unit services/management-panel/tes ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ReadError: (C:\Users\danie\...anel\tests\unit:String) [Get-ChildItem], DirectoryNotFound 
+   Exception
+    + FullyQualifiedErrorId : DirIOError,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 
+===
+grep : Die Benennung "grep" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines 
+ausfÅhrbaren Programms erkannt. öberprÅfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern 
+enthalten), und wiederholen Sie den Vorgang.
+In Zeile:1 Zeichen:98
++ ... services/management-panel/tests/integration; echo "==="; grep -n "git ...
++                                                              ~~~~
+    + CategoryInfo          : ObjectNotFound: (grep:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 

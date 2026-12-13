@@ -1,0 +1,88 @@
+
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4df-b9cd-7b
+12-9147-547e9b2be2b1\call_01a1e4dfbad375b3914ef1bee4a6f0d6-web_fetch-page.txt:24:    *   [Install a 
+release](#install-a-release)
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4df-b9cd-7b
+12-9147-547e9b2be2b1\call_01a1e4dfbad375b3914ef1bee4a6f0d6-web_fetch-page.txt:295:| speed, MSVC backend               
+| 3.51x            | 1.24x                 | 1.13x             |
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4df-b9cd-7b
+12-9147-547e9b2be2b1\call_01a1e4dfbad375b3914ef1bee4a6f0d6-web_fetch-page.txt:311:## Install a release
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4df-b9cd-7b
+12-9147-547e9b2be2b1\call_01a1e4dfbad375b3914ef1bee4a6f0d6-web_fetch-page.txt:313:Prebuilt compilers for Windows 
+(x64), Linux (x64) and macOS (Apple silicon and Intel) are on the [releases 
+page](https://github.com/aardappel/goose/releases), with the graphics, audio, ui and physics packages compiled in. 
+Unpack one anywhere and put its directory on PATH: the compiler finds the standard library, TinyCC's runtime and the 
+packages beside itself, and keeps what it builds under `~/.goose` (`GOOSE_HOME`). The archive also holds these docs, 
+the samples and the VS Code extension.
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4df-b9cd-7b
+12-9147-547e9b2be2b1\call_01a1e4dfbad375b3914ef1bee4a6f0d6-web_fetch-page.txt:315:Each release also has `SHA256SUMS`, 
+the SHA-256 of every archive. In the directory an archive was downloaded to, `sha256sum -c --ignore-missing 
+SHA256SUMS` checks it (on macOS, `shasum -a 256` in place of `sha256sum`); on Windows, `Get-FileHash` prints the hash 
+to compare with the archive's line.
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4df-b9cd-7b
+12-9147-547e9b2be2b1\call_01a1e4dfbad375b3914ef1bee4a6f0d6-web_fetch-page.txt:317:Running a program in-process (`goose 
+file.goose`) needs nothing else on Windows. On Linux it needs the C library's headers (`libc6-dev`, or `glibc-devel`); 
+on macOS, the SDK of the Xcode command line tools (`xcode-select --install`). `goose build` also needs a C compiler: 
+Visual Studio 2022 or later, or clang, on Windows; gcc or clang elsewhere. The Linux compiler needs glibc 2.35 or 
+later (Ubuntu 22.04, Debian 12), and the macOS compiler needs macOS 13.3 or later. macOS keeps a downloaded archive's 
+files from running until `xattr -dr com.apple.quarantine` is run on the unpacked directory.
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4df-b9cd-7b
+12-9147-547e9b2be2b1\call_01a1e4dfbad375b3914ef1bee4a6f0d6-web_fetch-page.txt:319:On macOS, a recent release is also 
+on Homebrew: `brew install goose-lang`.
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4df-b9cd-7b
+12-9147-547e9b2be2b1\call_01a1e4dfbad375b3914ef1bee4a6f0d6-web_fetch-page.txt:323:You need CMake 3.27 or later, a 
+C++20 compiler (MSVC, clang or gcc) and Python 3 for the test and sample runners. TinyCC, which the in-process backend 
+is built from, is part of the tree. The graphics, audio, ui and physics modules are packages in repositories of their 
+own ([goose\_gfx](https://github.com/aardappel/goose_gfx) and 
+[goose\_physics](https://github.com/aardappel/goose_physics); `docs/design/packages.md`). `-DGOOSE_BUILTIN_LIBS=all` 
+fetches them with git at configure time, at the pinned tags, and compiles them into the compiler, so programs that use 
+them run with nothing else installed. Without that option the compiler is built on its own, and the first time a 
+program imports one of these packages, the package is built into `~/.goose`, which needs git, cmake and a C compiler.
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4df-b9cd-7b
+12-9147-547e9b2be2b1\call_01a1e4dfbad375b3914ef1bee4a6f0d6-web_fetch-page.txt:328:[](#cb15-3)cmake -B build 
+-DCMAKE_BUILD_TYPE=Release -DGOOSE_BUILTIN_LIBS=all
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4df-b9cd-7b
+12-9147-547e9b2be2b1\call_01a1e4dfbad375b3914ef1bee4a6f0d6-web_fetch-page.txt:329:[](#cb15-4)cmake --build build 
+--config Release
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4df-b9cd-7b
+12-9147-547e9b2be2b1\call_01a1e4dfbad375b3914ef1bee4a6f0d6-web_fetch-page.txt:332:`GOOSE_BUILTIN_LIBS` can also name 
+some of the packages (`physics`, or `gfx`, which includes `audio` and `ui` too). On Linux, SDL needs the X11 or 
+Wayland development packages 
+([`third_party/SDL/docs/README-linux.md`](https://github.com/libsdl-org/SDL/blob/main/docs/README-linux.md)); without 
+them the build leaves the `gfx` module out and says what to install.
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4df-b9cd-7b
+12-9147-547e9b2be2b1\call_01a1e4dfbad375b3914ef1bee4a6f0d6-web_fetch-page.txt:334:The runner scripts prefer 
+`build/Release`, then `build/RelWithDebInfo`, then `build`, then `build/Debug`. Pass `--exe` to select a specific 
+compiler; use an explicit Debug executable when testing with compiler assertions enabled. The compiler is 
+`build/goose` (`build/Release/goose.exe` with the Visual Studio generator), and it finds the standard library in the 
+source tree it was built from. On Windows 10 version 1903 and later, its embedded manifest selects a UTF-8 process 
+code page so compiler paths do not depend on the system locale. Earlier Windows versions retain their legacy code 
+page. Generated native executables retain their own process settings.
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4df-b9cd-7b
+12-9147-547e9b2be2b1\call_01a1e4dfbad375b3914ef1bee4a6f0d6-web_fetch-page.txt:355:The test suite and the samples run 
+on Windows, macOS and Linux:
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4df-b9cd-7b
+12-9147-547e9b2be2b1\call_01a1e4dfbad375b3914ef1bee4a6f0d6-web_fetch-page.txt:365:[](#cb19-1)code --install-extension 
+vscode/goose-language.vsix
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4df-b9cd-7b
+12-9147-547e9b2be2b1\call_01a1e4dfbad375b3914ef1bee4a6f0d6-web_fetch-page.txt:376:*   [Samples](samples/index.html): 
+thirty-one complete programs in reading order, from a tour of the language to a JSON parser, a threaded Mandelbrot, a 
+file tree built from two pools, a spinning cube on the GPU, thousands of boxes raining into a heap and a to-do list in 
+windows of widgets.
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4df-b9cd-7b
+12-9147-547e9b2be2b1\call_01a1e4dfbad375b3914ef1bee4a6f0d6-web_fetch-page.txt:377:*   [Standard 
+library](docs/stdlib.html): fourteen modules, all written in readable Goose under `stdlib/`. They include `gfx` for 
+graphics on SDL3's GPU API ([how it is built](https://github.com/aardappel/goose_gfx/blob/main/docs/gfx.md)) and 
+`physics` for rigid body physics on Box3D ([how it is 
+built](https://github.com/aardappel/goose_physics/blob/main/docs/physics.md)). The `ui` module provides fonts, [text 
+rendering and game HUDs](docs/stdlib.html#text-rendering-and-game-huds). It also provides windows and widgets on 
+Nuklear, drawn through gfx ([how it is built](https://github.com/aardappel/goose_gfx/blob/main/docs/ui.md)).
+C:\Users\danie\.local\share\muse\sessions\2026\11\16\01a1e4de-da1c-7000-8319-dc2b6708aa80\tool-outputs\01a1e4df-b9cd-7b
+12-9147-547e9b2be2b1\call_01a1e4dfbad375b3914ef1bee4a6f0d6-web_fetch-page.txt:385:Goose is new. What exists today is a 
+whole-program compiler of about thirty thousand lines of C++, the specification, the standard library, the samples, 
+and a test suite that CI runs on Windows, macOS and Linux with an extra sanitizer job. These are deliberately out of 
+scope for now: moves for resizable values, more than one resizable per struct, labeled `break`, namespace privacy, and 
+more OS/library access. Open items are tracked in the [specification's Appendix 
+B](docs/goose_spec.html#appendix-b-todo--open-items).
+
+

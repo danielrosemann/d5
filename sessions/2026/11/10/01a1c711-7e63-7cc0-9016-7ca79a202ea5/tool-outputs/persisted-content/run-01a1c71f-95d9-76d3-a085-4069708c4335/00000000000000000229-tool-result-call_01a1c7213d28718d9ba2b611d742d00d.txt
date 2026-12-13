@@ -1,0 +1,121 @@
+edited
+changed lines: lines 543-545
+--- original
++++ updated
+@@
+-    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/minecraft-plugins-\u0026-server-systems-buildffa-revamp",
+-    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": true,
+-    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": false
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/minecraft-plugins-\u0026-server-systems-buildffa-revamp",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": true,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": false
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "minecraft-plugins-\u0026-server-systems-clan-wars",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "clan-wars",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Minecraft Plugins \u0026 Server Systems",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Java",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/minecraft-plugins-\u0026-server-systems-clan-wars",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": true,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": false
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "minecraft-plugins-\u0026-server-systems-locate-structure-minecraft",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "locate-structure-minecraft",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Minecraft Plugins \u0026 Server Systems",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Java",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/minecraft-plugins-\u0026-server-systems-locate-structure-minecraft",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": false,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": false
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "minecraft-plugins-\u0026-server-systems-tnt-remover",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "tnt-remover",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Minecraft Plugins \u0026 Server Systems",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Java",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/minecraft-plugins-\u0026-server-systems-tnt-remover",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": false,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": false
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "personal-\u0026-client-websites-d5niel",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "d5niel",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Personal \u0026 Client Websites",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Web/JS",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Web project: candidate to integrate into the ShadowCore web app.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/personal-\u0026-client-websites-d5niel",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": true,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": false
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "personal-\u0026-client-websites-jonathan-site",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "jonathan-site",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Personal \u0026 Client Websites",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Web/JS",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Web project: candidate to integrate into the ShadowCore web app.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/personal-\u0026-client-websites-jonathan-site",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": false,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": false
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "personal-\u0026-client-websites-portfolio",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "portfolio",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Personal \u0026 Client Websites",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Web/JS",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Web project: candidate to integrate into the ShadowCore web app.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/personal-\u0026-client-websites-portfolio",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": false,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": false
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "productivity-\u0026-sharing-apps-link-shortener",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "link shortener",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Productivity \u0026 Sharing Apps",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "PHP",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Standalone module: kept as-is, integration not yet planned in detail.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/productivity-\u0026-sharing-apps-link-shortener",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": true,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": false
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "productivity-\u0026-sharing-apps-notenest",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "NoteNest",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Productivity \u0026 Sharing Apps",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Web/JS",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Web project: candidate to integrate into the ShadowCore web app.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/productivity-\u0026-sharing-apps-notenest",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": true,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": false
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "productivity-\u0026-sharing-apps-photoshare",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "PhotoShare",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Productivity \u0026 Sharing Apps",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Web/JS",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Web project: candidate to integrate into the ShadowCore web app.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/productivity-\u0026-sharing-apps-photoshare",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": true,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": false
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "productivity-\u0026-sharing-apps-sharebox",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "ShareBox",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Productivity \u0026 Sharing Apps",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "Web/JS",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Web project: candidate to integrate into the ShadowCore web app.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/productivity-\u0026-sharing-apps-sharebox",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": true,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": false
++    PACK-ES-IN-JIRA ORIGINAL: },
++    PACK-ES-IN-JIRA ORIGINAL: {
++    PACK-ES-IN-JIRA ORIGINAL: "slug": "productivity-\u0026-sharing-apps-shortify",
++    PACK-ES-IN-JIRA ORIGINAL: "name": "Shortify",
++    PACK-ES-IN-JIRA ORIGINAL: "category": "Productivity \u0026 Sharing Apps",
++    PACK-ES-IN-JIRA ORIGINAL: "stack": "PHP",
++    PACK-ES-IN-JIRA ORIGINAL: "status": "Standalone module: kept as-is, integration not yet planned in detail.",
++    PACK-ES-IN-JIRA ORIGINAL: "path": "projects/productivity-\u0026-sharing-apps-shortify",
++    PACK-ES-IN-JIRA ORIGINAL: "hasReadme": true,
++    PACK-ES-IN-JIRA ORIGINAL: "hasLicense": false

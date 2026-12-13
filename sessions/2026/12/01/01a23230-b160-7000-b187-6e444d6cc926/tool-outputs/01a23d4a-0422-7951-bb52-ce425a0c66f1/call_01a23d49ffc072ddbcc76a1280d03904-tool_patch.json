@@ -1,0 +1,1 @@
+{"files":[{"path":"\\\\?\\C:\\Users\\danie\\OneDrive\\Documents\\d5\\.gitignore","hunks":[{"oldStart":17,"oldLines":5,"newStart":17,"newLines":4,"lines":[" # Build output (regenerate with npm run build)"," node_modules/"," dist/","-app/tools/__pycache__/"," d5stack/tools/__pycache__/"]}]}]}

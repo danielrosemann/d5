@@ -1,0 +1,1 @@
+{"files":[{"path":"\\\\?\\C:\\Users\\danie\\OneDrive\\Documents\\d5\\d5lang\\d5lang.c","hunks":[{"oldStart":1,"oldLines":3,"newStart":1,"newLines":4,"lines":["+// SPDX-License-Identifier: MIT"," /* D5Lang v1 - Der Transpiler. Nur C. Kein Python, kein Rust, kein Go.","  * Daniel aus Hanau. ShadowUnity seit 2018, kein Reset.","  * Bauen: gcc d5lang.c -o d5lang"]}]}]}

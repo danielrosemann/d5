@@ -1,0 +1,113 @@
+Read text file `projects/archive-unsorted-php-signin/index.php`. Line endings: CRLF (rendered as LF).
+1|
+2|<!DOCTYPE html>
+3|<html lang="de">
+4|<head>
+5|    <title>Login</title>
+6|</head>
+7|<body>
+8|    <h2>Langzeitgeschehen - Login</h2>
+9|
+10|    <form method="post" action="<?php echo htmlspecialchars($_SERVER['PHP_AUTH']); ?>">
+11|        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+12|
+13|        <div id="auth" style="display: flex; justify-content: space-between; align-items: center; height: 200px; background-color: #f5f5f5; border-radius: 10px;"></div>
+14|
+15|        <input type="text" name="Benutzername" placeholder="Geben Sie den Benutzername an." required>
+16|        <input type="password" name="Passwort" placeholder="Geben Sie das Passwort ein." required>
+17|
+18|        <button type="submit" value="Zu Bell" onclick="window.location.href='login.php'">Zu Bell</button>
+19|    </form>
+20|
+21|    <script>
+22|        document.getElementById('auth').addEventListener('click', function() {
+23|            var element = this.firstChild;
+24|            var inputElement = this.parentElement.querySelector('input[type="text"]');
+25|            var passwordInput = this.parentElement.querySelector('input[type="password"]');
+26|            var submitButton = this.parentElement.querySelector('button[type="submit"]');
+27|
+28|            if (inputElement) {
+29|                // Commented out unnecessary nested event listener
+30|                // document.getElementById('auth').addEventListener('click', function() {
+31|                //     return false;
+32|                // });
+33|
+34|                inputElement.click();
+35|                inputElement.focus();
+36|
+37|                setTimeout(function() {
+38|                    passwordInput.click();
+39|                    passwordInput.focus();
+40|
+41|                    setTimeout(function() {
+42|                        submitButton.click();
+43|                    }, 200);
+44|
+45|                    this.parentElement.click();
+46|                    return false;
+47|                }, 1000);
+48|            } else {
+49|                alert('Fehler: Klicken Sie auf das Login-Formular!');
+50|            }
+51|        });
+52|    </script>
+53|</body>
+54|</html>
+55|
+56|
+57|
+58|<!DOCTYPE html>
+59|<html lang="de">
+60|<head>
+61|    <title>Login</title>
+62|</head>
+63|<body>
+64|    <h2>Langzeitgeschehen - Login</h2>
+65|
+66|    <form method="post" action="<?php echo htmlspecialchars($_SERVER['PHP_AUTH']); ?>">
+67|        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+68|
+69|        <div id="auth" style="display: flex; justify-content: space-between; align-items: center; height: 200px; background-color: #f5f5f5; border-radius: 10px;"></div>
+70|
+71|        <input type="text" name="Benutzername" placeholder="Geben Sie den Benutzername an." required>
+72|        <input type="password" name="Passwort" placeholder="Geben Sie das Passwort ein." required>
+73|
+74|        <button type="submit" value="Zu Bell" onclick="window.location.href='login.php'">Zu Bell</button>
+75|    </form>
+76|
+77|    <script>
+78|        document.getElementById('auth').addEventListener('click', function() {
+79|            var element = this.firstChild;
+80|            var inputElement = this.parentElement.querySelector('input[type="text"]');
+81|            var passwordInput = this.parentElement.querySelector('input[type="password"]');
+82|            var submitButton = this.parentElement.querySelector('button[type="submit"]');
+83|
+84|            if (inputElement) {
+85|                // Commented out unnecessary nested event listener
+86|                // document.getElementById('auth').addEventListener('click', function() {
+87|                //     return false;
+88|                // });
+89|
+90|                inputElement.click();
+91|                inputElement.focus();
+92|
+93|                setTimeout(function() {
+94|                    passwordInput.click();
+95|                    passwordInput.focus();
+96|
+97|                    setTimeout(function() {
+98|                        submitButton.click();
+99|                    }, 200);
+100|
+101|                    this.parentElement.click();
+102|                    return false;
+103|                }, 1000);
+104|            } else {
+105|                alert('Fehler: Klicken Sie auf das Login-Formular!');
+106|            }
+107|        });
+108|    </script>
+109|</body>
+110|</html>
+111|
+112|

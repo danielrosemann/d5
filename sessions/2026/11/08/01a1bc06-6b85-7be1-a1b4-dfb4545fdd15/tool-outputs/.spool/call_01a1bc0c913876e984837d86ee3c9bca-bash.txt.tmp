@@ -1,0 +1,28 @@
+
+FullName                                                                                                     Attributes
+--------                                                                                                     ----------
+C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\AI & LLM Projects\ai chat website\chat\.git ...rsePoint
+ref: refs/heads/main
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = false
+	logallrefupdates = true
+	symlinks = false
+	ignorecase = true
+[remote "origin"]
+	url = https://github.com/DaaanielTV/AI.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+--- env GIT ---
+                                                                                                                       
+--- direct ---
+git : fatal: not a git repository: 'C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\AI & LLM 
+Projects\ai chat website\chat\.git'
+In Zeile:1 Zeichen:446
++ ... nv:GIT_DIR="$a\.git"; git log --all --format="%an <%ae>" 2>&1 | Selec ...
++                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: not a gi...site\chat\.git':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+

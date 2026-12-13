@@ -1,0 +1,66 @@
+Read text file `scripts/install-deps.ps1`.
+1|<# .SYNOPSIS
+2|Install all dependencies for Infra Pilot services on Windows.
+3|.PARAMETER Offline
+4|Skip package downloads (use cached artifacts only)
+5|#>
+6|param([switch]$Offline)
+7|
+8|$ErrorActionPreference = "Stop"
+9|$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+10|$RootDir = Split-Path -Parent $ScriptDir
+11|
+12|function Info    { Write-Host "[INFO] $($args[0])" -ForegroundColor Blue }
+13|function Success { Write-Host "[OK]   $($args[0])" -ForegroundColor Green }
+14|function Warn    { Write-Host "[WARN] $($args[0])" -ForegroundColor Yellow }
+15|function Error   { Write-Host "[ERR]  $($args[0])" -ForegroundColor Red }
+16|
+17|Set-Location $RootDir
+18|
+19|# Node.js dependencies
+20|if (Get-Command npm -ErrorAction SilentlyContinue) {
+21|    $mgmtPanel = Join-Path $RootDir "services/management-panel"
+22|    if (Test-Path $mgmtPanel) {
+23|        Info "Installing management-panel npm dependencies..."
+24|        if (!$Offline) {
+25|            npm ci --prefix $mgmtPanel 2>$null
+26|            if ($LASTEXITCODE -ne 0) { npm install --prefix $mgmtPanel }
+27|        }
+28|        Success "management-panel dependencies installed"
+29|    }
+30|
+31|    $discord = Join-Path $RootDir "services/discord-service"
+32|    if (Test-Path $discord) {
+33|        Info "Installing discord-service npm dependencies..."
+34|        if (!$Offline) {
+35|            npm ci --prefix $discord 2>$null
+36|            if ($LASTEXITCODE -ne 0) { npm install --prefix $discord }
+37|        }
+38|        Success "discord-service dependencies installed"
+39|    }
+40|} else { Warn "npm not found, skipping Node.js dependencies" }
+41|
+42|# Python dependencies
+43|$pip = if (Get-Command pip3 -ErrorAction SilentlyContinue) { "pip3" } elseif (Get-Command pip -ErrorAction SilentlyContinue) { "pip" } else { $null }
+44|if ($pip) {
+45|    if (!$Offline) {
+46|        $rootReq = Join-Path $RootDir "requirements.txt"
+47|        if (Test-Path $rootReq) {
+48|            Info "Installing root Python dependencies..."
+49|            & $pip install -r $rootReq
+50|            Success "Root Python dependencies installed"
+51|        }
+52|        $orchReq = Join-Path $RootDir "services/orchestrator-agent/requirements.txt"
+53|        if (Test-Path $orchReq) {
+54|            Info "Installing orchestrator-agent Python dependencies..."
+55|            & $pip install -r $orchReq
+56|        }
+57|        $intReq = Join-Path $RootDir "services/integration-service/requirements.txt"
+58|        if (Test-Path $intReq) {
+59|            Info "Installing integration-service Python dependencies..."
+60|            & $pip install -r $intReq
+61|        }
+62|    }
+63|} else { Warn "pip not found, skipping Python dependencies" }
+64|
+65|Success "All dependencies installed"

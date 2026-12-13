@@ -1,0 +1,1 @@
+{"files":[{"path":"\\\\?\\C:\\Users\\danie\\OneDrive\\Documents\\d5\\app-solid\\fix-trip.py","hunks":[{"oldStart":1,"oldLines":0,"newStart":1,"newLines":4,"lines":["+p = \"app-solid/src/tools/Trip.jsx\"","+t = open(p, encoding=\"utf-8\").read()","+t = t.replace('{\"#\\\\/tool\\\\/\",', '{\"#/tool/\",')","+open(p, \"w\", encoding=\"utf-8\").write(t)"]}]}]}

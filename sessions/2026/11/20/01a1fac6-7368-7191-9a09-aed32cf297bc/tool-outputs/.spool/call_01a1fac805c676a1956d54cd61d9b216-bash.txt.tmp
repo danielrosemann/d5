@@ -1,0 +1,59 @@
+.github/workflows/snake.yaml
+README.md
+"theo-browne-era-video-style/Amazon enth\303\274llt Nova \342\200\223 Die neue \303\204ra der multimodalen KI-Modelle! \360\237\214\214.mp4"
+theo-browne-era-video-style/Die Bedeutung von Cloud-Sicherheit im Zeitalter der Digitalisierung_compressed.mp4
+theo-browne-era-video-style/Die besten IT-Trends 2024_ Was die Tech-Welt erwartet_compressed.mp4
+"theo-browne-era-video-style/Einf\303\274hrung in die Cloud-Computing-Modelle (IaaS, PaaS, SaaS).mp4"
+"theo-browne-era-video-style/TikTok in den USA_ Politisches Drama und ein Comeback \342\200\223 Was passiert jetzt__compressed.mp4"
+"theo-browne-era-video-style/Warum Arc von The Browser Company langsam get\303\266tet wird_compressed.mp4"
+"theo-browne-era-video-style/Wie Cloud-Gaming die Zukunft des Spielens ver\303\244ndert \342\200\223 Revolution oder Hype__compressed.mp4"
+"theo-browne-era-video-style/Wie KI\342\200\221Agenten die Zukunft der Software ver\303\244ndern \342\200\223 Dave Morin, PSPDFKit, OpenClaw & Moltbook_compressed.mp4"
+theo-browne-era-video-style/World Labs revolutioniert 3D mit KI_compressed.mp4
+theo-browne-era-video-style/why-these-mp4-here.md
+"theo-browne-era-video-style/\360\237\214\220 Chinas Open-Source-KI_ Hugging Face-CEO warnt vor globalen Folgen \360\237\244\226\342\232\240\357\270\217.mp4"
+"theo-browne-era-video-style/\360\237\216\245 Die tiefe Seltsamkeit von KI-Werbung_ Gruselig oder Genial_ \360\237\247\240\342\232\241.mp4"
+"theo-browne-era-video-style/\360\237\222\224\360\237\222\273 Kannst du eine KI dazu bringen, _Ich liebe dich_ zu sagen_ \360\237\244\221.mp4"
+"theo-browne-era-video-style/\360\237\222\273 Ransomware-Angriff auf NHS-Krankenh\303\244user_ Die dunkle Seite der Cyberkriminalit\303\244t \360\237\233\241\357\270\217.mp4"
+"theo-browne-era-video-style/\360\237\232\200 OpenAI-CEO_ AGI kommt fr\303\274her \342\200\223 und ist weniger wichtig als gedacht \360\237\244\224\360\237\222\273.mp4"
+"theo-browne-era-video-style/\360\237\232\225 Uber & WeRide_ Robotaxi-Premiere in Abu Dhabi! \360\237\214\215\360\237\244\226.mp4"
+
+=====WHY-FILE=====
+# why-these-mp4-here.md
+
+### Why are 15.mp4 files in my GitHub profile repo?
+
+This folder `theo-browne-era-video-style` is my video archive.
+
+After 2000+ gaming videos, I tried 15 videos in Theo Browne style – fast-paced tech takes, rants, and explainers. I took them down from YouTube and archived them here on purpose.
+
+Not because I'm quitting or going back to one specific format. I archived them here to figure out what kind of videos I actually want to make in the future – Theo Browne style again, pure tech rants, or gaming.
+
+This repo is my personal lab to review, compare and decide.
+
+**Why are 7 videos compressed? Because Microsoft is stingy.**
+
+GitHub = Microsoft. Trillion-dollar company, but still a 25 MB limit for browser uploads and 100 MB hard limit via Git push.
+
+| Video | Before | After |
+| :--- | ---: | ---: |
+| Cloud-Sicherheit | 26.1 MB | 23.8 MB |
+| IT-Trends 2024 | 32.3 MB | 23.7 MB |
+| TikTok in den USA | 30.6 MB | 23.8 MB |
+| Warum Arc | 25.5 MB | 24.1 MB |
+| Cloud-Gaming | 41.3 MB | 23.8 MB |
+| KI-Agenten | 30.8 MB | 24.2 MB |
+| World Labs 3D | 25.9 MB | 23.7 MB |
+
+> 2023-2025 | 15 videos | 7 compressed because Microsoft said so | Archive for future direction.
+
+=====5a12e8f-diff-stat=====
+commit 5a12e8f27b93fa297d750ce597ed29fee629fbe3
+Author: Daniel Rosemann <daniel.rosemann10@gmail.com>
+Date:   Sun Aug 2 23:18:12 2026 +0200
+
+    Revise video archive explanation and compression notes
+    
+    Updated the markdown content to improve clarity and consistency, including compression details for videos and personal reflections on the content creation journey.
+
+ theo-browne-era-video-style/why-these-mp4-here.md | 30 ++++++++++++++++++-----
+ 1 file changed, 24 insertions(+), 6 deletions(-)

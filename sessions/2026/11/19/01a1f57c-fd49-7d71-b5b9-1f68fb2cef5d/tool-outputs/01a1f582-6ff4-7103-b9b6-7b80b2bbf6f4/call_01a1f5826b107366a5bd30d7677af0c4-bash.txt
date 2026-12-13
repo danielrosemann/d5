@@ -1,0 +1,98 @@
+
+
+Count : 4580
+
+
+
+ M projects/archive-unsorted-goose-desktop-companion/goose-ui-python/SETUP.md
+ M projects/archive-unsorted-rebioot/README.md
+ M projects/archive-unsorted-rebioot/notebook-renderer-react-sample/CHANGELOG.md
+ M projects/archive-unsorted-rebioot/notebook-renderer-react-sample/README.md
+ M projects/browser-games-browser-game-online-game-backend/Readme.md
+ M projects/browser-games-browser-game/Readme.md
+ M projects/browser-games-browser-game/devlog/DEVLOG.md
+ M projects/browser-games-browser-game/rules.md
+ M projects/browser-games-tamagotchi-game/README.md
+ M projects/cloud,-hosting-&-saas-aktienwerk/README.md
+ M projects/cloud,-hosting-&-saas-hosting-club-discord-bot/README.md
+ M projects/cloud,-hosting-&-saas-hosting-club-redesign/README.md
+ M projects/cloud,-hosting-&-saas-hosting-software-hosting-club-redesign/README.md
+ M projects/cloud,-hosting-&-saas-minisaas/README.md
+ M projects/cloud,-hosting-&-saas-secure-vps-setup/README.md
+ M projects/github-repos-ai-chat-webui/CODE_OF_CONDUCT.md
+ M projects/github-repos-ai-chat-webui/CONTRIBUTING.md
+ M projects/github-repos-ai-chat-webui/README.md
+ M projects/github-repos-ai-chat-webui/SECURITY_REVIEW.md
+ M projects/github-repos-ai-chat-webui/docs/BINARY_FILES.md
+ M projects/github-repos-ai-chat-webui/docs/RLS_PROOF.md
+ M projects/github-repos-ai-chat-webui/docs/WORKSPACE.md
+ M projects/github-repos-ai-chat-webui/supabase/README.md
+ M projects/github-repos-cooperating-screen/CODE_OF_CONDUCT.md
+ M projects/github-repos-cooperating-screen/CONTRIBUTING.md
+ M projects/github-repos-cooperating-screen/README.md
+ M projects/github-repos-cooperating-screen/cosc/README.md
+ M projects/github-repos-cooperating-screen/cosc/lib/screens/device_list_screen.dart
+ M projects/github-repos-cooperating-screen/docs/license-audit-mit.md
+ M projects/github-repos-cooperating-screen/signaling_server/README.md
+=== untracked ===
+PORT-TO-1-SUPER-APP.md
+app-solid/README.md
+app-solid/index.html
+app-solid/package.json
+app-solid/public/trip-assets/apple-park.jpg
+app-solid/public/trip-assets/chm.jpg
+app-solid/public/trip-assets/like-sign.jpg
+app-solid/public/trip-assets/tour.jpg
+app-solid/src/App.jsx
+app-solid/src/catalog.js
+app-solid/src/index.jsx
+app-solid/src/logic.js
+app-solid/src/store.js
+app-solid/src/styles.css
+app-solid/src/tools/Apps.jsx
+app-solid/src/tools/Apps2.jsx
+app-solid/src/tools/CalcTools.jsx
+app-solid/src/tools/Games.jsx
+app-solid/src/tools/McGames.jsx
+app-solid/src/tools/McMisc.jsx
+app-solid/src/tools/McTools.jsx
+app-solid/src/tools/Trip.jsx
+app-solid/src/trip-data.js
+app-solid/verify_port.py
+app-solid/vite.config.js
+app/app.js.goose
+app/apps.js
+app/apps.js.goose
+app/apps.js.zimbu
+app/apps2.js
+=== size ===
+
+=== large files >10MB ===
+Count MB
+----- --
+28922   
+
+
+
+FullName                                                                                                               
+--------                                                                                                               
+C:\Users\danie\OneDrive\Documents\d5\trajectory-2026-11-15-151954.json                                                 
+C:\Users\danie\OneDrive\Documents\d5\muse-code\local-share-muse\sessions\.msp-view-g11\01a1c711-7e63-7cc0-9016-7ca79...
+C:\Users\danie\OneDrive\Documents\d5\muse-code\local-share-muse\sessions\.msp-view-g6\01a18997-937c-7831-a2b8-67953d...
+C:\Users\danie\OneDrive\Documents\d5\muse-code\local-share-muse\sessions\2026\10\22\01a16582-e2b1-7be0-accd-e5e34d39...
+C:\Users\danie\OneDrive\Documents\d5\muse-code\local-share-muse\sessions\2026\10\29\01a18967-8f34-75e3-bd91-9db28a27...
+C:\Users\danie\OneDrive\Documents\d5\muse-code\local-share-muse\sessions\2026\10\29\01a18997-937c-7831-a2b8-67953dd0...
+C:\Users\danie\OneDrive\Documents\d5\muse-code\local-share-muse\sessions\2026\10\29\01a18997-937c-7831-a2b8-67953dd0...
+C:\Users\danie\OneDrive\Documents\d5\muse-code\local-share-muse\sessions\2026\11\04\01a1a7ff-ce14-7f92-9a4d-5b432507...
+C:\Users\danie\OneDrive\Documents\d5\muse-code\local-share-muse\sessions\2026\11\04\01a1a7ff-ce14-7f92-9a4d-5b432507...
+C:\Users\danie\OneDrive\Documents\d5\muse-code\local-share-muse\sessions\2026\11\04\01a1a7ff-ce14-7f92-9a4d-5b432507...
+C:\Users\danie\OneDrive\Documents\d5\muse-code\local-share-muse\sessions\2026\11\04\01a1a7ff-ce14-7f92-9a4d-5b432507...
+C:\Users\danie\OneDrive\Documents\d5\muse-code\local-share-muse\sessions\2026\11\04\01a1a8b0-0368-7211-9663-bda6ed39...
+C:\Users\danie\OneDrive\Documents\d5\muse-code\local-share-muse\sessions\2026\11\07\01a1b712-7955-7a03-a1d7-21c1c82d...
+C:\Users\danie\OneDrive\Documents\d5\muse-code\local-share-muse\sessions\2026\11\10\01a1c711-7e63-7cc0-9016-7ca79a20...
+C:\Users\danie\OneDrive\Documents\d5\muse-code\local-share-muse\sessions\2026\11\15\01a1df0f-e46b-79e3-96ac-353ebe35...
+C:\Users\danie\OneDrive\Documents\d5\projects\learning-projects-python-programming\chat.json                           
+C:\Users\danie\OneDrive\Documents\d5\projects\learning-projects-python-programming\teil1.json                          
+C:\Users\danie\OneDrive\Documents\d5\projects\learning-projects-python-programming\teil2.json                          
+
+

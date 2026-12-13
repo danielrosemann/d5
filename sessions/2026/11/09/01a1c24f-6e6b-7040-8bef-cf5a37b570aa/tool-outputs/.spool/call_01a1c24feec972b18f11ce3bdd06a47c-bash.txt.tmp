@@ -1,0 +1,140 @@
+
+Name               Mode   Length
+----               ----   ------
+!Coding-Enviroment dar--l       
+.agents            dar--l       
+.eden              dar--l       
+.git               darh-l       
+.hg                dar--l       
+.muse              dar--l       
+.sl                dar--l       
+app                dar--l       
+docs               dar--l       
+projects           dar--l       
+tools              dar--l       
+.gitignore         -a---l 278   
+ALL-LICENSES.md    -a---l 153694
+README.MD          -a---l 272758
+---
+!Coding-Enviroment
+!Coding-Enviroment\AI & LLM Projects
+!Coding-Enviroment\AI & LLM Projects\AI
+!Coding-Enviroment\AI & LLM Projects\ai assistant html, css, javascript, python (flask) for openai api
+!Coding-Enviroment\AI & LLM Projects\ai chat website
+!Coding-Enviroment\AI & LLM Projects\ai-discord-chatbot
+!Coding-Enviroment\AI & LLM Projects\ai-productivity-dashboard
+!Coding-Enviroment\AI & LLM Projects\chatbot html, css, javascript and python
+!Coding-Enviroment\AI & LLM Projects\gpt-5-mini-game
+!Coding-Enviroment\AI & LLM Projects\llama coder
+!Coding-Enviroment\AI & LLM Projects\web-scraping-chatbot
+!Coding-Enviroment\Archive - Unsorted
+!Coding-Enviroment\Archive - Unsorted\10billionvaluation
+!Coding-Enviroment\Archive - Unsorted\bodymassindex
+!Coding-Enviroment\Archive - Unsorted\calculator
+!Coding-Enviroment\Archive - Unsorted\CascadeProjects
+!Coding-Enviroment\Archive - Unsorted\chat app
+!Coding-Enviroment\Archive - Unsorted\die_klasse_bruch
+!Coding-Enviroment\Archive - Unsorted\drachen-im-asphalt
+!Coding-Enviroment\Archive - Unsorted\goose-desktop-companion
+!Coding-Enviroment\Archive - Unsorted\guestbook html,css,javascript
+!Coding-Enviroment\Archive - Unsorted\HelloWorld
+!Coding-Enviroment\Archive - Unsorted\Kilometerz„hler
+!Coding-Enviroment\Archive - Unsorted\Kilometerz-hler
+!Coding-Enviroment\Archive - Unsorted\landing-page-revamp
+!Coding-Enviroment\Archive - Unsorted\modernize-website-design
+!Coding-Enviroment\Archive - Unsorted\php-signin
+!Coding-Enviroment\Archive - Unsorted\pillars-of-fortune
+!Coding-Enviroment\Archive - Unsorted\python-spammer
+!Coding-Enviroment\Archive - Unsorted\Rebioot
+!Coding-Enviroment\Archive - Unsorted\tokyo-metro-pricing
+!Coding-Enviroment\Archive - Unsorted\WebScrapeMaster
+!Coding-Enviroment\Archive - Unsorted\wetter-daten-analyse
+!Coding-Enviroment\Browser Games
+!Coding-Enviroment\Browser Games\2048
+!Coding-Enviroment\Browser Games\browser game
+!Coding-Enviroment\Browser Games\color cascade (browser video game)
+!Coding-Enviroment\Browser Games\guess the number
+!Coding-Enviroment\Browser Games\Hangmen
+!Coding-Enviroment\Browser Games\ping pong
+!Coding-Enviroment\Browser Games\shooter html,css,javascript and python
+!Coding-Enviroment\Browser Games\snake
+!Coding-Enviroment\Browser Games\tamagotchi-game
+!Coding-Enviroment\Browser Games\tank shooter (browser)
+!Coding-Enviroment\Browser Games\tic tac toe
+!Coding-Enviroment\Cloud, Hosting & SaaS
+!Coding-Enviroment\Cloud, Hosting & SaaS\aktienwerk
+!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-discord-bot
+!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-redesign
+!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-club-site
+!Coding-Enviroment\Cloud, Hosting & SaaS\hosting-software
+!Coding-Enviroment\Cloud, Hosting & SaaS\minisaas
+!Coding-Enviroment\Cloud, Hosting & SaaS\netip.cloud
+!Coding-Enviroment\Cloud, Hosting & SaaS\secure-vps-setup
+!Coding-Enviroment\Cloud, Hosting & SaaS\uptime-site
+!Coding-Enviroment\Cloud, Hosting & SaaS\vercel-clone
+!Coding-Enviroment\Cloud, Hosting & SaaS\Vercel-Like LXC Container Platform
+!Coding-Enviroment\github-repos
+!Coding-Enviroment\github-repos\ai-chat-webui
+!Coding-Enviroment\github-repos\cooperating-screen
+!Coding-Enviroment\github-repos\drosemann
+!Coding-Enviroment\github-repos\ed-docs
+!Coding-Enviroment\github-repos\forgecms
+!Coding-Enviroment\github-repos\forum-for-nerds
+!Coding-Enviroment\github-repos\infra-pilot
+!Coding-Enviroment\github-repos\stranded-horizons
+!Coding-Enviroment\github-repos\streuland
+!Coding-Enviroment\Learning Projects
+!Coding-Enviroment\Learning Projects\CSSundHTML
+!Coding-Enviroment\Learning Projects\fun_ccna_learning
+!Coding-Enviroment\Learning Projects\it-security-learning-platform
+!Coding-Enviroment\Learning Projects\katzen_python
+!Coding-Enviroment\Learning Projects\Programmierenlernen01
+!Coding-Enviroment\Learning Projects\pseudocode
+!Coding-Enviroment\Learning Projects\python
+!Coding-Enviroment\Learning Projects\python-code
+!Coding-Enviroment\Learning Projects\Python-Programming
+!Coding-Enviroment\Learning Projects\TraumaLang
+!Coding-Enviroment\Minecraft Game Concepts
+!Coding-Enviroment\Minecraft Game Concepts\ApocalypseUnleashed
+!Coding-Enviroment\Minecraft Game Concepts\Challenges_Source
+!Coding-Enviroment\Minecraft Game Concepts\NexArena
+!Coding-Enviroment\Minecraft Game Concepts\old-python-openworldminigame
+!Coding-Enviroment\Minecraft Game Concepts\open world minigame
+!Coding-Enviroment\Minecraft Plugins & Server Systems
+!Coding-Enviroment\Minecraft Plugins & Server Systems\arena-auto-reset
+!Coding-Enviroment\Minecraft Plugins & Server Systems\automatic-login-plugin
+!Coding-Enviroment\Minecraft Plugins & Server Systems\autosaver minecraft
+!Coding-Enviroment\Minecraft Plugins & Server Systems\bedwars
+!Coding-Enviroment\Minecraft Plugins & Server Systems\broadcast-restart-plugin
+!Coding-Enviroment\Minecraft Plugins & Server Systems\buildffa-revamp
+!Coding-Enviroment\Minecraft Plugins & Server Systems\chestspawner
+!Coding-Enviroment\Minecraft Plugins & Server Systems\clan-wars
+!Coding-Enviroment\Minecraft Plugins & Server Systems\connecthub java (mc plugin)
+!Coding-Enviroment\Minecraft Plugins & Server Systems\DirectServerConnect
+!Coding-Enviroment\Minecraft Plugins & Server Systems\elytra-plugin
+!Coding-Enviroment\Minecraft Plugins & Server Systems\horden-plugin
+!Coding-Enviroment\Minecraft Plugins & Server Systems\lobby system minecraft
+!Coding-Enviroment\Minecraft Plugins & Server Systems\locate-structure-minecraft
+!Coding-Enviroment\Minecraft Plugins & Server Systems\minecraft minigame template
+!Coding-Enviroment\Minecraft Plugins & Server Systems\minecraft-anticheat
+!Coding-Enviroment\Minecraft Plugins & Server Systems\minigametemplate java
+!Coding-Enviroment\Minecraft Plugins & Server Systems\questsystem
+!Coding-Enviroment\Minecraft Plugins & Server Systems\RandomItem
+!Coding-Enviroment\Minecraft Plugins & Server Systems\rolesync
+!Coding-Enviroment\Minecraft Plugins & Server Systems\sandstone-remover-pocketmine
+!Coding-Enviroment\Minecraft Plugins & Server Systems\SessionLockPlugin
+!Coding-Enviroment\Minecraft Plugins & Server Systems\Tablist
+!Coding-Enviroment\Minecraft Plugins & Server Systems\tnt-remover
+!Coding-Enviroment\Minecraft Plugins & Server Systems\voicechat
+!Coding-Enviroment\Personal & Client Websites
+!Coding-Enviroment\Personal & Client Websites\d5niel
+!Coding-Enviroment\Personal & Client Websites\Internetwebsite
+!Coding-Enviroment\Personal & Client Websites\jonathan-site
+!Coding-Enviroment\Personal & Client Websites\MinecraftSeite
+!Coding-Enviroment\Personal & Client Websites\personal-website
+!Coding-Enviroment\Personal & Client Websites\portfolio
+!Coding-Enviroment\Personal & Client Websites\ShadowUnity Website
+!Coding-Enviroment\Personal & Client Websites\Website
+!Coding-Enviroment\Productivity & Sharing Apps
+
+

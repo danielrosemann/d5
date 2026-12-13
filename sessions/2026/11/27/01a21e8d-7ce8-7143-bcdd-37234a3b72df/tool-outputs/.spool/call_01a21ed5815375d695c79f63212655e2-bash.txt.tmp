@@ -1,0 +1,4 @@
+<string>:1: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+(150, 150)
+center: #c1c2bd
+average: #c0c1bc (192, 193, 188)

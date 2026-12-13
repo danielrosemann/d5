@@ -1,0 +1,125 @@
+Read text file `services/orchestrator-agent/vps_docker_support.py`.
+(109 line(s) above)
+110|    if not SAFE_IMAGE_PATTERN.fullmatch(image):
+111|        raise ValueError(f"invalid image reference: {image!r}")
+112|    allowlist = [
+113|        p.strip() for p in os.getenv("ALLOWED_IMAGES", "").split(",") if p.strip()
+114|    ]
+115|    if allowlist and not any(
+116|        image == p or image.startswith((p + ":", p + "@", p + "/")) for p in allowlist
+117|    ):
+118|        raise ValueError(f"image not in ALLOWED_IMAGES allow-list: {image!r}")
+119|
+120|
+121|def _validate_spawn_ports(ports: Dict[str, str]) -> None:
+122|    """Validate container->host port mappings for spawns.
+123|
+124|    Host ports must be >= 1025: binding privileged ports requires root /
+125|    extra capabilities and is rejected on the spawn path. Container ports
+126|    may be any valid port (e.g. 22, 80 inside the container).
+127|    """
+128|    if not isinstance(ports, dict) or len(ports) > MAX_SPAWN_PORTS:
+129|        raise ValueError(f"invalid ports mapping: {ports!r}")
+130|    for container_port, host_port in ports.items():
+131|        match = (
+132|            SAFE_PORT_KEY_PATTERN.fullmatch(str(container_port))
+133|            if isinstance(container_port, str)
+134|            else None
+135|        )
+136|        if not match or not 1 <= int(match.group(1)) <= 65535:
+137|            raise ValueError(f"invalid container port: {container_port!r}")
+138|        try:
+139|            host = int(str(host_port))
+140|        except (TypeError, ValueError):
+141|            raise ValueError(f"invalid host port: {host_port!r}") from None
+142|        if not PORT_MIN <= host <= PORT_MAX:
+143|            raise ValueError(
+144|                f"host port {host_port!r} out of bounds [{PORT_MIN}, {PORT_MAX}]"
+145|            )
+146|
+147|
+148|def _validate_spawn_env(env_vars: Dict[str, str]) -> None:
+149|    """Validate environment for spawns (shape + denied vars)."""
+150|    if not isinstance(env_vars, dict) or len(env_vars) > MAX_SPAWN_ENV:
+151|        raise ValueError(f"invalid env_vars mapping: {env_vars!r}")
+152|    for key, value in env_vars.items():
+153|        if not isinstance(key, str) or not SAFE_ENV_KEY_PATTERN.fullmatch(key):
+154|            raise ValueError(f"invalid env key: {key!r}")
+155|        if key in DENIED_ENV_VARS:
+156|            raise ValueError(f"denied env var: {key!r}")
+157|        if not isinstance(value, str) or len(value) > 4096:
+158|            raise ValueError(f"invalid env value for {key!r}")
+159|
+160|
+161|def _validate_spawn_config(cfg: "VPSConfig") -> None:
+162|    """Run all spawn validations (resources + image + ports + env)."""
+163|    _validate_resource_limits(cfg)
+164|    _validate_image(cfg.image)
+165|    _validate_spawn_ports(cfg.ports or {})
+166|    _validate_spawn_env(cfg.env_vars or {})
+167|
+168|
+169|def _storage_opt(storage_limit_gb: int) -> Optional[Dict[str, str]]:
+170|    """Return Docker storage_opt for writable-layer quota if driver supports it.
+171|
+172|    Supports btrfs, zfs, overlay2 (with pquota) – only those drivers honor
+173|    the ``size`` quota on XFS backing. For other drivers returns None so the
+174|    container still creates but without quota (fallback in _run_with_storage_opt_fallback
+175|    handles the overlay2-without-pquota case). In tests or when the daemon is
+176|    unreachable, returns the opt so unit tests can assert it and exercise fallback.
+177|    """
+178|    if not storage_limit_gb:
+179|        return None
+180|    try:
+181|        info = docker.from_env().info()
+182|        driver = info.get("Driver", "")
+183|        if driver not in ("btrfs", "zfs", "overlay2", "overlay"):
+184|            logger.debug(
+185|                "Storage driver %s does not support size quota; omitting storage_opt",
+186|                driver,
+187|            )
+188|            return None
+189|    except Exception:
+190|        # In unit tests the daemon is mocked; still return opt for assertion
+191|        pass
+192|    return {"size": f"{storage_limit_gb}G"}
+193|
+194|
+195|def _run_with_storage_opt_fallback(client, run_kwargs: Dict[str, Any]):
+196|    """Run a container with storage_opt fallback.
+197|
+198|    Docker accepts ``storage_opt={"size": "..."}`` only when the storage
+199|    driver is configured with XFS/pquota (overlay2+btrfs/zfs). On hosts
+200|    without that support containers.run() raises; this helper retries
+201|    without the quota so the container still creates (quota unenforced)
+202|    instead of leaving callers like restore_backup in a half-stopped state.
+203|
+204|    The check is case-insensitive and also matches driver error strings like
+205|    "Unknown option storage_opt" so fallback triggers reliably across Docker
+206|    versions. A shallow copy is used so the caller's original dict remains
+207|    observable in tests that assert storage_opt was attempted first.
+208|    """
+209|    try:
+210|        return client.containers.run(**run_kwargs)
+211|    except Exception as exc:
+212|        msg = str(exc).lower()
+213|        if "storage_opt" in msg and "storage_opt" in run_kwargs:
+214|            logger.warning(
+215|                "storage_opt rejected by driver, retrying without quota: %s", exc
+216|            )
+217|            fallback = dict(run_kwargs)
+218|            fallback.pop("storage_opt", None)
+219|            return client.containers.run(**fallback)
+220|        raise
+221|
+222|
+223|@dataclass
+224|class VPSConfig:
+225|    """Configuration for creating a new VPS container."""
+226|
+227|    cpu_limit: float
+228|    memory_limit: int
+229|    storage_limit: int
+230|    image: str
+231|    ports: Dict[str, str]
+232|    env_vars: Dict[str, str]

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\danie\OneDrive\Documents\usb-drive-data\brave mc world\extract_idb.py", line 168, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\danie\OneDrive\Documents\usb-drive-data\brave mc world\extract_idb.py", line 147, in main
+    recs = dump_table(path)
+  File "C:\Users\danie\OneDrive\Documents\usb-drive-data\brave mc world\extract_idb.py", line 100, in dump_table
+    assert footer[40:] == MAGIC, "bad table magic"
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: bad table magic

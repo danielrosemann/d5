@@ -1,0 +1,217 @@
+Read text file `services/orchestrator-agent/compute/docker_provider.py`.
+1|"""Docker compute provider — wraps the existing VPSManager.
+2|
+3|This is the built-in default provider.  It translates the generic
+4|``ComputeProvider`` interface into Docker API calls via the existing
+5|``VPSManager`` that was already in the codebase.
+6|"""
+7|
+8|import logging
+9|from datetime import datetime
+10|from typing import Any, Dict, List, Optional, Tuple
+11|
+12|from .base import (
+13|    ComputeProvider,
+14|    InstanceInfo,
+15|    InstanceNotFoundError,
+16|    InstancePowerState,
+17|    InstanceSpec,
+18|    InstanceStats,
+19|    ProviderCapabilities,
+20|    ProviderError,
+21|)
+22|from .registry import provider
+23|
+24|logger = logging.getLogger(__name__)
+25|
+26|# Lazy import to avoid circular deps and keep Docker optional
+27|_VPS_MANAGER: Optional[Any] = None
+28|
+29|
+30|def _get_manager():
+31|    global _VPS_MANAGER
+32|    if _VPS_MANAGER is None:
+33|        from vps_manager import VPSConfig, VPSManager
+34|
+35|        _VPS_MANAGER = VPSManager()
+36|    return _VPS_MANAGER
+37|
+38|
+39|@provider
+40|class DockerProvider(ComputeProvider):
+41|    """Provider that manages Docker containers as instances."""
+42|
+43|    name = "docker"
+44|
+45|    @property
+46|    def capabilities(self) -> ProviderCapabilities:
+47|        return ProviderCapabilities(
+48|            supports_snapshots=True,
+49|            supports_backups=True,
+50|            supports_resize=True,
+51|            max_instances=0,
+52|            regions=["default"],
+53|        )
+54|
+55|    async def create(self, spec: InstanceSpec) -> InstanceInfo:
+56|        mgr = _get_manager()
+57|        cfg = mgr.VPSConfig(
+58|            cpu_limit=spec.cpu_cores,
+59|            memory_limit=spec.memory_mb,
+60|            storage_limit=spec.storage_gb,
+61|            image=spec.image,
+62|            ports=spec.ports,
+63|            env_vars=spec.env_vars,
+64|        )
+65|        container_id = await mgr.create_vps("provider", cfg)
+66|        if not container_id:
+67|            raise ProviderError(f"Failed to create container from image {spec.image}")
+68|        return await self.get(container_id)
+69|
+70|    async def get(self, instance_id: str) -> InstanceInfo:
+71|        mgr = _get_manager()
+72|        try:
+73|            container = mgr.client.containers.get(instance_id)
+74|        except Exception as exc:
+75|            raise InstanceNotFoundError(str(exc)) from exc
+76|
+77|        info = mgr.vps_instances.get(instance_id, {})
+78|        cfg = info.get("config", {})
+79|        ips = []
+80|        try:
+81|            net_settings = container.attrs.get("NetworkSettings", {})
+82|            networks = net_settings.get("Networks", {})
+83|            for net_name, net_cfg in networks.items():
+84|                ip = net_cfg.get("IPAddress", "")
+85|                if ip:
+86|                    ips.append(ip)
+87|        except Exception:
+88|            pass
+89|
+90|        created = info.get("created_at", "")
+91|        try:
+92|            created_dt = datetime.fromisoformat(created) if created else datetime.now()
+93|        except Exception:
+94|            created_dt = datetime.now()
+95|
+96|        return InstanceInfo(
+97|            id=container.id,
+98|            name=container.name,
+99|            provider="docker",
+100|            status=_map_status(container.status),
+101|            spec=InstanceSpec(
+102|                name=container.name,
+103|                image=container.image.tags[0] if container.image.tags else "unknown",
+104|                cpu_cores=cfg.get("cpu_limit", 1.0),
+105|                memory_mb=cfg.get("memory_limit", 512),
+106|                storage_gb=cfg.get("storage_limit", 10),
+107|                ports=cfg.get("ports", {}),
+108|                env_vars=cfg.get("env_vars", {}),
+109|                labels=container.labels or {},
+110|            ),
+111|            created_at=created_dt,
+112|            host=info.get("host", "localhost"),
+113|            private_ips=ips,
+114|            metadata=info,
+115|        )
+116|
+117|    async def list(self) -> List[InstanceInfo]:
+118|        mgr = _get_manager()
+119|        results = []
+120|        for cid in list(mgr.vps_instances.keys()):
+121|            try:
+122|                results.append(await self.get(cid))
+123|            except InstanceNotFoundError:
+124|                continue
+125|        return results
+126|
+127|    async def start(self, instance_id: str) -> bool:
+128|        return await _get_manager().start_vps(instance_id)
+129|
+130|    async def stop(self, instance_id: str) -> bool:
+131|        return await _get_manager().stop_vps(instance_id)
+132|
+133|    async def restart(self, instance_id: str) -> bool:
+134|        return await _get_manager().restart_vps(instance_id)
+135|
+136|    async def delete(self, instance_id: str) -> bool:
+137|        return await _get_manager().delete_vps(instance_id)
+138|
+139|    async def update(self, instance_id: str, spec: InstanceSpec) -> bool:
+140|        mgr = _get_manager()
+141|        cfg = mgr.VPSConfig(
+142|            cpu_limit=spec.cpu_cores,
+143|            memory_limit=spec.memory_mb,
+144|            storage_limit=spec.storage_gb,
+145|            image=spec.image,
+146|            ports=spec.ports,
+147|            env_vars=spec.env_vars,
+148|        )
+149|        return await mgr.update_vps_config(instance_id, cfg)
+150|
+151|    async def stats(self, instance_id: str) -> Optional[InstanceStats]:
+152|        mgr = _get_manager()
+153|        raw = await mgr.get_vps_stats(instance_id)
+154|        if not raw:
+155|            return None
+156|        return InstanceStats(
+157|            cpu_percent=raw.get("cpu_usage", 0.0),
+158|            memory_percent=raw.get("memory_usage", 0.0),
+159|            memory_used_bytes=0,
+160|            memory_total_bytes=0,
+161|            network_rx_bytes=raw.get("network", {}).get("rx_bytes", 0),
+162|            network_tx_bytes=raw.get("network", {}).get("tx_bytes", 0),
+163|            disk_percent=0.0,
+164|            collected_at=datetime.now(),
+165|        )
+166|
+167|    async def create_snapshot(
+168|        self, instance_id: str, name: Optional[str] = None
+169|    ) -> Optional[str]:
+170|        return await _get_manager().create_snapshot(instance_id, name)
+171|
+172|    async def list_snapshots(self, instance_id: str) -> List[Dict[str, Any]]:
+173|        return await _get_manager().list_snapshots(instance_id)
+174|
+175|    async def restore_snapshot(self, instance_id: str, snapshot_id: str) -> bool:
+176|        return await _get_manager().restore_snapshot(instance_id, snapshot_id)
+177|
+178|    async def create_backup(
+179|        self, instance_id: str, retention_type: str = "daily"
+180|    ) -> Optional[str]:
+181|        return await _get_manager().create_backup(instance_id, retention_type)
+182|
+183|    async def list_backups(self, instance_id: str) -> List[Dict[str, Any]]:
+184|        return await _get_manager().list_backups(instance_id)
+185|
+186|    async def execute_command(self, instance_id: str, command: str) -> Tuple[bool, str]:
+187|        mgr = _get_manager()
+188|        try:
+189|            container = mgr.client.containers.get(instance_id)
+190|            return mgr._exec_in_container(container, command)
+191|        except Exception as exc:
+192|            return False, str(exc)
+193|
+194|    async def health(self) -> Dict[str, Any]:
+195|        mgr = _get_manager()
+196|        try:
+197|            mgr.client.ping()
+198|            return {
+199|                "status": "ok",
+200|                "containers": len(mgr.client.containers.list(all=True)),
+201|            }
+202|        except Exception as exc:
+203|            return {"status": "unreachable", "error": str(exc)}
+204|
+205|
+206|def _map_status(docker_status: str) -> InstancePowerState:
+207|    mapping = {
+208|        "running": InstancePowerState.RUNNING,
+209|        "exited": InstancePowerState.STOPPED,
+210|        "paused": InstancePowerState.PAUSED,
+211|        "created": InstancePowerState.STOPPED,
+212|        "restarting": InstancePowerState.RUNNING,
+213|        "removing": InstancePowerState.STOPPED,
+214|        "dead": InstancePowerState.STOPPED,
+215|    }
+216|    return mapping.get(docker_status, InstancePowerState.UNKNOWN)

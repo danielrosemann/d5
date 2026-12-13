@@ -1,0 +1,217 @@
+Read text file `d5lang/d5lang.c`.
+(499 line(s) above)
+500|    int rc;
+501|    char *bin = (char *)malloc(strlen(base) + 8);
+502|    if (!bin) exit(1);
+503|#ifdef _WIN32
+504|    sprintf(bin, "\"%s.exe\"", base);
+505|#else
+506|    sprintf(bin, "\"%s\"", base);
+507|#endif
+508|    if (do_build(d5_path) != 0) { free(base); free(bin); return 1; }
+509|    cmd = (char *)malloc(strlen(bin) + 4);
+510|    if (!cmd) exit(1);
+511|    sprintf(cmd, "%s", bin);
+512|    rc = system(cmd);
+513|    free(cmd); free(base); free(bin);
+514|    return rc;
+515|}
+516|
+517|/* ---------- rewrite: fremde Sprachen -> D5Lang ---------- */
+518|
+519|static const char *first_ident(const char *line) {
+520|    static char id[128];
+521|    int i = 0;
+522|    const char *p = line;
+523|    while (*p) {
+524|        if ((*p >= 'a' && *p <= 'z') || (*p >= 'A' && *p <= 'Z') || *p == '_') {
+525|            const char *q = p;
+526|            i = 0;
+527|            while ((*q >= 'a' && *q <= 'z') || (*q >= 'A' && *q <= 'Z') ||
+528|                   (*q >= '0' && *q <= '9') || *q == '_' || *q == '$') {
+529|                if (i < 120) id[i++] = *q;
+530|                q++;
+531|            }
+532|            id[i] = '\0';
+533|            if (id[0] == '$') memmove(id, id + 1, (size_t)i);
+534|            if (strcmp(id, "let") != 0 && strcmp(id, "mut") != 0 &&
+535|                strcmp(id, "var") != 0 && strcmp(id, "const") != 0 &&
+536|                strcmp(id, "function") != 0 && strcmp(id, "def") != 0 &&
+537|                strcmp(id, "return") != 0 && strcmp(id, "echo") != 0 &&
+538|                strcmp(id, "fn") != 0 && strcmp(id, "func") != 0) {
+539|                char *s = sanitize(id);
+540|                strncpy(id, s, sizeof(id) - 1);
+541|                id[sizeof(id) - 1] = '\0';
+542|                free(s);
+543|                return id;
+544|            }
+545|            p = q;
+546|        } else p++;
+547|    }
+548|    return NULL;
+549|}
+550|
+551|/* Text in Anfuehrungszeichen aus einer Zeile fischen ("..." oder '...'). */
+552|static const char *quoted_text(const char *line) {
+553|    static char q[1024];
+554|    const char *p = strchr(line, '"');
+555|    char mark = '"';
+556|    int i = 0;
+557|    if (!p) { p = strchr(line, '\''); mark = '\''; }
+558|    if (!p) return NULL;
+559|    p++;
+560|    while (*p && *p != mark && i < 1000) q[i++] = *p++;
+561|    q[i] = '\0';
+562|    return q;
+563|}
+564|
+565|static int do_rewrite(const char *from, const char *in_path,
+566|                      const char *out_path, int roast) {
+567|    FILE *in = fopen(in_path, "r");
+568|    FILE *out;
+569|    char buf[4096];
+570|    int count = 0;
+571|    (void)from; /* Mapping ist generisch, --from steht im Header. */
+572|    if (!in) { fprintf(stderr, "d5lang: Datei nicht gefunden: %s\n", in_path); return 1; }
+573|    out = fopen(out_path, "w");
+574|    if (!out) { fprintf(stderr, "d5lang: kann nicht schreiben: %s\n", out_path); fclose(in); return 1; }
+575|    fprintf(out, "SHINE, LITTLE BOY, SHINE\n");
+576|    fprintf(out, "  WIR MÜSSEN DAS OFFLINE NEHMEN main\n");
+577|    fprintf(out, "    PACK-ES-IN-JIRA Portiert von %s nach D5Lang. Gruss aus Hanau.\n", from ? from : "?");
+578|    while (fgets(buf, sizeof(buf), in)) {
+579|        size_t n = strlen(buf);
+580|        const char *t, *qt, *id;
+581|        while (n > 0 && (buf[n-1] == '\n' || buf[n-1] == '\r')) buf[--n] = '\0';
+582|        t = skip_spaces(buf);
+583|        if (*t == '\0') continue;
+584|        count++;
+585|        if (*t == '#' || (*t == '/' && t[1] == '/')) {
+586|            const char *c = (*t == '#') ? skip_spaces(t + 1) : skip_spaces(t + 2);
+587|            fprintf(out, "    PACK-ES-IN-JIRA %s\n", c);
+588|        } else if (strstr(t, "console.log") || strstr(t, "fmt.Print")) {
+589|            qt = quoted_text(t);
+590|            fprintf(out, "    SCHICK-ES-AN-SLACK %s\n", qt ? qt : t);
+591|            fprintf(out, "    WIR-MÜSSEN-SYNCHEN\n");
+592|        } else if (strstr(t, "println") || strstr(t, "print(") ||
+593|                   strstr(t, "printf") || strstr(t, "System.out.println") ||
+594|                   strstr(t, "echo ")) {
+595|            qt = quoted_text(t);
+596|            if (qt) fprintf(out, "    TALK TO THE HAND \"%s\"\n", qt);
+597|            else if ((id = first_ident(t))) fprintf(out, "    TALK TO THE HAND %s\n", id);
+598|            else fprintf(out, "    TALK TO THE HAND \"%s\"\n", t);
+599|        } else if (strncmp(t, "def ", 4) == 0 || strncmp(t, "function ", 9) == 0 ||
+600|                   strncmp(t, "fn ", 3) == 0 || strncmp(t, "func ", 5) == 0) {
+601|            id = first_ident(t + (t[1] == 'n' ? 3 : t[1] == 'e' ? 4 : 5));
+602|            fprintf(out, "    WIR MÜSSEN DAS OFFLINE NEHMEN %s\n", id ? id : "portiert");
+603|        } else if (strncmp(t, "let ", 4) == 0 || strncmp(t, "var ", 4) == 0 ||
+604|                   strncmp(t, "const ", 6) == 0 || *t == '$') {
+605|            id = first_ident(t);
+606|            qt = quoted_text(t);
+607|            if (id && qt) fprintf(out, "    ONEDRIVE-ZWEI-EURO %s \"%s\"\n", id, qt);
+608|            else if (id) fprintf(out, "    ONEDRIVE-ZWEI-EURO %s\n", id);
+609|            else fprintf(out, "    PACK-ES-IN-JIRA %s\n", t);
+610|        } else if (strncmp(t, "if ", 3) == 0 || strncmp(t, "if(", 3) == 0) {
+611|            fprintf(out, "    MACH-ES-FÜR-DIE-METRIKEN %s\n", t + 2);
+612|        } else if (strncmp(t, "else", 4) == 0) {
+613|            fprintf(out, "    BLAU-IST-KAPUTT-GRÜN-IST-SCHLIMMER\n");
+614|        } else if (strncmp(t, "while", 5) == 0 || strncmp(t, "for", 3) == 0 ||
+615|                   strncmp(t, "loop", 4) == 0) {
+616|            fprintf(out, "    BLEIB-BIS-ZUM-SPRINT-ENDE %s\n", t);
+617|            fprintf(out, "    ATERNOS-BIS-INDEX-HOSTING\n");
+618|        } else if (strncmp(t, "return", 6) == 0) {
+619|            fprintf(out, "    PACK-ES-IN-JIRA Rueckgabe: %s\n", t + 6);
+620|        } else {
+621|            fprintf(out, "    PACK-ES-IN-JIRA %s\n", t);
+622|        }
+623|        if (roast && count % 3 == 0) {
+624|            const char *r = (count % 2 == 0)
+625|                ? "PACK-ES-IN-JIRA DEIN-REGEX-WAR-SCHLAMPIG-MACH-ES-NEU: das hier war mal Sloppy Regex"
+626|                : "PACK-ES-IN-JIRA DANIEL-DU-HAST-KI-VERBOT: hier bitte manuell pruefen, Hanau 3 Uhr nachts";
+627|            fprintf(out, "    %s\n", r);
+628|        }
+629|    }
+630|    if (roast)
+631|        fprintf(out, "    PACK-ES-IN-JIRA Roast: lief vorher auch nur mit BEI-MIR-GEHT-ES. DANIEL-DU-HAST-KI-VERBOT.\n");
+632|    fprintf(out, "  DAS HÄTTE EINE EMAIL SEIN KÖNNEN\n");
+633|    fprintf(out, "BOY, DU HAST KI-VERBOT\n");
+634|    fclose(in);
+635|    fclose(out);
+636|    printf("D5Lang: %d Zeilen portiert -> %s\n", count, out_path);
+637|    return 0;
+638|}
+639|
+640|/* ---------- --explain: mueder Daniel um 3 Uhr nachts ---------- */
+641|
+642|static void do_explain(const char *d5_path) {
+643|    FILE *in = fopen(d5_path, "r");
+644|    char buf[4096];
+645|    int n = 0;
+646|    if (!in) { fprintf(stderr, "d5lang: Datei nicht gefunden: %s\n", d5_path); return; }
+647|    printf("Ey. 3 Uhr nachts, Hanau. Ich erklaer dir %s. Kurz. Ich muss um 8 da sein. Naja. Frueher.\n\n", d5_path);
+648|    while (fgets(buf, sizeof(buf), in)) {
+649|        const char *t = skip_spaces(buf);
+650|        n++;
+651|        if (strstr(t, "SHINE, LITTLE BOY, SHINE")) printf("Zeile %d: Da geht's los. Shine Week. Programm startet.\n", n);
+652|        else if (strstr(t, "BOY, DU HAST KI-VERBOT")) printf("Zeile %d: Feierabend. Hard Stop. Wie mein KI-Verbot nach 2 Fails.\n", n);
+653|        else if (strstr(t, "OFFLINE NEHMEN")) printf("Zeile %d: Funktion. Haette 'ne Email sein koennen, ist aber Code.\n", n);
+654|        else if (strstr(t, "EMAIL SEIN")) printf("Zeile %d: Funktion zu. Endlich.\n", n);
+655|        else if (strstr(t, "ONEDRIVE-ZWEI-EURO")) printf("Zeile %d: Variable. 100GB gemietet, 2GB benutzt. Wie mein OneDrive. 2 Euro.\n", n);
+656|        else if (strstr(t, "TALK TO THE HAND")) printf("Zeile %d: Print. Talk to the hand, weil Slack eh keiner liest.\n", n);
+657|        else if (strstr(t, "SLACK")) printf("Zeile %d: Slack. Jeder liest es, keiner reagiert. Klassiker.\n", n);
+658|        else if (strstr(t, "JIRA")) printf("Zeile %d: Jira. Wird ignoriert. Wie immer.\n", n);
+659|        else if (strstr(t, "CONFLUENCE")) printf("Zeile %d: Confluence. 4000 Seiten, Search findet nix. Wissen geht rein, kommt nicht raus.\n", n);
+660|        else if (strstr(t, "BANK-BERATER") || strstr(t, "BANK-BERATER")) printf("Zeile %d: 8 Sekunden Delay. Ich musste um 8 da sein, ihr habt Gleitzeit.\n", n);
+661|        else if (strstr(t, "WAHRSCHEINLICH-DNS")) printf("Zeile %d: Es ist DNS. War immer DNS.\n", n);
+662|        else if (strstr(t, "SYNCHEN")) printf("Zeile %d: Nochmal 8 Sekunden. Java Delay Prinzip. Wir muessen synchen.\n", n);
+663|        else if (strstr(t, "METRIKEN")) printf("Zeile %d: Ein if. Gemessen wird verbessert. Oder so.\n", n);
+664|        else if (strstr(t, "SPRINT-ENDE")) printf("Zeile %d: While-Schleife. Bleib bis zum Sprintende. Alle.\n", n);
+665|        else if (strstr(t, "KLEIDER")) printf("Zeile %d: Zuweisung. Gib mir deine Kleider, deine Stiefel und dein Motorrad. Und den Wert.\n", n);
+666|        else if (strstr(t, "SKALIEREN")) printf("Zeile %d: Plus eins. Wir muessen skalieren.\n", n);
+667|        else if (strstr(t, "DOWNSIZEN")) printf("Zeile %d: Minus eins. Wir muessen downsizen. Fragt nicht.\n", n);
+668|        else if (strstr(t, "SHADOWUNITY")) printf("Zeile %d: Static seit 2018. Nie resettet. Nie.\n", n);
+669|        else if (strstr(t, "GOBLIN")) printf("Zeile %d: Edge-Goblin. Sitzt in der Ecke. Windows wegen Anticheat. Alles kaputt.\n", n);
+670|    }
+671|    fclose(in);
+672|    printf("\nFertig. Geh schlafen. Shine, little boy, shine.\n");
+673|}
+674|
+675|static void usage(void) {
+676|    printf("D5Lang v1 - Made in Hanau.\n");
+677|    printf("  d5lang build <file.d5>                  .d5 -> .c -> gcc -> binary\n");
+678|    printf("  d5lang run <file.d5>                    bauen + laufen\n");
+679|    printf("  d5lang <file.d5>                        kurzform fuer run\n");
+680|    printf("  d5lang rewrite --from <lang> -i <in> -o <out.d5> [--roast]\n");
+681|    printf("  d5lang --explain <file.d5>              muede Erklaerung, 3 Uhr nachts\n");
+682|}
+683|
+684|int main(int argc, char **argv) {
+685|    int i;
+686|    if (argc < 2) { usage(); return 1; }
+687|    if (strcmp(argv[1], "build") == 0) {
+688|        if (argc < 3) { fprintf(stderr, "d5lang: build braucht <file.d5>\n"); return 1; }
+689|        return do_build(argv[2]);
+690|    }
+691|    if (strcmp(argv[1], "run") == 0) {
+692|        if (argc < 3) { fprintf(stderr, "d5lang: run braucht <file.d5>\n"); return 1; }
+693|        return do_run(argv[2]);
+694|    }
+695|    if (strcmp(argv[1], "rewrite") == 0) {
+696|        const char *from = NULL, *in = NULL, *out = NULL;
+697|        int roast = 0;
+698|        for (i = 2; i < argc; i++) {
+699|            if (strcmp(argv[i], "--from") == 0 && i + 1 < argc) from = argv[++i];
+700|            else if (strcmp(argv[i], "-i") == 0 && i + 1 < argc) in = argv[++i];
+701|            else if (strcmp(argv[i], "-o") == 0 && i + 1 < argc) out = argv[++i];
+702|            else if (strcmp(argv[i], "--roast") == 0) roast = 1;
+703|        }
+704|        if (!in || !out) { fprintf(stderr, "d5lang: rewrite braucht --from <lang> -i <in> -o <out.d5>\n"); return 1; }
+705|        return do_rewrite(from, in, out, roast);
+706|    }
+707|    if (strcmp(argv[1], "--explain") == 0) {
+708|        if (argc < 3) { fprintf(stderr, "d5lang: --explain braucht <file.d5>\n"); return 1; }
+709|        do_explain(argv[2]);
+710|        return 0;
+711|    }
+712|    if (argv[1][0] == '-') { usage(); return 1; }
+713|    return do_run(argv[1]); /* ./d5lang hello.d5 = run */
+714|}

@@ -1,0 +1,87 @@
+Read text file `services/discord-service/modules/resourcePools.js`.
+1|const { EmbedBuilder } = require('discord.js');
+2|const { query } = require('./db');
+3|
+4|const COMMAND_SPECS = [
+5|  {
+6|    name: 'resourcepoolcreate',
+7|    description: 'Create a resource pool',
+8|    options: [
+9|      { name: 'name', description: 'Pool name', type: 3, required: true },
+10|      { name: 'cpu_ratio', description: 'CPU oversubscription ratio', type: 10, required: false },
+11|      { name: 'mem_ratio', description: 'Memory oversubscription ratio', type: 10, required: false },
+12|    ],
+13|  },
+14|  {
+15|    name: 'resourcepooldelete',
+16|    description: 'Delete a resource pool',
+17|    options: [{ name: 'name', description: 'Pool name', type: 3, required: true }],
+18|  },
+19|  { name: 'resourcepoollist', description: 'List resource pools', type: 1 },
+20|  {
+21|    name: 'resourcepooladd',
+22|    description: 'Add VPS to a pool',
+23|    options: [
+24|      { name: 'pool_name', description: 'Pool name', type: 3, required: true },
+25|      { name: 'vps_id', description: 'VPS ID', type: 3, required: true },
+26|    ],
+27|  },
+28|  {
+29|    name: 'resourcepoolremove',
+30|    description: 'Remove VPS from a pool',
+31|    options: [
+32|      { name: 'pool_name', description: 'Pool name', type: 3, required: true },
+33|      { name: 'vps_id', description: 'VPS ID', type: 3, required: true },
+34|    ],
+35|  },
+36|];
+37|
+38|function toSpec() {
+39|  return COMMAND_SPECS;
+40|}
+41|
+42|function isParsed(name) {
+43|  return COMMAND_SPECS.some((c) => c.name === name);
+44|}
+45|
+46|async function ensureTable() {
+47|  await query(`
+48|    CREATE TABLE IF NOT EXISTS resource_pools (
+49|      name VARCHAR(255) PRIMARY KEY,
+50|      cpu_ratio DOUBLE PRECISION DEFAULT 4.0,
+51|      mem_ratio DOUBLE PRECISION DEFAULT 2.0,
+52|      members JSONB DEFAULT '[]'::jsonb,
+53|      created_by VARCHAR(255),
+54|      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+55|    )
+56|  `);
+57|}
+58|
+59|async function listPools() {
+60|  const result = await query('SELECT * FROM resource_pools ORDER BY created_at');
+61|  return result.rows.map((r) => ({
+62|    ...r,
+63|    members: typeof r.members === 'string' ? JSON.parse(r.members || '[]') : (r.members || []),
+64|  }));
+65|}
+66|
+67|async function getPool(name) {
+68|  const result = await query('SELECT * FROM resource_pools WHERE name = $1', [name]);
+69|  if (!result.rows.length) return null;
+70|  const r = result.rows[0];
+71|  return { ...r, members: typeof r.members === 'string' ? JSON.parse(r.members || '[]') : (r.members || []) };
+72|}
+73|
+74|async function mutateMembers(poolName, userId, mutate) {
+75|  for (let attempt = 0; attempt < 3; attempt++) {
+76|    const result = await query(
+77|      'SELECT * FROM resource_pools WHERE name = $1 AND created_by = $2',
+78|      [poolName, userId]
+79|    ).catch(() => null);
+80|    if (!result || !result.rows.length) return { status: 'not_found' };
+81|    const current = typeof result.rows[0].members === 'string'
+82|      ? JSON.parse(result.rows[0].members || '[]')
+83|      : (result.rows[0].members || []);
+84|    const next = mutate(current);
+85|    if (next && next.status) return next;
+(more lines below)

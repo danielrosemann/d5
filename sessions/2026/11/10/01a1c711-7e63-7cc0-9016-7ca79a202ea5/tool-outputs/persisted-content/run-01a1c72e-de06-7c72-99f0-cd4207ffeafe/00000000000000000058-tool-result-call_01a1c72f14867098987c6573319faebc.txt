@@ -1,0 +1,126 @@
+Read text file `projects/productivity-sharing-apps-splitwise/app/services/balance_service.py`.
+1|from app import db
+2|from app.models.expense import Expense, ExpenseSplit
+3|from app.models.user import User
+4|from sqlalchemy import func
+5|
+6|class BalanceService:
+7|    @staticmethod
+8|    def calculate_user_balance(user_id, group_id=None):
+9|        """
+10|        Calculate the total balance for a user in a specific group or across all groups
+11|        
+12|        Args:
+13|            user_id (int): ID of the user
+14|            group_id (int, optional): ID of the group. If None, calculates across all groups
+15|        
+16|        Returns:
+17|            dict: Balance information
+18|        """
+19|        # Subquery to get total expenses paid by the user
+20|        paid_expenses_query = db.session.query(
+21|            func.coalesce(func.sum(Expense.amount), 0)
+22|        ).filter(
+23|            Expense.user_id == user_id
+24|        )
+25|        
+26|        # Add group filter if specified
+27|        if group_id:
+28|            paid_expenses_query = paid_expenses_query.filter(Expense.group_id == group_id)
+29|        
+30|        paid_expenses = paid_expenses_query.scalar()
+31|        
+32|        # Subquery to get total splits for the user
+33|        splits_query = db.session.query(
+34|            func.coalesce(func.sum(ExpenseSplit.amount), 0)
+35|        ).join(Expense).filter(
+36|            ExpenseSplit.user_id == user_id
+37|        )
+38|        
+39|        # Add group filter if specified
+40|        if group_id:
+41|            splits_query = splits_query.filter(Expense.group_id == group_id)
+42|        
+43|        total_splits = splits_query.scalar()
+44|        
+45|        # Calculate balance
+46|        balance = paid_expenses - total_splits
+47|        
+48|        return {
+49|            'user_id': user_id,
+50|            'group_id': group_id,
+51|            'total_paid': paid_expenses,
+52|            'total_owed': total_splits,
+53|            'net_balance': balance
+54|        }
+55|    
+56|    @staticmethod
+57|    def calculate_group_balances(group_id):
+58|        """
+59|        Calculate balances for all users in a specific group
+60|        
+61|        Args:
+62|            group_id (int): ID of the group
+63|        
+64|        Returns:
+65|            list: List of balance dictionaries for each user in the group
+66|        """
+67|        # Get all users in the group
+68|        from app.models.group import GroupMembership
+69|        user_ids = [
+70|            membership.user_id 
+71|            for membership in GroupMembership.query.filter_by(group_id=group_id).all()
+72|        ]
+73|        
+74|        # Calculate balance for each user
+75|        group_balances = [
+76|            BalanceService.calculate_user_balance(user_id, group_id)
+77|            for user_id in user_ids
+78|        ]
+79|        
+80|        return group_balances
+81|    
+82|    @staticmethod
+83|    def settle_up(from_user_id, to_user_id, amount, group_id=None):
+84|        """
+85|        Create a settlement transaction between two users
+86|        
+87|        Args:
+88|            from_user_id (int): User paying
+89|            to_user_id (int): User receiving payment
+90|            amount (float): Amount to settle
+91|            group_id (int, optional): Group to settle in
+92|        
+93|        Returns:
+94|            dict: Settlement transaction details
+95|        """
+96|        try:
+97|            # Create a settlement expense
+98|            settlement = Expense(
+99|                description=f"Settlement between users",
+100|                amount=amount,
+101|                user_id=from_user_id,
+102|                group_id=group_id
+103|            )
+104|            db.session.add(settlement)
+105|            db.session.flush()
+106|            
+107|            # Create corresponding split
+108|            settlement_split = ExpenseSplit(
+109|                expense_id=settlement.id,
+110|                user_id=to_user_id,
+111|                amount=-amount  # Negative to indicate receiving payment
+112|            )
+113|            db.session.add(settlement_split)
+114|            
+115|            db.session.commit()
+116|            
+117|            return {
+118|                'from_user_id': from_user_id,
+119|                'to_user_id': to_user_id,
+120|                'amount': amount,
+121|                'group_id': group_id
+122|            }
+123|        except Exception as e:
+124|            db.session.rollback()
+125|            raise

@@ -1,0 +1,36 @@
+
+Lines Path                                                                                                        
+----- ----                                                                                                        
+    4 d5stack\segments\github\infra-pilot\services\management-panel\src\vite-env.d.ts                             
+    6 d5stack\segments\github\infra-pilot\services\management-panel\src\lib\utils.ts                              
+   13 d5stack\segments\github\infra-pilot\services\management-panel\src\i18n\rtl-support.tsx                      
+   15 d5stack\segments\github\infra-pilot\services\management-panel\src\components\accessibility\SkipLink.tsx     
+   16 d5stack\segments\github\infra-pilot\services\management-panel\src\components\BrandInput.tsx                 
+   16 d5stack\segments\github\infra-pilot\services\management-panel\src\i18n\index.ts                             
+   17 d5stack\segments\github\infra-pilot\services\management-panel\src\components\BrandCard.tsx                  
+   17 d5stack\segments\github\infra-pilot\services\management-panel\src\components\Tooltip.tsx                    
+   18 d5stack\segments\github\infra-pilot\services\management-panel\src\components\BrandButton.tsx                
+   19 d5stack\segments\github\infra-pilot\services\management-panel\src\pages\AccessLogs.tsx                      
+   20 d5stack\segments\github\infra-pilot\services\management-panel\src\components\NavBar.tsx                     
+   20 d5stack\segments\github\infra-pilot\services\management-panel\src\components\PageHeader.tsx                 
+   20 d5stack\segments\github\infra-pilot\services\management-panel\src\pages\Deployments.tsx                     
+   21 d5stack\segments\github\infra-pilot\services\management-panel\src\i18n\locale-detector.ts                   
+   21 d5stack\segments\github\infra-pilot\services\management-panel\src\pages\Backups.tsx                         
+   22 d5stack\segments\github\infra-pilot\services\management-panel\src\fun\wave3.ts                              
+   22 d5stack\segments\github\infra-pilot\services\management-panel\src\fun\wave1.ts                              
+   22 d5stack\segments\github\infra-pilot\services\management-panel\src\fun\wave4.ts                              
+   22 d5stack\segments\github\infra-pilot\services\management-panel\src\fun\wave5.ts                              
+   22 d5stack\segments\github\infra-pilot\services\management-panel\src\components\DemoFlagBadge.tsx              
+   23 d5stack\segments\github\infra-pilot\services\management-panel\src\fun\wave2.ts                              
+   23 d5stack\segments\github\infra-pilot\services\management-panel\src\hooks\useReducedMotion.ts                 
+   25 d5stack\segments\github\infra-pilot\services\management-panel\src\main.tsx                                  
+   26 d5stack\segments\github\infra-pilot\services\management-panel\src\ThemeToggle.tsx                           
+   28 d5stack\segments\github\infra-pilot\services\management-panel\src\components\UserAvatar.tsx                 
+   34 d5stack\segments\github\infra-pilot\services\management-panel\src\components\LogoVariantToggle.tsx          
+   34 d5stack\segments\github\infra-pilot\services\management-panel\src\components\accessibility\Announcements.tsx
+   35 d5stack\segments\github\infra-pilot\services\management-panel\playwright.config.ts                          
+   37 d5stack\segments\github\infra-pilot\services\management-panel\src\hooks\useFeatureFlag.ts                   
+   39 d5stack\segments\github\infra-pilot\services\management-panel\src\components\MetricCard.tsx                 
+
+
+

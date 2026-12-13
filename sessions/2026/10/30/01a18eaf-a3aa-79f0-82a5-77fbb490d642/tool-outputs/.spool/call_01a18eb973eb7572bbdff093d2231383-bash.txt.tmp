@@ -1,0 +1,17 @@
+## Screenshots
+## Start locally
+## API and authentication
+## Configuration
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Optional hosted-feature configuration. |
+## Code map
+## Deployments
+## Development checks
+## Docker integration
+stats, and terminal-related features. Give Docker access only to trusted
+===CLI===
+# Infra Pilot CLI (`ipilot`)
+## Installation and login
+## Command groups
+## Configuration files
+## Development checks
+## Feature flags

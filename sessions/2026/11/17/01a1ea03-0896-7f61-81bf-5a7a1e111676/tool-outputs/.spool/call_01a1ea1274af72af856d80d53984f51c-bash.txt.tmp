@@ -1,0 +1,33 @@
+C:\Users\danie\AppData\Local\Microsoft\WindowsApps\python.exe
+C:\Users\danie\AppData\Local\Python\bin\python.exe
+C:\Users\danie\AppData\Local\Python\bin\python3.15.exe
+C:\Users\danie\AppData\Local\Python\bin\python3.15-64.exe
+C:\Users\danie\AppData\Local\Microsoft\WindowsApps\python3.exe
+C:\Users\danie\AppData\Local\Python\bin\python3.exe
+C:\Users\danie\AppData\Local\Python\bin\python3-64.exe
+C:\Users\danie\AppData\Local\Microsoft\WindowsApps\pythonw.exe
+C:\Users\danie\AppData\Local\Python\bin\pythonw.exe
+C:\Users\danie\AppData\Local\Python\bin\pythonw3.15.exe
+C:\Users\danie\AppData\Local\Python\bin\pythonw3.15-64.exe
+C:\Users\danie\AppData\Local\Python\bin\pythonw3.exe
+C:\Users\danie\AppData\Local\Python\bin\pythonw3-64.exe
+C:\Users\danie\AppData\Local\Microsoft\WindowsApps\python.exe
+C:\Users\danie\AppData\Local\Python\bin\python.exe
+Fehler beim AusfÅhren des Programms "py.exe": Das System kann auf die Datei nicht zugreifenIn Zeile:1 Zeichen:113
++ ... Object -ExpandProperty Source; where.exe python; py --version; python ...
++                                                      ~~~~~~~~~~~~.
+In Zeile:1 Zeichen:113
++ ... Object -ExpandProperty Source; where.exe python; py --version; python ...
++                                                      ~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+Fehler beim AusfÅhren des Programms "python3.exe": Das System kann auf die Datei nicht zugreifenIn Zeile:1 Zeichen:127
++ ... andProperty Source; where.exe python; py --version; python3 --version
++                                                         ~~~~~~~~~~~~~~~~~.
+In Zeile:1 Zeichen:127
++ ... andProperty Source; where.exe python; py --version; python3 --version
++                                                         ~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 

@@ -1,0 +1,1 @@
+{"files":[{"path":"\\\\?\\C:\\Users\\danie\\OneDrive\\Documents\\d5\\.gitattributes","hunks":[{"oldStart":12,"oldLines":3,"newStart":12,"newLines":4,"lines":[" app/tools/d5lang.py text diff"," app/server.py text diff"," archive/README.md text diff","+d5stack/** text diff"]}]}]}

@@ -1,0 +1,190 @@
+Read text file `services/orchestrator-agent/compute/base.py`.
+1|"""Abstract base class for all compute providers.
+2|
+3|Providers translate generic operations (create, start, stop, etc.)
+4|into hypervisor-specific API calls.  New providers register themselves
+5|via ``ProviderRegistry`` and are selected by the ``provider`` field
+6|in a server's manifest.
+7|"""
+8|
+9|from abc import ABC, abstractmethod
+10|from dataclasses import dataclass, field
+11|from datetime import datetime
+12|from enum import Enum
+13|from typing import Any, Dict, List, Optional, Tuple
+14|
+15|
+16|class InstancePowerState(Enum):
+17|    RUNNING = "running"
+18|    STOPPED = "stopped"
+19|    PAUSED = "paused"
+20|    UNKNOWN = "unknown"
+21|
+22|
+23|class ProviderError(Exception):
+24|    """Generic provider-level failure."""
+25|
+26|
+27|class InstanceNotFoundError(ProviderError):
+28|    """Requested instance does not exist."""
+29|
+30|
+31|@dataclass
+32|class InstanceSpec:
+33|    """Desired state of a compute instance."""
+34|
+35|    name: str
+36|    image: str
+37|    cpu_cores: float
+38|    memory_mb: int
+39|    storage_gb: int
+40|    ports: Dict[str, str] = field(default_factory=dict)
+41|    env_vars: Dict[str, str] = field(default_factory=dict)
+42|    labels: Dict[str, str] = field(default_factory=dict)
+43|    region: str = ""
+44|    ssh_keys: List[str] = field(default_factory=list)
+45|    user_data: str = ""
+46|    network_id: str = ""
+47|    metadata: Dict[str, Any] = field(default_factory=dict)
+48|
+49|
+50|@dataclass
+51|class InstanceInfo:
+52|    """Reported state of an existing instance."""
+53|
+54|    id: str
+55|    name: str
+56|    provider: str
+57|    status: InstancePowerState
+58|    spec: InstanceSpec
+59|    created_at: datetime
+60|    host: str
+61|    private_ips: List[str] = field(default_factory=list)
+62|    public_ips: List[str] = field(default_factory=list)
+63|    metadata: Dict[str, Any] = field(default_factory=dict)
+64|
+65|
+66|@dataclass
+67|class InstanceStats:
+68|    """Live resource usage snapshot."""
+69|
+70|    cpu_percent: float
+71|    memory_percent: float
+72|    memory_used_bytes: int
+73|    memory_total_bytes: int
+74|    network_rx_bytes: int
+75|    network_tx_bytes: int
+76|    disk_percent: float
+77|    collected_at: datetime
+78|
+79|
+80|@dataclass
+81|class ProviderCapabilities:
+82|    """What a provider can do."""
+83|
+84|    supports_snapshots: bool = False
+85|    supports_backups: bool = False
+86|    supports_live_migration: bool = False
+87|    supports_resize: bool = False
+88|    supports_firewall: bool = False
+89|    supports_load_balancer: bool = False
+90|    max_instances: int = 0
+91|    regions: List[str] = field(default_factory=list)
+92|
+93|
+94|class ComputeProvider(ABC):
+95|    """Every provider must implement this interface."""
+96|
+97|    @property
+98|    @abstractmethod
+99|    def name(self) -> str:
+100|        """Short unique identifier, e.g. ``docker``, ``proxmox``, ``aws``."""
+101|
+102|    @property
+103|    @abstractmethod
+104|    def capabilities(self) -> ProviderCapabilities:
+105|        """Declare what this provider supports."""
+106|
+107|    # ------------------------------------------------------------------
+108|    # Lifecycle
+109|    # ------------------------------------------------------------------
+110|    @abstractmethod
+111|    async def create(self, spec: InstanceSpec) -> InstanceInfo:
+112|        """Provision a new instance."""
+113|
+114|    @abstractmethod
+115|    async def get(self, instance_id: str) -> InstanceInfo:
+116|        """Return current info (raise InstanceNotFoundError if missing)."""
+117|
+118|    @abstractmethod
+119|    async def list(self) -> List[InstanceInfo]:
+120|        """Return all instances managed by this provider."""
+121|
+122|    @abstractmethod
+123|    async def start(self, instance_id: str) -> bool:
+124|        """Power on an instance."""
+125|
+126|    @abstractmethod
+127|    async def stop(self, instance_id: str) -> bool:
+128|        """Power off an instance."""
+129|
+130|    @abstractmethod
+131|    async def restart(self, instance_id: str) -> bool:
+132|        """Reboot an instance."""
+133|
+134|    @abstractmethod
+135|    async def delete(self, instance_id: str) -> bool:
+136|        """Destroy an instance."""
+137|
+138|    # ------------------------------------------------------------------
+139|    # Configuration
+140|    # ------------------------------------------------------------------
+141|    @abstractmethod
+142|    async def update(self, instance_id: str, spec: InstanceSpec) -> bool:
+143|        """Apply new resource limits / config."""
+144|
+145|    # ------------------------------------------------------------------
+146|    # Monitoring
+147|    # ------------------------------------------------------------------
+148|    @abstractmethod
+149|    async def stats(self, instance_id: str) -> Optional[InstanceStats]:
+150|        """Return live resource usage or None."""
+151|
+152|    # ------------------------------------------------------------------
+153|    # Snapshots / Backups
+154|    # ------------------------------------------------------------------
+155|    async def create_snapshot(
+156|        self, instance_id: str, name: Optional[str] = None
+157|    ) -> Optional[str]:
+158|        raise NotImplementedError
+159|
+160|    async def list_snapshots(self, instance_id: str) -> List[Dict[str, Any]]:
+161|        raise NotImplementedError
+162|
+163|    async def restore_snapshot(self, instance_id: str, snapshot_id: str) -> bool:
+164|        raise NotImplementedError
+165|
+166|    async def create_backup(
+167|        self, instance_id: str, retention_type: str = "daily"
+168|    ) -> Optional[str]:
+169|        raise NotImplementedError
+170|
+171|    async def list_backups(self, instance_id: str) -> List[Dict[str, Any]]:
+172|        raise NotImplementedError
+173|
+174|    # ------------------------------------------------------------------
+175|    # Networking helpers
+176|    # ------------------------------------------------------------------
+177|    async def get_public_ip(self, instance_id: str) -> Optional[str]:
+178|        info = await self.get(instance_id)
+179|        return info.public_ips[0] if info.public_ips else None
+180|
+181|    async def execute_command(self, instance_id: str, command: str) -> Tuple[bool, str]:
+182|        raise NotImplementedError
+183|
+184|    # ------------------------------------------------------------------
+185|    # Health
+186|    # ------------------------------------------------------------------
+187|    async def health(self) -> Dict[str, Any]:
+188|        """Return provider-level health (connection, resource usage)."""
+189|        return {"status": "unknown"}

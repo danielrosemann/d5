@@ -1,0 +1,44 @@
+Remove-Item : Das Element C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot kann nicht 
+entfernt werden: Der Prozess kann nicht auf die Datei 
+"C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos\infra-pilot" zugreifen, da sie von einem anderen 
+Prozess verwendet wird.
+In Zeile:1 Zeichen:1
++ Remove-Item -Recurse -Force 'C:\Users\danie\OneDrive\Documents\d5\!Co ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (infra-pilot:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Das Element C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment\github-repos kann nicht entfernt 
+werden: Das Verzeichnis ist nicht leer.
+In Zeile:1 Zeichen:1
++ Remove-Item -Recurse -Force 'C:\Users\danie\OneDrive\Documents\d5\!Co ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (github-repos:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Das Element C:\Users\danie\OneDrive\Documents\d5\!Coding-Enviroment kann nicht entfernt werden: Das 
+Verzeichnis ist nicht leer.
+In Zeile:1 Zeichen:1
++ Remove-Item -Recurse -Force 'C:\Users\danie\OneDrive\Documents\d5\!Co ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (C:\Users\danie\...ding-Enviroment:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+
+Name                  
+----                  
+!Coding-Enviroment    
+.agents               
+.eden                 
+.git                  
+.hg                   
+.muse                 
+.sl                   
+app                   
+d5lang                
+docs                  
+projects              
+tools                 
+.gitignore            
+ALL-LICENSES.md       
+PORT-TO-1-SUPER-APP.md
+README.MD             
+
+

@@ -1,0 +1,73 @@
+AI & LLM Projects\AI || files=1 || idx=False || :1
+AI & LLM Projects\ai-discord-chatbot || files=7 || idx=False || .md:3 .js:2 .env:2
+AI & LLM Projects\ai-productivity-dashboard || files=115 || idx=False || .tsx:77 .ts:18 .png:4
+AI & LLM Projects\chatbot html, css, javascript and python || files=7 || idx=False || .md:2 .py:2 .html:1
+AI & LLM Projects\llama coder || files=0 || idx=False || 
+Archive - Unsorted\10billionvaluation || files=3 || idx=True || .css:1 .js:1 .html:1
+Archive - Unsorted\CascadeProjects || files=9 || idx=False || .html:6 .js:2 .css:1
+Archive - Unsorted\guestbook html,css,javascript || files=11 || idx=False || .php:7 .js:1 .md:1
+Archive - Unsorted\HelloWorld || files=2 || idx=False || .java:1 .iml:1
+Archive - Unsorted\landing-page-revamp || files=4 || idx=True || .js:1 .css:1 .html:1
+Archive - Unsorted\php-signin || files=3 || idx=False || .php:2 .md:1
+Archive - Unsorted\pillars-of-fortune || files=8 || idx=False || .jar:2 .yml:2 .properties:1
+Archive - Unsorted\python-spammer || files=11 || idx=False || .log:10 .py:1
+Archive - Unsorted\WebScrapeMaster || files=16 || idx=False || .py:11 .css:1 .html:1
+Browser Games\2048 || files=3 || idx=True || .css:1 .html:1 .js:1
+Browser Games\color cascade (browser video game) || files=4 || idx=False || .md:1 .css:1 .js:1
+Browser Games\guess the number || files=4 || idx=True || .py:1 .css:1 .html:1
+Browser Games\Hangmen || files=4 || idx=True || .js:1 .css:1 .html:1
+Browser Games\ping pong || files=1 || idx=False || .py:1
+Browser Games\shooter html,css,javascript and python || files=7 || idx=True || .py:2 .md:1 .css:1
+Browser Games\snake || files=1 || idx=False || .py:1
+Browser Games\tank shooter (browser) || files=4 || idx=True || .md:1 .css:1 .js:1
+Browser Games\tic tac toe || files=2 || idx=False || .py:2
+Cloud, Hosting & SaaS\netip.cloud || files=3 || idx=True || .js:1 .json:1 .html:1
+Cloud, Hosting & SaaS\vercel-clone || files=46 || idx=False || .json:11 .tsx:7 .js:4
+Cloud, Hosting & SaaS\Vercel-Like LXC Container Platform || files=5 || idx=False || .html:3 .md:1 .py:1
+Learning Projects\CSSundHTML || files=4 || idx=True || .css:2 .html:2
+Learning Projects\Programmierenlernen01 || files=2 || idx=False || .py:2
+Learning Projects\Python-Programming || files=16 || idx=False || .py:10 .json:3 :1
+Minecraft Game Concepts\ApocalypseUnleashed || files=87 || idx=False || .class:44 .java:30 .yml:4
+Minecraft Game Concepts\Challenges_Source || files=675 || idx=False || .java:660 .properties:5 .xml:5
+Minecraft Game Concepts\NexArena || files=1 || idx=False || .md:1
+Minecraft Game Concepts\old-python-openworldminigame || files=17 || idx=False || .py:15 .txt:1 :1
+Minecraft Game Concepts\open world minigame || files=18 || idx=False || .py:16 .txt:1 :1
+Minecraft Plugins & Server Systems\automatic-login-plugin || files=12 || idx=False || .class:3 .lst:2 .yml:2
+Minecraft Plugins & Server Systems\autosaver minecraft || files=14 || idx=False || .yml:4 .class:3 .lst:2
+Minecraft Plugins & Server Systems\broadcast-restart-plugin || files=14 || idx=False || .java:3 .class:3 .lst:2
+Minecraft Plugins & Server Systems\chestspawner || files=13 || idx=False || .yml:4 .class:2 .lst:2
+Minecraft Plugins & Server Systems\connecthub java (mc plugin) || files=20 || idx=False || .java:16 :2 .xml:1
+Minecraft Plugins & Server Systems\DirectServerConnect || files=6 || idx=False || .yml:2 .gradle:2 .xml:1
+Minecraft Plugins & Server Systems\elytra-plugin || files=11 || idx=False || .lst:2 .class:2 .yml:2
+Minecraft Plugins & Server Systems\horden-plugin || files=15 || idx=False || .java:8 .yml:2 .md:2
+Minecraft Plugins & Server Systems\lobby system minecraft || files=20 || idx=False || .java:16 :2 .xml:1
+Minecraft Plugins & Server Systems\minecraft minigame template || files=28 || idx=False || .java:21 :3 .yml:2
+Minecraft Plugins & Server Systems\minecraft-anticheat || files=52 || idx=False || .java:45 .yml:2 .md:1
+Minecraft Plugins & Server Systems\minigametemplate java || files=28 || idx=False || .java:21 :3 .yml:2
+Minecraft Plugins & Server Systems\questsystem || files=31 || idx=False || .class:11 .java:9 .yml:4
+Minecraft Plugins & Server Systems\RandomItem || files=1 || idx=False || .java:1
+Minecraft Plugins & Server Systems\rolesync || files=21 || idx=False || .yml:6 .class:5 .java:5
+Minecraft Plugins & Server Systems\sandstone-remover-pocketmine || files=4 || idx=False || .yml:2 .php:2
+Minecraft Plugins & Server Systems\SessionLockPlugin || files=4 || idx=False || .java:3 .yml:1
+Minecraft Plugins & Server Systems\Tablist || files=4 || idx=False || .java:1 .yml:1 .xml:1
+Minecraft Plugins & Server Systems\voicechat || files=42 || idx=False || .xml:36 .java:2 .gitignore:2
+Personal & Client Websites\Internetwebsite || files=4 || idx=True || .html:2 .jpg:2
+Personal & Client Websites\MinecraftSeite || files=12 || idx=True || .jpg:10 .html:2
+Personal & Client Websites\personal-website || files=4 || idx=True || .js:1 .css:1 .html:1
+Personal & Client Websites\ShadowUnity Website || files=20 || idx=True || .png:8 .js:4 .ico:2
+Personal & Client Websites\Website || files=4 || idx=True || .html:2 .jpg:2
+Productivity & Sharing Apps\document-recovery || files=1 || idx=False || .ps1:1
+Productivity & Sharing Apps\picHosty || files=11 || idx=False || .html:6 .txt:1 .gitkeep:1
+Productivity & Sharing Apps\react-todo || files=2 || idx=False || .md:1 .jsx:1
+Productivity & Sharing Apps\splitwise || files=13 || idx=False || .py:10 .env:1 .txt:1
+Productivity & Sharing Apps\ToDo || files=1195 || idx=False || .py:744 .pyc:376 .exe:24
+Startup & Business Concepts\Agentenplattform || files=67 || idx=False || .py:28 .md:9 .yaml:4
+Startup & Business Concepts\Hearthrift || files=36 || idx=False || .class:16 .java:13 .yml:4
+Startup & Business Concepts\SecureStream VPN || files=6 || idx=False || .html:1 .js:1 .json:1
+Startup & Business Concepts\video platform || files=9 || idx=False || .html:6 .py:1 .txt:1
+Startup & Business Concepts\zapfile html,css,javascript || files=9 || idx=False || .php:4 .js:1 .css:1
+Utilities & Desktop Tools\keyboard automation tool python || files=5 || idx=False || .py:2 .txt:1 .md:1
+Utilities & Desktop Tools\SessionLock || files=26 || idx=False || .java:12 .xml:7 .yml:2
+Utilities & Desktop Tools\sorting-script || files=2 || idx=False || .py:2
+Utilities & Desktop Tools\SpeedSnap || files=7 || idx=False || .txt:2 .css:1 .html:1
+Utilities & Desktop Tools\speedtest || files=7 || idx=False || .txt:2 .css:1 .html:1

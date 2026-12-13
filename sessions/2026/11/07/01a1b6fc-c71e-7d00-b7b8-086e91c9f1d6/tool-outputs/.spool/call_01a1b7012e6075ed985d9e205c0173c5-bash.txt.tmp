@@ -1,0 +1,44 @@
+?? local
+?? remote
+===
+main
+a34af9b feat(incidents): duty-routed incident workflow with escalation and postmortem drafts (#490)
+0884b4c Redesign/apple style UI (#489)
+527a46b Add deployment freeze gate (moon-phase-deployment-gate) (#488)
+===
+  add-detailed-working-principles-to-agents-md
+  add-review-process-for-agents
+  ci/panel-screenshots
+  ci/screenshots-main-only
+  dependabot/npm_and_yarn/services/management-panel/body-parser-2.4.0
+  dependabot/npm_and_yarn/services/management-panel/ip-address-10.7.4
+  enhance-agent-guide
+  extract-ideas-from-tl-rewrite
+  feat/incident-oncall
+  feature/blame-aware-gitops
+  feature/deploy-freeze
+  feature/deploy-freeze-gate
+  feature/feature-flags
+  feature/living-fleet-barecode
+  feature/living-fleet-wiring
+  fun/welle-1
+  fun/welle-2
+  fun/welle-3
+  fun/welle-4
+  fun/welle-5
+===
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\docs
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+dar--l        01.11.2026     00:53                design                                                               
+dar--l        01.11.2026     00:53                screenshots                                                          
+-a---l        01.11.2026     00:53           3095 ARCHITECTURE.md                                                      
+-a---l        01.11.2026     00:53           3506 DOCUMENTATION.md                                                     
+-a---l        06.11.2026     20:04           3509 INCIDENTS.md                                                         
+-a---l        01.11.2026     00:53           8487 LIVING-FLEET-PLAN.md                                                 
+-a---l        02.11.2026     17:30           5625 OPERATIONS.md                                                        
+===

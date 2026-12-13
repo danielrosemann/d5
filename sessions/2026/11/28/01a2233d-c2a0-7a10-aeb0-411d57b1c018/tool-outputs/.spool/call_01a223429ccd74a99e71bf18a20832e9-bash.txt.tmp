@@ -1,0 +1,32 @@
+
+Name                                   Length
+----                                   ------
+device_list_screen.dart                  8533
+device_list_screen.dart.goose            7703
+device_list_screen.dart.zimbu            7465
+device_setup_screen.dart                 5640
+device_setup_screen.dart.goose           6606
+device_setup_screen.dart.zimbu           6395
+home_screen.dart                         5205
+home_screen.dart.goose                   6104
+home_screen.dart.zimbu                   5909
+pairing_confirmation_screen.dart         8334
+pairing_confirmation_screen.dart.goose   9511
+pairing_confirmation_screen.dart.zimbu   9212
+pairing_request_screen.dart              9767
+pairing_request_screen.dart.goose       10965
+pairing_request_screen.dart.zimbu       10643
+room_screen.dart                        11744
+room_screen.dart.goose                  13020
+room_screen.dart.zimbu                  12630
+screen_share_screen.dart                11538
+screen_share_screen.dart.goose          12753
+screen_share_screen.dart.zimbu          12419
+settings_screen.dart                    10341
+settings_screen.dart.goose              11519
+settings_screen.dart.zimbu              11194
+webrtc_call_screen.dart                 10498
+webrtc_call_screen.dart.goose           11665
+webrtc_call_screen.dart.zimbu           11353
+
+

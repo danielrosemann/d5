@@ -1,0 +1,23 @@
+app/index.html : 39 lines, 1491 bytes
+app/app.js : 56 lines, 2225 bytes
+app/catalog.js : 762 lines, 32518 bytes
+app/styles.css : 19 lines, 1439 bytes
+== catalog.json ==
+32489
+== git ==
+fatal: detected dubious ownership in repository at 'C:/Users/danie/OneDrive/Documents/ShadowCore'
+'C:/Users/danie/OneDrive/Documents/ShadowCore' is owned by:
+	DESKTOP-EQSTMGS/danie (S-1-5-21-3847753050-59663446-417543816-1001)
+but the current user is:
+	DESKTOP-EQSTMGS/muse-sbx-r1 (S-1-5-21-3847753050-59663446-417543816-1003)
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory C:/Users/danie/OneDrive/Documents/ShadowCore
+fatal: detected dubious ownership in repository at 'C:/Users/danie/OneDrive/Documents/ShadowCore'
+'C:/Users/danie/OneDrive/Documents/ShadowCore' is owned by:
+	DESKTOP-EQSTMGS/danie (S-1-5-21-3847753050-59663446-417543816-1001)
+but the current user is:
+	DESKTOP-EQSTMGS/muse-sbx-r1 (S-1-5-21-3847753050-59663446-417543816-1003)
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory C:/Users/danie/OneDrive/Documents/ShadowCore

@@ -1,0 +1,115 @@
+commit d363e0796b28aec0f5d862ddc087abeb7d860c2d
+Author: Daniel Rosemann <daniel.rosemann10@gmail.com>
+Date:   Sun Nov 29 21:50:41 2026 +0100
+
+    Fix failing main checks: orchestrator, CLI coverage, panel, gitlinks
+    
+    Restore deleted auth-counter helpers, missing imports, DB_PATH, add_note order, openapi fleet routes, flag-hygiene touch logic; delete dead fun_wave CLI modules; add incidents CLI tests; pin panel TypeScript to 5.9.3; fix flag create/mock/freeze validation; drop dead gitlinks; fix CLI coverage path; verbose black/isort/bandit output.
+
+ .github/workflows/ci.yml                           | Bin 27482 -> 27421 bytes
+ .../Blog, CMS & Community Platforms/BlogForge      |   1 -
+ .../Blog, CMS & Community Platforms/Forumino       |   1 -
+ .../Blog, CMS & Community Platforms/blog           |   1 -
+ .../blog-forum-with-z.ai                           |   1 -
+ .../blog-website-frontend---backend                |   1 -
+ .../infra-pilot/cli/ipilot/commands/fun_wave1.py   | Bin 1036 -> 0 bytes
+ .../infra-pilot/cli/ipilot/commands/fun_wave2.py   | Bin 1124 -> 0 bytes
+ .../infra-pilot/cli/ipilot/commands/fun_wave3.py   | Bin 1328 -> 0 bytes
+ .../infra-pilot/cli/ipilot/commands/fun_wave4.py   | Bin 1254 -> 0 bytes
+ .../infra-pilot/cli/ipilot/commands/fun_wave5.py   | Bin 1494 -> 0 bytes
+ .../github/infra-pilot/scripts/flag-hygiene.py     | Bin 3659 -> 3625 bytes
+ .../services/management-panel/package-lock.json    | Bin 203233 -> 191442 bytes
+ .../services/management-panel/package.json         | Bin 3067 -> 3067 bytes
+ .../management-panel/server/deploy-freeze.ts       | Bin 7337 -> 7338 bytes
+ .../services/management-panel/server/index.ts      | Bin 202861 -> 202879 bytes
+ .../tests/helpers/supabase-mock.ts                 | Bin 3778 -> 4006 bytes
+ .../orchestrator-agent/api_docs/openapi.yaml       | Bin 22726 -> 24207 bytes
+ .../services/orchestrator-agent/incidents.py       | Bin 17931 -> 17954 bytes
+ .../services/orchestrator-agent/living_fleet.py    | Bin 11480 -> 11704 bytes
+ .../orchestrator-agent/vps_instance_persistence.py | Bin 9419 -> 9502 bytes
+ .../services/orchestrator-agent/webhook_server.py  | Bin 41556 -> 41795 bytes
+ .../github/infra-pilot/tests/cli/test_client.py    | Bin 17048 -> 18647 bytes
+ .../infra-pilot/tests/cli/test_feature_flags.py    | Bin 4048 -> 4626 bytes
+ .../tests/cli/test_incidents_commands.py           | Bin 0 -> 4470 bytes
+ 25 files changed, 5 deletions(-)
+===
+commit d363e0796b28aec0f5d862ddc087abeb7d860c2d
+Author: Daniel Rosemann <daniel.rosemann10@gmail.com>
+Date:   Sun Nov 29 21:50:41 2026 +0100
+
+    Fix failing main checks: orchestrator, CLI coverage, panel, gitlinks
+    
+    Restore deleted auth-counter helpers, missing imports, DB_PATH, add_note order, openapi fleet routes, flag-hygiene touch logic; delete dead fun_wave CLI modules; add incidents CLI tests; pin panel TypeScript to 5.9.3; fix flag create/mock/freeze validation; drop dead gitlinks; fix CLI coverage path; verbose black/isort/bandit output.
+
+diff --git a/app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave1.py b/app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave1.py
+deleted file mode 100644
+index 8bf53256..00000000
+--- a/app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave1.py
++++ /dev/null
+@@ -1,40 +0,0 @@
+-"""Welle-1 CLI: lokale Spass-Befehle (brauchen keine API)."""
+-
+-import typer
+-
+-app = typer.Typer(help="Welle 1: Deploy-Wetter, Horoskope, Seismograph & Co.")
+-
+-
+-@app.command()
+-def wetter(freitag: bool = False, fehlerquote: float = 0.0, incidents: int = 0):
+-    """Deploy-Wetterbericht (rein informativ, blockiert nie)."""
+-    import sys
+-
+-    sys.path.insert(0, "services/orchestrator-agent")
+-    from fun_wave1 import deploy_wetter as _w
+-
+-    typer.echo(_w(freitag, fehlerquote, incidents))
+-
+-
+-@app.command()
+-def horoskop(app_name: str):
+-    """Tages-Horoskop fuer eine App."""
+-    import sys
+-
+-    sys.path.insert(0, "services/orchestrator-agent")
+-    from fun_wave1 import horoskop as _h
+-
+-    typer.echo(_h(app_name)["text"])
+-
+-
+-@app.command()
+-def blame_poetic(ursache: str):
+-    """Gescheiterte Aenderung als Haiku + echte Ursache."""
+-    import sys
+-
+-    sys.path.insert(0, "services/orchestrator-agent")
+-    from fun_wave1 import blame_poetic as _b
+-
+-    r = _b(ursache)
+-    typer.echo(r["haiku"])
+-    typer.echo(f"Ursache: {r['cause']}")
+diff --git a/app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave2.py b/app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave2.py
+deleted file mode 100644
+index e5ae48f2..00000000
+--- a/app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave2.py
++++ /dev/null
+@@ -1,41 +0,0 @@
+===ARCHIVE-LIST===
+archive/app-pre-d5stack/.dockerignore
+archive/app-pre-d5stack/Dockerfile
+archive/app-pre-d5stack/d5lang
+archive/app-pre-d5stack/index.html
+archive/app-pre-d5stack/public
+archive/app-pre-d5stack/segments
+archive/app-pre-d5stack/server.py
+archive/app-pre-d5stack/src
+archive/app-pre-d5stack/tools
+d5stack/.dockerignore
+d5stack/Dockerfile
+d5stack/README.md
+d5stack/d5lang
+d5stack/index.html
+d5stack/public
+d5stack/segments
+d5stack/server.py
+d5stack/src
+d5stack/tools

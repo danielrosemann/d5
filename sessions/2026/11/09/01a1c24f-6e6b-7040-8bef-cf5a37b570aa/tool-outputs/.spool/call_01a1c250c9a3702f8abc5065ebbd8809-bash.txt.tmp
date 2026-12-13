@@ -1,0 +1,17 @@
+
+Name         Length
+----         ------
+catalog.js    32518
+catalog.json  32489
+---CATJS HEAD---
+window.SHADOWCORE_CATALOG = [
+    {
+        "slug":  "ai-\u0026-llm-projects-ai-assistant-html,-css,-javascript,-python-(flask)-for-openai-api",
+        "name":  "ai assistant html, css, javascript, python (flask) for openai api",
+        "category":  "AI \u0026 LLM Projects",
+---KM---
+main.py         434
+---WETTER---
+               3105
+
+

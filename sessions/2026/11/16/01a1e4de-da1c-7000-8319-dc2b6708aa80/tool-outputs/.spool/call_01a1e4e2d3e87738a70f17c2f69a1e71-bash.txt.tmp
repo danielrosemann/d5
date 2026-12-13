@@ -1,0 +1,5 @@
+TAG: v2026.4
+ASSET: goose-v2026.4-linux-x64.tar.gz | https://github.com/aardappel/goose/releases/download/v2026.4/goose-v2026.4-linux-x64.tar.gz
+ASSET: goose-v2026.4-macos-arm64.tar.gz | https://github.com/aardappel/goose/releases/download/v2026.4/goose-v2026.4-macos-arm64.tar.gz
+ASSET: goose-v2026.4-macos-x64.tar.gz | https://github.com/aardappel/goose/releases/download/v2026.4/goose-v2026.4-macos-x64.tar.gz
+ASSET: goose-v2026.4-windows-x64.zip | https://github.com/aardappel/goose/releases/download/v2026.4/goose-v2026.4-windows-x64.zip

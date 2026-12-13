@@ -1,0 +1,2 @@
+        "403":
+          description: Deployment blocked by freeze gate

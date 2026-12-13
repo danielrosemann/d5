@@ -1,0 +1,11 @@
+goose v2026.4 (runtime dce889723a23)
+C compiler:   gcc 16.2.0, found on PATH
+              C:\Users\danie\AppData\Local\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\mingw64\bin\gcc.exe
+C++ compiler: C:\Users\danie\AppData\Local\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\mingw64\bin\g++.exe
+style:        cc
+id:           gcc-16.2.0-633fb324
+cmake:       C:\Users\danie\AppData\Local\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\mingw64\bin\cmake.exe (4.4.4)
+git:         C:\Program Files\Git\cmd\git.exe (2.56.0.windows.2)
+built in:     physics, gfx, audio, ui
+GOOSE_HOME:   C:/Users/danie/.goose
+hello, goose

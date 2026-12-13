@@ -1,0 +1,8 @@
+        self.db_connection = self.connect_to_database()
+    def __init__(self, config_path: str = "config.json"):
+        self._docker_client = None  # created lazily via docker_client
+        self.config = self.load_config(config_path)
+        self._db_connection = None  # created lazily via db_connection
+        psutil.cpu_percent(interval=None)  # prime: later interval=None calls are non-blocking
+        self.containers_cache = {}
+

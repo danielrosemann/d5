@@ -1,0 +1,133 @@
+Read text file `services/orchestrator-agent/webhook_server.py`.
+(387 line(s) above)
+388|    ):
+389|        logger.info(
+390|            "RBAC deny: actor %s lacks member:remove in org %s", actor_user_id, org_id
+391|        )
+392|        return web.json_response(
+393|            {"error": "member:remove permission required"}, status=403
+394|        )
+395|    # Persist first for atomicity
+396|    before = rbac_store.rbac_persist_failures
+397|    await rbac_store.delete_membership(user_id, org_id, project_id)
+398|    if rbac_store.rbac_persist_failures > before:
+399|        logger.error("Failed to persist membership delete %s@%s", user_id, org_id)
+400|        return web.json_response(
+401|            {"error": "persistence failed, membership not revoked"}, status=500
+402|        )
+403|    removed = rbac_engine.remove_membership(user_id, org_id, project_id)
+404|    if not removed:
+405|        return web.json_response({"error": "membership not found"}, status=404)
+406|    return web.json_response(
+407|        {"revoked": {"user_id": user_id, "org_id": org_id, "project_id": project_id}}
+408|    )
+409|
+410|
+411|async def deployment_apply(request: web.Request) -> web.Response:
+412|    """Reconcile a manifest on demand (POST /api/v1/deployments).
+413|
+414|    Body: ``{"manifest": {...InfraFile...}, "dry_run": bool,
+415|    "user_id": str, "org_id": str}``.  When ``user_id`` and ``org_id``
+416|    are supplied the caller (already authenticated via the federation token
+417|    middleware) is evaluated as that user – requires ``manifest:deploy``.
+418|    Without them the federation token holder acts as platform admin; this
+419|    path is audited and should be used only by trusted internal callers
+420|    (e.g. management-panel forward).
+421|
+422|    Trust model: ``FEDERATION_API_TOKEN`` is a shared platform-admin
+423|    credential. ``user_id``/``org_id`` and ``as_platform_admin`` are asserted
+424|    by that trusted caller for scoping/audit – they are NOT independently
+425|    authenticated. Anyone holding the federation token can deploy as any user
+426|    or as platform admin. Keep the token server-side only.
+427|    """
+428|    try:
+429|        body = await _read_json_body(request)
+430|    except ValueError as exc:
+431|        status = 413 if str(exc) == "body too large" else 400
+432|        return web.json_response({"error": str(exc)}, status=status)
+433|    if not isinstance(body, dict):
+434|        return web.json_response({"error": "invalid JSON body"}, status=400)
+435|    manifest_data = body.get("manifest")
+436|    if not isinstance(manifest_data, dict) or not manifest_data:
+437|        return web.json_response({"error": "manifest object is required"}, status=400)
+438|    dry_run = bool(body.get("dry_run", False))
+439|    user_id = body.get("user_id")
+440|    org_id = body.get("org_id")
+441|    if user_id is not None or org_id is not None:
+442|        # Strict validation: both must be present and match allow-list
+443|        if not isinstance(user_id, str) or not isinstance(org_id, str):
+444|            return web.json_response(
+445|                {"error": "user_id and org_id must be strings"}, status=400
+446|            )
+447|        if not user_id or not org_id:
+448|            return web.json_response(
+449|                {
+450|                    "error": "org_id is required when user_id is provided (and vice versa)"
+451|                },
+452|                status=400,
+453|            )
+454|        if not _SAFE_ID_PATTERN.fullmatch(user_id) or not _SAFE_ID_PATTERN.fullmatch(
+455|            org_id
+456|        ):
+457|            return web.json_response(
+458|                {"error": "invalid user_id or org_id format"}, status=400
+459|            )
+460|        if not rbac_engine.has_permission(
+461|            user_id, Permission.MANIFEST_DEPLOY, org_id=org_id
+462|        ):
+463|            logger.warning(
+464|                "RBAC deny: user %s lacks manifest:deploy in org %s from %s",
+465|                user_id,
+466|                org_id,
+467|                request.remote,
+468|            )
+469|            _count_auth_failure("rbac_403")
+470|            return web.json_response(
+471|                {"error": "manifest:deploy permission required"}, status=403
+472|            )
+473|        logger.info(
+474|            "deployment_apply as user %s@%s (federated) from %s dry_run=%s",
+475|            user_id,
+476|            org_id,
+477|            request.remote,
+478|            dry_run,
+479|        )
+480|    else:
+481|        # Platform-admin path now requires explicit flag on the federation API.
+482|        # The GitOps webhook (/webhook/gitops) is authenticated via HMAC and is allowed
+483|        # to reconcile without a user context; it should not be forced to set the flag.
+484|        is_gitops = request.path == "/webhook/gitops"
+485|        if not is_gitops and not body.get("as_platform_admin"):
+486|            return web.json_response(
+487|                {
+488|                    "error": "user_id and org_id required, or set as_platform_admin=true for explicit platform operation",
+489|                    "hint": "forward from management-panel should set as_platform_admin=true",
+490|                },
+491|                status=400,
+492|            )
+493|        logger.warning(
+494|            "deployment_apply as platform admin (as_platform_admin=%s, gitops=%s) from %s dry_run=%s – audited",
+495|            body.get("as_platform_admin"),
+496|            is_gitops,
+497|            request.remote,
+498|            dry_run,
+499|        )
+500|    try:
+501|        desired = InfraFile.from_dict(manifest_data)
+502|        desired.validate(strict=True)
+503|    except ValueError as exc:
+504|        return web.json_response({"error": f"invalid manifest: {exc}"}, status=400)
+505|    except Exception as exc:
+506|        return web.json_response({"error": f"invalid manifest: {exc}"}, status=400)
+507|    result = await ManifestEngine(dry_run=dry_run).reconcile(desired)
+508|    status = 200 if not result.errors else 207
+509|    return web.json_response(_serialize_rbac(result), status=status)
+510|
+511|
+512|async def deployment_providers(request: web.Request) -> web.Response:
+513|    """List registered compute providers (GET /api/v1/providers)."""
+514|    return web.json_response({"providers": ProviderRegistry.list_providers()})
+515|
+516|
+517|WEBHOOK_REPLAY_WINDOW_SECONDS = int(os.getenv("WEBHOOK_REPLAY_WINDOW_SECONDS", "300"))
+(more lines below)

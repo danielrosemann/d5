@@ -1,0 +1,75 @@
+
+Name                       Mode  
+----                       ----  
+.agents                    dar--l
+.eden                      dar--l
+.git                       darh-l
+.github                    dar--l
+.hg                        dar--l
+.muse                      dar--l
+.sl                        dar--l
+cli                        dar--l
+docs                       dar--l
+helm                       dar--l
+infra                      dar--l
+scripts                    dar--l
+services                   dar--l
+tests                      dar--l
+traumalang-wild            dar--l
+traumalang-wild-go         dar--l
+wiki                       dar--l
+.editorconfig              -a---l
+.env.example               -a---l
+.eslintrc.json             -a---l
+.gitignore                 -a---l
+.isort.cfg                 -a---l
+.markdownlint.json         -a---l
+.npmrc                     -a---l
+.pre-commit-config.yaml    -a---l
+AGENTS.md                  -a---l
+bandit.yaml                -a---l
+CHANGELOG.md               -a---l
+CODE_OF_CONDUCT.md         -a---l
+compose.override.yml       -a---l
+CONTRIBUTING.md            -a---l
+docker-compose.yml         -a---l
+infra-pilot.code-workspace -a---l
+LICENSE                    -a---l
+Makefile                   -a---l
+pytest.ini                 -a---l
+python.exe                 -a---l
+README.md                  -a---l
+requirements.txt           -a---l
+REVIEW.md                  -a---l
+SECURITY.md                -a---l
+setup.sh                   -a---l
+SUPPORT.md                 -a---l
+TRAUMALANG-GAPS.md         -a---l
+---
+design                           
+screenshots                      
+ARCHITECTURE.md                  
+DOCUMENTATION.md                 
+LIVING-FLEET-PLAN.md             
+OPERATIONS.md                    
+TRAUMALANG.md                    
+---
+01-Installation.md               
+02-First-Deployment.md           
+03-Configuration.md              
+04-Usage-Examples.md             
+05-CLI-Reference.md              
+06-Architecture.md               
+07-Contributing.md               
+08-Security.md                   
+09-FAQ.md                        
+10-Troubleshooting.md            
+11-Auth-Matrix.md                
+12-Backup-Restore.md             
+13-Update-Flow.md                
+14-Two-Factor-Auth.md            
+Home.md                          
+_Footer.md                       
+_Sidebar.md                      
+
+

@@ -1,0 +1,26 @@
+submodule-clean
+ M .github/workflows/ci.yml
+D  "app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/BlogForge"
+D  "app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/Forumino"
+D  "app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/blog"
+D  "app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/blog-forum-with-z.ai"
+D  "app/segments/github/forum-for-nerds/Blog, CMS & Community Platforms/blog-website-frontend---backend"
+D  app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave1.py
+D  app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave2.py
+D  app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave3.py
+D  app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave4.py
+D  app/segments/github/infra-pilot/cli/ipilot/commands/fun_wave5.py
+ M app/segments/github/infra-pilot/scripts/flag-hygiene.py
+ M app/segments/github/infra-pilot/services/management-panel/package-lock.json
+ M app/segments/github/infra-pilot/services/management-panel/package.json
+ M app/segments/github/infra-pilot/services/management-panel/server/deploy-freeze.ts
+ M app/segments/github/infra-pilot/services/management-panel/server/index.ts
+ M app/segments/github/infra-pilot/services/management-panel/tests/helpers/supabase-mock.ts
+ M app/segments/github/infra-pilot/services/orchestrator-agent/api_docs/openapi.yaml
+ M app/segments/github/infra-pilot/services/orchestrator-agent/incidents.py
+ M app/segments/github/infra-pilot/services/orchestrator-agent/living_fleet.py
+ M app/segments/github/infra-pilot/services/orchestrator-agent/vps_instance_persistence.py
+ M app/segments/github/infra-pilot/services/orchestrator-agent/webhook_server.py
+ M app/segments/github/infra-pilot/tests/cli/test_client.py
+ M app/segments/github/infra-pilot/tests/cli/test_feature_flags.py
+?? app/segments/github/infra-pilot/tests/cli/test_incidents_commands.py

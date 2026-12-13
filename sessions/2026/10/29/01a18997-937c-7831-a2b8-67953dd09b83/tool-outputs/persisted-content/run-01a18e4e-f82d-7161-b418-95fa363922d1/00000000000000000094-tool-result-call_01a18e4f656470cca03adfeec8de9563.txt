@@ -1,0 +1,123 @@
+Read text file `tests/cli/test_doctor_tui.py`.
+(342 line(s) above)
+343|    def test_os_error_returns_none(self, monkeypatch):
+344|        import cli.ipilot.commands.doctor as doctor_mod
+345|
+346|        fake_os = types.ModuleType("os")
+347|
+348|        def boom():
+349|            raise OSError("no load average")
+350|
+351|        fake_os.getloadavg = boom
+352|        monkeypatch.setattr(doctor_mod, "os", fake_os)
+353|        assert doctor_mod._load_average() is None
+354|
+355|    def test_unavailable_platform_returns_none(self, monkeypatch):
+356|        import cli.ipilot.commands.doctor as doctor_mod
+357|
+358|        fake_os = types.ModuleType("os")
+359|        monkeypatch.setattr(doctor_mod, "os", fake_os)
+360|        assert doctor_mod._load_average() is None
+361|
+362|
+363|class TestDiskUsage:
+364|    def test_returns_usage_dict(self):
+365|        import cli.ipilot.commands.doctor as doctor_mod
+366|
+367|        result = doctor_mod._disk_usage(".")
+368|        assert result["path"] == "."
+369|        assert result["total_gb"] >= 0
+370|        assert result["used_pct"] >= 0
+371|
+372|
+373|def _install_fake_textual(
+374|    monkeypatch, widgets=("DataTable", "Footer", "Header", "RichLog", "Static")
+375|):
+376|    for name in (
+377|        "textual",
+378|        "textual.app",
+379|        "textual.containers",
+380|        "textual.screen",
+381|        "textual.widgets",
+382|    ):
+383|        monkeypatch.setitem(sys.modules, name, types.ModuleType(name))
+384|
+385|    class FakeWidget:
+386|        add_columns = MagicMock()
+387|        add_row = MagicMock()
+388|        set_interval = MagicMock()
+389|        write = MagicMock()
+390|
+391|    class FakeApp:
+392|        instances = []
+393|        set_interval = MagicMock()
+394|
+395|        def __init__(self):
+396|            FakeApp.instances.append(self)
+397|
+398|        def query_one(self, *args, **kwargs):
+399|            return FakeWidget()
+400|
+401|        def run(self):
+402|            import asyncio
+403|
+404|            for _ in self.compose():
+405|                pass
+406|            self.on_mount()
+407|            if hasattr(self, "refresh_data"):
+408|                asyncio.run(self.refresh_data())
+409|
+410|    sys.modules["textual"].app = sys.modules["textual.app"]
+411|    sys.modules["textual.app"].App = FakeApp
+412|    sys.modules["textual.app"].ComposeResult = object
+413|
+414|    class Container:
+415|        def __init__(self, *args, **kwargs):
+416|            pass
+417|
+418|    sys.modules["textual.containers"].Horizontal = Container
+419|    sys.modules["textual.containers"].Vertical = Container
+420|    sys.modules["textual.screen"].Screen = Container
+421|    for w in widgets:
+422|        make_widget = type(w, (), {"__init__": lambda self, *a, **k: None})
+423|        sys.modules["textual.widgets"].__dict__[w] = make_widget
+424|    return FakeApp, FakeWidget
+425|
+426|
+427|def _real_path_invoke(monkeypatch, tmp_path, args):
+428|    monkeypatch.setattr(DOCTOR + ".ApiClient", lambda *a, **k: MagicMock())
+429|    monkeypatch.setattr("cli.ipilot.config.CONFIG_DIR", str(tmp_path / ".ipilot"))
+430|    monkeypatch.setattr(
+431|        "cli.ipilot.config.CONFIG_FILE", str(tmp_path / ".ipilot" / "config.json")
+432|    )
+433|    from cli.ipilot.main import app as main_app
+434|
+435|    return CliRunner().invoke(main_app, args)
+436|
+437|
+438|class TestTuiDashboard:
+439|    def test_dashboard_runs_app(self, invoke, monkeypatch):
+440|        fake_app_cls, _ = _install_fake_textual(monkeypatch)
+441|        result = invoke(["tui", "dashboard"])
+442|        assert result.exit_code == 0
+443|        assert fake_app_cls.instances
+444|
+445|    def test_dashboard_install_error_hint(self, invoke, monkeypatch):
+446|        monkeypatch.setitem(sys.modules, "textual", None)
+447|        result = invoke(["tui", "dashboard"])
+448|        assert result.exit_code == 0
+449|        assert "Textual is not installed" in result.output
+450|
+451|    def test_monitor_delegates_to_dashboard(self, invoke, monkeypatch):
+452|        fake_app_cls, _ = _install_fake_textual(monkeypatch)
+453|        result = invoke(["tui", "monitor", "srv-1"])
+454|        assert result.exit_code == 0
+455|        assert fake_app_cls.instances
+456|
+457|    def test_logs_runs_app(self, invoke, monkeypatch):
+458|        fake_app_cls, fake_widget = _install_fake_textual(
+459|            monkeypatch, widgets=("Footer", "Header", "RichLog")
+460|        )
+461|        result = invoke(["tui", "logs", "srv-1"])
+462|        assert result.exit_code == 0
+(more lines below)

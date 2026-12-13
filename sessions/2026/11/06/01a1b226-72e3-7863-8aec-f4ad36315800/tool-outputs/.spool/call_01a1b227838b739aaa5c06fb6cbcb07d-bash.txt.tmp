@@ -1,0 +1,136 @@
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\services\orchestrator-agent
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+dar--l        01.11.2026     00:53                alembic                                                              
+dar--l        02.11.2026     17:42                api_docs                                                             
+dar--l        01.11.2026     00:53                compute                                                              
+dar--l        01.11.2026     00:53                manifest                                                             
+dar--l        01.11.2026     00:53                rbac                                                                 
+dar--l        01.11.2026     00:53                tests                                                                
+-a---l        10.10.2026     17:51            104 .dockerignore                                                        
+-a---l        02.11.2026     17:42           1498 .env.example                                                         
+-a---l        10.10.2026     17:51            879 alembic.ini                                                          
+-a---l        01.11.2026     00:53          10927 config.py                                                            
+-a---l        01.11.2026     00:53           1270 config.tl                                                            
+-a---l        10.10.2026     17:51           4564 db.py                                                                
+-a---l        01.11.2026     00:53            877 db.tl                                                                
+-a---l        02.11.2026     17:42           4121 deploy_freeze.py                                                     
+-a---l        10.10.2026     17:51           1497 discord_auth.py                                                      
+-a---l        01.11.2026     00:53            503 discord_auth.tl                                                      
+-a---l        10.10.2026     17:51           1110 Dockerfile                                                           
+-a---l        01.11.2026     00:53           5088 feature_flags.py                                                     
+-a---l        01.11.2026     00:53           7178 fleet_collect.py                                                     
+-a---l        01.11.2026     00:53           1266 fleet_collect.tl                                                     
+-a---l        01.11.2026     00:53           4796 fun_wave1.py                                                         
+-a---l        01.11.2026     00:53           3364 fun_wave2.py                                                         
+-a---l        01.11.2026     00:53           3872 fun_wave3.py                                                         
+-a---l        01.11.2026     00:53           3334 fun_wave4.py                                                         
+-a---l        01.11.2026     00:53           3822 fun_wave5.py                                                         
+-a---l        10.10.2026     17:51           1922 install.sh                                                           
+-a---l        01.11.2026     00:53            370 install.tl                                                           
+-a---l        10.10.2026     17:51           6676 integration.py                                                       
+-a---l        01.11.2026     00:53           1314 integration.tl                                                       
+-a---l        01.11.2026     00:53          11832 living_fleet.py                                                      
+-a---l        01.11.2026     00:53           2375 living_fleet.tl                                                      
+-a---l        10.10.2026     17:51           1057 main.py                                                              
+-a---l        01.11.2026     00:53            603 main.tl                                                              
+-a---l        12.10.2026     00:49            645 pytest.ini                                                           
+-a---l        10.10.2026     17:51          19161 rate_limiter.py                                                      
+-a---l        01.11.2026     00:53           1168 rate_limiter.tl                                                      
+-a---l        10.10.2026     17:51           8600 rbac_store.py                                                        
+-a---l        01.11.2026     00:53           1277 rbac_store.tl                                                        
+-a---l        01.11.2026     00:53           3719 README.md                                                            
+-a---l        02.11.2026     17:30             60 requirements-dev.txt                                                 
+-a---l        02.11.2026     17:30            291 requirements.txt                                                     
+-a---l        12.10.2026     00:49           8936 resource_monitor.py                                                  
+-a---l        01.11.2026     00:53           1119 resource_monitor.tl                                                  
+-a---l        10.10.2026     17:51          22182 secrets_manager.py                                                   
+-a---l        01.11.2026     00:53           1846 secrets_manager.tl                                                   
+-a---l        12.10.2026     00:49          10404 vps_backup_snapshots.py                                              
+-a---l        01.11.2026     00:53           1454 vps_backup_snapshots.tl                                              
+-a---l        12.10.2026     00:49          11108 vps_container_lifecycle.py                                           
+-a---l        01.11.2026     00:53           1435 vps_container_lifecycle.tl                                           
+-a---l        12.10.2026     00:49           9027 vps_docker_support.py                                                
+-a---l        01.11.2026     00:53           1869 vps_docker_support.tl                                                
+-a---l        12.10.2026     00:49          15433 vps_health_monitoring.py                                             
+-a---l        01.11.2026     00:53           1652 vps_health_monitoring.tl                                             
+-a---l        12.10.2026     00:49           9673 vps_instance_persistence.py                                          
+-a---l        01.11.2026     00:53           1438 vps_instance_persistence.tl                                          
+-a---l        12.10.2026     00:49           2525 vps_manager.py                                                       
+-a---l        01.11.2026     00:53            505 vps_manager.tl                                                       
+-a---l        02.11.2026     17:42          41796 webhook_server.py                                                    
+-a---l        01.11.2026     00:53           2665 webhook_server.tl                                                    
+---
+head : Die Benennung "head" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines 
+ausfÅhrbaren Programms erkannt. öberprÅfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern 
+enthalten), und wiederholen Sie den Vorgang.
+In Zeile:1 Zeichen:78
++ ... ator-agent/; echo "---"; ls services/management-panel/ | head -30; ec ...
++                                                              ~~~~
+    + CategoryInfo          : ObjectNotFound: (head:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+---
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\cli\ipilot\commands
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+dar--l        01.11.2026     00:53                apikeys                                                              
+dar--l        01.11.2026     00:53                doctor                                                               
+dar--l        01.11.2026     00:53                feature_flags                                                        
+dar--l        01.11.2026     00:54                gitops                                                               
+dar--l        01.11.2026     00:53                infrastructure                                                       
+dar--l        01.11.2026     00:53                inventory                                                            
+dar--l        01.11.2026     00:53                plugins                                                              
+dar--l        01.11.2026     00:53                rollback                                                             
+dar--l        01.11.2026     00:53                secrets                                                              
+dar--l        01.11.2026     00:53                ssh                                                                  
+dar--l        01.11.2026     00:53                templates                                                            
+dar--l        01.11.2026     00:53                tui                                                                  
+dar--l        01.11.2026     00:53                webhooks                                                             
+-a---l        01.11.2026     00:53            520 apikeys.tl                                                           
+-a---l        01.11.2026     00:53           1769 doctor.tl                                                            
+-a---l        01.11.2026     00:53           1076 fun_wave1.py                                                         
+-a---l        01.11.2026     00:53           1165 fun_wave2.py                                                         
+-a---l        01.11.2026     00:53           1372 fun_wave3.py                                                         
+-a---l        01.11.2026     00:53           1293 fun_wave4.py                                                         
+-a---l        01.11.2026     00:53           1545 fun_wave5.py                                                         
+-a---l        01.11.2026     00:54           1083 gitops.tl                                                            
+-a---l        01.11.2026     00:53            780 inventory.tl                                                         
+-a---l        01.11.2026     00:53           2057 pet.py                                                               
+-a---l        01.11.2026     00:53            757 pet.tl                                                               
+-a---l        01.11.2026     00:53            832 plugins.tl                                                           
+-a---l        01.11.2026     00:53            747 rollback.tl                                                          
+-a---l        01.11.2026     00:53           1084 secrets.tl                                                           
+-a---l        01.11.2026     00:53            971 ssh.tl                                                               
+-a---l        01.11.2026     00:53            995 templates.tl                                                         
+-a---l        01.11.2026     00:53            630 tui.tl                                                               
+-a---l        01.11.2026     00:53            856 webhooks.tl                                                          
+-a---l        01.11.2026     00:53           2185 __init__.py                                                          
+-a---l        01.11.2026     00:53            350 __init__.tl                                                          
+---
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\github-repos\infra-pilot\tests
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+dar--l        01.11.2026     00:54                cli                                                                  
+dar--l        01.11.2026     00:53                discord                                                              
+dar--l        01.11.2026     00:53                fixtures                                                             
+dar--l        01.11.2026     00:53                infrastructure                                                       
+dar--l        10.10.2026     17:52                load                                                                 
+dar--l        01.11.2026     00:53                orchestrator                                                         
+dar--l        01.11.2026     00:53                scripts                                                              
+-a---l        10.10.2026     17:51           1096 conftest.py                                                          
+-a---l        01.11.2026     00:53           1072 conftest.tl                                                          
+
+

@@ -1,0 +1,23 @@
+Read text file `docs/TRAUMALANG.md`.
+(27 line(s) above)
+28|| `cli/ipilot/config.py` (186 Zeilen) | `cli/ipilot/config.tl` | vollständig gelesen |
+29|| `cli/ipilot/main.py` | `cli/ipilot/main.tl` | Zeilen 1–120 gelesen |
+30|| `cli/ipilot/client.py` | `cli/ipilot/client.tl` | Zeilen 1–50 gelesen |
+31|| `cli/ipilot/core/exceptions.py` (45 Zeilen) | `cli/ipilot/core/exceptions.tl` | vollständig gelesen |
+32|| `cli/ipilot/core/__init__.py` | `cli/ipilot/core/__init__.tl` | Zeilen 1–30 gelesen |
+33|| `cli/ipilot/core/command_registry.py` (89 Zeilen) | `cli/ipilot/core/command_registry.tl` | vollständig gelesen |
+34|| `cli/ipilot/core/cli.py` | `cli/ipilot/core/cli.tl` | Zeilen 1–60 gelesen |
+35|| `cli/ipilot/output/__init__.py` | `cli/ipilot/output/__init__.tl` | Zeilen 1–30 gelesen |
+36|| `cli/ipilot/output/formatters.py` | `cli/ipilot/output/formatters.tl` | vollständig gelesen |
+37|| `cli/ipilot/output/styling.py` | `cli/ipilot/output/styling.tl` | vollständig gelesen |
+38|| `cli/ipilot/commands/__init__.py` | `cli/ipilot/commands/__init__.tl` | Zeilen 1–50 gelesen |
+39|| `cli/ipilot/commands/pet.py` | `cli/ipilot/commands/pet.tl` | Zeilen 1–60 gelesen |
+40|| `services/orchestrator-agent/rate_limiter.py` (482 Zeilen) | `services/orchestrator-agent/rate_limiter.tl` | vollständig gelesen |
+41|| `services/orchestrator-agent/config.py` (325 Zeilen) | `services/orchestrator-agent/config.tl` | vollständig gelesen |
+42|| `cli/ipilot/client.py` (725 Zeilen) | `cli/ipilot/client.tl` | vollständig gelesen |
+43|| `cli/ipilot/main.py` (213 Zeilen) | `cli/ipilot/main.tl` | vollständig gelesen |
+44|| `cli/ipilot/core/cli.py` (77 Zeilen) | `cli/ipilot/core/cli.tl` | vollständig gelesen |
+45|| `services/orchestrator-agent/config.py` | `services/orchestrator-agent/config.tl` | Zeilen 1–50 gelesen |
+46|| `services/discord-service/index.js` (362 Zeilen) | `services/discord-service/index.tl` | vollständig gelesen |
+47|| `services/discord-service/modules/maintenance.js` (150 Zeilen) | `services/discord-service/modules/maintenance.tl` | vollständig gelesen |
+(more lines below)

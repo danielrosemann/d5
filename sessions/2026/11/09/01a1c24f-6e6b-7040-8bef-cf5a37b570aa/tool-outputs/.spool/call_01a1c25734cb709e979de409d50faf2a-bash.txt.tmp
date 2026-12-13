@@ -1,0 +1,21 @@
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\Documents\d5\projects\utilities-&-desktop-tools-clearcall
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+dar--l        08.11.2026     18:19                client                                                               
+dar--l        08.11.2026     18:19                server                                                               
+-a---l        26.11.2024     19:59            116 .gitignore                                                           
+-a---l        26.11.2024     20:22           1591 README.md                                                            
+---TEMPLATE CHECK---
+projects/archive-unsorted-cascadeprojects/windsurf-project/index.html || len=855 || jinja=False || stub=False || localjs=True 
+projects/browser-games-color-cascade-browser-video-game/color-cascade/index.html || len=664 || jinja=False || stub=False || localjs=True 
+projects/archive-unsorted-guestbook-html-css-javascript/html/index.html || len=1427 || jinja=False || stub=False || localjs=True 
+projects/startup-business-concepts-zapfile-html-css-javascript/indexs.html || len=1309 || jinja=False || stub=False || localjs=True 
+projects/startup-business-concepts-securestream-vpn/client/index.html || len=671 || jinja=False || stub=False || localjs=True 
+projects/utilities-&-desktop-tools-clearcall/index.html || MISSING
+projects/learning-projects-cssundhtml/CSSundHTML 2.0/index.html || len=1302 || jinja=False || stub=False || localjs=False 
+
+

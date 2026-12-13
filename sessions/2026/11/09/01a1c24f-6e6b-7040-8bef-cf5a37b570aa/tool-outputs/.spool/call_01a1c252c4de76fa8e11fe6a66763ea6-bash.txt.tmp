@@ -1,0 +1,67 @@
+
+fatal: detected dubious ownership in repository at 'C:/Users/danie/OneDrive/Documents/d5'
+'C:/Users/danie/OneDrive/Documents/d5' is owned by:
+	DESKTOP-EQSTMGS/danie (S-1-5-21-3847753050-59663446-417543816-1001)
+but the current user is:
+	DESKTOP-EQSTMGS/muse-sbx-r1 (S-1-5-21-3847753050-59663446-417543816-1003)
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory C:/Users/danie/OneDrive/Documents/d5
+Name                              
+----                              
+AI & LLM Projects                 
+Archive - Unsorted                
+Browser Games                     
+Cloud, Hosting & SaaS             
+github-repos                      
+Learning Projects                 
+Minecraft Game Concepts           
+Minecraft Plugins & Server Systems
+Personal & Client Websites        
+Productivity & Sharing Apps       
+Startup & Business Concepts       
+Utilities & Desktop Tools         
+---GIT STATUS---
+---TOOLS---
+# Builds README.md, ALL-LICENSES.md, docs/INTEGRATION.md and app/catalog.json
+# from the source repos under !Coding-Enviroment. Run from workspace root.
+$root = (Get-Location).Path
+$srcRoot = Join-Path $root "!Coding-Enviroment"
+
+function Slug($rel) {
+  $s = $rel -replace '^!Coding-Enviroment\\', ''
+  $s = $s -replace '[\\/:*?"<>|]', '-'
+  $s = $s -replace '\s+', '-'
+  $s = $s -replace '-+', '-'
+  return $s.Trim('-').ToLower()
+}
+function StackOf($dir) {
+  $names = Get-ChildItem -LiteralPath $dir -Recurse -File -ErrorAction SilentlyContinue |
+    Where-Object { $_.FullName -notmatch '\\.git\\' } | Select-Object -ExpandProperty Extension -Unique
+  $tags = @()
+  if ($names -contains '.java') { $tags += 'Java' }
+  if ($names -contains '.py') { $tags += 'Python' }
+  if ($names -contains '.js' -or $names -contains '.ts' -or $names -contains '.tsx' -or $names -contains '.html') { $tags += 'Web/JS' }
+  if ($names -contains '.php') { $tags += 'PHP' }
+  if ($names -contains '.cs') { $tags += 'C#' }
+  if ($tags.Count -eq 0) { $tags += 'Other' }
+  return ($tags -join ', ')
+}
+function StatusOf($stack, $cat) {
+  if ($stack -match 'Java') { return 'Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.' }
+  if ($stack -match 'Python') { return 'Standalone for now: Python app. Planned port into the ShadowCore app.' }
+  if ($stack -match 'Web') { return 'Web project: candidate to integrate into the ShadowCore web app.' }
+  return 'Standalone module: kept as-is, integration not yet planned in detail.'
+}
+
+$repos = @()
+Get-ChildItem -Force -Recurse -Directory -ErrorAction SilentlyContinue -Filter ".git" |
+  ForEach-Object { if ($_.Parent.FullName -like "$srcRoot*") { $repos += $_.Parent.FullName } }
+$repos = $repos | Sort-Object -Unique
+
+$projects = @()
+foreach ($r in $repos) {
+  $rel = $r.Replace($root + "\", "")
+  $slug = Slug $rel
+
+

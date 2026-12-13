@@ -1,0 +1,5 @@
+PASS braces balanced in McTools.jsx
+PASS parens balanced in McTools.jsx
+PASS braces balanced in Trip.jsx
+PASS parens balanced in Trip.jsx
+ALL OK

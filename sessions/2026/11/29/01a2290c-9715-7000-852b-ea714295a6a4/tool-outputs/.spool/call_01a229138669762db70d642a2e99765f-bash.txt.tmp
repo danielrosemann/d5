@@ -1,0 +1,12 @@
+cfe8227c some stuff lol
+3cf271bf Add Discord chatbot and RPG system for task management
+4c6852a5 Update binary files for various project documentation and Java command implementations
+ app/src/App.jsx         | Bin 0 -> 34106 bytes
+ app/src/logic.js        | Bin 0 -> 5674 bytes
+ app/src/tools/Games.jsx | Bin 0 -> 52396 bytes
+ docs/SHELL.md           |  71 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 71 insertions(+)
+-	-	app/src/App.jsx
+-	-	app/src/logic.js
+-	-	app/src/tools/Games.jsx
+71	0	docs/SHELL.md

@@ -1,0 +1,141 @@
+# Hey, ich bin Daniel!
+
+**Dev aus Leidenschaft | Umgebung Frankfurt am Main | FISI-Azubi 1. Lehrjahr | Hosting-Nerd & KI-Bastler**
+
+Ich lebe für **Technik, IT-Infrastruktur und künstliche Intelligenz**. Learning by Doing ist mein Ding – ich baue lieber Server als Slides. Aktiv in der Minecraft- und Hosting-Community seit Jahren.
+
+---
+
+## Mein Stack
+*Das ist mein privater Stack für eigene Projekte – im Betrieb nutze ich den dort vorgegebenen Stack.*
+
+**Full-Stack:** `HTML` • `CSS` • `JavaScript` • `Java` • `PHP` • `Python`  
+**Infra & Server:** `Docker` • `Linux` • `NGINX` • `Apache` • `Proxmox` • `Velocity`  
+**Panels (viel Erfahrung):** `Pterodactyl` • `Coolify` – aktuell nutze ich aber lieber pure Docker für meine Services, weniger Overhead, mehr Kontrolle  
+**Datenbanken:** `MariaDB` – sehr viel Erfahrung im produktiven Einsatz • `Supabase` – Cloud und Self-Hosted ausgiebig getestet, möglicher Wechsel in Planung  
+**Tools & Services:** `Cloudflare` (DNS) • `HetrixTools` (Monitoring) • `Trello` + `Notion` (Projektmanagement für ShadowUnity)  
+**Client:** `Windows` – looking at you, Games Industry. Wechsel zu Linux geplant sobald der Anticheat-Support besser wird  
+**Fokus:** `Cybersecurity` • `KI / AI` • `Cloud & Virtualisierung` • `Automation mit Python`
+
+Ich teste regelmäßig moderne Tools sobald sie erscheinen – early adopter aus Neugier.
+
+## Aktuell
+- Ausbildung zum **Fachinformatiker für Systemintegration** (1. Lehrjahr)
+- Betreibe meinen Minecraft-Server **ShadowUnity** (seit 22.04.2018)
+
+## Mein Weg: Vom Free-Hoster zur eigenen KVM
+Nicht nur ein Server, sondern Jahre Hosting-Erfahrung durch alle Stufen:
+
+- **Aternos** → **Ploudos** – die ersten Schritte
+- **Minehub** (wurde Jahre später geschlossen)
+- **DeinServerHost** → **Strato** → **Host-Unlimited** → **LuxVPS** → **Mine-Hoster** (danach gewechselt, die Leistung reichte nicht mehr für meine Ansprüche)
+- **ST-Hosting** – nach 1 Monat gekündigt, LXC entsprach nicht meinen Ansprüchen
+- **HT-Hosting** – Anbieter ging insolvent, dabei gelernt wie man unter Zeitdruck migriert, Backups sichert und Downtime minimiert
+- **Index Hosting** – bis Mitte März genutzt, gekündigt wegen Einstellung der AMD EPYC-Reihe, aktuell auf der Suche nach einem neuen Server
+
+Zwischendurch auch Web-Hoster wie **Vercel** und **Kinsta** getestet, aber nie aktiv genutzt. Positiv aufgefallen ist die sehr gute Developer Experience, besonders deren 1A-Panel – so gut habe ich es bei keinem Hoster erlebt. Das integrierte Edge Compute und CDN war attraktiv, auf Dauer war Self-Hosting aber günstiger – wenn man wie viele ITler die eigene Zeit nicht rechnet.
+
+Über ein paar Jahre habe ich teilweise 3-4 Server parallel administriert (2 Rootserver + 1 Gameserver als Dev-, Failover- und Main-System). Am Anfang nur einer aus Budgetgründen, heute bewusst nur einer aus Effizienzgründen.
+
+## Erfahrung vor der Ausbildung
+- **3 Helpdesk-Praktika** – 2 Schulpraktika und 1 freiwilliges Praktikum, alle unbezahlt aus Freude am Werk
+- **YouTube & Streaming** – über mehrere Jahre Gaming-Content konsequent hochgeladen, über 2000 Videos produziert und hunderte Stunden live gestreamt. Dabei viel gelernt: Community-Aufbau, Live-Technik, Videoproduktion, Konstanz und Umgang mit Feedback. Die alten Videos später gelöscht, Fokus jetzt auf Tech-Content im Stil von Theo Browne
+
+## Projekte & Spielwiese
+- **ShadowUnity** – Minecraft-Server mit Fokus auf Community, Technik und Events. Keine Weltresets seit 2022, damit Spieler-Fortschritt erhalten bleibt. Eigene Infrastruktur auf shadowunity.de mit Forum und Gästebuch, aktuell liegt der Fokus bewusst auf dem Server selbst (play.shadowunity.de) statt auf vielen Modi. Gestartet mit CityBuild und Minigames, heute klar auf Qualität statt Quantität ausgerichtet.
+- **Raspberry Pi KI Pflanzen-Überwachung** – Sensorik + AI für smarte Pflanzen
+- **Hardware-Hacking & KI-Sicherheit** – weil Security nicht optional ist
+- **Server Automatisierung** – alles was mit Python scriptbar ist, wird scriptbar gemacht
+
+## Eigene Domains
+Alle Domains miete ich bei netcup.
+
+- **d5niel.de** – genutzt für mein Portfolio
+- **shadowunity.de** – Domain für den Minecraft-Server
+- **hosting-club.de** – ehemaliges Projekt für Hosting-Forum/Anbieter, nach einem Jahr beendet um den Fokus voll auf die Ausbildung zu legen
+
+## Meine 5-Jahres-Vision
+> Nicht nur irgendein Job – eigenes Ding aufbauen.
+
+- Gründung eines IT-Unternehmens für **Hosting, Infrastruktur & IT-Beratung**
+- Skalierbare Cloud-Lösungen statt 0815-Rootserver
+- Wissen teilen – eigener YouTube-Kanal zu IT & Hosting ist in Planung
+
+## Let's build
+Ich bin offen für Collabs in **IT, KI, Hosting, Gaming und Softwaredev**.  
+Wenn du Bock hast, was Echtes zu bauen – meld dich!
+
+In der Umgebung von Frankfurt am Main
+
+=====6cc3cd0=====
+# Hey, ich bin Daniel!
+
+**Dev aus Leidenschaft | Umgebung Frankfurt am Main | FISI-Azubi 1. Lehrjahr | Hosting-Nerd & KI-Bastler**
+
+Ich lebe für **Technik, IT-Infrastruktur und künstliche Intelligenz**. Learning by Doing ist mein Ding – ich baue lieber Server als Slides. Aktiv in der Minecraft- und Hosting-Community seit Jahren.
+
+---
+
+## Mein Stack
+*Das ist mein privater Stack für eigene Projekte – im Betrieb nutze ich den dort vorgegebenen Stack.*
+
+**Full-Stack:** `HTML` • `CSS` • `JavaScript` • `Java` • `PHP` • `Python`  
+**Infra & Server:** `Docker` • `Linux` • `NGINX` • `Apache` • `Proxmox` • `Velocity`  
+**Panels (viel Erfahrung):** `Pterodactyl` • `Coolify` – aktuell nutze ich aber lieber pure Docker für meine Services, weniger Overhead, mehr Kontrolle  
+**Datenbanken:** `MariaDB` – sehr viel Erfahrung im produktiven Einsatz • `Supabase` – Cloud und Self-Hosted ausgiebig getestet, möglicher Wechsel in Planung  
+**Tools & Services:** `Cloudflare` (DNS) • `HetrixTools` (Monitoring) • `Trello` + `Notion` (Projektmanagement für ShadowUnity)  
+**Client:** `Windows` – looking at you, Games Industry. Wechsel zu Linux geplant sobald der Anticheat-Support besser wird  
+**Fokus:** `Cybersecurity` • `KI / AI` • `Cloud & Virtualisierung` • `Automation mit Python`
+
+Ich teste regelmäßig moderne Tools sobald sie erscheinen – early adopter aus Neugier.
+
+## Aktuell
+- Ausbildung zum **Fachinformatiker für Systemintegration** (1. Lehrjahr)
+- Betreibe meinen Minecraft-Server **ShadowUnity** (seit 22.04.2018)
+
+## Mein Weg: Vom Free-Hoster zur eigenen KVM
+Nicht nur ein Server, sondern Jahre Hosting-Erfahrung durch alle Stufen:
+
+- **Aternos** → **Ploudos** – die ersten Schritte
+- **Minehub** (wurde Jahre später geschlossen)
+- **DeinServerHost** → **Strato** → **Host-Unlimited** → **LuxVPS** → **Mine-Hoster** (danach gewechselt, die Leistung reichte nicht mehr für meine Ansprüche)
+- **ST-Hosting** – nach 1 Monat gekündigt, LXC entsprach nicht meinen Ansprüchen
+- **HT-Hosting** – Anbieter ging insolvent, dabei gelernt wie man unter Zeitdruck migriert, Backups sichert und Downtime minimiert
+- **Index Hosting** – bis Mitte März genutzt, gekündigt wegen Einstellung der AMD EPYC-Reihe, aktuell auf der Suche nach einem neuen Server
+
+Zwischendurch auch Web-Hoster wie **Vercel** und **Kinsta** getestet, aber nie aktiv genutzt. Positiv aufgefallen ist die sehr gute Developer Experience, besonders deren 1A-Panel – so gut habe ich es bei keinem Hoster erlebt. Das integrierte Edge Compute und CDN war attraktiv, auf Dauer war Self-Hosting aber günstiger – wenn man wie viele ITler die eigene Zeit nicht rechnet.
+
+Über ein paar Jahre habe ich teilweise 3-4 Server parallel administriert (2 Rootserver + 1 Gameserver als Dev-, Failover- und Main-System). Am Anfang nur einer aus Budgetgründen, heute bewusst nur einer aus Effizienzgründen.
+
+## Erfahrung vor der Ausbildung
+- **3 Helpdesk-Praktika** – 2 Schulpraktika und 1 freiwilliges Praktikum, alle unbezahlt aus Freude am Werk
+- **YouTube & Streaming** – über mehrere Jahre Gaming-Content konsequent hochgeladen, über 2000 Videos produziert und hunderte Stunden live gestreamt. Dabei viel gelernt: Community-Aufbau, Live-Technik, Videoproduktion, Konstanz und Umgang mit Feedback. Die alten Videos später gelöscht, Fokus jetzt auf Tech-Content im Stil von Theo Browne
+
+## Projekte & Spielwiese
+- **ShadowUnity** – Minecraft-Server mit Fokus auf Community, Technik und Events. Keine Weltresets seit 2022, damit Spieler-Fortschritt erhalten bleibt. Eigene Infrastruktur auf shadowunity.de mit Forum und Gästebuch, aktuell liegt der Fokus bewusst auf dem Server selbst (play.shadowunity.de) statt auf vielen Modi. Gestartet mit CityBuild und Minigames, heute klar auf Qualität statt Quantität ausgerichtet.
+- **DMH Network** – Minecraft-Netzwerk vom 24.01.2025 bis 26.04.2025, gegründet mit Matti und Henry. Verlassen um mich voll auf die Ausbildung zu konzentrieren.
+- **SpigotMC Plugins** – mehrere kostenlose Plugins veröffentlicht unter meinem alten Alias MineHub: https://www.spigotmc.org/resources/authors/minehub.1035036/
+- **Emergency Response: Crestwood County** – Roblox-Roleplay in Entwicklung seit 10.09.2023. Langzeitprojekt mit Rollen wie Polizei, SWAT, Paramedic und Feuerwehr. Geplant sind Wanted-System, Raubüberfälle, Fuel- und Fahrzeugsystem sowie dynamisches Wetter.
+- **Raspberry Pi KI Pflanzen-Überwachung** – Sensorik + AI für smarte Pflanzen
+- **Hardware-Hacking & KI-Sicherheit** – weil Security nicht optional ist
+- **Server Automatisierung** – alles was mit Python scriptbar ist, wird scriptbar gemacht
+
+## Eigene Domains
+Alle Domains miete ich bei netcup.
+
+- **d5niel.de** – genutzt für mein Portfolio
+- **shadowunity.de** – Domain für den Minecraft-Server
+- **hosting-club.de** – ehemaliges Projekt für Hosting-Forum/Anbieter, nach einem Jahr beendet um den Fokus voll auf die Ausbildung zu legen
+
+## Meine 5-Jahres-Vision
+> Nicht nur irgendein Job – eigenes Ding aufbauen.
+
+- Gründung eines IT-Unternehmens für **Hosting, Infrastruktur & IT-Beratung**
+- Skalierbare Cloud-Lösungen statt 0815-Rootserver
+- Wissen teilen – eigener YouTube-Kanal zu IT & Hosting ist in Planung
+
+## Let's build
+Ich bin offen für Collabs in **IT, KI, Hosting, Gaming und Softwaredev**.  
+Wenn du Bock hast, was Echtes zu bauen – meld dich!
+
+In der Umgebung von Frankfurt am Main

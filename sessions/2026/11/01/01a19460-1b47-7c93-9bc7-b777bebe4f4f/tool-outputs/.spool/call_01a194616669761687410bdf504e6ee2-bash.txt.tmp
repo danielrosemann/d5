@@ -1,0 +1,248 @@
+=== bootstrap-lockfile.yml
+name: Bootstrap Lockfiles
+on:
+  workflow_dispatch:
+    inputs:
+      service:
+        description: 'Service to generate a lockfile for (discord-service or management-panel)'
+        type: choice
+        options: [discord-service, management-panel]
+        required: true
+        default: discord-service
+
+permissions:
+  contents: write
+
+jobs:
+  generate-lockfile:
+    runs-on: ubuntu-latest
+    name: Generate package-lock.json
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Generate lockfile
+=== ci.yml
+name: CI
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master, develop]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  REGISTRY: ghcr.io
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  # ƒ"?ƒ"? Secrets leak detection ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?ƒ"?
+  secrets-scan:
+    runs-on: ubuntu-latest
+    name: Gitleaks Secrets Scan
+    steps:
+      - uses: actions/checkout@v7
+        with:
+=== deploy.yml
+name: Production Deploy
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Target environment'
+        type: choice
+        options: [staging, prod]
+        required: true
+        default: staging
+      image_tag:
+        description: 'Docker image tag to deploy (defaults to git tag/short SHA)'
+        type: string
+        required: false
+  push:
+    tags:
+      - 'v*'
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_TAG: ${{ github.ref_name == 'main' && 'latest' || github.ref_name }}
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-push:
+    name: Build and Push Images
+    runs-on: ubuntu-latest
+    permissions:
+=== load-test.yml
+name: Load Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: k6 scenario to run
+        required: false
+        default: smoke
+        type: choice
+        options:
+          - smoke
+          - soak
+          - spike
+      soak-duration:
+        description: Soak duration, e.g. 30m or 2h (soak only)
+        required: false
+        default: 10m
+        type: string
+      spike-max-vus:
+        description: Peak virtual users (spike only)
+        required: false
+        default: "200"
+        type: string
+  pull_request:
+    branches: [main, master]
+    paths:
+      - 'tests/load/**'
+
+concurrency:
+=== pr-vote-merge.yml
+name: PR Community Vote
+
+on:
+  schedule:
+    # Every Saturday at 19:00 UTC
+    - cron: "0 19 * * 6"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Score PRs and report the winner without merging
+        type: boolean
+        default: false
+      min_voters:
+        description: Minimum number of unique voters required
+        type: number
+        default: 2
+
+concurrency:
+  group: pr-community-vote
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  vote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    name: Weekly PR Vote
+=== release.yml
+name: Release Management
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g., 1.2.3)'
+        required: false
+        type: string
+      prerelease:
+        description: 'Pre-release flag'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  packages: write
+  pull-requests: write
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    name: Determine Version
+    outputs:
+      version: ${{ steps.semver.outputs.version }}
+      is_prerelease: ${{ steps.semver.outputs.prerelease }}
+
+    steps:
+      - uses: actions/checkout@v7
+=== reusable-node-service.yml
+name: Reusable CI - Node.js Service
+
+on:
+  workflow_call:
+    inputs:
+      service-path:
+        description: Path to the Node.js service directory.
+        required: true
+        type: string
+      image-name:
+        description: GHCR image name without the registry prefix, usually owner/repo/service.
+        required: true
+        type: string
+      node-version:
+        description: Node.js version used for validation jobs.
+        required: false
+        type: string
+        default: '22.18'
+      run-build:
+        description: Run the build command after lint, type-check, and tests pass.
+        required: false
+        type: boolean
+        default: false
+      run-lint:
+        description: Run the lint command.
+        required: false
+        type: boolean
+        default: true
+      run-type-check:
+        description: Run the type-check command.
+=== screenshots.yml
+name: Screenshots
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'services/management-panel/**'
+      - 'scripts/capture-screenshots.mjs'
+      - '.github/workflows/screenshots.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'services/management-panel/**'
+      - 'scripts/capture-screenshots.mjs'
+      - '.github/workflows/screenshots.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  capture:

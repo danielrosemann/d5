@@ -1,0 +1,30 @@
+build_exit=0
+Traceback (most recent call last):
+  File "C:\Users\danie\AppData\Local\Temp\render_shots.py", line 39, in <module>
+    t1 = run_cmd([str(D5 / "d5lang.exe"), "run", "examples/hello.d5"])
+  File "C:\Users\danie\AppData\Local\Temp\render_shots.py", line 17, in run_cmd
+    p = subprocess.run(args, cwd=D5, capture_output=True, timeout=timeout)
+  File "C:\Users\danie\AppData\Local\Python\pythoncore-3.15-64\Lib\subprocess.py", line 669, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danie\AppData\Local\Python\pythoncore-3.15-64\Lib\subprocess.py", line 1213, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danie\AppData\Local\Python\pythoncore-3.15-64\Lib\subprocess.py", line 1719, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+                             # no special security
+                             ^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+                             cwd,
+                             ^^^^
+                             startupinfo)
+                             ^^^^^^^^^^^^
+OSError: [WinError 4551] Eine Anwendungssteuerungsrichtlinie hat diese Datei blockiert

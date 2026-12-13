@@ -1,0 +1,379 @@
+Read text file `app/apps2.js`.
+1|// Second batch of in-browser ports: Splitwise, Speedtest, Sortier-Planer,
+2|// ToDo, encrypted notes (NoteNest), edge-payload decoder (data-optimization).
+3|window.d5Apps2 = (function () {
+4|  var store = {
+5|    get: function (k, d) {
+6|      try { var v = localStorage.getItem('d5:' + k); return v == null ? d : JSON.parse(v); }
+7|      catch (e) { return d; }
+8|    },
+9|    set: function (k, v) { try { localStorage.setItem('d5:' + k, JSON.stringify(v)); } catch (e) {} }
+10|  };
+11|  function el(tag, text, attrs) {
+12|    var e = document.createElement(tag);
+13|    if (text != null) e.textContent = text;
+14|    if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]);
+15|    return e;
+16|  }
+17|  function esc(s) {
+18|    return String(s).replace(/[&<>"']/g, function (c) {
+19|      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+20|    });
+21|  }
+22|  function field(label, input) {
+23|    var l = el('label'); l.appendChild(document.createTextNode(label + ' ')); l.appendChild(input);
+24|    return l;
+25|  }
+26|  function input(id, type, value, placeholder) {
+27|    return el('input', null, { id: id, type: type || 'text', value: value == null ? '' : value, placeholder: placeholder || '' });
+28|  }
+29|
+30|  // ---------- Splitwise (Flask: users, groups, expenses, balance service) ----------
+31|  function viewSplitwise(root) {
+32|    var db = store.get('splitwise', { users: [], groups: [], expenses: [], payments: [] });
+33|    function save() { store.set('splitwise', db); }
+34|    var form = el('div', null, { 'class': 'tool-form' });
+35|    var uname = input('sp-user', 'text', '', 'Name');
+36|    var addUser = el('button', 'Person hinzufügen', { type: 'button' });
+37|    var gname = input('sp-group', 'text', '', 'Gruppenname');
+38|    var addGroup = el('button', 'Gruppe anlegen (alle Personen)', { type: 'button' });
+39|    var desc = input('sp-desc', 'text', '', 'Beschreibung');
+40|    var amount = input('sp-amount', 'number', '', 'Betrag');
+41|    var payer = el('select'), pFrom = el('select'), pTo = el('select');
+42|    var addExp = el('button', 'Ausgabe hinzufügen (gleichmäßig geteilt)', { type: 'button' });
+43|    var pAmt = input('sp-pamt', 'number', '', 'Betrag');
+44|    var settle = el('button', 'Ausgleichszahlung', { type: 'button' });
+45|    var out = el('div');
+46|    form.appendChild(field('Neue Person', uname)); form.appendChild(addUser);
+47|    form.appendChild(field('Neue Gruppe', gname)); form.appendChild(addGroup);
+48|    form.appendChild(field('Beschreibung', desc)); form.appendChild(field('Betrag', amount));
+49|    form.appendChild(field('Bezahlt von', payer)); form.appendChild(addExp);
+50|    form.appendChild(field('Zahlt', pFrom)); form.appendChild(field('Empfängt', pTo));
+51|    form.appendChild(field('Betrag', pAmt)); form.appendChild(settle);
+52|    root.appendChild(form); root.appendChild(out);
+53|    function persons() {
+54|      var opts = db.users.map(function (u) { return '<option>' + esc(u) + '</option>'; }).join('');
+55|      payer.innerHTML = opts; pFrom.innerHTML = opts; pTo.innerHTML = opts;
+56|    }
+57|    function balance(u) {
+58|      var paid = 0, owed = 0;
+59|      db.expenses.forEach(function (x) {
+60|        if (x.members.indexOf(u) === -1) return;
+61|        if (x.payer === u) paid += x.amount;
+62|        owed += x.amount / x.members.length;
+63|      });
+64|      var got = 0, gave = 0;
+65|      db.payments.forEach(function (p) {
+66|        if (p.from === u) gave += p.amount;
+67|        if (p.to === u) got += p.amount;
+68|      });
+69|      return paid - owed - gave + got;
+70|    }
+71|    function render() {
+72|      persons();
+73|      var rows = db.users.map(function (u) {
+74|        return '<tr><td>' + esc(u) + '</td><td>' + balance(u).toFixed(2) + '</td></tr>';
+75|      }).join('');
+76|      var ex = db.expenses.map(function (x) {
+77|        return '<tr><td>' + esc(x.desc) + '</td><td>' + x.amount.toFixed(2) + '</td><td>' +
+78|          esc(x.payer) + '</td><td>' + esc(x.members.join(', ')) + '</td></tr>';
+79|      }).join('');
+80|      var pm = db.payments.map(function (p) {
+81|        return '<tr><td>' + esc(p.from) + ' → ' + esc(p.to) + '</td><td>' + p.amount.toFixed(2) + '</td></tr>';
+82|      }).join('');
+83|      out.innerHTML = '<h2>Personen &amp; Gruppen</h2><p class="meta">Personen: ' + esc(db.users.join(', ') || '—') +
+84|        ' · Gruppen: ' + esc(db.groups.map(function (g) { return g.name; }).join(', ') || '—') + '</p>' +
+85|        '<h2>Salden (gezahlt minus Anteil)</h2>' +
+86|        '<table class="data"><tr><th>Person</th><th>Saldo</th></tr>' + (rows || '<tr><td>—</td><td>—</td></tr>') + '</table>' +
+87|        '<h2>Ausgaben</h2><table class="data"><tr><th>Was</th><th>Betrag</th><th>Von</th><th>Geteilt mit</th></tr>' +
+88|        (ex || '<tr><td>—</td><td>—</td><td>—</td><td>—</td></tr>') + '</table>' +
+89|        '<h2>Ausgleichszahlungen</h2><table class="data"><tr><th>Von → An</th><th>Betrag</th></tr>' +
+90|        (pm || '<tr><td>—</td><td>—</td></tr>') + '</table>';
+91|    }
+92|    addUser.addEventListener('click', function () {
+93|      var n = uname.value.trim();
+94|      if (!n || db.users.indexOf(n) !== -1) return;
+95|      db.users.push(n); uname.value = ''; save(); render();
+96|    });
+97|    addGroup.addEventListener('click', function () {
+98|      var n = gname.value.trim();
+99|      if (!n) return;
+100|      db.groups.push({ name: n, members: db.users.slice() });
+101|      gname.value = ''; save(); render();
+102|    });
+103|    addExp.addEventListener('click', function () {
+104|      var a = parseFloat(amount.value);
+105|      if (!desc.value.trim() || !(a > 0) || !payer.value) return;
+106|      db.expenses.push({ desc: desc.value.trim(), amount: a, payer: payer.value, members: db.users.slice(), date: Date.now() });
+107|      desc.value = ''; amount.value = ''; save(); render();
+108|    });
+109|    settle.addEventListener('click', function () {
+110|      var a = parseFloat(pAmt.value);
+111|      if (!pFrom.value || !pTo.value || pFrom.value === pTo.value || !(a > 0)) return;
+112|      db.payments.push({ from: pFrom.value, to: pTo.value, amount: a, date: Date.now() });
+113|      pAmt.value = ''; save(); render();
+114|    });
+115|    render();
+116|  }
+117|
+118|  // ---------- Speedtest (Flask speedtest-cli backend -> real browser measurement) ----------
+119|  // Ping + download are measured live (fetch timing against same-origin
+120|  // assets); upload POSTs to a static host fail, so it is attempted and
+121|  // reported honestly instead of faked.
+122|  function viewSpeedtest(root) {
+123|    var wrap = el('div', null, { 'class': 'tool-form' });
+124|    var go = el('button', 'Messung starten', { type: 'button' });
+125|    var out = el('div', null, { 'class': 'output' });
+126|    out.textContent = 'Misst Ping und Download gegen diesen Server. Upload nur falls der Server POST annimmt.';
+127|    wrap.appendChild(go); wrap.appendChild(out);
+128|    root.appendChild(wrap);
+129|    function bust(u) { return u + (u.indexOf('?') === -1 ? '?' : '&') + 't=' + Date.now() + Math.random(); }
+130|    go.addEventListener('click', function () {
+131|      out.textContent = 'Messe …';
+132|      var lines = [];
+133|      var pings = [];
+134|      function ping(i) {
+135|        if (i >= 3) return download();
+136|        var t0 = performance.now();
+137|        fetch(bust('../app/catalog.json'), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function () {
+138|          pings.push(performance.now() - t0);
+139|          ping(i + 1);
+140|        }).catch(function () { lines.push('Ping-Messung fehlgeschlagen.'); out.textContent = lines.join('\n'); });
+141|      }
+142|      function download() {
+143|        var total = 0, t0 = performance.now(), rounds = 5, done = 0;
+144|        for (var i = 0; i < rounds; i++) {
+145|          fetch(bust('../app/catalog.js'), { cache: 'no-store' }).then(function (r) { return r.arrayBuffer(); }).then(function (b) {
+146|            total += b.byteLength;
+147|            if (++done === rounds) {
+148|              var s = (performance.now() - t0) / 1000;
+149|              var mbps = total * 8 / s / 1e6;
+150|              var pmin = Math.min.apply(null, pings);
+151|              lines.push('Ping (min/3): ' + pmin.toFixed(0) + ' ms');
+152|              lines.push('Download (' + (total / 1024).toFixed(0) + ' KB in ' + s.toFixed(2) + ' s): ' + mbps.toFixed(2) + ' Mbps');
+153|              upload();
+154|            }
+155|          }).catch(function () { lines.push('Download-Messung fehlgeschlagen.'); out.textContent = lines.join('\n'); });
+156|        }
+157|      }
+158|      function upload() {
+159|        var payload = new Uint8Array(200 * 1024);
+160|        for (var i = 0; i < payload.length; i++) payload[i] = i % 251;
+161|        var t0 = performance.now();
+162|        fetch(bust('../app/index.html'), { method: 'POST', body: payload }).then(function () {
+163|          var s = (performance.now() - t0) / 1000;
+164|          lines.push('Upload (200 KB in ' + s.toFixed(2) + ' s): ' + (200 * 8 / s / 1024).toFixed(2) + ' Mbps');
+165|          out.textContent = lines.join('\n');
+166|        }).catch(function () {
+167|          lines.push('Upload: vom Server abgewiesen (statisches Hosting nimmt kein POST an) — nicht messbar.');
+168|          out.textContent = lines.join('\n');
+169|        });
+170|      }
+171|      ping(0);
+172|    });
+173|  }
+174|  // ---------- Sortier-Planer (sorting-script/sort.py) ----------
+175|  // Same extension map; the browser cannot move the user's files, so the tool
+176|  // groups picked files by target folder (with collision-safe renaming like
+177|  // the original's _1 suffix) and exports the move plan as .ps1/.sh scripts.
+178|  var SORTMAP = {
+179|    '.jpg': 'Bilder', '.jpeg': 'Bilder', '.png': 'Bilder', '.gif': 'Bilder', '.webp': 'Bilder',
+180|    '.mp4': 'Videos', '.mkv': 'Videos', '.mov': 'Videos', '.avi': 'Videos',
+181|    '.mp3': 'Musik', '.wav': 'Musik', '.flac': 'Musik',
+182|    '.zip': 'Archive', '.rar': 'Archive', '.7z': 'Archive',
+183|    '.pdf': 'PDFs', '.docx': 'Dokumente', '.xlsx': 'Dokumente', '.pptx': 'Dokumente', '.txt': 'Textdateien',
+184|    '.py': 'Code', '.js': 'Code', '.html': 'Code', '.css': 'Code',
+185|    '.exe': 'Programme', '.msi': 'Programme'
+186|  };
+187|  function viewSorting(root) {
+188|    var wrap = el('div', null, { 'class': 'tool-form' });
+189|    var pick = input('so-pick', 'file', '', '');
+190|    pick.setAttribute('multiple', 'multiple');
+191|    var out = el('div');
+192|    wrap.appendChild(field('Dateien wählen (bleiben wo sie sind)', pick));
+193|    wrap.appendChild(out);
+194|    root.appendChild(wrap);
+195|    pick.addEventListener('change', function () {
+196|      var groups = {}, seen = {};
+197|      Array.prototype.forEach.call(pick.files, function (f) {
+198|        var m = f.name.match(/(\.[^.]+)$/);
+199|        var ext = m ? m[1].toLowerCase() : '';
+200|        var folder = SORTMAP[ext] || 'Unbekannt';
+201|        var name = f.name, i = 1;
+202|        var base = name.replace(/(\.[^.]+)$/, ''), suf = m ? m[1] : '';
+203|        while (seen[folder + '/' + name]) { name = base + '_' + (i++) + suf; }
+204|        seen[folder + '/' + name] = 1;
+205|        (groups[folder] = groups[folder] || []).push(name);
+206|      });
+207|      var names = Object.keys(groups).sort();
+208|      out.innerHTML = names.length ? names.map(function (g) {
+209|        return '<h2>' + esc(g) + ' (' + groups[g].length + ')</h2><p class="meta">' +
+210|          groups[g].map(esc).join('<br>') + '</p>';
+211|      }).join('') : '<p class="meta">Keine Dateien gewählt.</p>';
+212|      if (names.length) {
+213|        var ps = '# Erzeugt von d5 Sortier-Planer (Quelle: sorting-script/sort.py)\n$basis = "E:\\Sortiert"\n';
+214|        var sh = '# Erzeugt von d5 Sortier-Planer (Quelle: sorting-script/sort.py)\nbasis="$HOME/Sortiert"\n';
+215|        names.forEach(function (g) {
+216|          ps += 'New-Item -ItemType Directory -Force -Path "$basis\\' + g + '" | Out-Null\n';
+217|          sh += 'mkdir -p "$basis/' + g + '"\n';
+218|          groups[g].forEach(function (n) {
+219|            ps += 'Move-Item -LiteralPath "$basis\\' + n + '" -Destination "$basis\\' + g + '\\' + n + '" -ErrorAction SilentlyContinue\n';
+220|            sh += 'mv "$basis/' + n + '" "$basis/' + g + '/" 2>/dev/null\n';
+221|          });
+222|        });
+223|        function dl(name, text) {
+224|          var b = el('button', name + ' herunterladen', { type: 'button' });
+225|          b.addEventListener('click', function () {
+226|            var a = document.createElement('a');
+227|            a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
+228|            a.download = name; a.click();
+229|            setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+230|          });
+231|          out.appendChild(b); out.appendChild(document.createTextNode(' '));
+232|        }
+233|        dl('sortieren.ps1', ps); dl('sortieren.sh', sh);
+234|      }
+235|    });
+236|  }
+237|
+238|  // ---------- ToDo (react-todo + ToDo Django: add/edit/delete) ----------
+239|  function viewTodo(root) {
+240|    var items = store.get('todo', []);
+241|    var wrap = el('div', null, { 'class': 'tool-form' });
+242|    var inp = input('td-in', 'text', '', 'Neue Aufgabe');
+243|    var add = el('button', 'Add', { type: 'button' });
+244|    var list = el('div');
+245|    wrap.appendChild(field('Aufgabe', inp)); wrap.appendChild(add); wrap.appendChild(list);
+246|    root.appendChild(wrap);
+247|    function render() {
+248|      list.innerHTML = items.map(function (t, i) {
+249|        return '<article class="card"><p>' + (t.done ? '<s>' + esc(t.title) + '</s>' : esc(t.title)) + '</p>' +
+250|          '<p class="meta"><button type="button" data-a="t" data-i="' + i + '">' + (t.done ? 'Reopen' : 'Fertig') + '</button> ' +
+251|          '<button type="button" data-a="e" data-i="' + i + '">Edit</button> ' +
+252|          '<button type="button" data-a="d" data-i="' + i + '">Delete</button></p></article>';
+253|      }).join('') || '<p class="meta">Keine Aufgaben. Lege oben eine an.</p>';
+254|      list.querySelectorAll('button').forEach(function (b) {
+255|        b.addEventListener('click', function () {
+256|          var i = +b.getAttribute('data-i'), a = b.getAttribute('data-a');
+257|          if (a === 'd') items.splice(i, 1);
+258|          else if (a === 't') items[i].done = !items[i].done;
+259|          else {
+260|            var v = prompt('Aufgabe bearbeiten:', items[i].title);
+261|            if (v != null && v.trim()) items[i].title = v.trim();
+262|          }
+263|          store.set('todo', items); render();
+264|        });
+265|      });
+266|    }
+267|    function addIt() {
+268|      if (!inp.value.trim()) return;
+269|      items.push({ title: inp.value.trim(), done: false });
+270|      inp.value = ''; store.set('todo', items); render();
+271|    }
+272|    add.addEventListener('click', addIt);
+273|    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') addIt(); });
+274|    render();
+275|  }
+276|
+277|  // ---------- Notizen, verschlüsselt (NoteNest: AES at rest, key from password) ----------
+278|  function viewNotes(root) {
+279|    var wrap = el('div', null, { 'class': 'tool-form' });
+280|    var pw = input('no-pw', 'password', '', 'Passwort (Schlüssel)');
+281|    var title = input('no-title', 'text', '', 'Titel');
+282|    var body = el('textarea', null, { id: 'no-body', placeholder: 'Inhalt' });
+283|    var saveBtn = el('button', 'Verschlüsselt speichern', { type: 'button' });
+284|    var out = el('div');
+285|    wrap.appendChild(field('Passwort', pw)); wrap.appendChild(field('Titel', title));
+286|    wrap.appendChild(field('Inhalt', body)); wrap.appendChild(saveBtn); wrap.appendChild(out);
+287|    root.appendChild(wrap);
+288|    function keyFrom(p) {
+289|      var enc = new TextEncoder();
+290|      return crypto.subtle.importKey('raw', enc.encode(p), 'PBKDF2', false, ['deriveKey']).then(function (base) {
+291|        return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: enc.encode('d5-notenest'), iterations: 50000, hash: 'SHA-256' },
+292|          base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+293|      });
+294|    }
+295|    function b64(buf) {
+296|      var s = '', b = new Uint8Array(buf);
+297|      for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+298|      return btoa(s);
+299|    }
+300|    function unb64(s) {
+301|      var bin = atob(s), b = new Uint8Array(bin.length);
+302|      for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
+303|      return b;
+304|    }
+305|    function render(items, k) {
+306|      out.innerHTML = '<h2>' + items.length + ' Notizen</h2>' + items.map(function (n, i) {
+307|        return '<article class="card"><h3>' + esc(n.title) + '</h3>' +
+308|          '<p class="meta"><button type="button" data-v="' + i + '">Entschlüsseln</button> ' +
+309|          '<button type="button" data-d="' + i + '">Löschen</button></p>' +
+310|          '<p class="meta" data-body="' + i + '">🔒 verschlüsselt</p></article>';
+311|      }).join('');
+312|      out.querySelectorAll('[data-v]').forEach(function (b) {
+313|        b.addEventListener('click', function () {
+314|          var n = items[+b.getAttribute('data-v')];
+315|          crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(n.iv) }, k, unb64(n.data)).then(function (pt) {
+316|            out.querySelector('[data-body="' + b.getAttribute('data-v') + '"]').textContent =
+317|              new TextDecoder().decode(pt);
+318|          }).catch(function () { alert('Falsches Passwort oder beschädigte Notiz.'); });
+319|        });
+320|      });
+321|      out.querySelectorAll('[data-d]').forEach(function (b) {
+322|        b.addEventListener('click', function () {
+323|          items.splice(+b.getAttribute('data-d'), 1);
+324|          store.set('notes', items); render(items, k);
+325|        });
+326|      });
+327|    }
+328|    var cache = null, cacheKey = null;
+329|    saveBtn.addEventListener('click', function () {
+330|      if (!pw.value || !title.value.trim()) { out.textContent = 'Passwort und Titel eingeben.'; return; }
+331|      var items = store.get('notes', []);
+332|      keyFrom(pw.value).then(function (k) {
+333|        cacheKey = k;
+334|        var iv = crypto.getRandomValues(new Uint8Array(12));
+335|        return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, k,
+336|          new TextEncoder().encode(body.value)).then(function (ct) {
+337|          items.unshift({ title: title.value.trim(), iv: b64(iv), data: b64(ct) });
+338|          store.set('notes', items);
+339|          title.value = ''; body.value = '';
+340|          cache = items; render(items, k);
+341|        });
+342|      });
+343|    });
+344|    pw.addEventListener('change', function () {
+345|      if (!pw.value) return;
+346|      keyFrom(pw.value).then(function (k) { cacheKey = k; render(store.get('notes', []), k); });
+347|    });
+348|    render(store.get('notes', []), null);
+349|  }
+350|
+351|  // ---------- Edge-Payload-Decoder (data-optimization: JSON schema docs) ----------
+352|  function viewDataopt(root) {
+353|    var wrap = el('div', null, { 'class': 'tool-form' });
+354|    var area = el('textarea', null, { id: 'do-in', placeholder: '{"i":"…","a":"…","x":{"a":…,"b":…,"c":…},"d":"YYMMDDHHMMSS","p":…,"f":[0/1,0/1,0/1]}' });
+355|    var go = el('button', 'Dekodieren', { type: 'button' });
+356|    var out = el('div', null, { 'class': 'output' });
+357|    wrap.appendChild(field('Kompakt-Payload', area)); wrap.appendChild(go); wrap.appendChild(out);
+358|    root.appendChild(wrap);
+359|    go.addEventListener('click', function () {
+360|      var o;
+361|      try { o = JSON.parse(area.value); } catch (e) { out.textContent = 'Kein gültiges JSON.'; return; }
+362|      var d = String(o.d || '');
+363|      var ts = d.length === 12
+364|        ? '20' + d.slice(0, 2) + '-' + d.slice(2, 4) + '-' + d.slice(4, 6) + ' ' + d.slice(6, 8) + ':' + d.slice(8, 10) + ':' + d.slice(10, 12)
+365|        : String(o.d);
+366|      out.textContent = 'Gerät: ' + o.i + '\nStandort: ' + o.a + '\nBehälter Farbe/Braun/Weiß: ' +
+367|        (o.x && o.x.a) + '/' + (o.x && o.x.b) + '/' + (o.x && o.x.c) +
+368|        '\nZeit: ' + ts + '\nBatterie: ' + o.p + ' %\nVoll: Farbe=' + (o.f && o.f[0]) +
+369|        ' Braun=' + (o.f && o.f[1]) + ' Weiß=' + (o.f && o.f[2]);
+370|    });
+371|  }
+372|
+373|  return {
+374|    viewSplitwise: viewSplitwise, viewSpeedtest: viewSpeedtest,
+375|    viewSorting: viewSorting, viewTodo: viewTodo,
+376|    viewNotes: viewNotes, viewDataopt: viewDataopt
+377|  };
+378|})();

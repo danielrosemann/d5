@@ -1,0 +1,35 @@
+commits_all=1448
+commits_main=1448
+projects=76
+catalog_entries=76
+readme_project_sections=81
+license_sections=76
+integration_sections=77
+gitlinks:
+
+160000 c199c99fda080cf45d9e02f06ae93286f8ced078 0	projects/github-repos-forum-for-nerds/Blog, CMS & Community 
+Platforms/BlogForge
+160000 91f4d5524b16f5f7ce5410bb22961c88dc9cdb74 0	projects/github-repos-forum-for-nerds/Blog, CMS & Community 
+Platforms/Forumino
+160000 a5a4f44c5ba3a2247056227ae68df50f9a7c7ce7 0	projects/github-repos-forum-for-nerds/Blog, CMS & Community 
+Platforms/blog
+160000 9f4bebaa48ebbac006103f1f4e5d8af8f0d7e8c6 0	projects/github-repos-forum-for-nerds/Blog, CMS & Community 
+Platforms/blog-forum-with-z.ai
+160000 77d0df134d47bd5e4620ca11d85e93bcf28c48c9 0	projects/github-repos-forum-for-nerds/Blog, CMS & Community 
+Platforms/blog-website-frontend---backend
+nested_git_dirs_in_projects=0
+contributors:
+coderabbitai[bot] <136622811+coderabbitai[bot]@users.noreply.github.com>
+DaaanielTV <125688359+DaaanielTV@users.noreply.github.com>
+DaaanielTV <daniel.rosemann10@gmail.com>
+Daniel <daniel.rosemann10@gmail.com>
+Daniel Rosemann <daniel.rosemann10@gmail.com>
+danielatschool <daniel.rosemann@lgs-hu.eu>
+dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Dev Coder <vicarious.catshark.aokd@hidingmail.com>
+gpt-engineer-app[bot] <159125892+gpt-engineer-app[bot]@users.noreply.github.com>
+Greg Nietsky <gregory@distrotech.co.za>
+Server-Filter <Anon29012901@proton.me>
+Tonchain <luckyimpetus@gmail.com>
+
+

@@ -1,0 +1,8 @@
+git : To https://github.com/danielrosemann/d5.git
+In Zeile:1 Zeichen:1
++ git push 2>&1 | Select-Object -First 10
++ ~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (To https://gith...rosemann/d5.git:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   c16ed432..30cbd3d9  port-to-d5stack -> port-to-d5stack

@@ -1,0 +1,31 @@
+
+cli\ipilot\client.py:155:    def list_flags(self) -> Any:
+cli\ipilot\client.py:159:    def create_flag(self, key: str, description: str = "") -> Any:
+cli\ipilot\client.py:188:    def list_servers(self) -> Any:
+cli\ipilot\client.py:203:    def create_server(
+cli\ipilot\client.py:288:    def list_backups(self, server_id: Optional[str] = None) -> Any:
+cli\ipilot\client.py:297:    def create_backup(self, server_id: str, s3_target: Optional[str] = None) -> Any:
+cli\ipilot\client.py:362:    def list_ssh_sessions(self, status: Optional[str] = None) -> Any:
+cli\ipilot\client.py:382:    def list_jump_hosts(self) -> Any:
+cli\ipilot\client.py:386:    def create_jump_host(self, name: str, host: str, user: str) -> Any:
+cli\ipilot\client.py:392:    def list_ssh_keys(self) -> Any:
+cli\ipilot\client.py:408:    def list_saved_hosts(self) -> Any:
+cli\ipilot\client.py:426:    def list_inventory(self, **filters) -> Any:
+cli\ipilot\client.py:452:    def list_inventory_tags(self) -> Any:
+cli\ipilot\client.py:460:    def list_secrets(self, path: Optional[str] = None) -> Any:
+cli\ipilot\client.py:491:    def list_secret_versions(self, key: str) -> Any:
+cli\ipilot\client.py:503:    def list_secrets_due_for_rotation(self) -> Any:
+cli\ipilot\client.py:515:    def list_secret_access(self, key: str) -> Any:
+cli\ipilot\client.py:523:    def list_webhooks(self) -> Any:
+cli\ipilot\client.py:527:    def create_webhook(
+cli\ipilot\client.py:556:    def list_api_keys(self) -> Any:
+---
+Get-ChildItem : Ein Teil des Pfades "C:\Users\danie\OneDrive\github-repos\infra-pilot\tests\orchestrator\tests" konnte 
+nicht gefunden werden.
+In Zeile:1 Zeichen:168
++ ... st 20; echo "---"; Get-ChildItem tests/orchestrator tests/cli | Selec ...
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ReadError: (C:\Users\danie\...ts\orchestrator:String) [Get-ChildItem], DirectoryNotFound 
+   Exception
+    + FullyQualifiedErrorId : DirIOError,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 

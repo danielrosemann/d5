@@ -1,0 +1,62 @@
+Read text file `services/orchestrator-agent/alembic/versions/0001_initial_schema.py`.
+1|"""Initial schema
+2|
+3|Baseline captured from the previous startup-time DDL in integration.py.
+4|
+5|All statements deliberately use IF NOT EXISTS so the migration can be
+6|adopted on databases that already received the old bootstrap DDL. New
+7|migrations must NOT use IF NOT EXISTS — they run exactly once on top of
+8|this baseline.
+9|
+10|Revision ID: 0001_initial_schema
+11|Revises:
+12|Create Date: 2026-08-11
+13|"""
+14|
+15|from alembic import op
+16|
+17|revision = "0001_initial_schema"
+18|down_revision = None
+19|branch_labels = None
+20|depends_on = None
+21|
+22|
+23|def upgrade() -> None:
+24|    # ── Core application tables ──────────────────────────────────────────
+25|    op.execute("""
+26|        CREATE TABLE IF NOT EXISTS player_economy (
+27|            uuid VARCHAR(255) PRIMARY KEY,
+28|            balance DOUBLE PRECISION DEFAULT 0,
+29|            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+30|            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+31|        )
+32|        """)
+33|    op.execute("""
+34|        CREATE TABLE IF NOT EXISTS economy_transactions (
+35|            id SERIAL PRIMARY KEY,
+36|            uuid VARCHAR(255) NOT NULL,
+37|            amount DOUBLE PRECISION NOT NULL,
+38|            type VARCHAR(50) NOT NULL,
+39|            description TEXT,
+40|            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+41|        )
+42|        """)
+43|    op.execute("""
+44|        CREATE TABLE IF NOT EXISTS vps_statistics (
+45|            id BIGSERIAL PRIMARY KEY,
+46|            container_id VARCHAR(255) NOT NULL,
+47|            cpu_usage DOUBLE PRECISION,
+48|            memory_usage DOUBLE PRECISION,
+49|            memory_used BIGINT,
+50|            memory_total BIGINT,
+51|            network_rx BIGINT,
+52|            network_tx BIGINT,
+53|            disk_usage DOUBLE PRECISION,
+54|            status VARCHAR(50),
+55|            timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+56|        )
+57|        """)
+58|    op.execute(
+59|        "CREATE INDEX IF NOT EXISTS idx_vps_stats_container ON vps_statistics(container_id);"
+60|    )
+(more lines below)

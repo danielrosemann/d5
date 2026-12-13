@@ -1,0 +1,100 @@
+Read text file `tests/cli/test_main_extra.py`.
+1|"""Coverage for interactive mode, completion, batch edge cases and docs."""
+2|
+3|import json
+4|
+5|import pytest
+6|from typer.testing import CliRunner
+7|
+8|
+9|@pytest.fixture
+10|def runner(tmp_path, monkeypatch):
+11|    config_dir = tmp_path / ".ipilot"
+12|    monkeypatch.setattr("cli.ipilot.config.CONFIG_DIR", str(config_dir))
+13|    monkeypatch.setattr(
+14|        "cli.ipilot.config.CONFIG_FILE", str(config_dir / "config.json")
+15|    )
+16|    return CliRunner()
+17|
+18|
+19|@pytest.fixture
+20|def invoke(runner):
+21|    from cli.ipilot.main import app
+22|
+23|    return lambda args, **kwargs: runner.invoke(app, args, **kwargs)
+24|
+25|
+26|class TestInteractive:
+27|    def test_interactive_exits_on_quit(self, invoke, monkeypatch):
+28|        answers = iter(["version", "q"])
+29|        monkeypatch.setattr(
+30|            "rich.prompt.Prompt.ask", lambda prompt, **kwargs: next(answers)
+31|        )
+32|        result = invoke(["interactive"])
+33|        assert result.exit_code == 0
+34|        assert "ipilot v" in result.output
+35|
+36|    def test_interactive_handles_keyboard_interrupt(self, invoke, monkeypatch):
+37|        def ask(prompt, **kwargs):
+38|            raise KeyboardInterrupt()
+39|
+40|        monkeypatch.setattr("rich.prompt.Prompt.ask", ask)
+41|        result = invoke(["interactive"])
+42|        assert result.exit_code == 0
+43|
+44|
+45|class TestCompletion:
+46|    def test_prints_completion_script(self, runner):
+47|        from cli.ipilot.main import app
+48|
+49|        result = runner.invoke(app, ["completion", "bash"])
+50|        assert result.exit_code == 0
+51|        assert "_IPILOT_COMPLETE" in result.output
+52|
+53|    def test_auto_shell_defaults_to_bash(self, runner):
+54|        from cli.ipilot.main import app
+55|
+56|        result = runner.invoke(app, ["completion"])
+57|        assert result.exit_code == 0
+58|        assert "_IPILOT_COMPLETE" in result.output
+59|
+60|    def test_install_calls_installer(self, invoke, monkeypatch):
+61|        from unittest.mock import MagicMock
+62|
+63|        fake_install = MagicMock(return_value=("zsh", "path"))
+64|        monkeypatch.setattr("typer.completion.install", fake_install)
+65|
+66|        result = invoke(["completion", "--install", "zsh"])
+67|
+68|        assert result.exit_code == 0
+69|        fake_install.assert_called_once_with("zsh", prog_name="ipilot")
+70|
+71|
+72|class TestBatchEdgeCases:
+73|    def test_batch_empty_operations_is_noop(self, invoke, tmp_path):
+74|        batch_file = tmp_path / "empty.yml"
+75|        batch_file.write_text("operations: []\n")
+76|        result = invoke(["batch", "--file", str(batch_file)])
+77|        assert result.exit_code == 0
+78|        assert "Running:" not in result.output
+79|
+80|    def test_batch_null_yaml_fails_cleanly(self, invoke, tmp_path):
+81|        batch_file = tmp_path / "null.yml"
+82|        batch_file.write_text("---\n")
+83|        result = invoke(["batch", "--file", str(batch_file)])
+84|        assert result.exit_code == 1
+85|        assert "No operations found" in result.output
+86|
+87|
+88|class TestDocsCommand:
+89|    def test_docs_creates_output_dir(self, runner, tmp_path):
+90|        from cli.ipilot.main import app
+91|
+92|        out_dir = tmp_path / "nested" / "docs"
+93|        out_file = out_dir / "reference.md"
+94|        result = runner.invoke(app, ["docs", "--output", str(out_file)])
+95|        assert result.exit_code == 0
+96|        assert out_file.exists()
+97|        content = out_file.read_text(encoding="utf-8")
+98|        assert "# CLI Reference" in content
+99|        assert "```" in content

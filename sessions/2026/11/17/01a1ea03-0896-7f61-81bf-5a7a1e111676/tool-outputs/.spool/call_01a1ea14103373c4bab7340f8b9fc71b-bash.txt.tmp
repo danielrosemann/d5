@@ -1,0 +1,10 @@
+C:\Users\danie\AppData\Local\Microsoft\WindowsApps\winget.exe
+Fehler beim AusfÅhren des Programms "winget.exe": Das System kann auf die Datei nicht zugreifenIn Zeile:1 Zeichen:90
++ ... ntlyContinue | Select-Object -ExpandProperty Source; winget --version
++                                                          ~~~~~~~~~~~~~~~~.
+In Zeile:1 Zeichen:90
++ ... ntlyContinue | Select-Object -ExpandProperty Source; winget --version
++                                                          ~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 

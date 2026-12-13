@@ -1,0 +1,736 @@
+Meta Muse Pricing: Power $20, Maximum $100 & API
+
+[ToolColumnAI plans and limits, checked](/)
+
+[Plans & limits](/plans)[Calculators](/calculators)[Learn](/learn)[Tools](/tools)[Plan changes](/plans/changes)
+
+Search ToolColumn
+
+/Search
+
+[](/search)
+
+1.  [Home](/)
+2.  [Tools](/tools)
+3.  Meta Muse
+
+![Meta Muse](https://files.toolcolumn.com/media/meta-muse-256x256.png?v=2026-10-13T05%3A48%3A06.734Z)
+
+AI Personal Agents
+
+# Meta Muse Pricing, Plans and Limits
+
+Meta’s personal AI agent that takes actions across your apps, with a free tier and Power and Maximum plans.
+
+Free plan: Free usage limit that refreshes.
+
+Paid: Power $20 and Maximum $100 a month, plus usage. API billed separately.
+
+Prices checked December 9, 2026 on [meta.com](https://www.meta.com/help/subscriptions/1021145227643680/) · USD as listed
+
+Edited by [Rick Finch](/about#editor) · [How we check](/methodology#daily-price-check) · [Report a price error](mailto:contact@toolcolumn.com?subject=Price%20error%3A%20Meta%20Muse)
+
+[Check prices on meta.com](https://www.meta.com/help/subscriptions/1021145227643680/)
+
+Before you pay: [Muse tokens are not messages](#watchouts)
+
+ToolColumn's pick
+
+Power
+
+Most paying individuals
+
+Cheapest plan that holds up
+
+[Who each plan suits ↓](#buyer-guide)
+
+Picks are ToolColumn's judgment.
+
+Limits & credits
+
+*   [Meta Muse Usage Limits by Plan: Free, Power, Maximum and Muse Code](/learn/meta-muse-usage-limits-by-plan)
+
+[All AI Personal Agents guides](/learn#ai-personal-agents)
+
+1.   [Plans and prices](#plans)
+2.   ·[Guides](#guides)
+3.   ·[Which plan to start on](#buyer-guide)
+4.   ·[Pricing notes](#pricing-notes)
+5.   ·[What buyers often miss](#watchouts)
+6.   ·[Recent changes](#changelog)
+7.   ·[Price history](#price-history)
+8.   ·[Similar tools](#related-tools)
+9.   ·[About Meta Muse](#overview)
+10.  ·[FAQ](#faq)
+11.  ·[Official sources](#sources)
+
+## Meta Muse plans and prices
+
+Source: meta.com · USD as listed
+
+Meta Muse plans and prices. Source: meta.com · USD as listed
+| Plan            | Monthly                         | What you get |
+| --------------- | ------------------------------- | ------------ |
+| Free            | Free usage limit that refreshes |              |
+| $20/mo + usage  | 500M Muse tokens/week           |              |
+| $100/mo + usage | 3B Muse tokens/week             |              |
+| Usage-based     | —                               |              |
+| Usage-based     | —                               |              |
+| Usage-based     | —                               |              |
+| Usage-based     | —                               |              |
+
+Free plans
+
+*   [Free](#plan-free)Free
+
+    Free usage limit that refreshes
+
+Individual plans
+
+*   [Power](#plan-power)$20/mo + usage
+
+    ToolColumn's pick
+
+    500M Muse tokens/week
+
+*   [Maximum](#plan-maximum)$100/mo + usage
+
+    3B Muse tokens/week
+
+API plans
+
+*   [Muse Spark API](#plan-api-muse-spark)Usage-based
+
+*   [Muse Spark API, Contributor mode](#plan-api-muse-spark-contributor)Usage-based
+
+*   [Muse Wonder API](#plan-api-muse-wonder)Usage-based
+
+*   [Muse Image API](#plan-api-muse-image)Usage-based
+
+### Ways to pay less
+
+Muse plans renew monthly; Meta’s help pages list no annual billing option.
+
+How each route bills
+
+*   Muse subscriptions · App subscription · Primary · From $20/mo
+
+    The Muse agent is free with a usage limit; Power ($20 a month) and Maximum ($100 a month) add 500 million and 3 billion Muse tokens a week plus 10 and 20 phone calls a day. Subscribe in the Muse mobile app or at muse.ai; availability is limited.
+
+    Muse app subscription · Recommended · Bundled app · Included in subscription
+
+    Free, Power or Maximum in the Muse app, at muse.ai or, in the US and UK, in WhatsApp.
+
+    Best for: Individuals delegating everyday tasks
+
+    Boundary: Weekly Muse token allowances; free users and subscribers can buy additional Muse tokens, which never expire.
+
+*   Muse Code subscriptions · App subscription · From $5/mo
+
+    Muse Code, the terminal coding agent, has Everyday Usage ($5 a month, 10 to 50 prompts every 5 hours), High (5x, $15), Power (20x, $50, adds Muse Wonder Full) and Maximum (80x, $200) plans; plans default to Contributor mode.
+
+    Muse Code subscription · Bundled app · Shared subscription quota
+
+    A flat monthly plan for the Muse Code CLI, from Everyday to Maximum Usage.
+
+    Best for: Developers coding in the terminal
+
+    Boundary: Covers only the Muse Code CLI key; published plans are $5, $15, $50 and $200 a month.
+
+*   Meta Model API · Direct API · Usage-based API
+
+    Pay-as-you-go per token (Muse Spark, Muse Wonder and Muse Ember), generated image, audio hour, or segmented image and video frame (SAM 3.1); Contributor mode cuts Muse Spark prices in exchange for permission to train on your content.
+
+    Meta Model API · Direct API · Separate API meter
+
+    Pay-as-you-go Muse Spark, Muse Wonder, Muse Ember, Muse Image, Voice Transcribe and Segment Anything Model 3.1.
+
+    Best for: Applications and automation
+
+    Boundary: Billed per token, generated image, segmented image or video frame, or audio hour; Contributor mode lowers Muse Spark prices.
+
+API boundary: Muse subscriptions, Muse Code subscriptions and the Meta Model API are billed separately; a Muse Code plan covers only its CLI key, and other API keys bill pay-as-you-go.
+
+Guides
+
+## Meta Muse guides
+
+### Limits & credits
+
+*   [Meta Muse Usage Limits by Plan: Free, Power, Maximum and Muse CodeMeta Muse Power includes 500 million Muse tokens a week and 10 phone calls a day, Maximum 3 billion tokens a week and 20 phone calls a day; the free limit is not published. Muse Code plans range from 10 to 50 prompts every 5 hours up to 80 times that.](/learn/meta-muse-usage-limits-by-plan)
+
+### Plans & pricing
+
+*   [Muse Code Pricing and Plans: Everyday ($5) vs High ($15) vs Power ($50) vs Maximum ($200)Compare Muse Code's $5, $15, $50 and $200 CLI subscriptions, 5-hour and weekly quotas, Muse Wonder Full access on Power and Maximum, default Contributor mode, and when Meta Model API pay-as-you-go wins.](/learn/muse-code-pricing-and-plans)
+
+### Model comparisons
+
+*   [Muse Wonder vs Muse Spark: Which Meta Model, Where and at What PriceMuse Wonder costs $4 / $20 per million tokens against $1.25 / $4.25 for Muse Spark, Wonder Full is only in Muse Code's $50 and $200 plans, and the Muse agent app still runs on Spark.](/learn/muse-wonder-vs-muse-spark)
+
+### Explainers
+
+*   [What Is Muse Charm? $299 Price, 12-Month 5G Terms and Muse Plan LimitsMeta Muse Charm is a $299 US-only wearable device for Meta's personal AI agent Muse. It includes 12 months of Verizon 5G, works phone-free after setup on a Muse account, and shares your Muse plan's weekly token limits.](/learn/what-is-muse-charm)
+
+[All AI Personal Agents guides](/learn#ai-personal-agents)
+
+Advertisement
+
+Buyer guide
+
+## Meta Muse: start on Power
+
+Meta Muse sells 7 plans: 1 free, 2 individual, 4 API.
+
+### Power$20/mo + usage
+
+ToolColumn's pick
+
+Skip if: You empty the allowance most weeks
+
+Includes: 500 million Muse tokens per week and 10 phone calls per day.
+
+[Check prices on meta.com](https://www.meta.com/help/subscriptions/1021145227643680/)
+
+### FreeFree
+
+Trying a personal agent
+
+Occasional errands and reminders
+
+Skip if: You need daily delegated work
+
+Includes: Usage limit that refreshes; Meta does not publish the amount.
+
+### Maximum$100/mo + usage
+
+Heavy agent use
+
+Long tasks every day
+
+Skip if: Power rarely runs out
+
+Includes: 3 billion Muse tokens per week (six times Power) and 20 phone calls per day.
+
+### Muse Spark APIUsage-based API
+
+Building on Muse models
+
+Developers and prototypes
+
+Skip if: The work is personal errands in the Muse app
+
+Includes: $1.25 per 1M input tokens, $0.15 per 1M cached input tokens and $4.25 per 1M output tokens in Standard mode; no long-context premium.
+
+### Muse Spark API, Contributor modeUsage-based API
+
+Includes: $0.10 per 1M input tokens, $0.002 per 1M cached input tokens and $0.20 per 1M output tokens, in exchange for permission to train on your content.
+
+### Muse Wonder APIUsage-based API
+
+Includes: $4 per 1M input tokens, $0.20 per 1M cached input tokens and $20 per 1M output tokens; Standard mode only.
+
+### Muse Image APIUsage-based API
+
+Includes: $0.01 per generated image, including built-in web and image search.
+
+Notes
+
+## Pricing notes
+
+Meta splits Muse software across three separate bills — the Muse personal agent, the Muse Code terminal agent and the Meta Model API — plus an optional $299 US-only Muse Charm wearable that bills separately for hardware and 12 months of Verizon 5G while drawing from your Muse account's usage pool ([What is Muse Charm?](/learn/what-is-muse-charm)). On the personal agent, Power ($20, 500M weekly tokens) and Maximum ($100, 3B weekly tokens) give no published token-to-task conversion, so testing non-expiring top-ups on Power is safer than jumping straight to Maximum ([Meta Muse usage limits by plan](/learn/meta-muse-usage-limits-by-plan)); personal subscriptions use a Meta account at muse.ai or in the mobile app (App Store and Google Play subscriptions cancel through those stores). On Muse Code and the API, Contributor mode cuts cost sharply in exchange for letting Meta train on your content.
+
+### Muse Code scales to 80x usage at $200; Muse Wonder Full starts at Power $50
+
+Muse Code is billed separately from the Muse personal agent on four monthly tiers defined as multiples of Everyday Usage:
+
+| Muse Code plan | Price      | Usage                          | Adds                                                                                                 |
+| -------------- | ---------- | ------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Everyday Usage | $5/month   | 10 to 50 prompts every 5 hours | Muse Ember, Muse Spark, Muse Wonder and Muse Image, 3D asset creation (Nano), voice mode, web search |
+| High Usage     | $15/month  | 5x Everyday                    | More multimodal inputs, 3D asset creation (Pro)                                                      |
+| Power Usage    | $50/month  | 20x Everyday                   | Muse Wonder Full, early access, higher file uploads                                                  |
+| Maximum Usage  | $200/month | 80x Everyday                   | Everything in Power                                                                                  |
+
+Read the Usage column against Price: High ($15) gives 5x usage for 3x the price, and Power ($50) and Maximum ($200) double usage per dollar compared with Everyday (20x for 10x price and 80x for 40x price, ToolColumn arithmetic). Power is the first tier that unlocks Muse Wonder Full, while Maximum adds volume only. Contributor mode starts enabled on Muse Code subscriptions and can be switched off in settings; upgrades prorate immediately, downgrades take effect next cycle, and uneven workloads can pay per token with an API key instead.
+
+### Contributor mode cuts Muse Spark API rates over 90%; Ember triples past 200K tokens
+
+| Model or service                       | Standard mode                                                                                                                                                               | Contributor mode                                             |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Muse Spark                             | $1.25 input, $4.25 output, $0.15 cached input per 1M tokens                                                                                                                 | $0.10 input, $0.20 output, $0.002 cached input per 1M tokens |
+| Muse Wonder                            | $4 input, $20 output, $0.20 cached input per 1M tokens                                                                                                                      | Not available                                                |
+| Muse Ember (`muse-ember-1.0`)          | Up to 200K input tokens: $0.10 input, $0.50 output, $0.004 cached input per 1M tokens; over 200K input tokens: $0.30 input, $1.50 output, $0.012 cached input per 1M tokens | Not available                                                |
+| Muse Image                             | $0.01 per generated image                                                                                                                                                   | —                                                            |
+| Segment Anything Model 3.1 (`sam-3.1`) | $2.50 per 1,000 images; $0.20 per 1,000 video frames (minimum 50 frames per video request)                                                                                  | —                                                            |
+| Web search grounding                   | $2.50 per 1,000 queries plus tokens                                                                                                                                         | —                                                            |
+| Muse Voice Transcribe                  | $0.18 per hour of audio                                                                                                                                                     | Not available                                                |
+
+As an illustrative workload, 10 million input tokens and 2 million output tokens on Muse Spark cost $21.00 in Standard mode versus $1.40 in Contributor mode — a 93% reduction (ToolColumn arithmetic) — paid for with permission to train on your content and lower rate limits (150 RPM and 3M TPM versus 3,000 RPM and 4M TPM in Standard mode; SAM 3.1 allows 3,000 RPM with no token limit). There is no long-context premium on Muse Wonder or Muse Spark; on Muse Ember, requests over 200,000 input tokens (including cached tokens) bill at three times the base rate for the full request. [Muse Wonder vs Muse Spark](/learn/muse-wonder-vs-muse-spark) covers when Wonder's higher rate pays and where Wonder Full is sold.
+
+Watchouts
+
+## What buyers often miss
+
+1.  ### 1Muse tokens are not messages
+
+    Meta states allowances in Muse tokens per week and does not convert them into messages, tasks or hours.
+
+2.  ### 2Contributor mode trades data for price
+
+    Cheaper API tokens and more Muse Code usage come from letting Meta train on your content; Muse Code subscriptions default to it.
+
+3.  ### 3Limited availability
+
+    Muse and its subscriptions are in limited testing and not offered in every location.
+
+4.  ### 4No refunds on cancellation
+
+    Cancelling keeps benefits to the end of the billing cycle, with no credit or partial refund unless required by law.
+
+Recent updates
+
+## Changelog snapshot
+
+*   November 17, 2026Feature
+
+    Meta launched Meta Muse in Australia on iOS, Android, muse.ai and the Mac app, free for most tasks alongside Power ($20/month) and Maximum ($100/month), with local Australian connectors rolling out progressively.
+
+    [Muse Is Now Available in Australia](https://about.fb.com/news/2026/11/muse-is-now-available-in-australia/) · Verified November 19, 2026
+
+*   October 27, 2026Feature
+
+    Muse became available in Singapore on iOS, Android and muse.ai, free for most of what people need, with AI glasses support coming soon.
+
+    More
+
+    Connectors for partners including Shopee, Grab, Singapore Airlines, Agoda, ShopBack, Klook, Trip.com and Lazada roll out progressively.
+
+    [Muse Is Now Available in Singapore: The World’s First Personal AI Agent Built for Everyone](https://about.fb.com/news/2026/10/muse-is-now-available-in-singapore-the-worlds-first-personal-ai-agent-built-for-everyone/) · Verified October 30, 2026
+
+*   October 23, 2026Feature
+
+    Meta launched Muse in Japan on iOS, Android and muse.ai, its first region outside North America, with most basic features free and subscription plans for heavier use.
+
+    More
+
+    Gmail, Google Calendar and Instagram connectors and partners including Stripe, Shopify, Trip.com, Agoda and Klook came at launch; Mercari, Money Forward ME and Ticket Pia integrations are in progress.
+
+    [Meta、パーソナルAIエージェント「Muse」を日本で提供開始](https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/) · Verified October 30, 2026
+
+## Price history snapshots
+
+How Meta Muse pricing has moved over time: plan lineup shifts, free access changes and starting price updates.
+
+2 archived snapshots
+
+First archivedWhat changed
+
+1.  November 15, 2026Latest[Source page](https://www.meta.com/help/subscriptions/1021145227643680/)
+
+    2 plans had usage terms updated.
+
+    From $20 · Free plan available · Freemium · Hybrid
+
+    Show the 7 plans
+
+    *   Free
+
+        Monthly: $0/mo + usage · Annual: Not listed
+
+        Usage: Usage limit that refreshes; Meta does not publish the amount.
+
+    *   Power
+
+        Monthly: $20/mo + usage · Annual: Not listed
+
+        Usage: 500 million Muse tokens per week and 10 phone calls per day.
+
+    *   Maximum
+
+        Monthly: $100/mo + usage · Annual: Not listed
+
+        Usage: 3 billion Muse tokens per week (six times Power) and 20 phone calls per day.
+
+    *   Muse Spark API
+
+        Monthly: Not listed · Annual: Not listed
+
+        Usage: $1.25 per 1M input tokens, $0.15 per 1M cached input tokens and $4.25 per 1M output tokens in Standard mode; no long-context premium.
+
+    *   Muse Spark API, Contributor mode
+
+        Monthly: Not listed · Annual: Not listed
+
+        Usage: $0.10 per 1M input tokens, $0.002 per 1M cached input tokens and $0.20 per 1M output tokens, in exchange for permission to train on your content.
+
+    *   Muse Wonder API
+
+        Monthly: Not listed · Annual: Not listed
+
+        Usage: $4 per 1M input tokens, $0.20 per 1M cached input tokens and $20 per 1M output tokens; Standard mode only.
+
+    *   Muse Image API
+
+        Monthly: Not listed · Annual: Not listed
+
+        Usage: $0.01 per generated image, including built-in web and image search.
+
+2.  October 13, 2026[Source page](https://www.meta.com/help/subscriptions/1021145227643680/)
+
+    Earliest archived snapshot.
+
+    From $20 · Free plan available · Freemium · Hybrid
+
+    Show the 7 plans
+
+    *   Free
+
+        Monthly: $0/mo + usage · Annual: Not listed
+
+        Usage: Usage limit that refreshes; Meta does not publish the amount.
+
+    *   Power
+
+        Monthly: $20/mo + usage · Annual: Not listed
+
+        Usage: 500 million Muse tokens per week.
+
+    *   Maximum
+
+        Monthly: $100/mo + usage · Annual: Not listed
+
+        Usage: 3 billion Muse tokens per week, six times Power.
+
+    *   Muse Spark API
+
+        Monthly: Not listed · Annual: Not listed
+
+        Usage: $1.25 per 1M input tokens, $0.15 per 1M cached input tokens and $4.25 per 1M output tokens in Standard mode; no long-context premium.
+
+    *   Muse Spark API, Contributor mode
+
+        Monthly: Not listed · Annual: Not listed
+
+        Usage: $0.10 per 1M input tokens, $0.002 per 1M cached input tokens and $0.20 per 1M output tokens, in exchange for permission to train on your content.
+
+    *   Muse Wonder API
+
+        Monthly: Not listed · Annual: Not listed
+
+        Usage: $4 per 1M input tokens, $0.20 per 1M cached input tokens and $20 per 1M output tokens; Standard mode only.
+
+    *   Muse Image API
+
+        Monthly: Not listed · Annual: Not listed
+
+        Usage: $0.01 per generated image, including built-in web and image search.
+
+AI Personal Agents
+
+## Similar tools
+
+[See Meta Muse next to other products on /plans](/plans/assistants-and-coding#plans-row-meta-muse)[Compare Meta Muse vs ChatGPT side by side](/plans/compare?tools=meta-muse%2Cchatgpt)
+
+Similar tools: free tier, cheapest paid plan, top plan and last checked date for each product.
+| Product                                                                                                       | Free tier                                                                                                                 | Cheapest paid plan            | Top plan                        | Last checked |
+| ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ------------------------------- | ------------ |
+| FreeUnlimited text chats with GPT-6 Luna; limited and slower image generation                                 | $8/moGoUS price; may show ads; GPT-6 Luna in Chat; limited GPT-5.6 Terra in Work and Codex on desktop                     | $500/moPro 500                | Prices checked December 9, 2026 |              |
+| FreeLimited daily Chat, Imagine, Voice and Build, plus a starter Cursor allowance; no API, video or Grok Bot. | $8/mo + usagePlusBase weekly pool shared with Cursor (Grok models only there); Grok API access; $80/year billed annually. | $200/mo + usageUltra          | Prices checked December 3, 2026 |              |
+| FreeLimited usage                                                                                             | $20/moProStandard individual usage; Fable 5.2, 5.1 and 5 use paid usage credits from the start                            | $200/moUltra                  | Prices checked December 9, 2026 |              |
+| FreeStandard compute-based limits that refresh every 5 hours up to a weekly cap; no fixed daily count         | $4.99/moGoogle AI Plus2x higher usage access than Free; 200 Google Flow credits; 400 GB storage                           | $199.99/moGoogle AI Ultra 20x | Prices checked December 9, 2026 |              |
+| Free[See plans on the tool page](/tools/hermes-agent)                                                         | $20/mo + usagePlus[See plans on the tool page](/tools/hermes-agent)                                                       | $200/mo + usageUltra          | Prices checked December 9, 2026 |              |
+| No free plan                                                                                                  | From $25/mo[The X Subscription Premium and up](/tools/grok-bot)                                                           | —                             | Prices checked December 9, 2026 |              |
+
+*   [![](https://files.toolcolumn.com/media/chatgpt-256x256.png?v=2026-04-14T08%3A17%3A40.746Z)ChatGPT](/tools/chatgpt)
+
+    Free tier
+
+    FreeUnlimited text chats with GPT-6 Luna; limited and slower image generation
+
+    Cheapest paid plan
+
+    $8/moGoUS price; may show ads; GPT-6 Luna in Chat; limited GPT-5.6 Terra in Work and Codex on desktop
+
+    Top plan
+
+    $500/moPro 500
+
+    Last checked
+
+    Prices checked December 9, 2026
+
+*   [![](https://files.toolcolumn.com/media/grok-256x256.png?v=2026-07-11T07%3A32%3A05.537Z)Grok](/tools/grok)
+
+    Free tier
+
+    FreeLimited daily Chat, Imagine, Voice and Build, plus a starter Cursor allowance; no API, video or Grok Bot.
+
+    Cheapest paid plan
+
+    $8/mo + usagePlusBase weekly pool shared with Cursor (Grok models only there); Grok API access; $80/year billed annually.
+
+    Top plan
+
+    $200/mo + usageUltra
+
+    Last checked
+
+    Prices checked December 3, 2026
+
+*   [![](https://files.toolcolumn.com/media/claude-256x256.png?v=2026-04-14T08%3A18%3A06.655Z)Claude](/tools/claude)
+
+    Free tier
+
+    FreeLimited usage
+
+    Cheapest paid plan
+
+    $20/moProStandard individual usage; Fable 5.2, 5.1 and 5 use paid usage credits from the start
+
+    Top plan
+
+    $200/moUltra
+
+    Last checked
+
+    Prices checked December 9, 2026
+
+*   [![](https://files.toolcolumn.com/media/gemini-256x256.png?v=2026-04-14T08%3A18%3A42.492Z)Gemini](/tools/gemini)
+
+    Free tier
+
+    FreeStandard compute-based limits that refresh every 5 hours up to a weekly cap; no fixed daily count
+
+    Cheapest paid plan
+
+    $4.99/moGoogle AI Plus2x higher usage access than Free; 200 Google Flow credits; 400 GB storage
+
+    Top plan
+
+    $199.99/moGoogle AI Ultra 20x
+
+    Last checked
+
+    Prices checked December 9, 2026
+
+*   [![](https://files.toolcolumn.com/media/hermes-agent-256x256.png?v=2026-11-06T21%3A15%3A28.579Z)Hermes Agent](/tools/hermes-agent)
+
+    Free tier
+
+    Free[See plans on the tool page](/tools/hermes-agent)
+
+    Cheapest paid plan
+
+    $20/mo + usagePlus[See plans on the tool page](/tools/hermes-agent)
+
+    Top plan
+
+    $200/mo + usageUltra
+
+    Last checked
+
+    Prices checked December 9, 2026
+
+*   [![](https://files.toolcolumn.com/media/grok-bot-256x256.png?v=2026-10-22T03%3A54%3A05.845Z)Grok Bot](/tools/grok-bot)
+
+    Free tier
+
+    No free plan
+
+    Cheapest paid plan
+
+    From $25/mo[The X Subscription Premium and up](/tools/grok-bot)
+
+    Top plan
+
+    —
+
+    Last checked
+
+    Prices checked December 9, 2026
+
+Checked in the last 7 days
+
+## About Meta Muse
+
+Meta Muse is Meta's personal AI agent. It takes actions across connected apps and services, keeps working after you close the app, and browses either on a shared cloud computer or inside Chrome's side panel through the Muse Chrome Extension in its own isolated tab group. Users reach it in the Muse mobile and Mac apps, at muse.ai, in Chrome or, in markets such as the US and UK, in WhatsApp, and it creates documents, spreadsheets, PDFs, images and podcasts.
+
+Read the full profile
+
+It suits individuals delegating multi-step errands, inbox and calendar work with approval gates, credential isolation and one-time payment cards, as well as developers using Meta's terminal coding agent or model API. The core caveat is opacity on availability and quotas: Meta publishes neither the free-tier allowance nor a full country list, with launches announced for the US, Canada, Japan, Singapore, Australia and the UK and subscriptions still in limited testing.
+
+The Muse app uses Free and paid weekly-token subscriptions plus non-expiring token top-ups, while Muse Code terminal plans and pay-as-you-go Meta Model API usage are billed separately.
+
+Best for
+
+*   Delegating errands, email and calendar work to an agent that acts across your apps
+*   Messaging an agent in WhatsApp, Chrome's side panel, the Muse app or on a Mac
+*   Coding in the terminal with Muse Code on a flat monthly plan
+*   Developers who want low-cost Muse Spark tokens and accept Contributor mode
+
+Input types
+
+text, image, audio, file, url
+
+Output types
+
+text, image, audio, file
+
+Supported platforms
+
+Web, iOS, Android, Mac, Windows, Linux
+
+Delivery modes
+
+Web app, Mobile app, Desktop app, Chat app, Browser extension, CLI, API
+
+Company
+
+Meta
+
+Category
+
+AI Personal Agents
+
+FAQ
+
+## Common questions
+
+How much does Meta Muse cost?
+
+Muse is free with a usage limit. Power costs $20 a month for 500 million Muse tokens a week and Maximum costs $100 a month for 3 billion.
+
+How much does Muse Code cost?
+
+Meta lists four Muse Code plans by usage: Everyday Usage at $5 a month, High Usage at $15, Power Usage at $50 and Maximum Usage at $200. Muse Code can also be used pay-as-you-go with an API key.
+
+Can I get a refund if I cancel Muse?
+
+Meta gives no credit or partial refund for a cancelled Muse subscription unless the law requires it. Your benefits continue until the end of the billing cycle.
+
+Is Meta Muse free?
+
+Yes, with a usage limit that refreshes. Meta does not publish the free allowance; when you reach it you can upgrade to Power at $20 a month or Maximum at $100 a month, make a one-time purchase of extra Muse tokens, which never expire, or wait for the limit to refresh.
+
+How much usage do Muse Power and Maximum include?
+
+Power includes 500 million Muse tokens a week and Maximum 3 billion, six times as much for five times the price. Meta does not convert Muse tokens into messages or tasks.
+
+Is Muse Code included in a Muse subscription?
+
+No. Muse Code, Meta’s terminal coding agent, has its own Everyday, High, Power and Maximum Usage plans bought through a Meta Model API account, or pay-as-you-go billing.
+
+What does the Muse Spark API cost?
+
+In Standard mode $1.25 per million input tokens and $4.25 per million output tokens. Contributor mode costs $0.10 and $0.20 in exchange for letting Meta train on your content.
+
+Where is Meta Muse available?
+
+Meta publishes no country list. Its newsroom posts announce Muse in the US and Canada in September 2026, in Japan from October 23 (Japan time), in Singapore from October 27, in Australia from November 17, and in the UK from November 23, 2026 for adults 18+. The Japan, Singapore and Australia posts name the iOS and Android apps and muse.ai (with Mac also named for real-time voice), while the UK rollout includes iOS, Android, muse.ai and WhatsApp; Meta's help pages list plan prices in US dollars.
+
+## Keep reading
+
+*   [GuideMuse Code Pricing and Plans: Everyday ($5) vs High ($15) vs Power ($50) vs Maximum ($200)Compare Muse Code's $5, $15, $50 and $200 CLI subscriptions, 5-hour and weekly quotas, Muse Wonder Full access on Power and Maximum, default Contributor mode, and when Meta Model API pay-as-you-go wins.](/learn/muse-code-pricing-and-plans)
+*   [GuideMuse Wonder vs Muse Spark: Which Meta Model, Where and at What PriceMuse Wonder costs $4 / $20 per million tokens against $1.25 / $4.25 for Muse Spark, Wonder Full is only in Muse Code's $50 and $200 plans, and the Muse agent app still runs on Spark.](/learn/muse-wonder-vs-muse-spark)
+
+![](https://files.toolcolumn.com/media/meta-muse-256x256.png?v=2026-10-13T05%3A48%3A06.734Z)
+
+Meta Muse From $20/mo + usage · Free plan
+
+Prices checked December 9, 2026
+
+[Check prices on meta.com](https://www.meta.com/help/subscriptions/1021145227643680/)
+
+## Official sources
+
+Editorial guidance grounded in official product sources.
+
+*   [Muse Charm by Meta product page and FAQs](https://www.meta.com/muse-charm)
+*   [Meta Store Legal Disclosures — Muse Charm](https://www.meta.com/legal/disclosures)
+*   [Muse: Meta’s personal AI agent](https://ai.meta.com/muse)Checked October 13, 2026 UTC
+*   [About Muse subscriptions](https://www.meta.com/help/subscriptions/1021145227643680)Checked December 9, 2026 UTC
+*   [How to get started with Muse](https://www.meta.com/help/superintelligence/1331373868832401)Checked October 13, 2026 UTC
+*   [Cancel your Muse subscription](https://www.meta.com/help/subscriptions/1348439670603568)Checked October 13, 2026 UTC
+*   [Muse Code](https://dev.meta.ai/docs/muse-code)Checked October 13, 2026 UTC
+*   [Muse Code subscriptions](https://dev.meta.ai/docs/muse-code/subscriptions)Checked October 13, 2026 UTC
+
+Show all 15 sources
+
+*   [Meta Model API pricing and rate limits](https://dev.meta.ai/docs/pricing-rate-limits)Checked October 13, 2026 UTC
+*   [How to buy additional Muse tokens](https://www.meta.com/help/subscriptions/28153473374286914)
+*   [Muse launches in Japan (Meta, Japanese)](https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan)
+*   [Muse is now available in Singapore (Meta)](https://about.fb.com/news/2026/10/muse-is-now-available-in-singapore-the-worlds-first-personal-ai-agent-built-for-everyone)
+*   [How your Muse agent browses the web](https://www.meta.com/help/superintelligence/2124746764949121)
+*   [Muse Is Now Available in Australia (Meta)](https://about.fb.com/news/2026/11/muse-is-now-available-in-australia)
+*   [Muse Now Available in the UK (Meta, November 23, 2026)](https://about.fb.com/news/2026/11/muse-now-available-in-the-uk-muse-does-the-work-you-stay-in-control)
+
+Prices come from meta.com's official pricing page; the date at the top of this page is the latest check. [Plan details and limits are reviewed against official pages every month.](/methodology) Picks are ToolColumn's judgment.
+
+Edited by[Rick Finch](/about#editor)
+
+[Report a price error](mailto:contact@toolcolumn.com?subject=Price%20error%3A%20Meta%20Muse)
+
+Updated December 2, 2026
+
+Full profile reviewed November 26, 2026
+
+Reference links
+
+*   [Official site Opens in a new tab.](https://ai.meta.com/muse/)
+*   [Pricing page Opens in a new tab.](https://www.meta.com/help/subscriptions/1021145227643680/)
+*   [Documentation Opens in a new tab.](https://dev.meta.ai/docs)
+
+## Recently published
+
+*   [Claude Duet vs ChatGPT Dots vs Meta Muse: Who Can Get Each and Which to Use](/learn/claude-duet-vs-chatgpt-dots-vs-meta-muse)
+*   [Hermes Agent Plus vs Super vs Ultra: v1.0.0 Features, Cloud Specs and Pay-As-You-Go](/learn/hermes-agent-plus-vs-super-vs-ultra)
+*   [Is Manus Free? What the Free Plan's 300 Daily Credits Cover](/learn/is-manus-free)
+*   [Grok Bot Pricing and Limits by Plan: Is It Free, Which Tier, Weekly Pool](/learn/grok-bot-pricing-by-plan)
+*   [ChatGPT Dots: What They Are, Who Gets Them, Limits and Texting](/learn/chatgpt-dots-explained)
+
+![](https://files.toolcolumn.com/media/meta-muse-256x256.png?v=2026-10-13T05%3A48%3A06.734Z)
+
+## Meta Muse
+
+From $20/mo + usage · Free plan
+
+[Check prices on meta.com](https://www.meta.com/help/subscriptions/1021145227643680/)
+
+Prices checked December 9, 2026
+
+[ToolColumn's pick: Power](#buyer-guide)[Compare plans with other products](/plans/assistants-and-coding#plans-row-meta-muse)
+
+## On this page
+
+1.   [01Plans and prices](#plans)
+2.   [02Guides](#guides)
+3.   [03Which plan to start on](#buyer-guide)
+4.   [04Pricing notes](#pricing-notes)
+5.   [05What buyers often miss](#watchouts)
+6.   [06Recent changes](#changelog)
+7.   [07Price history](#price-history)
+8.   [08Similar tools](#related-tools)
+9.   [09About Meta Muse](#overview)
+10.  [10FAQ](#faq)
+11.  [11Official sources](#sources)
+
+Advertisement
+
+ToolColumn
+
+Prices, plan limits and tradeoffs for AI tools, checked against official vendor pages.
+
+Official vendor sources · Dated verification checks
+
+Explore
+
+[Plans & limits](/plans)[Calculators](/calculators)[Learn](/learn)[Tools](/tools)[Plan changes](/plans/changes)
+
+Trust
+
+[Methodology](/methodology)[Disclosure](/disclosure)[About](/about)[Contact](/contact)
+
+Prices and limits come from official vendor pages. Comparisons and recommendations are our editorial judgment.
+
+ToolColumn is an independent publication and is not affiliated with or endorsed by any listed vendor. Product names, logos and trademarks belong to their respective owners.
+
+[Privacy](/privacy)[Cookies](/cookies)[Privacy and cookie settings](/cookies#manage-cookies)

@@ -1,0 +1,26 @@
+--- app deletions staged ---
+D	app/.dockerignore
+D	app/Dockerfile
+D	app/d5lang/.github/ISSUE_TEMPLATE/bug_report.md
+D	app/d5lang/.github/ISSUE_TEMPLATE/feature_request.md
+D	app/d5lang/.github/pull_request_template.md
+D	app/d5lang/.github/workflows/ci.yml
+D	app/d5lang/.gitignore
+D	app/d5lang/CHANGELOG.md
+D	app/d5lang/CODE_OF_CONDUCT.md
+D	app/d5lang/CONTRIBUTING.md
+D	app/d5lang/DOKUMENTATION.md
+D	app/d5lang/LICENSE
+D	app/d5lang/Makefile
+D	app/d5lang/README.md
+D	app/d5lang/SECURITY.md
+D	app/d5lang/d5lang.c
+D	app/d5lang/docs/screenshots/02-rewrite-roast.png
+D	app/d5lang/docs/screenshots/03-explain.png
+D	app/d5lang/docs/screenshots/README.md
+D	app/d5lang/examples/hello.d5
+D	app/d5lang/examples/hosting.d5
+D	app/d5lang/examples/shine.d5
+D	app/d5lang/spec/d5lang_spec.md
+D	app/d5lang/tests/smoke.py
+D	app/index.html

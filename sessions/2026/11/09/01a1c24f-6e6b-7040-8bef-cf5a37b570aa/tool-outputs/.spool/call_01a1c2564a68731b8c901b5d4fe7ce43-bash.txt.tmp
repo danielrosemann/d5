@@ -1,0 +1,22 @@
+[
+    {
+        "slug":  "ai-\u0026-llm-projects-ai-assistant-html,-css,-javascript,-python-(flask)-for-openai-api",
+        "name":  "ai assistant html, css, javascript, python (flask) for openai api",
+        "category":  "AI \u0026 LLM Projects",
+...TAIL...
+        "category":  "Utilities \u0026 Desktop Tools",
+        "stack":  "Python",
+        "status":  "Standalone for now: Python app. Planned port into the ShadowCore app.",
+        "path":  "projects/utilities-\u0026-desktop-tools-youtube-downloader",
+        "hasReadme":  true,
+        "hasLicense":  false
+    }
+]
+---JS TAIL---
+        "path":  "projects/utilities-\u0026-desktop-tools-youtube-downloader",
+        "hasReadme":  true,
+        "hasLicense":  false
+    }
+];
+---JS COUNT---
+76

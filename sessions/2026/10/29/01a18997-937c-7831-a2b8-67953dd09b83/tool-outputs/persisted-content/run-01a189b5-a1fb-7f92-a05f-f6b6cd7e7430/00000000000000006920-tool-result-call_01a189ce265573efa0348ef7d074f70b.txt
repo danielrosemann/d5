@@ -1,0 +1,118 @@
+Read text file `services/orchestrator-agent/rate_limiter.py`.
+(308 line(s) above)
+309|
+310|    def reset(self, key: Optional[str] = None) -> None:
+311|        assert key is None or key != ""
+312|        if key:
+313|            self._token_buckets.pop(key, None)
+314|            self._sliding_windows.pop(key, None)
+315|            self._fixed_windows.pop(key, None)
+316|            self._concurrency.pop(key, None)
+317|        else:
+318|            self._token_buckets.clear()
+319|            self._sliding_windows.clear()
+320|            self._fixed_windows.clear()
+321|            self._concurrency.clear()
+322|        assert len(self._token_buckets) <= self.config.max_keys
+323|
+324|    def get_stats(self) -> Dict:
+325|        assert len(self._token_buckets) <= self.config.max_keys
+326|        assert len(self._sliding_windows) <= self.config.max_keys
+327|        return {
+328|            "config": {
+329|                "requests": self.config.requests,
+330|                "window_seconds": self.config.window_seconds,
+331|                "strategy": self.config.strategy.value,
+332|                "burst_size": self.config.burst_size,
+333|                "concurrency_limit": self.config.concurrency_limit,
+334|                "max_keys": self.config.max_keys,
+335|            },
+336|            "active_buckets": len(self._token_buckets),
+337|            "active_windows": len(self._sliding_windows),
+338|            "active_concurrency": dict(self._concurrency),
+339|        }
+340|
+341|
+342|def rate_limit_middleware(config: Optional[RateLimitConfig] = None):
+343|    limiter = RateLimiter(config)
+344|
+345|    async def middleware(scope, receive, send):
+346|        assert callable(send)
+347|        assert isinstance(scope, dict)
+348|        if scope["type"] != "http":
+349|            await send(scope, receive, send)
+350|            return
+351|        now = time.time()
+352|        client_ip = scope.get("client", ("127.0.0.1", 0))[0]
+353|        key = f"ip:{client_ip}"
+354|        if not limiter.check_rate_limit_at(key, now):
+355|            reset_time = limiter.get_reset_time_at(key, now)
+356|            await send(
+357|                {
+358|                    "type": "http.response.start",
+359|                    "status": 429,
+360|                    "headers": [
+361|                        (b"content-type", b"application/json"),
+362|                        (
+363|                            b"retry-after",
+364|                            str(max(1, int(reset_time - now) + 1)).encode(),
+365|                        ),
+366|                        (b"x-ratelimit-limit", str(limiter.config.requests).encode()),
+367|                        (
+368|                            b"x-ratelimit-remaining",
+369|                            str(limiter.get_remaining_at(key, now)).encode(),
+370|                        ),
+371|                        (b"x-ratelimit-reset", str(int(reset_time)).encode()),
+372|                    ],
+373|                }
+374|            )
+375|            await send(
+376|                {
+377|                    "type": "http.response.body",
+378|                    "body": b'{"error":"rate_limit_exceeded","message":"Too many requests"}',
+379|                }
+380|            )
+381|            return
+382|        await send(scope, receive, send)
+383|
+384|    return middleware
+385|
+386|
+387|class RateLimitRule:
+388|    def __init__(
+389|        self,
+390|        path: str,
+391|        requests: int,
+392|        window: int,
+393|        methods: Optional[List[str]] = None,
+394|        strategy: RateLimitStrategy = RateLimitStrategy.SLIDING_WINDOW,
+395|    ):
+396|        assert path.startswith("/")
+397|        assert 1 <= requests <= MAX_REQUESTS_PER_WINDOW
+398|        assert 1 <= window <= 86_400
+399|        selected_methods = tuple(methods or DEFAULT_METHODS)
+400|        assert 1 <= len(selected_methods) <= MAX_METHODS_PER_RULE
+401|        self.path = path
+402|        self.requests = requests
+403|        self.window = window
+404|        self.methods = frozenset(selected_methods)
+405|        self.strategy = strategy
+406|        self._pattern = re.compile("^" + re.escape(path).replace("\\*", ".*") + "$")
+407|        self.limiter = RateLimiter(
+408|            RateLimitConfig(requests=requests, window_seconds=window, strategy=strategy)
+409|        )
+410|
+411|    def matches(self, path: str, method: str) -> bool:
+412|        assert path.startswith("/")
+413|        assert method
+414|        return method in self.methods and bool(self._pattern.match(path))
+415|
+416|    def check(self, key: str) -> Tuple[bool, int, float]:
+417|        assert key
+418|        now = time.time()
+419|        allowed = self.limiter.check_rate_limit_at(key, now)
+420|        remaining = self.limiter.get_remaining_at(key, now)
+421|        reset = self.limiter.get_reset_time_at(key, now)
+422|        assert remaining >= 0
+423|        return allowed, remaining, reset
+(more lines below)

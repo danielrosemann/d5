@@ -1,0 +1,71 @@
+Read text file `scripts/generate-env.ps1`.
+1|# Fill missing or placeholder secrets in .env with secure random values.
+2|# Idempotent: existing real values are left untouched.
+3|param()
+4|
+5|$ErrorActionPreference = 'Stop'
+6|
+7|$rootDir = Split-Path -Parent $PSScriptRoot
+8|$envFile = Join-Path $rootDir '.env'
+9|$example = Join-Path $rootDir '.env.example'
+10|
+11|$placeholders = @(
+12|    'CHANGE_ME',
+13|    'your_discord_bot_token_here',
+14|    'your_jwt_secret_key_here',
+15|    'your_pterodactyl_api_key_here',
+16|    'infra_pilot_dev_password',
+17|    'local-dev-anon-key'
+18|)
+19|
+20|function New-RandomSecret {
+21|    $bytes = New-Object byte[] 32
+22|    $rng = New-Object Security.Cryptography.RNGCryptoServiceProvider
+23|    try {
+24|        $rng.GetBytes($bytes)
+25|    } finally {
+26|        $rng.Dispose()
+27|    }
+28|    return ([Convert]::ToBase64String($bytes)) -replace '[^a-zA-Z0-9]', ''
+29|}
+30|
+31|function Set-SecretValue {
+32|    param([string]$Key, [string]$Value)
+33|
+34|    $lines = @(Get-Content $envFile)
+35|    $index = -1
+36|    for ($i = 0; $i -lt $lines.Count; $i++) {
+37|        if ($lines[$i] -match "^$([regex]::Escape($Key))=") {
+38|            $index = $i
+39|            break
+40|        }
+41|    }
+42|
+43|    if ($index -ge 0) {
+44|        $current = ($lines[$index] -split '=', 2)[1].Trim()
+45|        if ($current -eq '' -or $placeholders -contains $current) {
+46|            $lines[$index] = "$Key=$Value"
+47|            Set-Content -Path $envFile -Value $lines -Encoding ascii
+48|            Write-Host "Set $Key"
+49|        } else {
+50|            Write-Host "$Key already set, skipping"
+51|        }
+52|    } else {
+53|        Add-Content -Path $envFile -Value "$Key=$Value" -Encoding ascii
+54|        Write-Host "Appended $Key"
+55|    }
+56|}
+57|
+58|if (-not (Test-Path -LiteralPath $envFile)) {
+59|    Copy-Item $example $envFile
+60|    Write-Host "Created $envFile from .env.example"
+61|}
+62|
+63|Set-SecretValue 'POSTGRES_PASSWORD' (New-RandomSecret)
+64|Set-SecretValue 'GITHUB_WEBHOOK_SECRET' (New-RandomSecret)
+65|Set-SecretValue 'GITOPS_WEBHOOK_TOKEN' (New-RandomSecret)
+66|Set-SecretValue 'FEDERATION_API_TOKEN' (New-RandomSecret)
+67|Set-SecretValue 'DISCORD_TOKEN' (New-RandomSecret)
+68|Set-SecretValue 'PTERODACTYL_API_KEY' (New-RandomSecret)
+69|
+70|Write-Host "Done. Review $envFile before starting services."

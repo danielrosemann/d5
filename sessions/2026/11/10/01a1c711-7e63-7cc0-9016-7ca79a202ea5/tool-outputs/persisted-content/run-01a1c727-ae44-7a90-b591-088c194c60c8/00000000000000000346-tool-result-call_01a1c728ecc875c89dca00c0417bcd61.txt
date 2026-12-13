@@ -1,0 +1,178 @@
+Read text file `projects/browser-games-snake/main.py`. Line endings: CRLF (rendered as LF).
+1|import pygame
+2|import random
+3|
+4|import pygame
+5|import random
+6|
+7|BLACK = (0, 0, 0)
+8|WHITE = (255, 255, 255)
+9|GREEN = (0, 255, 0)
+10|RED = (255, 0, 0)
+11|
+12|WIDTH = 800
+13|HEIGHT = 600
+14|
+15|BLOCK_SPEED = 20
+16|
+17|class Snake:
+18|    def __init__(self):
+19|        self.segments = [(WIDTH / 2, HEIGHT / 2)]
+20|        self.direction = "up"
+21|        self.score = 0  # Initialize score
+22|
+23|    def update(self):
+24|        head_x, head_y = self.segments[0]
+25|
+26|        if self.direction == "up":
+27|            head_y -= BLOCK_SPEED
+28|        elif self.direction == "down":
+29|            head_y += BLOCK_SPEED
+30|        elif self.direction == "left":
+31|            head_x -= BLOCK_SPEED
+32|        elif self.direction == "right":
+33|            head_x += BLOCK_SPEED
+34|
+35|        self.segments.insert(0, (head_x, head_y))
+36|        self.segments.pop()
+37|
+38|    def draw(self, screen):
+39|        for segment in self.segments:
+40|            pygame.draw.rect(screen, GREEN, (segment[0], segment[1], BLOCK_SIZE, BLOCK_SIZE))
+41|
+42|    def move_up(self):
+43|        if self.direction != "down":
+44|            self.direction = "up"
+45|
+46|    def move_down(self):
+47|        if self.direction != "up":
+48|            self.direction = "down"
+49|
+50|    def move_left(self):
+51|        if self.direction != "right":
+52|            self.direction = "left"
+53|
+54|    def move_right(self):
+55|        if self.direction != "left":
+56|            self.direction = "right"
+57|
+58|class Food:
+59|    def __init__(self):
+60|        self.x = random.randint(0, WIDTH / BLOCK_SIZE - 1) * BLOCK_SIZE
+61|        self.y = random.randint(0, HEIGHT / BLOCK_SIZE - 1) * BLOCK_SIZE
+62|
+63|    def draw(self, screen):
+64|        pygame.draw.rect(screen, RED, (self.x, self.y, BLOCK_SIZE, BLOCK_SIZE))
+65|
+66|# Implement game over condition and score tracking functionality
+67|
+68|if __name__ == '__main__':
+69|    main()
+70|
+71|SCHWARZ = (0, 0, 0)
+72|WEISS = (255, 255, 255)
+73|GRUEN = (0, 255, 0)
+74|ROT = (255, 0, 0)
+75|
+76|BREITE = 800
+77|HOEHE = 600
+78|
+79|BLOCK_GESCHWINDIGKEIT = 20
+80|
+81|class Snake:
+82|    def __init__(self):
+83|        self.segments = [(BREITE / 2, HOEHE / 2)]
+84|        self.richtung = "up"
+85|
+86|    def update(self):
+87|        kopf_x, kopf_y = self.segments[0]
+88|
+89|        if self.richtung == "up":
+90|            kopf_y -= BLOCK_GESCHWINDIGKEIT
+91|        elif self.richtung == "down":
+92|            kopf_y += BLOCK_GESCHWINDIGKEIT
+93|        elif self.richtung == "left":
+94|            kopf_x -= BLOCK_GESCHWINDIGKEIT
+95|        elif self.richtung == "right":
+96|            kopf_x += BLOCK_GESCHWINDIGKEIT
+97|
+98|        self.segments.insert(0, (kopf_x, kopf_y))
+99|        self.segments.pop()
+100|
+101|    def draw(self, screen):
+102|        for segment in self.segments:
+103|            pygame.draw.rect(screen, GRUEN, (segment[0], segment[1], BLOCK_GROESSE, BLOCK_GROESSE))
+104|
+105|    def bewege_nach_oben(self):
+106|        if self.richtung != "down":
+107|            self.richtung = "up"
+108|
+109|    def bewege_nach_unten(self):
+110|        if self.richtung != "up":
+111|            self.richtung = "down"
+112|
+113|    def bewege_nach_links(self):
+114|        if self.richtung != "right":
+115|            self.richtung = "left"
+116|
+117|    def bewege_nach_rechts(self):
+118|        if self.richtung != "left":
+119|            self.richtung = "right"
+120|
+121|class Obst:
+122|    def __init__(self):
+123|        self.x = random.randint(0, BREITE / BLOCK_GROESSE - 1) * BLOCK_GROESSE
+124|        self.y = random.randint(0, HOEHE / BLOCK_GROESSE - 1) * BLOCK_GROESSE
+125|
+126|    def draw(self, screen):
+127|        pygame.draw.rect(screen, ROT, (self.x, self.y, BLOCK_GROESSE, BLOCK_GROESSE))
+128|
+129|def main():
+130|    pygame.init()
+131|
+132|    screen = pygame.display.set_mode((BREITE, HOEHE))
+133|    pygame.display.set_caption("Snake")
+134|
+135|    clock = pygame.time.Clock()
+136|
+137|    snake = Snake()
+138|    obst = Obst()
+139|
+140|    game_over = False
+141|
+142|    while not game_over:
+143|        for event in pygame.event.get():
+144|            if event.type == pygame.QUIT:
+145|                game_over = True
+146|            elif event.type == pygame.KEYDOWN:
+147|                if event.key == pygame.K_UP:
+148|                    snake.bewege_nach_oben()
+149|                elif event.key == pygame.K_DOWN:
+150|                    snake.bewege_nach_unten()
+151|                elif event.key == pygame.K_LEFT:
+152|                    snake.bewege_nach_links()
+153|                elif event.key == pygame.K_RIGHT:
+154|                    snake.bewege_nach_rechts()
+155|
+156|        snake.update()
+157|
+158|        if (snake.segments[0][0] == obst.x and snake.segments[0][1] == obst.y):
+159|            snake.segments.append((obst.x, obst.y))
+160|            obst = Obst()
+161|
+162|        if (snake.segments[0][0] < 0 or snake.segments[0][0] >= BREITE or
+163|            snake.segments[0][1] < 0 or snake.segments[0][1] >= HOEHE or
+164|            snake.segments[0] in snake.segments[1:]):
+165|            game_over = True
+166|
+167|        screen.fill(SCHWARZ)
+168|        snake.draw(screen)
+169|        obst.draw(screen)
+170|
+171|        pygame.display.flip()
+172|        clock.tick(10)
+173|
+174|    pygame.quit()
+175|
+176|if __name__ == '__main__':
+177|    main()

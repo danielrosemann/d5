@@ -1,0 +1,107 @@
+Read text file `tests/cli/test_doctor_tui.py`.
+1|"""Unit tests for the doctor command group and its helpers."""
+2|
+3|import json
+4|import sys
+5|import types
+6|from unittest.mock import MagicMock
+7|
+8|import pytest
+9|from typer.testing import CliRunner
+10|
+11|DOCTOR = "cli.ipilot.commands.doctor"
+12|
+13|
+14|@pytest.fixture
+15|def runner(tmp_path, monkeypatch):
+16|    config_dir = tmp_path / ".ipilot"
+17|    monkeypatch.setattr("cli.ipilot.config.CONFIG_DIR", str(config_dir))
+18|    monkeypatch.setattr(
+19|        "cli.ipilot.config.CONFIG_FILE", str(config_dir / "config.json")
+20|    )
+21|    return CliRunner()
+22|
+23|
+24|@pytest.fixture
+25|def invoke(runner):
+26|    from cli.ipilot.main import app as main_app
+27|
+28|    return lambda args, **kwargs: runner.invoke(main_app, args, **kwargs)
+29|
+30|
+31|def _healthy_helpers(monkeypatch):
+32|    monkeypatch.setattr(
+33|        DOCTOR + "._memory_usage",
+34|        lambda: {"total_gb": 16, "available_gb": 8, "used_pct": 50},
+35|    )
+36|    monkeypatch.setattr(
+37|        DOCTOR + "._disk_usage",
+38|        lambda path: {
+39|            "path": path,
+40|            "total_gb": 100,
+41|            "used_gb": 50,
+42|            "free_gb": 50,
+43|            "used_pct": 50,
+44|        },
+45|    )
+46|    monkeypatch.setattr(
+47|        DOCTOR + "._load_average", lambda: {"1m": 0.1, "5m": 0.1, "15m": 0.1}
+48|    )
+49|    monkeypatch.setattr(DOCTOR + ".shutil.which", lambda name: f"/usr/bin/{name}")
+50|    monkeypatch.setattr(DOCTOR + ".os.path.exists", lambda p: "ssh" in p)
+51|    monkeypatch.setattr(DOCTOR + ".os.listdir", lambda p: ["id_a.pub", "id_b.pub"])
+52|
+53|    class HealthyClient:
+54|        def health_check(self):
+55|            return {"status": "ok"}
+56|
+57|    monkeypatch.setattr(DOCTOR + ".ApiClient", lambda *a, **k: HealthyClient())
+58|    monkeypatch.setattr(
+59|        DOCTOR + ".load_config",
+60|        lambda: {"profile": "default", "api_url": "http://x", "token": "t"},
+61|    )
+62|
+63|
+64|class TestDoctorCommand:
+65|    def test_all_checks_pass(self, invoke, monkeypatch):
+66|        _healthy_helpers(monkeypatch)
+67|        result = invoke(["doctor", "doctor"])
+68|        assert result.exit_code == 0
+69|        assert "Python Version" in result.output
+70|        assert "Load Average" in result.output
+71|        assert "All checks passed!" in result.output
+72|
+73|    def test_warnings_are_reported(self, invoke, monkeypatch):
+74|        monkeypatch.setattr(
+75|            DOCTOR + "._memory_usage",
+76|            lambda: {"total_gb": 16, "available_gb": 1, "used_pct": 90},
+77|        )
+78|        monkeypatch.setattr(
+79|            DOCTOR + "._disk_usage",
+80|            lambda path: {
+81|                "path": path,
+82|                "total_gb": 100,
+83|                "used_gb": 95,
+84|                "free_gb": 5,
+85|                "used_pct": 95,
+86|            },
+87|        )
+88|        monkeypatch.setattr(
+89|            DOCTOR + "._load_average", lambda: {"1m": 99.0, "5m": 1.0, "15m": 1.0}
+90|        )
+91|        monkeypatch.setattr(
+92|            DOCTOR + ".shutil.which",
+93|            lambda name: "/usr/bin/ipilot" if name == "ipilot" else None,
+94|        )
+95|        monkeypatch.setattr(DOCTOR + ".os.path.exists", lambda p: False)
+96|        monkeypatch.setattr(
+97|            DOCTOR + ".load_config", lambda: {"profile": None, "api_url": "http://x"}
+98|        )
+99|        result = invoke(["doctor", "doctor"])
+100|        assert result.exit_code == 0
+101|        assert "warning(s) found" in result.output
+102|        assert "Load Average" in result.output
+103|
+104|    def test_failures_with_fix_flag(self, invoke, monkeypatch):
+105|        monkeypatch.setattr(
+(more lines below)

@@ -1,0 +1,18 @@
+Invoke-Expression : In Zeile:1 Zeichen:41
++ git checkout -b traumalang-wild-go-port && git add traumalang-wild-go ...
++                                         ~~
+Das Token "&&" ist in dieser Version kein gÅltiges Anweisungstrennzeichen.
+In Zeile:1 Zeichen:71
++ ... t -b traumalang-wild-go-port && git add traumalang-wild-go && git com ...
++                                                                ~~
+Das Token "&&" ist in dieser Version kein gÅltiges Anweisungstrennzeichen.
+In Zeile:1 Zeichen:207
++ ... ript)" -m "Co-authored-by: Muse Code <muse-code@meta.com>" && git pus ...
++                                                                ~~
+Das Token "&&" ist in dieser Version kein gÅltiges Anweisungstrennzeichen.
+In Zeile:1 Zeichen:492
++ ... tCode=$LASTEXITCODE';Invoke-Expression $__tbhProxyOnlyCommand;if($nul ...
++                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ParserError: (:) [Invoke-Expression], ParseException
+    + FullyQualifiedErrorId : InvalidEndOfLine,Microsoft.PowerShell.Commands.InvokeExpressionCommand
+ 

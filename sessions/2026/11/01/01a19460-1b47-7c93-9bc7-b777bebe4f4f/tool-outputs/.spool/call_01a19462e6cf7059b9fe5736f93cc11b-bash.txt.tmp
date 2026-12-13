@@ -1,0 +1,40 @@
+Switched to branch 'main'
+Your branch is behind 'origin/main' by 4 commits, and can be fast-forwarded.
+  (use "git pull" to update your local branch)
+Updating 4dc9b00..0af973f
+Fast-forward
+ .github/workflows/ci.yml                           |   2 +-
+ .github/workflows/screenshots.yml                  |  12 +-
+ TRAUMALANG-GAPS.md                                 |  14 +
+ cli/ipilot/commands/gitops.tl                      |   3 +
+ cli/ipilot/commands/gitops/__init__.py             |  58 ++++
+ cli/ipilot/commands/gitops/blame.py                | 217 ++++++++++++++
+ cli/ipilot/commands/gitops/blame.tl                |  12 +
+ services/discord-service/package-lock.json         |   6 +-
+ services/management-panel/README.md                |  15 +
+ services/management-panel/package-lock.json        |   6 +-
+ services/management-panel/server/git-blame.ts      | 175 +++++++++++
+ services/management-panel/server/index.ts          |  45 ++-
+ services/management-panel/server/openapi.ts        |  13 +
+ services/management-panel/src/App.tsx              |   2 +
+ .../management-panel/src/components/Sidebar.tsx    |   6 +
+ services/management-panel/src/pages/GitBlame.tsx   | 109 +++++++
+ .../tests/integration/git-blame.test.ts            | 143 +++++++++
+ .../management-panel/tests/unit/git-blame.test.ts  | 136 +++++++++
+ tests/cli/test_gitops_blame.py                     | 321 +++++++++++++++++++++
+ tests/cli/test_gitops_blame.tl                     |  13 +
+ wiki/04-Usage-Examples.md                          |   2 +
+ wiki/05-CLI-Reference.md                           |   2 +
+ 22 files changed, 1303 insertions(+), 9 deletions(-)
+ create mode 100644 cli/ipilot/commands/gitops/blame.py
+ create mode 100644 cli/ipilot/commands/gitops/blame.tl
+ create mode 100644 services/management-panel/server/git-blame.ts
+ create mode 100644 services/management-panel/src/pages/GitBlame.tsx
+ create mode 100644 services/management-panel/tests/integration/git-blame.test.ts
+ create mode 100644 services/management-panel/tests/unit/git-blame.test.ts
+ create mode 100644 tests/cli/test_gitops_blame.py
+ create mode 100644 tests/cli/test_gitops_blame.tl
+## main...origin/main
+0af973f chore(deps): bump follow-redirects in /services/discord-service (#476)
+898c3e1 chore(deps): bump follow-redirects in /services/management-panel (#477)
+cd38742efcdb4c539a4dbedc6f778c57fa7513f2	refs/heads/weekly-release-workflow

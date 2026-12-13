@@ -1,0 +1,178 @@
+=====1524a14=====
+commit 1524a14df1b5bdd5a96362ef9d92f13ef49c67ae
+Author: Daniel Rosemann <daniel.rosemann10@gmail.com>
+Date:   Sun Oct 11 18:04:12 2026 +0200
+
+    Enhance README with new tech and project details
+    
+    Updated the README to include new technologies and projects, adding React/TUI to the Full-Stack section and introducing a new project 'ed-docs'.
+
+ README.md | 65 ++++++++++++++++++++++++++++++++++++---------------------------
+ 1 file changed, 37 insertions(+), 28 deletions(-)
+commit 1524a14df1b5bdd5a96362ef9d92f13ef49c67ae
+Author: Daniel Rosemann <daniel.rosemann10@gmail.com>
+Date:   Sun Oct 11 18:04:12 2026 +0200
+
+    Enhance README with new tech and project details
+    
+    Updated the README to include new technologies and projects, adding React/TUI to the Full-Stack section and introducing a new project 'ed-docs'.
+
+diff --git a/README.md b/README.md
+index 972d88d..2955613 100644
+--- a/README.md
++++ b/README.md
+@@ -9,7 +9,7 @@ Ich lebe für **Technik, IT-Infrastruktur und künstliche Intelligenz**. Learnin
+ ## Mein Stack
+ *Das ist mein privater Stack für eigene Projekte – im Betrieb nutze ich den dort vorgegebenen Stack.*
+ 
+-**Full-Stack:** `HTML` • `CSS` • `JavaScript` • `Java` • `PHP` • `Python`
++**Full-Stack:** `HTML` • `CSS` • `JavaScript` • `Java` • `PHP` • `Python` • `React / TUI`
+ **Infra & Server:** `Docker` • `Linux` • `NGINX` • `Apache` • `Proxmox` • `Velocity` • `KVM / libvirt`
+ **Panels (viel Erfahrung):** `Pterodactyl` • `Coolify` – aktuell nutze ich aber lieber pure Docker für meine Services, weniger Overhead, mehr Kontrolle
+ **Datenbanken:** `MariaDB` – sehr viel Erfahrung im produktiven Einsatz • `Supabase` – Cloud und Self-Hosted ausgiebig getestet
+@@ -54,57 +54,66 @@ Zwischendurch **Vercel** und **Kinsta** getestet – beste Dev-Experience mit Ed
+ - **3 Helpdesk-Praktika** – 2 Schule + 1 freiwillig, unbezahlt aus Freude am Werk
+ - **YouTube & Streaming** – über 2000 Videos produziert, hunderte Stunden live gestreamt. Community-Aufbau, Live-Technik, Konstanz gelernt.
+ 
+-## Open Source – Meine 6 aktiven Repos
++## Open Source – Meine 7 aktiven Repos
+ 
+ ### 🚀 1. infra-pilot – Basis für meine Hosting-Firma
+ **Learning project: VPS management CLI + Dashboard** | TypeScript, Python, React/Express, Docker
+ > Ursprünglich `dmh-hosting` – first commit am 09.03.2025 nur mit `README.md` `# dmh-hosting`. Entstanden aus dem DMH Network. Wir wollten dann doch kein Public Hosting machen – zu viele Probleme mit Abuse, Cyberkriminellen, Fraud. Gepivotet zu einem internen Tool um eigene Infra zu managen. Weg von Pterodactyl/Coolify, hin zu purem Docker. Das ist heute die Basis für meine geplante IT-Firma.
+ 
+-`orchestrator-agent :8500 | management-panel :5173/:3001 | monitoring & discord profiles`
+-
+ ### 🧱 2. streuland – Mein Plot-System für ShadowUnity
+ **Paper Plugin Java/Maven für Paper 1.16.5**
+-> First commit `bfbadcb` am 01.02.2025 – 28 files. Entstanden weil ich ein Plotsystem machen wollte und "CB Nature" auf GrieferGames mochte, aber der CityBuild ziemlich tot war und nur für AFK Farmen genutzt wurde. Ich wusste, man kann Vanilla World-Gen mit besseren Plots als Standard-Grid verwenden. Kein hässliches Grid mehr, sondern zufällig verteilte Plots mit automatischen Pfaden, geschützt, mit District Progression, Markt und Clan Wars.
++> First commit `bfbadcb` am 01.02.2025 – 28 files. Entstanden weil ich ein Plotsystem machen wollte und "CB Nature" auf GrieferGames mochte, aber der CityBuild ziemlich tot war und nur für AFK Farmen genutzt wurde. Ich wusste, man kann Vanilla World-Gen mit besseren Plots als Standard-Grid verwenden.
+ 
+ ### 📝 3. forgecms – Weil ich immer bloggen wollte
+ **Flask + MariaDB Blog/CMS mit Docker**
+-> Ich wollte immer mal einen Blog machen, aber hatte keine Zeit und kein Impressum für eine Webseite (in DE = Abmahn-Risiko). Deshalb nie live gegangen. Bietet Auth, Draft/Scheduled/Published Workflow, Markdown, Media Uploads, Single-Server + Enterprise Mode (2 App Container hinter NGINX). Perfekt für `d5niel.de` und ShadowUnity News wenn Impressum steht.
++> Ich wollte immer mal einen Blog machen, aber hatte keine Zeit und kein Impressum für eine Webseite (in DE = Abmahn-Risiko). Deshalb nie live gegangen. Bietet Auth, Draft/Scheduled/Published Workflow, Markdown, Media Uploads.
+ 
+ ### 🤖 4. ai-chat-webui – Lokal statt Cloud
+-**Privacy-focused Ollama WebUI – pure JavaScript, kein Framework**
+-> First commit `bc38708` am 14.03.2025, hieß noch `super-fast-ai-chat`. Früher dachte ich: "Lieber meinen $5 VPS auf 100% CPU haben als ein paar Cent an Inference Provider zu zahlen". Mittlerweile würde ich das meiste in der Cloud machen und nur lokale 4B Modelle für wirklich private Dinge nutzen. Genau dafür: `index.html` öffnen, `http://localhost:11434` – alles bleibt lokal.
++**Privacy-focused Ollama WebUI – pure JavaScript**
++> First commit `bc38708` am 14.03.2025, hieß noch `super-fast-ai-chat`. Früher dachte ich: "Lieber meinen $5 VPS auf 100% CPU haben als ein paar Cent an Inference Provider zu zahlen". Heute Cloud + lokale 4B Modelle nur für wirklich private Dinge.
+ 
+ ### 🎮 5. stranded-horizons – Mein Browser-Game Traum
+ **Vanilla HTML/CSS/JS Survival Game – einziges Projekt mit Vercel Auto-Deploys**
+-> First commit `3a668c7` am 08.04.2025 – 18 files, `PROJECT-IDEA` war noch ein großes Multiplayer Survival RPG. Ich wollte schon immer ein (Browser) Spiel (RPG vor allem), hatte nie die Zeit (jetzt noch weniger um kreativ zu sein). Einziges Repo mit Vercel Auto-Deploys – Free Tier wird um Weltjahre nicht genutzt, nur Hater die nie was probieren sagen das um nie etwas profen zu müssen. Nächstes Experiment: "Loop Engineering" – 3 KVM VMs (Worker/Production/Management) mit 3 OpenCode Agents die parallel an Audio/UI, Gameplay und Balancing schrauben.
++> First commit `3a668c7` am 08.04.2025 – 18 files. Ich wollte schon immer ein Browser Spiel (RPG vor allem), hatte nie die Zeit. Einziges Repo mit Vercel Auto-Deploys. Nächstes Experiment: "Loop Engineering" – 3 KVM VMs mit Swarm Agents.
+ 
+ ### 🖥️ 6. cooperating-screen – Nordee Urlaubsidee
+-**Cross-Device Screen Sharing – Flutter, WebRTC, Node.js Signaling**
+-> First commit `411edc7` am 15.01 – 3 files. Die Idee kam vor etlichen Jahren im Sommerurlaub auf der Insel Nordee mit meiner Schwester. Sie wollte Marketing Head werden und ich Dev/Infra/Implementierer/Sklave/etc. War zur Zeit als wir alle noch GPT 3.5 unlimited genutzt haben. Hatte einen Chat, finde ihn nicht mehr, lokale Kopie auch nicht – aber ein "Gemini Gem" hat alle meine ChatGPT Chats. Als OpenAI Codex gut genug und free wurde (zu geizig für $20) habe ich die Idee einfach in Codex eingegeben. Kurzzeitig hieß es mal "LinkScreen – Cross-Device Sharing", aber zurück umbenannt weil LinkScreen nach AI-generated Name klingt.
++**Cross-Device Screen Sharing – Flutter, WebRTC, Node.js**
++> First commit `411edc7` am 15.01 – 3 files. Idee kam im Sommerurlaub auf Nordee mit meiner Schwester. Sie Marketing Head, ich Dev/Infra/Sklave. Zeit von GPT 3.5 unlimited. Später mit Codex generiert, kurz "LinkScreen" genannt, zurück umbenannt weil nach AI-Name klingt.
+ 
+-## Weitere Projekte & Spielwiese
+-- **ShadowUnity** – play.shadowunity.de – Kein Reset seit 2022. Eigene Infra auf shadowunity.de mit Forum & Gästebuch. Fokus auf Qualität statt Quantität.
++### 📄 7. ed-docs – Offline-First Docs mit ed/vi Quirks [NEU]
++**React TUI, Vite, offline-first writing workspace**
++> An offline-first writing workspace for people who like documents simple and commands explicit. `i`, `a`, `Esc`, `:w` und das gelegentliche `?`. Early MVP – kein Google Docs, Microsoft 365 oder Notion Clone. Kein Account, kein Server, kein Sync. `:w` schreibt in Browser Storage, Export als .md ist das Backup. Service Worker cached App Shell für offline.
+ 
+-  <details>
+-  <summary>📜 Name History von ShadowUnity</summary>
++**History:** Startet eigentlich 2013 mit `Add Upstream ED` von gregnietsky. Dann May 2026 komplett modernisiert via Codex: `tidy-up-repository-for-open-source-use`, `redesign-editor-with-modern-tui-using-react`, `remove-everything-except-react-tui`. Am 11.10.2026 Rebrand `Synapse` → `ed-docs` + `Restore original GNU GPL license`.
+ 
+-    1. **GrieferPrinz** – Pocket Edition, inspiriert von GrieferKing + GrieferGames
+-    2. **MelonenGames** – erster Java Server, nur CityBuild
+-    3. **DiamantSucht** – weil ich ingame so hieß
+-    4. **DanielArmy** – persönliche Brand Phase
+-    5. **MineRush** – inspiriert von MineSucht von Abge & FloTastisch
+-    6. **ShadowUnity** – ShadowFox + Community = stabil seitdem.
++**Ziel:** Soll mal ~80% feature parity mit Word Online / Google Docs haben wenn genug Token Budget da ist – aber mit lustigen ed/vi Quirks. Erstmal: `new [title]`, `e <title>`, `w`, `q`, `wq`, `help`, Import/Export .md. Future: bessere Portability, optionaler secure sync für kleine Firmen, conflict copies statt silent overwrite, später optional shared editing.
+ 
+-  </details>
++```bash
++cd web
++npm install
++npm run dev
++npm run typecheck && npm run build && npm run preview
++```
+ 
+-- **DMH Network** – 24.01.2025 bis 26.04.2025 mit Matti und Henry – verlassen für Ausbildung
+-- **SpigotMC Plugins** – unter altem Alias MineHub: https://www.spigotmc.org/resources/authors/minehub.1035036/
+-- **Emergency Response: Crestwood County** – Roblox-Roleplay seit 10.09.2023 mit Polizei, SWAT, Feuerwehr, Wanted-System, Fuel etc.
+-- **Raspberry Pi KI Pflanzen-Überwachung** – Sensorik + AI
++## Weitere Projekte & Spielwiese
++- **ShadowUnity** – play.shadowunity.de – Kein Reset seit 2022.
++  <details>
++  <summary>📜 Name History von ShadowUnity</summary>
++  1. **GrieferPrinz** – Pocket Edition
++  2. **MelonenGames** – erster Java Server
++  3. **DiamantSucht**
++  4. **DanielArmy**
++  5. **MineRush** – inspiriert von MineSucht
++  6. **ShadowUnity** – ShadowFox + Community
++  </details>
++- **DMH Network** – 24.01.2025 bis 26.04.2025 mit Matti und Henry
++- **SpigotMC Plugins** – unter altem Alias MineHub
++- **Emergency Response: Crestwood County** – Roblox-Roleplay seit 10.09.2023
++- **Raspberry Pi KI Pflanzen-Überwachung**
+ - **Hardware-Hacking & KI-Sicherheit**
+ 
+ ## Video Archive – Theo Browne Era
+-Nach über 2000 Gaming-Videos 15 Videos im Theo Browne Style – Tech-Takes schnell geschnitten. Offline genommen und hier archiviert.
++Nach über 2000 Gaming-Videos 15 Videos im Theo Browne Style.
+ 
+ **→ [`theo-browne-era-video-style/`](https://github.com/drosemann/drosemann/tree/main/theo-browne-era-video-style) – 15 Videos**
+ 
+@@ -112,7 +121,7 @@ Nach über 2000 Gaming-Videos 15 Videos im Theo Browne Style – Tech-Takes schn
+ Alle bei netcup:
+ - **d5niel.de** – Portfolio (zukünftig mit ForgeCMS)
+ - **shadowunity.de** – Minecraft Server
+-- **hosting-club.de** – ehemaliges Hosting-Forum, nach 1 Jahr beendet für Fokus auf Ausbildung
++- **hosting-club.de** – ehemaliges Hosting-Forum
+ 
+ ## Storage & Cloud – Der OneDrive Plot Twist
+ - **OneDrive 365 Basic 100 GB für 2€/mo** – nach Jahren Überzeugung Microsoft keinen Cent zu geben, hat mich Windows Integration + Samsung Integration geschlagen ):
+
+=====snake.yaml=====
+name: GitHub Snake Game
+
+on:
+  # Schedule the workflow to run daily at midnight UTC
+  schedule:
+    - cron: "0 0 * * *"
+  # Allow manual triggering of the workflow
+  workflow_dispatch:
+  # Trigger the workflow on pushes to the main branch
+  push:
+    branches:
+      - main
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Step 1: Checkout the repository
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+      # Step 2: Generate the snake animations
+      - name: Generate GitHub Contributions Snake Animations
+        uses: Platane/snk@v3
+        with:
+          # GitHub username to generate the animation for
+          github_user_name: ${{ github.repository_owner }}
+          # Define the output files and their configurations
+          outputs: |
+            dist/github-snake.svg
+            dist/github-snake-dark.svg?palette=github-dark
+            dist/ocean.gif?color_snake=orange&color_dots=#bfd6f6,#8dbdff,#64a1f4,#4b91f1,#3c7dd9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Step 3: Deploy the generated files to the 'output' branch
+      - name: Deploy to Output Branch
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: output
+          # Optionally, you can set a custom commit message
+          commit_message: "Update snake animation [skip ci]"

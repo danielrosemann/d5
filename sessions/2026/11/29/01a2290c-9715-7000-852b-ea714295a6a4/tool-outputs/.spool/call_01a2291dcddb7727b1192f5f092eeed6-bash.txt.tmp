@@ -1,0 +1,50 @@
+=== spell ===
+2026-11-29T21:01:05.2927723Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T21:01:08.7778039Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T21:01:08.8809463Z ##[error]Process completed with exit code 65.
+2026-11-29T21:01:08.9980237Z ##[warning]The process '/usr/bin/git' failed with exit code 128
+=== md lint ===
+2026-11-29T21:00:59.7035755Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T21:01:01.9267053Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T21:01:02.8544398Z AGENTS.md:36:63 error MD033/no-inline-html Inline HTML [Element: your]
+2026-11-29T21:01:02.8545576Z ALL-LICENSES.md:3:81 error MD013/line-length Line length [Expected: 80; Actual: 146]
+2026-11-29T21:01:02.8546799Z ALL-LICENSES.md:9:81 error MD013/line-length Line length [Expected: 80; Actual: 118]
+2026-11-29T21:01:02.8547417Z ALL-LICENSES.md:39:81 error MD013/line-length Line length [Expected: 80; Actual: 146]
+2026-11-29T21:01:02.8548061Z ALL-LICENSES.md:42:81 error MD013/line-length Line length [Expected: 80; Actual: 436]
+2026-11-29T21:01:02.8548670Z ALL-LICENSES.md:44:81 error MD013/line-length Line length [Expected: 80; Actual: 126]
+2026-11-29T21:01:02.8549265Z ALL-LICENSES.md:46:81 error MD013/line-length Line length [Expected: 80; Actual: 464]
+2026-11-29T21:01:02.8550439Z ALL-LICENSES.md:53:81 error MD013/line-length Line length [Expected: 80; Actual: 138]
+2026-11-29T21:01:02.8551387Z ALL-LICENSES.md:69:81 error MD013/line-length Line length [Expected: 80; Actual: 118]
+2026-11-29T21:01:02.8552026Z ALL-LICENSES.md:815:81 error MD013/line-length Line length [Expected: 80; Actual: 130]
+=== links ===
+2026-11-29T21:00:59.8516963Z   fail: true
+2026-11-29T21:00:59.8517168Z   failIfEmpty: true
+2026-11-29T21:00:59.8664197Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T21:00:59.8873042Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T21:01:00.1569124Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T21:01:00.1789551Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T21:01:00.1794879Z   INPUT_FAIL: true
+2026-11-29T21:01:00.1795098Z   INPUT_FAILIFEMPTY: true
+2026-11-29T21:01:00.9468969Z  [ERROR] failed to verify TLS certificate: invalid peer certificate: certificate expired: verification time 1795986060 (UNIX), but certificate is not valid after 1784021564 (11964496 seconds ago)
+2026-11-29T21:01:01.1622109Z  [ERROR] failed to verify TLS certificate: invalid peer certificate: certificate expired: verification time 1795986061 (UNIX), but certificate is not valid after 1784021564 (11964497 seconds ago)
+=== full tests ===
+2026-11-29T21:00:53.5546909Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T21:01:00.0752165Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T21:01:02.4572192Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T21:01:08.2464406Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T21:01:19.7376444Z ERROR: Coverage failure: total of 93 is less than fail-under=100
+2026-11-29T21:01:19.8283933Z =================================== FAILURES ===================================
+2026-11-29T21:01:19.8292125Z E       AssertionError: Lists differ: ['svc-a', 'svc-b'] != ['svc-b', 'svc-a']
+2026-11-29T21:01:19.8294894Z tests/orchestrator/test_incidents.py:104: AssertionError
+2026-11-29T21:01:19.8300392Z E       TypeError: add_note() got multiple values for argument 'actor'
+2026-11-29T21:01:19.8301306Z tests/orchestrator/test_incidents.py:111: TypeError
+2026-11-29T21:01:19.8305338Z         with self.assertRaises(ValueError):
+2026-11-29T21:01:19.8307145Z         with self.assertRaises(ValueError):
+2026-11-29T21:01:19.8308017Z E           TypeError: add_note() missing 1 required positional argument: 'note'
+2026-11-29T21:01:19.8308791Z tests/orchestrator/test_incidents.py:69: TypeError
+2026-11-29T21:01:19.8311841Z E       TypeError: add_note() got multiple values for argument 'actor'
+2026-11-29T21:01:19.8312296Z tests/orchestrator/test_incidents.py:54: TypeError
+2026-11-29T21:01:19.8315144Z E       AssertionError: assert [] == ['dusty']
+2026-11-29T21:01:19.8317699Z tests/scripts/test_flag_hygiene.py:49: AssertionError
+2026-11-29T21:01:19.8345647Z FAIL Required test coverage of 100% not reached. Total coverage: 92.57%
+2026-11-29T21:01:19.8347138Z FAILED tests/orchestrator/test_incidents.py::IncidentTest::test_list_filters_and_order - AssertionError: Lists differ: ['svc-a', 'svc-b'] != ['svc-b', 'svc-a']

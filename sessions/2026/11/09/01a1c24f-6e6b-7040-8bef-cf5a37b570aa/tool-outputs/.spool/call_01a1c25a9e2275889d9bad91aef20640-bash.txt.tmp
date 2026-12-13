@@ -1,0 +1,14 @@
+  function viewGo(root, code) {
+    var links = store.get('shortlinks', {});
+    var l = links[code];
+    if (!l) { root.innerHTML = '<p>Unbekannter Kurzlink: ' + esc(code) + '</p><p><a href="#/catalog">Zum Katalog</a></p>'; return; }
+    l.visits++; store.set('shortlinks', links);
+    root.innerHTML = '<h1>d5:' + esc(code) + '</h1><p class="meta">Weiterleitung zu ' + esc(l.url) + ' ƒ?Ý</p>' +
+      '<p><a href="' + esc(l.url) + '" rel="noopener">Falls nichts passiert, hier klicken</a></p>';
+    setTimeout(function () { window.location.href = l.url; }, 600);
+  }
+
+  // ---
+...[truncated 6158 chars]
+---LINES---
+194

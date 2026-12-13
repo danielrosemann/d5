@@ -1,0 +1,93 @@
+edited
+changed lines: line 60
+--- original
++++ updated
+@@
+-    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/archive-unsorted-calculator`
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/archive-unsorted-calculator`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Standalone for now: Python app. Planned port into the ShadowCore app.
++    PACK-ES-IN-JIRA ORIGINAL: ## chat app
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Archive - Unsorted
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/archive-unsorted-chat-app`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Web project: candidate to integrate into the ShadowCore web app.
++    PACK-ES-IN-JIRA ORIGINAL: ## die_klasse_bruch
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Archive - Unsorted
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Python
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/archive-unsorted-die_klasse_bruch`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Standalone for now: Python app. Planned port into the ShadowCore app.
++    PACK-ES-IN-JIRA ORIGINAL: ## drachen-im-asphalt
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Archive - Unsorted
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Python
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/archive-unsorted-drachen-im-asphalt`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Standalone for now: Python app. Planned port into the ShadowCore app.
++    PACK-ES-IN-JIRA ORIGINAL: ## goose-desktop-companion
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Archive - Unsorted
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Python
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/archive-unsorted-goose-desktop-companion`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Standalone for now: Python app. Planned port into the ShadowCore app.
++    PACK-ES-IN-JIRA ORIGINAL: ## Kilometerzähler
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Archive - Unsorted
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Python
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/archive-unsorted-kilometerzähler`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Standalone for now: Python app. Planned port into the ShadowCore app.
++    PACK-ES-IN-JIRA ORIGINAL: ## Kilometerz-hler
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Archive - Unsorted
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Python
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/archive-unsorted-kilometerz-hler`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Standalone for now: Python app. Planned port into the ShadowCore app.
++    PACK-ES-IN-JIRA ORIGINAL: ## modernize-website-design
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Archive - Unsorted
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/archive-unsorted-modernize-website-design`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Web project: candidate to integrate into the ShadowCore web app.
++    PACK-ES-IN-JIRA ORIGINAL: ## Rebioot
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Archive - Unsorted
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/archive-unsorted-rebioot`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Web project: candidate to integrate into the ShadowCore web app.
++    PACK-ES-IN-JIRA ORIGINAL: ## tokyo-metro-pricing
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Archive - Unsorted
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Python
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/archive-unsorted-tokyo-metro-pricing`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Standalone for now: Python app. Planned port into the ShadowCore app.
++    PACK-ES-IN-JIRA ORIGINAL: ## wetter-daten-analyse
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Archive - Unsorted
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Python
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/archive-unsorted-wetter-daten-analyse`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Standalone for now: Python app. Planned port into the ShadowCore app.
++    PACK-ES-IN-JIRA ORIGINAL: ## browser game
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Browser Games
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Java, Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/browser-games-browser-game`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Standalone for now: Minecraft/Java code. Planned rewrite for the ShadowCore browser game.
++    PACK-ES-IN-JIRA ORIGINAL: ## online-game-backend
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Browser Games\browser game
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Other
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/browser-games-browser-game-online-game-backend`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Standalone module: kept as-is, integration not yet planned in detail.
++    PACK-ES-IN-JIRA ORIGINAL: ## tamagotchi-game
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Browser Games
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/browser-games-tamagotchi-game`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Web project: candidate to integrate into the ShadowCore web app.
++    PACK-ES-IN-JIRA ORIGINAL: ## aktienwerk
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Cloud, Hosting & SaaS
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Python
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/cloud,-hosting-&-saas-aktienwerk`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Standalone for now: Python app. Planned port into the ShadowCore app.
++    PACK-ES-IN-JIRA ORIGINAL: ## hosting-club-discord-bot
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Cloud, Hosting & SaaS
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/cloud,-hosting-&-saas-hosting-club-discord-bot`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Web project: candidate to integrate into the ShadowCore web app.
++    PACK-ES-IN-JIRA ORIGINAL: ## hosting-club-redesign
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Cloud, Hosting & SaaS
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/cloud,-hosting-&-saas-hosting-club-redesign`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Web project: candidate to integrate into the ShadowCore web app.
++    PACK-ES-IN-JIRA ORIGINAL: ## hosting-club-site
++    PACK-ES-IN-JIRA ORIGINAL: - Category: Cloud, Hosting & SaaS
++    PACK-ES-IN-JIRA ORIGINAL: - Stack: Web/JS
++    PACK-ES-IN-JIRA ORIGINAL: - Folder: `projects/cloud,-hosting-&-saas-hosting-club-site`
++    PACK-ES-IN-JIRA ORIGINAL: - Status: Web project: candidate to integrate into the ShadowCore web app.

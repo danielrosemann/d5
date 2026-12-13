@@ -1,0 +1,138 @@
+Read text file `cli/ipilot/client.py`.
+(263 line(s) above)
+264|        """Fetch server logs.
+265|
+266|        Args:
+267|            server_id: The server ID.
+268|            lines: Number of log lines to return (sent as ``limit`` to match
+269|                the panel API).
+270|            follow: Whether to follow (stream) log output (currently
+271|                informational; the panel returns a paginated snapshot).
+272|        """
+273|        return self._request(
+274|            "GET",
+275|            f"/apps/{server_id}/logs?limit={lines}",
+276|        )
+277|
+278|    def list_backups(self, server_id: Optional[str] = None) -> Any:
+279|        """List backups for a server or all backups.
+280|
+281|        Args:
+282|            server_id: Optional server ID to filter by.
+283|        """
+284|        path = f"/backup-jobs?app_id={server_id}" if server_id else "/backup-jobs"
+285|        return self._request("GET", path)
+286|
+287|    def create_backup(self, server_id: str, s3_target: Optional[str] = None) -> Any:
+288|        """Create a backup of a server.
+289|
+290|        Args:
+291|            server_id: The server ID.
+292|            s3_target: Optional S3/Backblaze target for offsite storage.
+293|        """
+294|        data: Dict[str, Any] = {
+295|            "app_id": server_id,
+296|            "name": f"backup-{server_id}",
+297|            "schedule_type": "manual",
+298|        }
+299|        if s3_target:
+300|            data["s3_target"] = s3_target
+301|        return self._request("POST", "/backup-jobs", data)
+302|
+303|    def deploy(
+304|        self, server_id: str, branch: str, repo_url: Optional[str] = None
+305|    ) -> Any:
+306|        """Deploy a branch to a server.
+307|
+308|        Args:
+309|            server_id: The server ID.
+310|            branch: The branch name to deploy.
+311|            repo_url: Optional git repository URL (fallback to server ID).
+312|        """
+313|        return self._request(
+314|            "POST",
+315|            "/deployments",
+316|            {
+317|                "name": f"deploy-{server_id}",
+318|                "repoUrl": repo_url or server_id,
+319|                "branch": branch,
+320|                "containerId": server_id,
+321|            },
+322|        )
+323|
+324|    def health_check(self) -> Any:
+325|        """Check API health."""
+326|        return self._request("GET", "/health")
+327|
+328|    def dns_zones(self) -> Any:
+329|        """List DNS zones."""
+330|        return self._request("GET", "/dns-zones")
+331|
+332|    def dns_records(self, zone_id: str) -> Any:
+333|        """List DNS records for a zone.
+334|
+335|        Args:
+336|            zone_id: The DNS zone ID.
+337|        """
+338|        return self._request("GET", f"/dns-zones/{zone_id}/records")
+339|
+340|    def drift_scan(self) -> Any:
+341|        """Run a new configuration drift scan."""
+342|        return self._request("POST", "/drift/scan")
+343|
+344|    def drift_list(self) -> Any:
+345|        """List detected configuration drift."""
+346|        return self._request("GET", "/drift/list")
+347|
+348|    # ------------------------------------------------------------------
+349|    # SSH Session Management
+350|    # ------------------------------------------------------------------
+351|
+352|    def list_ssh_sessions(self, status: Optional[str] = None) -> Any:
+353|        """List SSH sessions."""
+354|        path = "/ssh/sessions"
+355|        if status:
+356|            path += f"?status={status}"
+357|        return self._request("GET", path)
+358|
+359|    def ssh_connect(
+360|        self,
+361|        server: str,
+362|        user: str = "root",
+363|        jump_host: Optional[str] = None,
+364|        port: int = 22,
+365|    ) -> Any:
+366|        """Connect to a server via SSH."""
+367|        data = {"server": server, "user": user, "port": port}
+368|        if jump_host:
+369|            data["jump_host"] = jump_host
+370|        return self._request("POST", "/ssh/connect", data)
+371|
+372|    def list_jump_hosts(self) -> Any:
+373|        """List SSH jump hosts."""
+374|        return self._request("GET", "/ssh/jump-hosts")
+375|
+376|    def create_jump_host(self, name: str, host: str, user: str) -> Any:
+377|        """Create a jump host entry."""
+378|        return self._request(
+379|            "POST", "/ssh/jump-hosts", {"name": name, "host": host, "user": user}
+380|        )
+381|
+382|    def list_ssh_keys(self) -> Any:
+383|        """List SSH keys."""
+384|        return self._request("GET", "/ssh/keys")
+385|
+386|    def add_ssh_key(self, name: str, key: str) -> Any:
+387|        """Add an SSH key."""
+388|        return self._request("POST", "/ssh/keys", {"name": name, "key": key})
+389|
+390|    def delete_ssh_key(self, key_id: str) -> Any:
+391|        """Delete an SSH key."""
+392|        return self._request("DELETE", f"/ssh/keys/{key_id}")
+393|
+394|    def get_session_recording(self, session_id: str) -> Any:
+395|        """Get SSH session recording."""
+396|        return self._request("GET", f"/ssh/sessions/{session_id}/recording")
+397|
+398|    def list_saved_hosts(self) -> Any:
+(more lines below)

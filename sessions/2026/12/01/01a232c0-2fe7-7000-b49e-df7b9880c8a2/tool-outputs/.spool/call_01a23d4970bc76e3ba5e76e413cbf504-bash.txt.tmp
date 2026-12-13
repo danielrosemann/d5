@@ -1,0 +1,35 @@
+warning: in the working copy of 'meta-trip/40-makers-log-day1.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'meta-trip/40-makers-log-day1.md', LF will be replaced by CRLF the next time Git touches it
+tracked=4508 new=12 deleted=4497
+fatal: pathspec 'app/src/App.js' did not match any files
+Fehler beim Ausfhren des Programms "git.exe": Der Dateiname oder die Erweiterung ist zu langIn Zeile:1 Zeichen:721
++ ... " deleted=" + $del.Count); git add -- $new; git rm -q -- $del; git co ...
++                                                 ~~~~~~~~~~~~~~~~~.
+In Zeile:1 Zeichen:721
++ ... " deleted=" + $del.Count); git add -- $new; git rm -q -- $del; git co ...
++                                                 ~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+Fehler beim Ausfhren des Programms "git.exe": Der Dateiname oder die Erweiterung ist zu langIn Zeile:1 Zeichen:740
+=== show ===+ ... -q -- $del; git commit --only -- $mine $new -m 'Remove all dependenci ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.
+In Zeile:1 Zeichen:740
++ ... -q -- $del; git commit --only -- $mine $new -m 'Remove all dependenci ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+
+b0fb032e Add Dice roller tool to Play
+ app/src/App.jsx         | Bin 34106 -> 34224 bytes
+ app/src/logic.js        | Bin 5674 -> 6139 bytes
+ app/src/tools/Games.jsx | Bin 52396 -> 53879 bytes
+ docs/SHELL.md           |   4 ++--
+ 4 files changed, 2 insertions(+), 2 deletions(-)
+
+Lines Words Characters Property
+----- ----- ---------- --------
+    4                          
+
+

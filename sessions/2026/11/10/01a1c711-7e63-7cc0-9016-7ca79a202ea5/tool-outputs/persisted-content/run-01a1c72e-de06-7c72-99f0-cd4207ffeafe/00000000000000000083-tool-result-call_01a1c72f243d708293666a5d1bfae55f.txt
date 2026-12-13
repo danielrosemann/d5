@@ -1,0 +1,62 @@
+Read text file `projects/productivity-sharing-apps-splitwise/app/routes/auth.py`.
+1|from flask import Blueprint, request, jsonify
+2|from app import db
+3|from app.models.user import User
+4|from marshmallow import Schema, fields, ValidationError
+5|
+6|auth_bp = Blueprint('auth', __name__)
+7|
+8|class UserSchema(Schema):
+9|    username = fields.Str(required=True)
+10|    email = fields.Email(required=True)
+11|    password = fields.Str(required=True, validate=lambda p: len(p) >= 6)
+12|
+13|user_schema = UserSchema()
+14|
+15|@auth_bp.route('/register', methods=['POST'])
+16|def register():
+17|    try:
+18|        # Validate input
+19|        data = user_schema.load(request.json)
+20|        
+21|        # Check if user already exists
+22|        existing_user = User.query.filter(
+23|            (User.username == data['username']) | 
+24|            (User.email == data['email'])
+25|        ).first()
+26|        
+27|        if existing_user:
+28|            return jsonify({'error': 'Username or email already exists'}), 400
+29|        
+30|        # Create new user
+31|        new_user = User(
+32|            username=data['username'], 
+33|            email=data['email']
+34|        )
+35|        new_user.set_password(data['password'])
+36|        
+37|        # Save to database
+38|        db.session.add(new_user)
+39|        db.session.commit()
+40|        
+41|        return jsonify(new_user.to_dict()), 201
+42|    
+43|    except ValidationError as err:
+44|        return jsonify(err.messages), 400
+45|    except Exception as e:
+46|        db.session.rollback()
+47|        return jsonify({'error': str(e)}), 500
+48|
+49|@auth_bp.route('/login', methods=['POST'])
+50|def login():
+51|    try:
+52|        data = request.json
+53|        user = User.query.filter_by(username=data['username']).first()
+54|        
+55|        if user and user.check_password(data['password']):
+56|            return jsonify(user.to_dict()), 200
+57|        
+58|        return jsonify({'error': 'Invalid credentials'}), 401
+59|    
+60|    except Exception as e:
+61|        return jsonify({'error': str(e)}), 500

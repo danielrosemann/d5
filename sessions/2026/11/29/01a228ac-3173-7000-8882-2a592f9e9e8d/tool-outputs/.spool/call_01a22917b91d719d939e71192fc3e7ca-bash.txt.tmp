@@ -1,0 +1,27 @@
+
+C:\Users\danie\AppData\Local\Temp\black-orch.diff:16:--- 
+a/app/segments/github/infra-pilot/services/orchestrator-agent/feature_flags.py	2026-11-29 20:51:25.579747+00:00
+C:\Users\danie\AppData\Local\Temp\black-orch.diff:17:+++ 
+b/app/segments/github/infra-pilot/services/orchestrator-agent/feature_flags.py	2026-11-29 20:51:36.350081+00:00
+C:\Users\danie\AppData\Local\Temp\black-orch.diff:24:-        self.panel_url = (panel_url or 
+os.getenv("FEATURE_FLAGS_PANEL_URL", "")).rstrip("/")
+---context---
+             pos = current.weekday() * 24 * 60 + current.hour * 60 + current.minute
+--- a/app/segments/github/infra-pilot/services/orchestrator-agent/feature_flags.py	2026-11-29 20:51:25.579747+00:00
++++ b/app/segments/github/infra-pilot/services/orchestrator-agent/feature_flags.py	2026-11-29 20:51:36.350081+00:00
+@@ -29,14 +29,20 @@
+         panel_url: str = "",
+         service_token: str = "",
+         poll_seconds: int = 30,
+         defaults: Optional[Dict[str, Any]] = None,
+     ) -> None:
+-        self.panel_url = (panel_url or os.getenv("FEATURE_FLAGS_PANEL_URL", "")).rstrip("/")
+-        self.service_token = service_token or os.getenv("FEATURE_FLAGS_SERVICE_TOKEN", "")
++        self.panel_url = (panel_url or os.getenv("FEATURE_FLAGS_PANEL_URL", "")).rstrip(
++            "/"
++        )
++        self.service_token = service_token or os.getenv(
++            "FEATURE_FLAGS_SERVICE_TOKEN", ""
++        )
+
+

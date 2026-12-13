@@ -1,0 +1,24 @@
+== search d5app anywhere top ==
+!Coding-Enviroment
+.agents
+.eden
+.git
+.hg
+.muse
+.sl
+app
+docs
+projects
+tools
+.gitignore
+ALL-LICENSES.md
+README.MD
+== tools/docs ==
+
+FullName                                                               
+--------                                                               
+C:\Users\danie\OneDrive\Documents\ShadowCore\tools\build-docs.ps1      
+C:\Users\danie\OneDrive\Documents\ShadowCore\tools\merge-shadowcore.ps1
+C:\Users\danie\OneDrive\Documents\ShadowCore\docs\INTEGRATION.md       
+
+

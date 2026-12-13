@@ -1,0 +1,192 @@
+import random
+import time
+from tkinter import messagebox, ttk
+
+# Globale Variablen
+
+name = ""from tkinter import simpledialog, messagebox, ttk
+
+alter = 0
+
+farbe = ""import tkinter as tkimport tkinter as tk
+
+energie = 100
+
+hunger = 0# Globale Variablen
+
+gl«¨cklichkeit = 50
+
+runde = name = ""from tkinter import simpledialog, messagebox, ttkfrom tkinter import simpledialog, messagebox, ttk
+
+
+
+def schnurren():alter = 0
+
+    """Katze schnurrt wenn sie gl«¨cklich ist"""
+
+    laute = ["brrr...", "purr purr...", "prrrrrr!", "schnurrrr...", "mrrr mrrr"]farbe = ""
+
+    return f"–YZÊ {random.choice(laute)}"
+
+energie = 100
+
+def gebe_infos_aus():
+
+    """Zeigt alle Informationen der Katze an"""hunger = 0# Globale Variablen# Globale Variablen
+
+    return f"""–Y?Ò {name.upper()} - Status Report
+
+É?É?É?É?É?É?É?É?É?É?É?É?É?É?É?É?É?É?É?É?É?É?É?É?É?É?É?É?É?É?É?É?É?É?É?É?É?É?É?É?gl«¨cklichkeit = 50
+
+===SPAMMER===
+import time
+import pyautogui
+import random
+import requests
+import logging
+from datetime import datetime
+
+pyautogui.PAUSE = 0.5
+
+# Add your Tenor API key here
+TENOR_API_KEY = "YOUR_API_KEY"  # Get from https://tenor.com/developer/dashboard
+
+# Setup logging configuration
+logging.basicConfig(
+    filename=f'spammer_{datetime.now().strftime("%Y%m%d_%H%M%S")}.log',
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(message)s'
+)
+
+# jokes = [
+#     "Why don't programmers like nature? It has too many bugs.",
+#     "Why did the programmer quit his job? Because he didn't get arrays.",
+#     "What do you call a programmer from Finland? Nerdic.",
+#     "Why do programmers always mix up Halloween and Christmas? Because Oct 31 equals Dec 25.",
+#     "How many programmers does it take to change a light bulb? None, that's a hardware problem.",
+#     "Why do programmers prefer dark mode? Because light attracts bugs.",
+#     "Why did the computer show up late to work? It had a hard drive.",
+#     "I just saw my code running flawlessly... in production. Ever have that moment?",
+#     "Software developers like to solve problems. If there are no problems, they will create their own.",
+#     "A programmerÉ?Ts wife tells him: 'Go to the store and buy a loaf of bread, and if they have eggs, buy ten.' He comes back with ten loaves.",
+#     "A C programmer's wife tells him to go to the store and get a loaf of bread, and if they have butter, get some too. He comes back with a loaf of bread and butter.",
+#     "Why do Java developers wear glasses? Because they can't C#.",
+#     "What did the router say to the doctor? It hurts when IP.",
+#     "I tried to catch some fog yesterday. I mist.",
+#     "A programmer walks into a bar and orders 1.000000119 beers.",
+#     "Computers make very fast, very accurate mistakes.",
+#     "Why did the programmer use dark mode? Because light attracts bugs.",
+#     "I had a problem, so I thought, 'IÉ?Td use recursion.' Now I have a problem inside a problem inside a problem...",
+#     "Has anyone tried turning it off and on again? The programmerÉ?Ts motto.",
+#     "To err is human; to really foul things up requires a computer.",
+#     "I don't always test my code, but when I do, I do it in production.",
+#     "Why did the programmer get kicked out of school? Because he kept breaking the class rules.",
+#     "Computers are fast; programmers keep it slow.",
+#     "I wrote a program so smart that it could pass the Turing test, but then it kept asking me if I passed it.",
+#     "What do you call 8 hobbits? A hobbyte.",
+#     "I would love to change the world, but they wonÉ?Tt give me the source code.",
+#     "WhatÉ?Ts a programmerÉ?Ts favorite hangout place? The Foo Bar.",
+#     "How do you comfort a JavaScript bug? You console it.",
+#     "Why don't bachelors like Git? Because they are afraid to commit.",
+#     "Programming is like a relationship. You can only find the bugs if you really get committed.",
+#     "I asked a programmer for a copy of his code. He said, 'It's proprietary.'",
+#     "My code doesnÉ?Tt always work, but when it does, I donÉ?Tt know why.",
+#     "There are 10 types of people in this world: those who understand binary and those who don't.",
+#     "Programmers are not to be trusted. They can drop exceptions.",
+#     "An algorithm walks into a bar, orders a drink, and then immediately leaves. The bartender says: 'Time complexity.'",
+#     "Debugging: where you remove the needles from the haystack.",
+#     "I have trust issues with my code. I usually assume thereÉ?Ts a bug lurking.",
+#     "All programmers are playwrights; they write their scripts and run them.",
+#     "The code compiled on first run. What sorcery is this?",
+#     "Ever tried to explain your code to someone? It's like teaching a cat to use a computer.",
+===SORTING===
+import os
+import shutil
+from colorama import init, Fore, Style
+
+init(autoreset=True)
+
+basis = r"E:\Sortiert"
+
+# Liste der bekannten Dateiendungen É≈' {'.mp4': 'Videos', ...}
+bekannte_endungen = {
+    ".jpg": "Bilder", ".jpeg": "Bilder", ".png": "Bilder", ".gif": "Bilder", ".webp": "Bilder",
+    ".mp4": "Videos", ".mkv": "Videos", ".mov": "Videos", ".avi": "Videos",
+    ".mp3": "Musik", ".wav": "Musik", ".flac": "Musik",
+    ".zip": "Archive", ".rar": "Archive", ".7z": "Archive",
+    ".pdf": "PDFs", ".docx": "Dokumente", ".xlsx": "Dokumente", ".pptx": "Dokumente", ".txt": "Textdateien",
+    ".py": "Code", ".js": "Code", ".html": "Code", ".css": "Code",
+    ".exe": "Programme", ".msi": "Programme"
+}
+unbekannt_ordner = os.path.join(basis, "Unbekannt")
+ordner_ziel = os.path.join(basis, "Ordner")
+
+# Zielordner vorbereiten
+os.makedirs(unbekannt_ordner, exist_ok=True)
+os.makedirs(ordner_ziel, exist_ok=True)
+
+print(Fore.CYAN + "\n–Y"? Starte Sortierung in:", basis)
+
+# Alle Elemente im Basisordner durchgehen
+for name in os.listdir(basis):
+    vollpfad = os.path.join(basis, name)
+
+    # 1. Ordner behandeln (au«Yer unseren Zielordnern)
+    if os.path.isdir(vollpfad) and name not in ["Unbekannt", "Ordner"] and name not in set(bekannte_endungen.values()):
+        print(Fore.YELLOW + f"–Y"? Ordner gefunden: {name} É≈' wird verschoben in 'Ordner/'")
+        shutil.move(vollpfad, os.path.join(ordner_ziel, name))
+        continue
+
+    # 2. Dateien behandeln
+    if os.path.isfile(vollpfad):
+        ext = os.path.splitext(name)[1].lower()
+
+        # Zielordner ermitteln
+        if ext in bekannte_endungen:
+            ziel_unterordner = bekannte_endungen[ext]
+        else:
+            ziel_unterordner = "Unbekannt"
+
+        zielpfad = os.path.join(basis, ziel_unterordner)
+        os.makedirs(zielpfad, exist_ok=True)
+
+        neues_ziel = os.path.join(zielpfad, name)
+
+        # Kollisionen vermeiden
+        counter = 1
+        base, extension = os.path.splitext(name)
+        while os.path.exists(neues_ziel):
+            neues_ziel = os.path.join(zielpfad, f"{base}_{counter}{extension}")
+            counter += 1
+
+        shutil.move(vollpfad, neues_ziel)
+        print(Fore.GREEN + f"Éo. {name} É≈' {ziel_unterordner}/")
+
+print(Style.BRIGHT + Fore.MAGENTA + "\n–YZ% Sortierung abgeschlossen!")
+===SPLITWISE===
+
+f                                                                           
+-                                                                           
+projects\productivity-sharing-apps-splitwise\.env                           
+projects\productivity-sharing-apps-splitwise\README.md                      
+projects\productivity-sharing-apps-splitwise\requirements.txt               
+projects\productivity-sharing-apps-splitwise\run.py                         
+projects\productivity-sharing-apps-splitwise\app\__init__.py                
+projects\productivity-sharing-apps-splitwise\app\models\expense.py          
+projects\productivity-sharing-apps-splitwise\app\models\group.py            
+projects\productivity-sharing-apps-splitwise\app\models\user.py             
+projects\productivity-sharing-apps-splitwise\app\routes\auth.py             
+projects\productivity-sharing-apps-splitwise\app\routes\expenses.py         
+projects\productivity-sharing-apps-splitwise\app\routes\groups.py           
+projects\productivity-sharing-apps-splitwise\app\services\balance_service.py
+projects\productivity-sharing-apps-splitwise\tests\test_auth.py             
+===SPEEDTEST===
+projects\utilities-desktop-tools-speedtest\app.py                           
+projects\utilities-desktop-tools-speedtest\README.md                        
+projects\utilities-desktop-tools-speedtest\requirements.txt                 
+projects\utilities-desktop-tools-speedtest\speedsnap\requirements.txt       
+projects\utilities-desktop-tools-speedtest\static\script.js                 
+projects\utilities-desktop-tools-speedtest\static\style.css                 
+projects\utilities-desktop-tools-speedtest\templates\index.html             
+
+

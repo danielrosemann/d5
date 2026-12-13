@@ -1,0 +1,9 @@
+commit 69bbc7be6681b7e572eb0230a5d8f2c10ed91f8c
+Author: Daniel Rosemann <daniel.rosemann10@gmail.com>
+Date:   Sun Dec 13 16:58:15 2026 +0100
+
+    Fix new docs findings in 25-more-open-ideas
+
+ docs/25-more-open-ideas.md | 18 +++---------------
+ 1 file changed, 3 insertions(+), 15 deletions(-)
+---STATUS---

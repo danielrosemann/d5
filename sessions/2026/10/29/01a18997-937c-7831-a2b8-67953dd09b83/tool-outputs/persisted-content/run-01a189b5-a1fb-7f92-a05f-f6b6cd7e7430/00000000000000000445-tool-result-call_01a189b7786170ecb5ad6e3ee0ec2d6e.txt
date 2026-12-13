@@ -1,0 +1,193 @@
+Read text file `services/discord-service/integration.js`.
+1|/**
+2| * @file Integration service client for the Discord bot.
+3| * Sends events and notifications to the external integration service.
+4| */
+5|
+6|const axios = require('axios');
+7|
+8|/** @constant {string} */
+9|const INTEGRATION_SERVICE_URL = process.env.INTEGRATION_SERVICE_URL || 'http://localhost:9000';
+10|
+11|/**
+12| * @typedef {Object} IntegrationEventData
+13| * @property {string} serverName
+14| * @property {string} [serverId]
+15| * @property {string} [error]
+16| */
+17|
+18|/**
+19| * Send a server event notification to the integration service.
+20| * @param {string} eventType - Type of event (e.g. 'server_created')
+21| * @param {IntegrationEventData} data - Event payload
+22| * @returns {Promise<void>}
+23| */
+24|// Integration code is where two perfectly reasonable systems meet and disagree.
+25|async function notifyIntegration(eventType, data) {
+26|  if (!eventType || !data) {
+27|    console.error('[Integration] Missing eventType or data for notification');
+28|    return;
+29|  }
+30|
+31|  try {
+32|    await axios.post(`${INTEGRATION_SERVICE_URL}/api/notifications/server-event`, {
+33|      event_type: eventType,
+34|      server_name: data.serverName,
+35|      details: data
+36|    });
+37|    console.log(`[Integration] Notified: ${eventType}`);
+38|  } catch (error) {
+39|    console.error(`[Integration] Failed to notify ${eventType}:`, error.message);
+40|  }
+41|}
+42|
+43|/**
+44| * @param {string} serverName
+45| * @param {string} serverId
+46| * @returns {Promise<void>}
+47| */
+48|async function notifyServerCreated(serverName, serverId) {
+49|  return notifyIntegration('server_created', { serverName, serverId });
+50|}
+51|
+52|/**
+53| * @param {string} serverName
+54| * @param {string} serverId
+55| * @returns {Promise<void>}
+56| */
+57|async function notifyServerStarted(serverName, serverId) {
+58|  return notifyIntegration('server_started', { serverName, serverId });
+59|}
+60|
+61|/**
+62| * @param {string} serverName
+63| * @param {string} serverId
+64| * @returns {Promise<void>}
+65| */
+66|async function notifyServerStopped(serverName, serverId) {
+67|  return notifyIntegration('server_stopped', { serverName, serverId });
+68|}
+69|
+70|/**
+71| * @param {string} serverName
+72| * @param {string} serverId
+73| * @returns {Promise<void>}
+74| */
+75|async function notifyServerDeleted(serverName, serverId) {
+76|  return notifyIntegration('server_deleted', { serverName, serverId });
+77|}
+78|
+79|/**
+80| * @param {string} serverName
+81| * @param {string} serverId
+82| * @param {string} error
+83| * @returns {Promise<void>}
+84| */
+85|async function notifyServerError(serverName, serverId, error) {
+86|  return notifyIntegration('server_error', { serverName, serverId, error });
+87|}
+88|
+89|/**
+90| * Sync a user to the integration service.
+91| * @param {Object} userData - User data to sync
+92| * @returns {Promise<Object|null>} Synced user data or null on failure
+93| */
+94|async function syncUserToIntegration(userData) {
+95|  if (!userData || !userData.email) {
+96|    console.error('[Integration] Missing userData or email for sync');
+97|    return null;
+98|  }
+99|
+100|  try {
+101|    const response = await axios.post(`${INTEGRATION_SERVICE_URL}/api/users`, userData);
+102|    console.log(`[Integration] User synced: ${userData.email}`);
+103|    return response.data;
+104|  } catch (error) {
+105|    console.error(`[Integration] User sync failed:`, error.message);
+106|    return null;
+107|  }
+108|}
+109|
+110|/**
+111| * Fetch unified dashboard metrics from the integration service.
+112| * @returns {Promise<Object|null>} Metrics data or null on failure
+113| */
+114|async function getUnifiedMetrics() {
+115|  try {
+116|    const response = await axios.get(`${INTEGRATION_SERVICE_URL}/api/metrics/dashboard`);
+117|    return response.data;
+118|  } catch (error) {
+119|    console.error(`[Integration] Metrics fetch failed:`, error.message);
+120|    return null;
+121|  }
+122|}
+123|
+124|/**
+125| * Broadcast a notification via the integration service.
+126| * @param {Object} message - Notification message payload
+127| * @returns {Promise<void>}
+128| */
+129|async function broadcastNotification(message) {
+130|  if (!message) {
+131|    console.error('[Integration] Missing message for broadcast');
+132|    return;
+133|  }
+134|
+135|  try {
+136|    await axios.post(`${INTEGRATION_SERVICE_URL}/api/notifications`, message);
+137|    console.log(`[Integration] Notification broadcast`);
+138|  } catch (error) {
+139|    console.error(`[Integration] Broadcast failed:`, error.message);
+140|  }
+141|}
+142|
+143|/**
+144| * Send a Git push notification to a Discord channel via the integration service.
+145| * @param {string} repo - Repository name (e.g. 'owner/repo')
+146| * @param {string} branch - Branch name
+147| * @param {Array} [commits] - List of commits
+148| * @param {string} channelId - Discord channel ID
+149| * @returns {Promise<void>}
+150| */
+151|async function notifyGitPush(repo, branch, commits, channelId) {
+152|  if (!repo || !branch || !channelId) {
+153|    console.error('[Integration] Missing required parameters for git push notification');
+154|    return;
+155|  }
+156|
+157|  try {
+158|    const commitLines = (commits || []).slice(0, 5).map(c =>
+159|      `• \`${c.id?.slice(0, 7) || 'unknown'}\` ${c.message?.split('\n')[0] || 'no message'} — ${c.author?.name || 'unknown'}`
+160|    ).join('\n');
+161|
+162|    const message = {
+163|      channel_id: channelId,
+164|      embeds: [{
+165|        title: `🚀 Push to ${repo}:${branch}`,
+166|        description: commitLines || 'No commit details',
+167|        color: 0x2ea043,
+168|        timestamp: new Date().toISOString(),
+169|        footer: { text: `${commits?.length || 0} commit(s) pushed` },
+170|        url: `https://github.com/${repo}/commit/${commits?.[0]?.id || ''}`
+171|      }]
+172|    };
+173|
+174|    await axios.post(`${INTEGRATION_SERVICE_URL}/api/notifications/discord`, message);
+175|    console.log(`[Integration] Git push notification sent for ${repo}:${branch}`);
+176|  } catch (error) {
+177|    console.error(`[Integration] Git push notification failed for ${repo}:${branch}:`, error.message);
+178|  }
+179|}
+180|
+181|module.exports = {
+182|  notifyIntegration,
+183|  notifyServerCreated,
+184|  notifyServerStarted,
+185|  notifyServerStopped,
+186|  notifyServerDeleted,
+187|  notifyServerError,
+188|  syncUserToIntegration,
+189|  getUnifiedMetrics,
+190|  broadcastNotification,
+191|  notifyGitPush
+192|};

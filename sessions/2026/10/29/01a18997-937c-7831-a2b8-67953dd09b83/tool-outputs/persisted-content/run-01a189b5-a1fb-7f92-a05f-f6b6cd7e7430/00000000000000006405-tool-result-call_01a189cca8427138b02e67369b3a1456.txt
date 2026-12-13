@@ -1,0 +1,123 @@
+Read text file `services/orchestrator-agent/alembic/versions/0001_initial_schema.py`.
+(305 line(s) above)
+306|            error_message TEXT,
+307|            started_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+308|            completed_at TIMESTAMP
+309|        )
+310|        """)
+311|    op.execute(
+312|        "CREATE INDEX IF NOT EXISTS idx_runbook_exec ON runbook_executions(runbook_id);"
+313|    )
+314|    op.execute("""
+315|        CREATE TABLE IF NOT EXISTS synthetic_checks (
+316|            id SERIAL PRIMARY KEY,
+317|            check_type VARCHAR(20) NOT NULL,
+318|            target VARCHAR(500) NOT NULL,
+319|            interval_minutes INT DEFAULT 5,
+320|            probe_location VARCHAR(100),
+321|            config JSONB,
+322|            enabled BOOLEAN DEFAULT TRUE,
+323|            last_status VARCHAR(50),
+324|            last_checked_at TIMESTAMP,
+325|            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+326|        )
+327|        """)
+328|    op.execute(
+329|        "CREATE INDEX IF NOT EXISTS idx_sc_type ON synthetic_checks(check_type);"
+330|    )
+331|    op.execute(
+332|        "CREATE INDEX IF NOT EXISTS idx_sc_enabled ON synthetic_checks(enabled);"
+333|    )
+334|    op.execute("""
+335|        CREATE TABLE IF NOT EXISTS synthetic_check_results (
+336|            id BIGSERIAL PRIMARY KEY,
+337|            check_id INT NOT NULL REFERENCES synthetic_checks(id) ON DELETE CASCADE,
+338|            probe_location VARCHAR(100),
+339|            status VARCHAR(50) NOT NULL,
+340|            response_time_ms INT,
+341|            status_code INT,
+342|            error_message TEXT,
+343|            checked_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+344|        )
+345|        """)
+346|    op.execute(
+347|        "CREATE INDEX IF NOT EXISTS idx_scr_check ON synthetic_check_results(check_id);"
+348|    )
+349|    op.execute(
+350|        "CREATE INDEX IF NOT EXISTS idx_scr_ts ON synthetic_check_results(checked_at);"
+351|    )
+352|    op.execute("""
+353|        CREATE TABLE IF NOT EXISTS scan_results (
+354|            id SERIAL PRIMARY KEY,
+355|            image_name VARCHAR(500) NOT NULL,
+356|            scanner VARCHAR(50) DEFAULT 'trivy',
+357|            status VARCHAR(50) DEFAULT 'pending',
+358|            summary JSONB,
+359|            vulnerabilities JSONB,
+360|            auto_remediation_pr VARCHAR(500),
+361|            started_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+362|            completed_at TIMESTAMP
+363|        )
+364|        """)
+365|    op.execute("CREATE INDEX IF NOT EXISTS idx_scan_image ON scan_results(image_name);")
+366|    op.execute("CREATE INDEX IF NOT EXISTS idx_scan_status ON scan_results(status);")
+367|    op.execute("""
+368|        CREATE TABLE IF NOT EXISTS scan_policies (
+369|            id SERIAL PRIMARY KEY,
+370|            severity VARCHAR(50) NOT NULL UNIQUE,
+371|            action VARCHAR(50) NOT NULL,
+372|            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+373|        )
+374|        """)
+375|    op.execute("""
+376|        CREATE TABLE IF NOT EXISTS scan_allowlist (
+377|            id SERIAL PRIMARY KEY,
+378|            cve_id VARCHAR(50) NOT NULL UNIQUE,
+379|            reason TEXT,
+380|            added_by VARCHAR(255),
+381|            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+382|        )
+383|        """)
+384|    op.execute("""
+385|        CREATE TABLE IF NOT EXISTS alerts (
+386|            id SERIAL PRIMARY KEY,
+387|            user_id VARCHAR(255) NOT NULL,
+388|            container_id VARCHAR(255),
+389|            alert_type VARCHAR(50) NOT NULL,
+390|            threshold DOUBLE PRECISION,
+391|            channel VARCHAR(50) DEFAULT 'dm',
+392|            enabled BOOLEAN DEFAULT TRUE,
+393|            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+394|        )
+395|        """)
+396|    op.execute("CREATE INDEX IF NOT EXISTS idx_alert_user ON alerts(user_id);")
+397|    op.execute("""
+398|        CREATE TABLE IF NOT EXISTS k8s_clusters (
+399|            name VARCHAR(255) PRIMARY KEY,
+400|            status VARCHAR(50) DEFAULT 'starting',
+401|            node_count INT DEFAULT 1,
+402|            type VARCHAR(50) DEFAULT 'k3s',
+403|            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+404|            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+405|        )
+406|        """)
+407|    op.execute("""
+408|        CREATE TABLE IF NOT EXISTS edge_nodes (
+409|            name VARCHAR(255) PRIMARY KEY,
+410|            location VARCHAR(255) NOT NULL,
+411|            status VARCHAR(50) DEFAULT 'registered',
+412|            last_seen TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+413|            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+414|        )
+415|        """)
+416|    op.execute("""
+417|        CREATE TABLE IF NOT EXISTS faas_functions (
+418|            name VARCHAR(255) PRIMARY KEY,
+419|            repo VARCHAR(512) NOT NULL,
+420|            status VARCHAR(50) DEFAULT 'active',
+421|            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+422|            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+423|        )
+424|        """)
+425|    op.execute("""
+(more lines below)

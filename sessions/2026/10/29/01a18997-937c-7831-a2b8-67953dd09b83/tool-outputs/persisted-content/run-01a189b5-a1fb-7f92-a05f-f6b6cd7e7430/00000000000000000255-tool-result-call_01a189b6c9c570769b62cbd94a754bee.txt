@@ -1,0 +1,104 @@
+Read text file `cli/ipilot/commands/templates/__init__.py`.
+1|"""Deployment Templates - Node.js, Python, Docker Compose, Nginx, PostgreSQL, Redis, Traefik."""
+2|
+3|import builtins
+4|from typing import Optional
+5|
+6|import typer
+7|
+8|from ...client import ApiClient
+9|from ...config import DEFAULT_API_URL, load_config
+10|from ...output.formatters import print_output
+11|
+12|app = typer.Typer(help="Deployment templates")
+13|
+14|
+15|TEMPLATE_TYPES = {
+16|    "node": "Node.js application",
+17|    "python": "Python application",
+18|    "docker-compose": "Docker Compose stack",
+19|    "nginx": "Nginx web server",
+20|    "postgres": "PostgreSQL database",
+21|    "redis": "Redis cache",
+22|    "traefik": "Traefik reverse proxy",
+23|}
+24|
+25|
+26|# Templates save repetition; occasionally they also preserve it for generations.
+27|def _get_client(ctx: typer.Context) -> ApiClient:
+28|    config = load_config(profile=ctx.obj.get("profile"))
+29|    return ApiClient(config.get("api_url", DEFAULT_API_URL), config.get("token"))
+30|
+31|
+32|@app.command()
+33|def list(
+34|    ctx: typer.Context,
+35|    template_type: Optional[str] = typer.Option(
+36|        None, "--type", "-t", help=f"Template type: {', '.join(TEMPLATE_TYPES.keys())}"
+37|    ),
+38|):
+39|    """List available deployment templates."""
+40|    client = _get_client(ctx)
+41|    result = client.list_templates(template_type=template_type)
+42|    data = (
+43|        result if isinstance(result, builtins.list) else result.get("templates", result)
+44|    )
+45|    print_output(data, ctx.obj.get("output", "table"))
+46|
+47|
+48|@app.command()
+49|def show(
+50|    ctx: typer.Context,
+51|    template: str = typer.Argument(..., help="Template name"),
+52|):
+53|    """Show template details."""
+54|    client = _get_client(ctx)
+55|    result = client.get_template(template)
+56|    print_output(result, ctx.obj.get("output", "table"))
+57|
+58|
+59|@app.command()
+60|def deploy(
+61|    ctx: typer.Context,
+62|    template: str = typer.Argument(..., help="Template name"),
+63|    name: str = typer.Argument(..., help="Deployment name"),
+64|    server: Optional[str] = typer.Option(None, "--server", "-s", help="Target server"),
+65|    variables: Optional[str] = typer.Option(
+66|        None, "--vars", help="Template variables as JSON"
+67|    ),
+68|    dry_run: bool = typer.Option(
+69|        False, "--dry-run", help="Show what would be deployed"
+70|    ),
+71|):
+72|    """Deploy a template."""
+73|    import json
+74|    import os
+75|
+76|    client = _get_client(ctx)
+77|
+78|    variables_dict = {}
+79|    if variables:
+80|        variables_dict = json.loads(variables)
+81|    if not variables_dict and os.path.exists("ipilot-vars.json"):
+82|        with open("ipilot-vars.json") as f:
+83|            variables_dict = json.load(f)
+84|
+85|    result = client.deploy_template(
+86|        template, name, server=server, variables=variables_dict, dry_run=dry_run
+87|    )
+88|    print_output(result, ctx.obj.get("output", "table"))
+89|
+90|
+91|@app.command()
+92|def init(
+93|    ctx: typer.Context,
+94|    template: str = typer.Argument(
+95|        ..., help=f"Template type: {', '.join(TEMPLATE_TYPES.keys())}"
+96|    ),
+97|    name: str = typer.Argument(..., help="Project name"),
+98|    output_dir: str = typer.Option(".", "--output", "-o", help="Output directory"),
+99|):
+100|    """Initialize a project from a template (generate config files locally)."""
+101|    client = _get_client(ctx)
+102|    result = client.init_template(template, name, output_dir=output_dir)
+103|    print_output(result, ctx.obj.get("output", "table"))

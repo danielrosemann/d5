@@ -1,0 +1,22 @@
+.github/dependabot.yml: text: unspecified
+.github/dependabot.yml: eol: unspecified
+true
+---
+
+
+           00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F
+
+00000000   76 65 72 73 69 6F 6E 3A 20 32                    version: 2      
+
+
+           00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F
+
+00000000   75 70 64 61 74 65 73 3A                          updates:        
+
+
+           00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F
+
+00000000   20 20 2D 20 70 61 63 6B 61 67 65 2D 65 63 6F 73    - package-ecos
+00000010   79 73 74 65 6D 3A 20 22 70 69 70 22              ystem: "pip"    
+
+

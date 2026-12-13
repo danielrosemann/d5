@@ -1,0 +1,130 @@
+Read text file `tools/port-to-d5lang.ps1`.
+1|<#
+2|.SYNOPSIS
+3|  Portiert D5 nach D5Lang. Fasst das Original NICHT an, nur kopieren + porten.
+4|.BESCHREIBUNG
+5|  Scannt -Source (ausser .git, node_modules, .next, dist, build, d5lang/,
+6|  d5lang-port/), portet per `d5lang rewrite` und schreibt PORT-REPORT.md.
+7|  SHINE, LITTLE BOY, SHINE.
+8|.BEISPIEL
+9|  .\tools\port-to-d5lang.ps1 -Source "D:\D5" -Dest "D:\D5\d5lang-port" -Roast
+10|  .\tools\port-to-d5lang.ps1 -Source "D:\D5" -Dest "D:\D5\d5lang-port" -DryRun
+11|#>
+12|param(
+13|  [Parameter(Mandatory = $true)][string]$Source,
+14|  [Parameter(Mandatory = $true)][string]$Dest,
+15|  [string]$D5LangBin = "",
+16|  [switch]$Roast,
+17|  [switch]$DryRun
+18|)
+19|
+20|$ErrorActionPreference = "Stop"
+21|
+22|$SkipDirs = @(".git", "node_modules", ".next", "dist", "build", "d5lang", "d5lang-port", ".hg", ".sl", ".eden", ".muse", ".agents", "venv", ".venv", "site-packages", "__pycache__")
+23|$CodeExt = @{
+24|  ".py" = "python"; ".js" = "js"; ".ts" = "ts"; ".jsx" = "jsx"; ".tsx" = "tsx";
+25|  ".java" = "java"; ".rs" = "rust"; ".go" = "go"; ".c" = "c"; ".cpp" = "cpp"
+26|}
+27|$TextExt = @(".md", ".txt")
+28|
+29|if (-not (Test-Path $Source)) { Write-Error "Source nicht gefunden: $Source" }
+30|$Source = (Resolve-Path $Source).Path.TrimEnd('\', '/')
+31|function Get-RelPath($Full) { return $Full.Substring($Source.Length + 1) }
+32|
+33|if ($D5LangBin -eq "") {
+34|  $D5LangBin = Join-Path $Source "d5lang\d5lang"
+35|  if ($IsWindows -or $env:OS -match "Windows") { $D5LangBin += ".exe" }
+36|}
+37|if (-not $DryRun -and -not (Test-Path $D5LangBin)) {
+38|  Write-Error "d5lang Binary nicht gefunden: $D5LangBin. Erst: cd d5lang; gcc d5lang.c -o d5lang"
+39|}
+40|
+41|$files = Get-ChildItem -Path $Source -Recurse -File | Where-Object {
+42|  $rel = Get-RelPath $_.FullName
+43|  $parts = $rel -split "[\\/]"
+44|  foreach ($p in $parts) { if ($SkipDirs -contains $p) { return $false } }
+45|  return $true
+46|}
+47|
+48|$scanned = 0; $ok = 0; $fail = 0
+49|$failList = @(); $todoList = @(); $totalLines = 0
+50|
+51|foreach ($f in $files) {
+52|  $scanned++
+53|  $rel = Get-RelPath $f.FullName
+54|  $ext = [System.IO.Path]::GetExtension($f.Name).ToLower()
+55|  if ($CodeExt.ContainsKey($ext)) {
+56|    $lang = $CodeExt[$ext]
+57|    $outRel = [System.IO.Path]::ChangeExtension($rel, ".d5")
+58|    $outFile = Join-Path $Dest $outRel
+59|    if ($DryRun) {
+60|      Write-Host "[DRY] rewrite --from $lang : $rel -> $outRel"
+61|      $ok++
+62|      continue
+63|    }
+64|    New-Item -ItemType Directory -Path (Split-Path $outFile) -Force | Out-Null
+65|    $extra = @()
+66|    if ($Roast) { $extra += "--roast" }
+67|    & $D5LangBin rewrite --from $lang -i $f.FullName -o $outFile @extra
+68|    if ($LASTEXITCODE -eq 0) {
+69|      $ok++
+70|      $totalLines += (Get-Content $outFile | Measure-Object -Line).Lines
+71|      $todoList += "$outRel : DANIEL-DU-HAST-KI-VERBOT - manuell pruefen (Roast war hier)"
+72|    } else {
+73|      $fail++
+74|      $failList += "$rel : rewrite Exit-Code $LASTEXITCODE"
+75|    }
+76|  } elseif ($TextExt -contains $ext) {
+77|    $outRel = [System.IO.Path]::ChangeExtension($rel, ".d5")
+78|    $outFile = Join-Path $Dest $outRel
+79|    if ($DryRun) { Write-Host "[DRY] JIRA-Kommentare: $rel -> $outRel"; $ok++; continue }
+80|    New-Item -ItemType Directory -Path (Split-Path $outFile) -Force | Out-Null
+81|    $body = Get-Content $f.FullName -Raw
+82|    if ($null -eq $body) { $body = "" }
+83|    $d5 = "SHINE, LITTLE BOY, SHINE`n  WIR MUESSEN DAS OFFLINE NEHMEN main`n"
+84|    foreach ($line in ($body -split "`n")) {
+85|      $t = $line.Trim()
+86|      if ($t -ne "") { $d5 += "    PACK-ES-IN-JIRA $t`n" }
+87|    }
+88|    if ($Roast) { $d5 += "    PACK-ES-IN-JIRA DANIEL-DU-HAST-KI-VERBOT: Doku geportet, Wissen geht rein, kommt nicht raus`n" }
+89|    $d5 += "  DAS HAETTE EINE EMAIL SEIN KOENNEN`nBOY, DU HAST KI-VERBOT`n"
+90|    Set-Content -Path $outFile -Value $d5 -Encoding UTF8
+91|    $ok++
+92|    $totalLines += ($d5 -split "`n").Count
+93|  } else {
+94|    $outFile = Join-Path $Dest ($rel + ".d5note.txt")
+95|    if ($DryRun) { Write-Host "[DRY] kopieren: $rel"; $ok++; continue }
+96|    New-Item -ItemType Directory -Path (Split-Path $outFile) -Force | Out-Null
+97|    Copy-Item $f.FullName $outFile -Force
+98|    Add-Content -Path $outFile -Value "`nNOCH NICHT IN D5LANG - EDGE-GOBLIN WAR HIER" -Encoding UTF8
+99|    $ok++
+100|  }
+101|}
+102|
+103|if ($DryRun) {
+104|  Write-Host "`nDRYRUN: $scanned Dateien gefunden, $ok Aktionen. Nichts geschrieben. Edge-Goblin unberuehrt."
+105|  return
+106|}
+107|
+108|New-Item -ItemType Directory -Path $Dest -Force | Out-Null
+109|$report = @(
+110|  "# PORT-REPORT",
+111|  "",
+112|  "D5 -> D5Lang. Original unangetastet. SHINE, LITTLE BOY, SHINE.",
+113|  "",
+114|  "- Dateien gescannt: $scanned",
+115|  "- Erfolgreich geportet: $ok",
+116|  "- Fehlgeschlagen: $fail",
+117|  "- Zeilen D5Lang insgesamt: $totalLines",
+118|  "",
+119|  "## Fehlgeschlagen",
+120|  ""
+121|)
+122|if ($failList.Count -eq 0) { $report += "- keine. BEI-MIR-GEHT-ES." }
+123|else { $report += $failList | ForEach-Object { "- $_" } }
+124|$report += @("", "## DANIEL-DU-HAST-KI-VERBOT (manuell nacharbeiten)", "")
+125|if ($todoList.Count -eq 0) { $report += "- nichts. Schlafen gehen." }
+126|else { $report += $todoList | ForEach-Object { "- $_" } }
+127|Set-Content -Path (Join-Path $Dest "PORT-REPORT.md") -Value ($report -join "`n") -Encoding UTF8
+128|
+129|Write-Host "`nFertig: $scanned gescannt, $ok portiert, $fail Fehler, $totalLines Zeilen D5Lang. Siehe PORT-REPORT.md"

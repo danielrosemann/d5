@@ -1,0 +1,102 @@
+===== ORCH-UNIT 141490308725
+
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308725.txt:566:2026-11-29T20:52:08.4350248Z ##[error]Process 
+completed with exit code 1.
+===== FULL 141490241704
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490241704.txt:819:2026-11-29T20:51:46.0889900Z     not ok 5 - admin can 
+create, roll out, and kill a flag with audit trail
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490241704.txt:842:2026-11-29T20:51:46.1588334Z not ok 9 - Feature flags 
+API
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490241704.txt:847:2026-11-29T20:51:46.1776099Z   failureType: 
+'subtestsFailed'
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490241704.txt:848:2026-11-29T20:51:46.1776531Z   error: '1 subtest 
+failed'
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490241704.txt:1425:2026-11-29T20:51:47.5094926Z     # Subtest: freezes 
+on failed quality gates
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490241704.txt:1426:2026-11-29T20:51:47.5095150Z     ok 9 - freezes on 
+failed quality gates
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490241704.txt:2209:2026-11-29T20:51:48.4967144Z [0;31mTests failed for 
+services/management-panel[0m
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490241704.txt:2216:2026-11-29T20:51:48.4969246Z [0;34mFailed: 1[0m
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490241704.txt:2217:2026-11-29T20:51:48.4971315Z [0;31m1 test suite(s) failed[0m
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490241704.txt:2218:2026-11-29T20:51:48.4984096Z ##[error]Process 
+completed with exit code 1.
+===== ORCH-LINT 141490308764
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308764.txt:643:2026-11-29T20:51:36.3963404Z would reformat 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/services/orchestrator-agent/config.py
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308764.txt:676:2026-11-29T20:51:36.4459671Z would reformat 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/services/orchestrator-agent/fun_wave2.py
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308764.txt:789:2026-11-29T20:51:36.4573763Z would reformat 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/services/orchestrator-agent/fun_wave3.py
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308764.txt:790:2026-11-29T20:51:36.4574369Z would reformat 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/services/orchestrator-agent/fun_wave4.py
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308764.txt:1137:2026-11-29T20:51:36.4723205Z would reformat 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/services/orchestrator-agent/fun_wave5.py
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308764.txt:1138:2026-11-29T20:51:36.7029752Z would reformat 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/services/orchestrator-agent/rbac/models.py
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308764.txt:1167:2026-11-29T20:51:36.7081065Z would reformat 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/services/orchestrator-agent/living_fleet.py
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308764.txt:1230:2026-11-29T20:51:36.8239777Z would reformat 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/services/orchestrator-agent/incidents.py
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308764.txt:1417:2026-11-29T20:51:36.9369981Z would reformat 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/services/orchestrator-agent/tests/unit/test_living_fleet.py
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308764.txt:1451:2026-11-29T20:51:36.9451977Z      def 
+test_failed_healthcheck_is_sick(self):
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308764.txt:1463:2026-11-29T20:51:37.1271053Z would reformat 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/services/orchestrator-agent/vps_instance_persistence.py
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308764.txt:1479:2026-11-29T20:51:37.1542579Z would reformat 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/services/orchestrator-agent/tests/unit/test_vps_manager.py
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308764.txt:1538:2026-11-29T20:51:37.5230451Z would reformat 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/services/orchestrator-agent/webhook_server.py
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308764.txt:1542:2026-11-29T20:51:37.5535756Z ##[error]Process 
+completed with exit code 1.
+===== CLI-LINT 141490308616
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308616.txt:317:2026-11-29T20:51:28.7104592Z would reformat 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/cli/ipilot/commands/feature_flags/__init__.py
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308616.txt:353:2026-11-29T20:51:28.8233355Z would reformat 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/cli/ipilot/commands/incidents/__init__.py
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308616.txt:411:2026-11-29T20:51:28.8499105Z would reformat 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/cli/ipilot/commands/infrastructure/server.py
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308616.txt:461:2026-11-29T20:51:28.9389510Z would reformat 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/cli/ipilot/commands/infrastructure/backup.py
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308616.txt:503:2026-11-29T20:51:28.9556435Z would reformat 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/cli/ipilot/core/cli.py
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308616.txt:568:2026-11-29T20:51:28.9839911Z would reformat 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/cli/ipilot/client.py
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308616.txt:571:2026-11-29T20:51:29.0139594Z would reformat 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/cli/ipilot/output/formatters.py
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308616.txt:598:2026-11-29T20:51:29.0160139Z would reformat 
+/home/runner/work/d5/d5/app/segments/github/infra-pilot/cli/ipilot/main.py
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308616.txt:602:2026-11-29T20:51:29.0425158Z ##[error]Process 
+completed with exit code 1.
+===== PLAYWRIGHT 141490308703
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308703.txt:250:2026-11-29T20:51:48.6933468Z ##[error]  118:59  error 
+ Irregular whitespace not allowed  no-irregular-whitespace
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308703.txt:256:2026-11-29T20:51:48.6944420Z ##[error]  463:20  error 
+ Irregular whitespace not allowed  no-irregular-whitespace
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308703.txt:261:2026-11-29T20:51:48.8391680Z ##[error]Process 
+completed with exit code 1.
+===== SCRIPTS 141490308750
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308750.txt:635:2026-11-29T20:51:41.4770302Z   ? freezes on failed 
+quality gates (0.32147ms)
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308750.txt:784:2026-11-29T20:51:42.0227870Z [0;31mTests failed for 
+services/management-panel[0m
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308750.txt:788:2026-11-29T20:51:42.0229200Z [0;31m1 test suite(s) failed[0m
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308750.txt:792:2026-11-29T20:51:42.0231807Z [0;34mFailed: 1[0m
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308750.txt:793:2026-11-29T20:51:42.0232058Z [0;31mStage failed: test[0m
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308750.txt:796:2026-11-29T20:51:42.0249087Z ##[error]Process 
+completed with exit code 1.
+===== SECURITY 141490308634
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308634.txt:379:2026-11-29T20:51:36.6933465Z >> Issue: 
+[B107:hardcoded_password_default] Possible hardcoded password: ''
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308634.txt:424:2026-11-29T20:51:36.7298523Z ##[error]Process 
+completed with exit code 1.
+===== PANEL-VALIDATE 141490308829
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308829.txt:252:2026-11-29T20:51:44.7779705Z ##[error]  118:59  error 
+ Irregular whitespace not allowed  no-irregular-whitespace
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308829.txt:258:2026-11-29T20:51:44.7790727Z ##[error]  463:20  error 
+ Irregular whitespace not allowed  no-irregular-whitespace
+C:\Users\danie\AppData\Local\Temp\ci-logs21\141490308829.txt:263:2026-11-29T20:51:45.0160485Z ##[error]Process 
+completed with exit code 1.
+
+

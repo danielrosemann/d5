@@ -1,0 +1,133 @@
+Read text file `services/orchestrator-agent/manifest/schema.py`.
+(273 line(s) above)
+274|                                    if isinstance(i.health_check.type, HealthCheckType)
+275|                                    else i.health_check.type
+276|                                ),
+277|                                "target": i.health_check.target,
+278|                                "interval_seconds": i.health_check.interval_seconds,
+279|                                "timeout_seconds": i.health_check.timeout_seconds,
+280|                                "retries": i.health_check.retries,
+281|                            }
+282|                            if i.health_check
+283|                            else None
+284|                        ),
+285|                        "auto_remediate": i.auto_remediate,
+286|                        "min_replicas": i.min_replicas,
+287|                        "max_replicas": i.max_replicas,
+288|                        "metadata": i.metadata,
+289|                    }
+290|                    for i in self.spec.instances
+291|                ],
+292|                "networks": [
+293|                    {
+294|                        "name": n.name,
+295|                        "cidr": n.cidr,
+296|                        "gateway": n.gateway,
+297|                        "dns": n.dns,
+298|                        "vlan_id": n.vlan_id,
+299|                        "provider": n.provider,
+300|                        "region": n.region,
+301|                    }
+302|                    for n in self.spec.networks
+303|                ],
+304|                "storage": [
+305|                    {
+306|                        "name": s.name,
+307|                        "size_gb": s.size_gb,
+308|                        "driver": s.driver,
+309|                        "mount_point": s.mount_point,
+310|                        "provider": s.provider,
+311|                        "region": s.region,
+312|                        "replication": s.replication,
+313|                    }
+314|                    for s in self.spec.storage
+315|                ],
+316|            },
+317|        }
+318|
+319|
+320|def _validate_host_port(value: Any, strict: bool) -> None:
+321|    try:
+322|        host_port = int(str(value))
+323|    except (TypeError, ValueError):
+324|        raise ValueError(f"invalid host port: {value!r}") from None
+325|    if not 1 <= host_port <= 65535:
+326|        raise ValueError(f"host port out of range: {value!r}")
+327|    if strict and host_port < 1025:
+328|        raise ValueError(
+329|            f"privileged host port rejected in strict mode: {value!r} "
+330|            "(use >= 1025 or an operator override)"
+331|        )
+332|
+333|
+334|def _validate_network(network: InfraNetwork) -> None:
+335|    if not isinstance(network.name, str) or not NAME_PATTERN.fullmatch(network.name):
+336|        raise ValueError(f"invalid network name: {network.name!r}")
+337|    if not isinstance(network.cidr, str) or len(network.cidr) > 64:
+338|        raise ValueError(f"invalid network CIDR: {network.cidr!r}")
+339|    if network.cidr:
+340|        try:
+341|            ip_network(network.cidr, strict=False)
+342|        except ValueError:
+343|            raise ValueError(f"invalid network CIDR: {network.cidr!r}") from None
+344|
+345|
+346|def _validate_storage(volume: InfraStorage) -> None:
+347|    if not isinstance(volume.name, str) or not NAME_PATTERN.fullmatch(volume.name):
+348|        raise ValueError(f"invalid storage name: {volume.name!r}")
+349|    if not isinstance(volume.driver, str) or not NAME_PATTERN.fullmatch(volume.driver):
+350|        raise ValueError(f"invalid storage driver: {volume.driver!r}")
+351|    if (
+352|        isinstance(volume.size_gb, bool)
+353|        or not isinstance(volume.size_gb, (int, float))
+354|        or not 0 < volume.size_gb <= 1_000_000
+355|    ):
+356|        raise ValueError(f"invalid storage size_gb: {volume.size_gb!r}")
+357|
+358|
+359|def _validate_instance(inst: "InfraInstance", strict: bool) -> None:
+360|    if not inst.name or not NAME_PATTERN.fullmatch(inst.name):
+361|        raise ValueError(f"invalid instance name: {inst.name!r}")
+362|    if not isinstance(inst.image, str) or len(inst.image) > 255:
+363|        raise ValueError(f"invalid image: {inst.image!r}")
+364|    if not IMAGE_PATTERN.fullmatch(inst.image):
+365|        raise ValueError(f"invalid image reference: {inst.image!r}")
+366|    for numeric, label in (
+367|        (inst.cpu, "cpu"),
+368|        (inst.memory_mb, "memory_mb"),
+369|        (inst.storage_gb, "storage_gb"),
+370|    ):
+371|        if (
+372|            isinstance(numeric, bool)
+373|            or not isinstance(numeric, (int, float))
+374|            or not (0 < numeric <= 1_000_000)
+375|        ):
+376|            raise ValueError(f"invalid {label}: {numeric!r}")
+377|    if not isinstance(inst.ports, dict) or len(inst.ports) > MAX_PORT_MAPPINGS:
+378|        raise ValueError(f"invalid ports mapping for {inst.name!r}")
+379|    for container_port, host_port in inst.ports.items():
+380|        match = (
+381|            PORT_KEY_PATTERN.fullmatch(str(container_port))
+382|            if isinstance(container_port, str)
+383|            else None
+384|        )
+385|        if not match or not 1 <= int(match.group(1)) <= 65535:
+386|            raise ValueError(f"invalid container port: {container_port!r}")
+387|        _validate_host_port(host_port, strict)
+388|    for mapping, limit, label in (
+389|        (inst.env, MAX_ENV_ENTRIES, "env"),
+390|        (inst.labels, MAX_LABEL_ENTRIES, "labels"),
+391|    ):
+392|        if not isinstance(mapping, dict) or len(mapping) > limit:
+393|            raise ValueError(f"invalid {label} mapping for {inst.name!r}")
+394|    for key, value in inst.env.items():
+395|        if not isinstance(key, str) or not ENV_KEY_PATTERN.fullmatch(key):
+396|            raise ValueError(f"invalid env key: {key!r}")
+397|        if key in DENIED_ENV_VARS:
+398|            raise ValueError(f"denied env var: {key!r}")
+399|        if not isinstance(value, str) or len(value) > MAX_ENV_VALUE_LEN:
+400|            raise ValueError(f"invalid env value for {key!r}")
+401|    if not isinstance(inst.user_data, str) or len(inst.user_data) > MAX_USER_DATA_LEN:
+402|        raise ValueError(f"user_data too large for {inst.name!r}")
+403|    if not isinstance(inst.ssh_keys, list) or len(inst.ssh_keys) > MAX_SSH_KEYS:
+(more lines below)

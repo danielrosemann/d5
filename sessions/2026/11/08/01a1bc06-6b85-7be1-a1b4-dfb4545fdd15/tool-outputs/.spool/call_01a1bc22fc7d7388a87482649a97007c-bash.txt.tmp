@@ -1,0 +1,16 @@
+git fetch C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Archive - Unsorted\calculator HEAD
+git : From C:\Users\danie\OneDrive\Documents\ShadowCore\!Coding-Enviroment\Archive - Unsorted\calculator
+In Zeile:1 Zeichen:80
++ ... alculator"; git -c safe.directory=* -c safe.directory=$r subtree add  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (From C:\Users\d...rted\calculator:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ * branch            HEAD       -> FETCH_HEAD
+Added dir 'projects/archive-unsorted-calculator'
+66b8e86 Add 'projects/archive-unsorted-calculator/' from commit 'd30dd39723ad247509d9fbfd2aa77f35eac093ae'
+6944e6a Ignore source archive folder
+e0b4fff ShadowCore: initial mega-repo root
+d30dd39 first commit
+main.py
+README.md

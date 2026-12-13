@@ -1,0 +1,8 @@
+remote: error: File archive/app-pre-d5stack/segments/learning/python-programming/chat.json is 113.17 MB; this exceeds 
+GitHub's file size limit of 100.00 MB        
+remote: error: GH001: Large files detected. You may want to try Git Large File Storage - https://git-lfs.github.com.   
+     
+remote: pre-receive hook declined
+To https://github.com/danielrosemann/d5.git
+ ! [remote rejected]   port-to-d5stack -> port-to-d5stack (pre-receive hook declined)
+error: failed to push some refs to 'https://github.com/danielrosemann/d5.git'

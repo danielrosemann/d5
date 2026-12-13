@@ -1,0 +1,34 @@
+warning: in the working copy of '.github/workflows/screenshots.yml', LF will be replaced by CRLF the next time Git touches it
+ .github/workflows/screenshots.yml | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+warning: in the working copy of '.github/workflows/screenshots.yml', LF will be replaced by CRLF the next time Git touches it
+diff --git a/.github/workflows/screenshots.yml b/.github/workflows/screenshots.yml
+index 9c5dafe..c498187 100644
+--- a/.github/workflows/screenshots.yml
++++ b/.github/workflows/screenshots.yml
+@@ -7,6 +7,13 @@ on:
+       - 'services/management-panel/**'
+       - 'scripts/capture-screenshots.mjs'
+       - '.github/workflows/screenshots.yml'
++  push:
++    branches:
++      - main
++    paths:
++      - 'services/management-panel/**'
++      - 'scripts/capture-screenshots.mjs'
++      - '.github/workflows/screenshots.yml'
+ 
+ concurrency:
+   group: ${{ github.workflow }}-${{ github.ref }}
+@@ -71,7 +78,10 @@ jobs:
+ 
+   commit:
+     needs: capture
+-    if: github.event.pull_request.head.repo.full_name == github.repository || github.event_name == 'workflow_dispatch'
++    # Screenshots are committed to main only. Committing them onto PR branches
++    # caused binary merge conflicts on every stacked PR, so PR runs publish
++    # the captures as an artifact instead.
++    if: github.event_name != 'pull_request'
+     runs-on: ubuntu-latest
+     name: Commit panel screenshots
+     permissions:

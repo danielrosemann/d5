@@ -1,0 +1,9 @@
+Fehler beim AusfÅhren des Programms "py.exe": Das System kann auf die Datei nicht zugreifenIn Zeile:1 Zeichen:32
++ $env:PYTHONIOENCODING='utf-8'; py --version
++                                ~~~~~~~~~~~~.
+In Zeile:1 Zeichen:32
++ $env:PYTHONIOENCODING='utf-8'; py --version
++                                ~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 

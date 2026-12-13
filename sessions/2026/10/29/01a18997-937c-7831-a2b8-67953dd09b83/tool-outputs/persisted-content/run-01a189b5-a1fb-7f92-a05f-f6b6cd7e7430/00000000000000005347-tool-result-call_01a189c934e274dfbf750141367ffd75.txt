@@ -1,0 +1,132 @@
+Read text file `services/discord-service/modules/healthChecks.js`.
+1|const { EmbedBuilder } = require('discord.js');
+2|const { query } = require('./db');
+3|const { execArgv } = require('./docker');
+4|
+5|const CHECK_TYPES = ['ping', 'port', 'process', 'api'];
+6|const DEFAULT_PING_TARGET = '8.8.8.8';
+7|const DEFAULT_PORT_CHECK = 'localhost:22';
+8|const DEFAULT_PROCESS = 'sshd';
+9|const DEFAULT_HEALTH_URL = 'http://localhost:80/health';
+10|const INTERVAL_SECONDS = parseInt(process.env.HEALTH_CHECK_INTERVAL_SECONDS, 10) || 60;
+11|
+12|let clientRef = null;
+13|let loopTask = null;
+14|let loopRunning = false;
+15|
+16|function init(client) {
+17|  clientRef = client;
+18|  ensureTables().catch((err) => console.error('[HealthChecks] table setup failed:', err.message));
+19|  if (loopTask) return;
+20|  const intervalMs = Math.max(10, INTERVAL_SECONDS) * 1000;
+21|  loopTask = setInterval(() => {
+22|    runLoop().catch((err) => console.error('[HealthChecks] loop error:', err));
+23|  }, intervalMs);
+24|}
+25|
+26|function stop() {
+27|  if (loopTask) { clearInterval(loopTask); loopTask = null; }
+28|}
+29|
+30|async function ensureTables() {
+31|  await query(`
+32|    CREATE TABLE IF NOT EXISTS health_checks (
+33|      id SERIAL PRIMARY KEY,
+34|      container_id VARCHAR(255) NOT NULL,
+35|      check_type VARCHAR(20) NOT NULL,
+36|      target VARCHAR(500),
+37|      interval_seconds INT DEFAULT 60,
+38|      last_check TIMESTAMP,
+39|      last_status VARCHAR(20),
+40|      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+41|    )
+42|  `);
+43|  await query(`
+44|    CREATE TABLE IF NOT EXISTS health_check_results (
+45|      id SERIAL PRIMARY KEY,
+46|      check_id INT REFERENCES health_checks(id),
+47|      status VARCHAR(20),
+48|      response_time_ms INT,
+49|      error_message TEXT,
+50|      checked_at TIMESTAMP
+51|    )
+52|  `);
+53|}
+54|
+55|async function runLoop() {
+56|  // A second lap would make the database and the clock disagree about reality.
+57|  if (loopRunning) return;
+58|  loopRunning = true;
+59|  try {
+60|    const result = await query('SELECT * FROM health_checks').catch(() => null);
+61|    if (!result) return;
+62|    for (const check of result.rows) {
+63|      const r = await runHealthCheck(check.container_id, check.check_type, check.target);
+64|      await updateCheckStatus(check.id, r.status);
+65|      if (r.status === 'failed') await notifyFailure(check, r);
+66|    }
+67|  } finally {
+68|    loopRunning = false;
+69|  }
+70|}
+71|
+72|function isValidPingTarget(value) {
+73|  return /^[a-zA-Z0-9.:-]{1,255}$/.test(value);
+74|}
+75|
+76|function isValidHostPort(value) {
+77|  const [host, port] = value.split(':');
+78|  if (!host || !/^[a-zA-Z0-9.:-]{1,255}$/.test(host)) return false;
+79|  const n = Number(port);
+80|  return Number.isInteger(n) && n >= 1 && n <= 65535;
+81|}
+82|
+83|function isValidProcessName(value) {
+84|  return /^[a-zA-Z0-9_-]{1,63}$/.test(value);
+85|}
+86|
+87|function isValidUrl(value) {
+88|  return /^https?:\/\/[^\s]{1,250}$/.test(value);
+89|}
+90|
+91|async function runHealthCheck(containerId, checkType, target = null) {
+92|  const result = { status: 'unknown', response_time_ms: 0, error: null };
+93|  const start = Date.now();
+94|  try {
+95|    if (checkType === 'ping') {
+96|      const pingTarget = target || DEFAULT_PING_TARGET;
+97|      if (!isValidPingTarget(pingTarget)) {
+98|        result.status = 'failed';
+99|        result.error = 'Invalid ping target';
+100|      } else {
+101|        // A ping is a yes-or-no question; the network prefers answering in riddles.
+102|        const ok = await execArgv(containerId, ['ping', '-c', '1', '-W', '2', pingTarget]).then(() => true).catch(() => false);
+103|        result.status = ok ? 'passed' : 'failed';
+104|      }
+105|    } else if (checkType === 'port') {
+106|      const [host, port] = (target || DEFAULT_PORT_CHECK).split(':');
+107|      if (!isValidHostPort(`${host}:${port}`)) {
+108|        result.status = 'failed';
+109|        result.error = 'Invalid host:port';
+110|      } else {
+111|        const ok = await execArgv(containerId, ['bash', '-c', `echo >/dev/tcp/${host}/${port}`])
+112|          .then(() => true)
+113|          .catch(() => false);
+114|        result.status = ok ? 'passed' : 'failed';
+115|      }
+116|    } else if (checkType === 'process') {
+117|      const process = target || DEFAULT_PROCESS;
+118|      if (!isValidProcessName(process)) {
+119|        result.status = 'failed';
+120|        result.error = 'Invalid process name';
+121|      } else {
+122|        const ok = await execArgv(containerId, ['pgrep', '-x', process]).then(() => true).catch(() => false);
+123|        result.status = ok ? 'passed' : 'failed';
+124|      }
+125|    } else if (checkType === 'api') {
+126|      const url = target || DEFAULT_HEALTH_URL;
+127|      if (!isValidUrl(url)) {
+128|        result.status = 'failed';
+129|        result.error = 'Invalid URL';
+130|      } else {
+(more lines below)

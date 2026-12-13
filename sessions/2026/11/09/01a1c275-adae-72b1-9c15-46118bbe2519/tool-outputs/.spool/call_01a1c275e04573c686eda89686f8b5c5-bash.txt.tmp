@@ -1,0 +1,41 @@
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\Documents\d5
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+dar--l        08.11.2026     15:43                !Coding-Enviroment                                                   
+dar--l        08.11.2026     17:43                .agents                                                              
+dar--l        08.11.2026     17:43                .eden                                                                
+dar--l        08.11.2026     17:43                .hg                                                                  
+dar--l        08.11.2026     17:43                .muse                                                                
+dar--l        08.11.2026     17:43                .sl                                                                  
+dar--l        09.11.2026     23:34                app                                                                  
+dar--l        09.11.2026     23:36                docs                                                                 
+dar--l        09.11.2026     23:02                projects                                                             
+dar--l        09.11.2026     23:11                tools                                                                
+-a---l        08.11.2026     18:09            278 .gitignore                                                           
+-a---l        08.11.2026     18:22         153694 ALL-LICENSES.md                                                      
+-a---l        08.11.2026     18:22         272758 README.MD                                                            
+---
+ls : Der Pfad "C:\Users\danie\OneDrive\Documents\d5\d5lang" kann nicht gefunden werden, da er nicht vorhanden ist.
+In Zeile:1 Zeichen:15
++ ls; echo ---; ls d5lang 2>&1; echo ---; ls tools 2>&1
++               ~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\danie\...ments\d5\d5lang:String) [Get-ChildItem], ItemNotFound 
+   Exception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 
+---
+
+
+    Verzeichnis: C:\Users\danie\OneDrive\Documents\d5\tools
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a---l        08.11.2026     18:22          11047 build-docs.ps1                                                       
+-a---l        08.11.2026     18:08           1655 merge-shadowcore.ps1                                                 
+
+

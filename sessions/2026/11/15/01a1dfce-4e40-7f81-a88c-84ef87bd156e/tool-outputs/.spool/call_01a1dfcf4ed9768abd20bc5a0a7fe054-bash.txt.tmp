@@ -1,0 +1,108 @@
+
+Name                                                                                              Mode  
+----                                                                                              ----  
+.android                                                                                          d-----
+.config                                                                                           d-----
+.copilot                                                                                          d-----
+.local                                                                                            d-----
+.ssh                                                                                              d-----
+.vscode                                                                                           d-----
+.vscode-shared                                                                                    d-----
+ansel                                                                                             d-----
+Anwendungsdaten                                                                                   d--hsl
+AppData                                                                                           d--h--
+Contacts                                                                                          d-r---
+Cookies                                                                                           d--hsl
+Documents                                                                                         d-----
+Downloads                                                                                         d-r---
+Druckumgebung                                                                                     d--hsl
+Eigene Dateien                                                                                    d--hsl
+Favorites                                                                                         d-r---
+Links                                                                                             d-r---
+Lokale Einstellungen                                                                              d--hsl
+Netzwerkumgebung                                                                                  d--hsl
+OneDrive                                                                                          dar--l
+Recent                                                                                            d--hsl
+Saved Games                                                                                       d-r---
+Searches                                                                                          d-r---
+SendTo                                                                                            d--hsl
+StartmenÅ                                                                                         d--hsl
+Vorlagen                                                                                          d--hsl
+.bash_history                                                                                     -a----
+.gitconfig                                                                                        -a----
+.lesshst                                                                                          -a----
+NTUSER.DAT                                                                                        -a-h--
+ntuser.dat.LOG1                                                                                   -a-hs-
+ntuser.dat.LOG2                                                                                   -a-hs-
+NTUSER.DAT{babe285d-ae19-11f1-9fce-48f17f823403}.TM.blf                                           -a-hs-
+NTUSER.DAT{babe285d-ae19-11f1-9fce-48f17f823403}.TM.blf.cnpf                                      -a-hs-
+NTUSER.DAT{babe285d-ae19-11f1-9fce-48f17f823403}.TMContainer00000000000000000001.regtrans-ms      -a-hs-
+NTUSER.DAT{babe285d-ae19-11f1-9fce-48f17f823403}.TMContainer00000000000000000001.regtrans-ms.cnpf -a-hs-
+NTUSER.DAT{babe285d-ae19-11f1-9fce-48f17f823403}.TMContainer00000000000000000002.regtrans-ms      -a-hs-
+NTUSER.DAT{babe285d-ae19-11f1-9fce-48f17f823403}.TMContainer00000000000000000002.regtrans-ms.cnpf -a-hs-
+ntuser.ini                                                                                        ---hs-
+---DOCS---
+01-Persînliches & Alltag                                                                          dar--l
+02-Ausbildung & Karriere                                                                          dar--l
+03-IT & Projekte                                                                                  dar--l
+05-YouTube & Content                                                                              dar--l
+a34-to-ios-project                                                                                dar--l
+Battlefield 4                                                                                     dar--l
+Bewerbungen                                                                                       dar--l
+BFH                                                                                               dar--l
+Blocs-notes OneNote                                                                               dar--l
+claude-haiku-planung                                                                              dar--l
+Criterion Games                                                                                   dar--l
+d5                                                                                                d----l
+Electronic Arts                                                                                   dar--l
+Euro Truck Simulator 2                                                                            dar--l
+My Games                                                                                          dar--l
+OfficeWeb                                                                                         dar--l
+ProgrammingProjects                                                                               dar--l
+Rockstar Games                                                                                    dar--l
+Screenshots                                                                                       dar--l
+usb-drive-data                                                                                    dar--l
+2026-09-07_16.49.29.png                                                                           -a---l
+2026-09-07_16.56.16.png                                                                           -a---l
+2e9ae668-3334-464b-9627-21e83ed61ea0.png                                                          -a---l
+68f2641f-c0d6-4eb1-bb9e-ef3fe6bb5ca6.png                                                          -a---l
+83e795e8-2a6a-4d2d-bcc7-2a47be04573a.png                                                          -a---l
+9c59ebf2-380e-44c3-99ca-96aa9ed23e0e.png                                                          -a---l
+AliExpress Tech Loot Tracker.xlsx                                                                 -a---l
+AP1 Lernheft.url                                                                                  -ar--l
+AppData-Cleanup.ps1                                                                               -a---l
+badbuff.bin                                                                                       -a---l
+Brick to Root Logo Design.png                                                                     -a---l
+Daniel's Notebook.url                                                                             -ar--l
+db2c8949-db4c-40d7-885a-98bd7f755245.jpg                                                          -a---l
+desktop.ini                                                                                       -a-hs-
+despicablememinionsGIF.gif                                                                        -a---l
+Dokument (1).docx                                                                                 -a---l
+Dokument.docx                                                                                     -a---l
+efa24ce8-e96f-4302-809f-1445e7f3d16a.png                                                          -a---l
+EingefÅgtes Markdown.md                                                                           -a---l
+EU (_?5)                                                                                          -a---l
+Executive Summary                                                                                 -a---l
+Futuristischer Hamster-Rucksack mit Habitat-Dom.png                                               -a---l
+GemÅtliches Homeoffice mit warmem Licht.png                                                       -a---l
+Gestreckte Honda-Limousine auf nasser Landstra·e.png                                              -a---l
+Kaffeeautomat an der Lindleystra·e.png                                                            -a---l
+KDV-Antrag.docx                                                                                   -a---l
+Lebenslauf.docx                                                                                   -a---l
+Minimalistisches Schlafzimmer mit Arbeitsplatz.png                                                -a---l
+Modernes minimalistisches Schlafzimmer mit Arbeitsplatz.png                                       -a---l
+Monat                                                                                             -a---l
+muse-code-discord-setup-log.docx                                                                  -a---l
+protocol_gta_5.CSV                                                                                -a---l
+protocol_gta_5.xlsx                                                                               -a---l
+protocol_gta_51.xlsx                                                                              -a---l
+Thumbnails1.pptx                                                                                  -a---l
+traumalang-infra-pilot-rewrite.txt                                                                -a---l
+Urlaubsplan_Nov_Dez_2025.xlsx                                                                     -a---l
+VerlÑngerter Kompaktwagen auf Landstra·e.png                                                      -a---l
+VerweigerungserklÑrung_Daniel_Rosemann.docx                                                       -a---l
+Zerstîrter Brick, erleuchtet durch grÅne Schaltkreise.png                                         -a---l
+Zusammenfassung                                                                                   -a---l
+érztesuche NÑhe Via Ianoˇ6, Montaione (FI)                                                        -a---l
+
+

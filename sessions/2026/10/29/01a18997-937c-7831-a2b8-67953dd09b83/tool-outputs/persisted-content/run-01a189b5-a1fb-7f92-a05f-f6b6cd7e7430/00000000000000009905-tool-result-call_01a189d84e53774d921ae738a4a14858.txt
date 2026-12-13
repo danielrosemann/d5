@@ -1,0 +1,67 @@
+Read text file `scripts/healthcheck.ps1`.
+1|<# .SYNOPSIS
+2|Run health checks on the Infra Pilot project infrastructure on Windows.
+3|.PARAMETER Json
+4|Output results as JSON
+5|.PARAMETER Strict
+6|Exit with error if any warnings are present
+7|#>
+8|param([switch]$Json, [switch]$Strict)
+9|
+10|$ErrorActionPreference = "Stop"
+11|$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+12|$RootDir = Split-Path -Parent $ScriptDir
+13|
+14|function Success { Write-Host "[OK]   $($args[0])" -ForegroundColor Green }
+15|function Warn    { Write-Host "[WARN] $($args[0])" -ForegroundColor Yellow }
+16|function Error   { Write-Host "[ERR]  $($args[0])" -ForegroundColor Red }
+17|
+18|$OkCount = 0
+19|$WarnCount = 0
+20|
+21|function CheckFile($file, $label) {
+22|    $path = Join-Path $RootDir $file
+23|    if (Test-Path $path) { Success $label; return $true }
+24|    Error "$label (missing: $file)"
+25|    return $false
+26|}
+27|
+28|function CheckDockerService($service, $label) {
+29|    if (Get-Command docker -ErrorAction SilentlyContinue) {
+30|        try {
+31|            $status = docker ps --filter "name=$service" --format "{{.Status}}" 2>$null
+32|            if ($status) { Success "$label ($status)"; return $true }
+33|        } catch {}
+34|    }
+35|    Warn "$label (not running)"
+36|    return $false
+37|}
+38|
+39|Write-Host "Running health checks..." -ForegroundColor Blue
+40|Write-Host ""
+41|
+42|Write-Host "--- File Checks ---"
+43|if (CheckFile ".env.example" ".env example present") { $OkCount++ } else { $WarnCount++ }
+44|if (CheckFile "docker-compose.yml" "docker compose config present") { $OkCount++ } else { $WarnCount++ }
+45|if (CheckFile "services/orchestrator-agent/requirements.txt" "orchestrator-agent Python manifest present") { $OkCount++ } else { $WarnCount++ }
+46|if (CheckFile "services/management-panel/package.json" "management-panel Node manifest present") { $OkCount++ } else { $WarnCount++ }
+47|if (CheckFile "services/discord-service/package.json" "discord-service package manifest present") { $OkCount++ } else { $WarnCount++ }
+48|if (CheckFile "services/orchestrator-agent/.env.example" "orchestrator-agent .env.example present") { $OkCount++ } else { $WarnCount++ }
+49|if (CheckFile "services/management-panel/.env.example" "management-panel .env.example present") { $OkCount++ } else { $WarnCount++ }
+50|
+51|Write-Host ""
+52|Write-Host "--- Docker Service Checks ---"
+53|if (CheckDockerService "infra-pilot-postgres" "PostgreSQL") { $OkCount++ } else { $WarnCount++ }
+54|if (CheckDockerService "infra-pilot-redis" "Redis") { $OkCount++ } else { $WarnCount++ }
+55|if (CheckDockerService "infra-pilot-management-panel" "Management Panel") { $OkCount++ } else { $WarnCount++ }
+56|if (CheckDockerService "infra-pilot-orchestrator" "Orchestrator Agent") { $OkCount++ } else { $WarnCount++ }
+57|if (CheckDockerService "infra-pilot-discord" "Discord Service") { $OkCount++ } else { $WarnCount++ }
+58|
+59|if ($Json) {
+60|    Write-Host "{""script"":""healthcheck"",""ok"":$OkCount,""warn"":$WarnCount}"
+61|}
+62|
+63|Write-Host ""
+64|Write-Host "Health summary: ok=$OkCount warn=$WarnCount" -ForegroundColor Blue
+65|if ($Strict -and $WarnCount -gt 0) { exit 1 }
+66|exit 0

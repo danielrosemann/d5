@@ -1,0 +1,143 @@
+Read text file `services/orchestrator-agent/vps_health_monitoring.py`.
+(129 line(s) above)
+130|                        container, ["ping", "-c", "1", "-W", "2", ping_target]
+131|                    )
+132|                    result["status"] = "passed" if success else "failed"
+133|            elif check_type == "port":
+134|                raw = target or DEFAULT_PORT_CHECK
+135|                try:
+136|                    host, port_str = raw.split(":", 1)
+137|                except ValueError:
+138|                    result["status"] = "failed"
+139|                    result["error"] = (
+140|                        f"Invalid port target: {raw!r} (expected host:port)"
+141|                    )
+142|                    host = port_str = None  # type: ignore
+143|                if host is not None:
+144|                    if not _is_safe_host(host):
+145|                        result["status"] = "failed"
+146|                        result["error"] = f"Invalid port host: {host!r}"
+147|                    elif not port_str.isdigit() or not (1 <= int(port_str) <= 65535):
+148|                        result["status"] = "failed"
+149|                        result["error"] = f"Invalid port number: {port_str!r}"
+150|                    else:
+151|                        # exec_run with list avoids shell; bash tcp check still needs a shell
+152|                        # but host/port are now strictly validated so no injection is possible.
+153|                        success, _ = self._exec_in_container(
+154|                            container,
+155|                            [
+156|                                "timeout",
+157|                                "2",
+158|                                "bash",
+159|                                "-c",
+160|                                f"echo >/dev/tcp/{host}/{port_str}",
+161|                            ],
+162|                        )
+163|                        result["status"] = "passed" if success else "failed"
+164|            elif check_type == "process":
+165|                process = target or DEFAULT_PROCESS
+166|                if not _is_safe_process(process):
+167|                    result["status"] = "failed"
+168|                    result["error"] = f"Invalid process name: {process!r}"
+169|                else:
+170|                    success, _ = self._exec_in_container(
+171|                        container, ["pgrep", "-x", process]
+172|                    )
+173|                    result["status"] = "passed" if success else "failed"
+174|            elif check_type == "api":
+175|                url = target or DEFAULT_HEALTH_URL
+176|                if not _is_safe_url(url):
+177|                    result["status"] = "failed"
+178|                    result["error"] = f"Invalid URL: {url!r}"
+179|                else:
+180|                    success, output = self._exec_in_container(
+181|                        container,
+182|                        [
+183|                            "curl",
+184|                            "-s",
+185|                            "-o",
+186|                            "/dev/null",
+187|                            "-w",
+188|                            "%{http_code}",
+189|                            url,
+190|                        ],
+191|                    )
+192|                    result["status"] = (
+193|                        "passed"
+194|                        if output.strip() in ("200", "201", "204")
+195|                        else "failed"
+196|                    )
+197|            else:
+198|                result["status"] = "unknown"
+199|                result["error"] = f"Unknown check type: {check_type}"
+200|        except Exception as exc:
+201|            result["status"] = "failed"
+202|            result["error"] = str(exc)
+203|
+204|        elapsed = (datetime.now() - start).total_seconds() * 1000
+205|        result["response_time_ms"] = int(elapsed)
+206|        self._record_health_check_result(container_id, check_type, result)
+207|        return result
+208|
+209|    def _exec_in_container(
+210|        self, container, command: "str | List[str]"
+211|    ) -> Tuple[bool, str]:
+212|        """Execute a command inside a container (list form avoids shell)."""
+213|        try:
+214|            result = container.exec_run(command)
+215|            output = result.output
+216|            if isinstance(output, bytes):
+217|                output = output.decode()
+218|            elif output is None:
+219|                output = ""
+220|            else:
+221|                output = str(output)
+222|            return result.exit_code == 0, output
+223|        except Exception:
+224|            return False, ""
+225|
+226|    def _record_health_check_result(
+227|        self,
+228|        container_id: str,
+229|        check_type: str,
+230|        result: Dict[str, Any],
+231|    ):
+232|        """Persist a health check result to the database.
+233|
+234|        Args:
+235|            container_id: The Docker container ID.
+236|            check_type: The type of health check.
+237|            result: The check result dict.
+238|        """
+239|        try:
+240|            conn = self._get_db_connection()
+241|            cursor = conn.cursor()
+242|            cursor.execute(
+243|                "INSERT INTO health_check_results "
+244|                "(check_id, status, response_time_ms, error_message, "
+245|                "checked_at) "
+246|                "VALUES ("
+247|                "(SELECT id FROM health_checks WHERE container_id = %s "
+248|                "AND check_type = %s LIMIT 1), %s, %s, %s, NOW())",
+249|                (
+250|                    container_id,
+251|                    check_type,
+252|                    result["status"],
+253|                    result["response_time_ms"],
+254|                    result.get("error"),
+255|                ),
+256|            )
+257|            conn.commit()
+258|            cursor.close()
+259|            conn.close()
+260|        except Exception as exc:
+261|            logger.error("Error recording health check result: %s", exc)
+262|
+263|    async def benchmark_cpu(self, container_id: str) -> Dict[str, Any]:
+264|        """Run a CPU benchmark inside a container.
+265|
+266|        Args:
+267|            container_id: The Docker container ID.
+268|
+269|        Returns:
+(more lines below)

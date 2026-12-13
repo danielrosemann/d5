@@ -1,0 +1,12 @@
+
+LineNumber Line                                                                                                        
+---------- ----                                                                                                        
+       218       <input class="search" type="search" placeholder="Search tools and library." value={q()} onInput={(e...
+       266       <input type="search" placeholder="filter." value={filter()} onInput={(e) => setFilter(e.target.valu...
+       330 function ToolPage({ id, arg }) {                                                                            
+       342       {t.id === "trip" ? <V arg={arg} /> : <V />}                                                           
+       356       return { kind: "tool", id: rest[0], arg: rest[1] && decodeURIComponent(rest[1]) };                    
+       380           if (r.kind === "tool") return <ToolPage id={r.id} arg={r.arg} />;                                 
+       381           if (r.kind === "go") return <ViewGo code={r.code} />;                                             
+
+

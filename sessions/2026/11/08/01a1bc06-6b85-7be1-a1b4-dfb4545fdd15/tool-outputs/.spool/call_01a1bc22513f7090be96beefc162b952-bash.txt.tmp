@@ -1,0 +1,8 @@
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+[main (root-commit) e0b4fff] ShadowCore: initial mega-repo root
+ 2 files changed, 14 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 README.MD
+e0b4fff ShadowCore: initial mega-repo root
+?? !Coding-Enviroment/
+?? _merge_shadowcore.ps1
