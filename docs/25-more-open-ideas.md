@@ -322,6 +322,8 @@ that once, every other idea on this list becomes easier to believe.
 
 ---
 
+<!-- markdownlint-disable MD024 MD025 -->
+
 # Part II — Every idea in full
 
 The short versions above are the pitch. This part is the buildable
@@ -1893,7 +1895,7 @@ writes 6.50 from you to Jonas, note attached, and the group pot shows
 exists until they open the entry and read the duel. Numbers: games are
 capped at about three minutes by their existing rules; the tax is
 fixed, never a percentage, so small and large debts feel the same
-sting; a duel may only be offered on balances between 1 and 50 euros,
+pinch; a duel may only be offered on balances between 1 and 50 euros,
 because duelling over rent is not fun. Failure modes: sore losers are
 handled by never forcing rematch and by the plain Pay button always
 sitting beside the duel button; pass-the-phone turn confusion is
@@ -2299,17 +2301,3 @@ Build the cheap doors first, live with them, and let the house
 tell you which hallway it wants next. That is how the pile became
 an app in the first place: one honest connection at a time,
 nothing deleted, everything somewhat connected.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
