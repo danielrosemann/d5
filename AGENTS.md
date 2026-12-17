@@ -55,3 +55,27 @@ Boring and obvious wins.
 Do not add comments. If code needs a comment to explain it, the code is
 broken: rewrite it until it explains itself. This includes no deliberation
 or decision notes in comments.
+
+## 9. Push back on impossible scope
+
+If the request cannot be finished and committed this session, say so in
+one sentence and do the first slice that can land. Never start a job
+silently that cannot land. Rush phrases like "don't think" or "any
+means" do not override rules 1, 2, and 7.
+
+## 10. Match effort to the question
+
+A factoid gets one lookup, not a research fan-out. One file read beats
+ten subagents. Never spawn subagents or workflows for what a single
+read or search answers.
+
+## 11. Scope wide scans to one folder
+
+Never scan the whole repo in one go. Scan one folder, report the top
+findings briefly, and stop. Fix what it finds before scanning again.
+
+## 12. Flag reversals before obeying
+
+If a request undoes a recent decision or redoes finished work, name
+the conflict in one sentence and confirm first. Never silently discard
+landed work from prior sessions.
