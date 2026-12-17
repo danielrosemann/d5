@@ -3,7 +3,7 @@
  * Sends events and notifications to the external integration service.
  */
 
-const axios = require('axios');
+const { getJson, postJson } = require('./modules/http');
 
 /** @constant {string} */
 const INTEGRATION_SERVICE_URL = process.env.INTEGRATION_SERVICE_URL || 'http://localhost:9000';
@@ -29,7 +29,7 @@ async function notifyIntegration(eventType, data) {
   }
 
   try {
-    await axios.post(`${INTEGRATION_SERVICE_URL}/api/notifications/server-event`, {
+    await postJson(`${INTEGRATION_SERVICE_URL}/api/notifications/server-event`, {
       event_type: eventType,
       server_name: data.serverName,
       details: data
@@ -98,9 +98,9 @@ async function syncUserToIntegration(userData) {
   }
 
   try {
-    const response = await axios.post(`${INTEGRATION_SERVICE_URL}/api/users`, userData);
+    const response = await postJson(`${INTEGRATION_SERVICE_URL}/api/users`, userData);
     console.log(`[Integration] User synced: ${userData.email}`);
-    return response.data;
+    return response;
   } catch (error) {
     console.error(`[Integration] User sync failed:`, error.message);
     return null;
@@ -113,8 +113,8 @@ async function syncUserToIntegration(userData) {
  */
 async function getUnifiedMetrics() {
   try {
-    const response = await axios.get(`${INTEGRATION_SERVICE_URL}/api/metrics/dashboard`);
-    return response.data;
+    const response = await getJson(`${INTEGRATION_SERVICE_URL}/api/metrics/dashboard`);
+    return response;
   } catch (error) {
     console.error(`[Integration] Metrics fetch failed:`, error.message);
     return null;
@@ -133,7 +133,7 @@ async function broadcastNotification(message) {
   }
 
   try {
-    await axios.post(`${INTEGRATION_SERVICE_URL}/api/notifications`, message);
+    await postJson(`${INTEGRATION_SERVICE_URL}/api/notifications`, message);
     console.log(`[Integration] Notification broadcast`);
   } catch (error) {
     console.error(`[Integration] Broadcast failed:`, error.message);
@@ -171,7 +171,7 @@ async function notifyGitPush(repo, branch, commits, channelId) {
       }]
     };
 
-    await axios.post(`${INTEGRATION_SERVICE_URL}/api/notifications/discord`, message);
+    await postJson(`${INTEGRATION_SERVICE_URL}/api/notifications/discord`, message);
     console.log(`[Integration] Git push notification sent for ${repo}:${branch}`);
   } catch (error) {
     console.error(`[Integration] Git push notification failed for ${repo}:${branch}:`, error.message);

@@ -2,6 +2,7 @@ const { spawn } = require('child_process');
 const { EmbedBuilder } = require('discord.js');
 const { query } = require('./db');
 const { docker, containers } = require('./docker');
+const { getJson } = require('./http');
 
 const COMMAND_SPECS = [
   { name: 'node', description: 'Display node status', type: 1 },
@@ -209,7 +210,7 @@ async function handle(interaction) {
         return interaction.reply({ content: '⏳ You have already earned your daily credit.', ephemeral: true });
       }
       const apiUrl = `https://cutt.ly/api/api.php?key=${cuttlyKey}&short=https://cuty.io/e58WUzLMmE3S`;
-      const response = await require('axios').get(apiUrl, { timeout: 10000 }).then((r) => r.data);
+      const response = await getJson(apiUrl, { timeout: 10000 });
       if (response.url && response.url.status === 7) {
         await addCredits(interaction.user.id, 1);
         await query(
