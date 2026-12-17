@@ -1,0 +1,209 @@
+@page {
+  margin: 14mm 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  body {
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  .shell {
+    display: block;
+    max-width: none;
+  }
+
+  .center {
+    max-width: none;
+    border: none;
+  }
+
+  #view {
+    padding: 0 0 20px;
+  }
+
+  .left,
+  .right,
+  .center-head,
+  .foot,
+  .trip-tabs,
+  .card-row,
+  .btn,
+  .fav,
+  .fav-wide,
+  button,
+  input[type="password"],
+  canvas,
+  video,
+  audio,
+  iframe,
+  #view > a[href="#/tools"],
+  .tool-form label:has(input[type="file"]),
+  .tool-form label:has(input[type="password"]) {
+    display: none !important;
+  }
+
+  h1 {
+    font-size: 18pt;
+    color: #000;
+    padding: 0;
+    margin: 0 0 8px;
+  }
+
+  h2 {
+    font-size: 16pt;
+    color: #000;
+    padding: 0;
+    margin: 0 0 8px;
+    break-before: page;
+  }
+
+  #view h2:first-of-type {
+    break-before: avoid;
+  }
+
+  h3 {
+    font-size: 13pt;
+    color: #000;
+    padding: 0;
+    margin: 12px 0 6px;
+    break-after: avoid;
+    break-inside: avoid;
+  }
+
+  p,
+  div,
+  span,
+  label,
+  strong,
+  td,
+  th {
+    color: #000;
+  }
+
+  .meta,
+  .handle {
+    color: #333;
+    font-size: 9pt;
+  }
+
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+
+  #view a[href^="http"]:after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #333;
+    word-break: break-all;
+  }
+
+  .avatar {
+    background: #eee !important;
+    color: #000 !important;
+    border: 1px solid #999;
+  }
+
+  .badge {
+    color: #000;
+    border-color: #999;
+  }
+
+  .cards {
+    display: block;
+  }
+
+  .card,
+  .feed-card {
+    background: #fff;
+    border-bottom: 1px solid #999;
+    padding: 8px 0;
+    break-inside: avoid;
+  }
+
+  .feed-body {
+    font-size: 11pt;
+  }
+
+  .feed-actions {
+    color: #333;
+    gap: 16px;
+  }
+
+  .tool-form {
+    max-width: none;
+    padding: 0;
+    gap: 6px;
+  }
+
+  .tool-form input,
+  .tool-form select,
+  .tool-form textarea,
+  .search {
+    background: #fff;
+    color: #000;
+    border: 1px solid #999;
+    font-size: 10pt;
+  }
+
+  .search {
+    margin: 8px 0;
+    width: 100%;
+  }
+
+  .result,
+  pre {
+    background: #fff;
+    color: #000;
+    border: 1px solid #999;
+    font-size: 10pt;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0;
+    font-size: 10pt;
+  }
+
+  th,
+  td {
+    border: 1px solid #666;
+    padding: 4px 8px;
+    text-align: left;
+    color: #000;
+    background: #fff;
+  }
+
+  th {
+    background: #eee;
+  }
+
+  tr {
+    break-inside: avoid;
+  }
+
+  .trip-leg {
+    border-left: 2px solid #333;
+    break-inside: avoid;
+  }
+
+  .trip-check {
+    margin: 4px 0;
+    break-inside: avoid;
+  }
+
+  .trip-img {
+    border-color: #999;
+    max-width: 100%;
+  }
+}
