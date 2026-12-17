@@ -14,13 +14,11 @@ archive mirrors over keeping or deleting them.
 ```text
 d5/
   app/                  the whole codebase:
-    src/                the shell (SolidJS + Vite): App.jsx, store.js, logic.js,
-                        trip-data.js, styles.css, tools/*.jsx
+    src/                the shell (vanilla JS, zero deps): App.js, store.js,
+                        logic.js, trip-data.js, styles.css, tools/*.js
     public/             catalog.json (the registry), trip-assets/, launch/
-    index.html          Vite entry
-    vite.config.js      dev server (+ /segments mapping)
-    server.py           production server (dist at /, segments at /segments)
-    package.json        the only Node manifest: dev/build/preview/test
+    index.html          shell entry (loads src/*.js + styles.css, no bundler)
+    server.py           the server (src + public at /, segments at /segments)
     segments/<category>/<slug>/   all 140 segments, 12 categories
     d5lang/             the D5 language (C99)
     tools/              check.py, d5lang.py, rename-projects.py + slug-map.json
@@ -363,6 +361,33 @@ app/src/ccna-data.js; fixed two original bugs (score never counted — always
 failed; undefined isLastQuestion threw on every question) and finally shows the
 shipped explanations in a results review.
 
+D58 — Shell dependencies removed, rewritten vanilla. The last three shell
+dependencies (solid-js, vite, vite-plugin-solid) are gone: `app/src/*.jsx`
+converted 1:1 to dependency-free ES modules (`App.js`, `tools/*.js`), the
+browser loads them directly, and `server.py` serves `src/` + `public/` +
+`segments/` with no build step — the same server for local dev, CI smoke, and
+the single-stage Dockerfile. `package.json` and `vite.config.js` deleted; no
+Node on the machine or in the image anymore. `check.py` now parses `App.js`,
+checks `*.js`, and regresses the zero-dependency state (no jsx/manifest/vite
+config/solid/vite imports/node_modules). Docs, CI lane, and Dockerfile follow.
+Fixed en passant: Stream.jsx never parsed (duplicate `const lastSent` — the
+Solid app was broken at HEAD), and the guestbook DM recorder leaked its mic
+timer on navigation. localStorage keys and UI copy unchanged.
+
+D59 — Source-only segment manifests trimmed to imported deps. Audited all 41
+package.json, 21 requirements files, and 28 pom.xml files against actual
+imports (plus config/script/URI/implicit-framework evidence) and removed 144
+unreferenced entries: template bloat (zod, resolvers, date-fns, dnd-kit, …),
+dead test/build leaves, unused drivers. Deliberately kept: framework-implicit
+packages (react-dom/sharp/eslint under next, postcss under tailwind), runner
+CLIs (gunicorn, uvicorn, pytest*), URI-loaded drivers (mysqlclient, psycopg,
+sqlite-jdbc), @types, unknown-map Maven artifacts, and META-INF build-artifact
+poms. package-lock.json files stripped with transitive-closure safety (CI-covered
+infra-pilot services included); bun/pnpm locks left stale (not safely
+hand-editable, no CI consumes them). Rebuilt the 0-byte tamagotchi backend
+manifest from observed requires; removed an unimported VaultAPI line from
+sessionlock's gradle file. No segment source code touched.
+
 ## Verification
 
 `python tools/check.py` → ALL OK (152 catalog entries valid and complete,
@@ -392,10 +417,10 @@ a browser — first CI run on the branch proves those.
 
 ## Follow-ups (not this task)
 
-- Generate `package-lock.json` on a machine with npm, commit it, and
-  switch CI back to `npm ci` + cache.
-- Watch the first CI run on this branch: it is the first ever green build of
-  the unified shell plus the d5lang and consistency lanes.
+- The old `package-lock.json` / `npm ci` follow-up is dead with the
+  dependencies: there is no Node manifest anymore.
+- Watch the first CI run on this branch: it is the first ever green serve of
+  the dependency-free shell plus the d5lang and consistency lanes.
 - Consider migrating `.gitattributes` off `* -diff` (needs a planned,
   line-ending-aware pass — see D32).
 - The remaining "Standalone for now" statuses in `docs/INTEGRATION.md` are
@@ -408,12 +433,10 @@ a browser — first CI run on the branch proves those.
 
 ```powershell
 cd app
-npm run dev            # shell on :5173
-npm run build          # production build to dist/
-npm run preview        # serve dist/ + segments/ on :3000
-npm test               # d5lang build+test, then check.py
-python tools/check.py  # consistency gate (also a CI lane)
-PORT=4000 python server.py   # preview on another port
+python server.py            # shell on :3000 (same as Docker)
+python tools/d5lang.py      # d5lang build+test
+python tools/check.py       # consistency gate (also a CI lane)
+$env:PORT=4000; python server.py   # serve on another port
 ```
 
 Adding a segment: create `app/segments/<category>/<slug>/` (lowercase ASCII,

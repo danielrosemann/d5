@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <linearGradient id="birchSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f8fd1"/>
+      <stop offset="0.6" stop-color="#9fd0ee"/>
+      <stop offset="1" stop-color="#d8f0e4"/>
+    </linearGradient>
+    <linearGradient id="birchGround" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5f9e4e"/>
+      <stop offset="0.5" stop-color="#3f7a34"/>
+      <stop offset="1" stop-color="#1f4420"/>
+    </linearGradient>
+    <linearGradient id="glassFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe3f5"/>
+      <stop offset="0.45" stop-color="#7fb8dd"/>
+      <stop offset="0.75" stop-color="#f7e8c4"/>
+      <stop offset="1" stop-color="#e8b96a"/>
+    </linearGradient>
+    <linearGradient id="deckWood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a87648"/>
+      <stop offset="1" stop-color="#7c5228"/>
+    </linearGradient>
+    <filter id="birchSoft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="birchBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <g id="birch">
+      <rect x="-9" y="-330" width="18" height="370" rx="8" fill="#f2efe8"/>
+      <g fill="#2b2b2b">
+        <rect x="-9" y="-290" width="18" height="7"/>
+        <rect x="-9" y="-240" width="14" height="6"/>
+        <rect x="-9" y="-190" width="18" height="8"/>
+        <rect x="-9" y="-130" width="13" height="6"/>
+        <rect x="-9" y="-70" width="18" height="7"/>
+        <rect x="-9" y="-20" width="15" height="8"/>
+      </g>
+      <ellipse cx="0" cy="-380" rx="120" ry="80" fill="#4e8f3e"/>
+      <ellipse cx="-85" cy="-330" rx="80" ry="60" fill="#5da34a"/>
+      <ellipse cx="85" cy="-330" rx="80" ry="60" fill="#3f7a34"/>
+      <ellipse cx="0" cy="-310" rx="100" ry="50" fill="#6fb457"/>
+      <ellipse cx="-35" cy="-410" rx="55" ry="35" fill="#7cc466"/>
+    </g>
+    <g id="birchFar">
+      <rect x="-6" y="-240" width="12" height="270" rx="6" fill="#dfe8dd"/>
+      <ellipse cx="0" cy="-280" rx="88" ry="60" fill="#6a9a5c"/>
+      <ellipse cx="-60" cy="-240" rx="58" ry="44" fill="#7cab68"/>
+      <ellipse cx="60" cy="-240" rx="58" ry="44" fill="#5b8a4e"/>
+    </g>
+    <g id="fern">
+      <g stroke="#3f7a34" stroke-width="6" fill="none" stroke-linecap="round">
+        <path d="M0,0 Q-50,-20 -80,-70"/>
+        <path d="M0,0 Q-25,-40 -30,-90"/>
+        <path d="M0,0 Q0,-45 5,-95"/>
+        <path d="M0,0 Q25,-40 30,-90"/>
+        <path d="M0,0 Q50,-20 80,-70"/>
+      </g>
+      <g fill="#4e8f3e">
+        <ellipse cx="-70" cy="-60" rx="16" ry="7" transform="rotate(-40 -70 -60)"/>
+        <ellipse cx="-28" cy="-78" rx="16" ry="7" transform="rotate(-70 -28 -78)"/>
+        <ellipse cx="4" cy="-82" rx="16" ry="7" transform="rotate(-90 4 -82)"/>
+        <ellipse cx="28" cy="-78" rx="16" ry="7" transform="rotate(-110 28 -78)"/>
+        <ellipse cx="70" cy="-60" rx="16" ry="7" transform="rotate(-140 70 -60)"/>
+      </g>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="700" fill="url(#birchSky)"/>
+  <g fill="#ffffff" opacity="0.85" filter="url(#birchSoft)">
+    <ellipse cx="300" cy="150" rx="170" ry="40"/>
+    <ellipse cx="420" cy="120" rx="120" ry="32"/>
+    <ellipse cx="900" cy="200" rx="190" ry="42"/>
+    <ellipse cx="1350" cy="130" rx="150" ry="36"/>
+  </g>
+
+  <g opacity="0.9">
+    <use href="#birchFar" transform="translate(80,690) scale(1.0)"/>
+    <use href="#birchFar" transform="translate(260,685) scale(1.15)"/>
+    <use href="#birchFar" transform="translate(440,690) scale(0.95)"/>
+    <use href="#birchFar" transform="translate(620,685) scale(1.1)"/>
+    <use href="#birchFar" transform="translate(980,685) scale(1.1)"/>
+    <use href="#birchFar" transform="translate(1160,690) scale(0.95)"/>
+    <use href="#birchFar" transform="translate(1340,685) scale(1.15)"/>
+    <use href="#birchFar" transform="translate(1520,690) scale(1.0)"/>
+  </g>
+
+  <rect x="0" y="680" width="1600" height="320" fill="url(#birchGround)"/>
+  <ellipse cx="800" cy="700" rx="850" ry="34" fill="#e8f5d8" opacity="0.3" filter="url(#birchBlur)"/>
+
+  <use href="#birch" transform="translate(140,780) scale(1.05)"/>
+  <use href="#birch" transform="translate(330,760) scale(0.85)"/>
+  <use href="#birch" transform="translate(1270,760) scale(0.85)"/>
+  <use href="#birch" transform="translate(1460,780) scale(1.05)"/>
+
+  <g>
+    <polygon points="800,380 590,780 1010,780" fill="url(#glassFront)"/>
+    <polygon points="800,380 800,780 590,780" fill="#ffffff" opacity="0.25"/>
+    <polygon points="800,380 590,780 1010,780" fill="none" stroke="#2c1f14" stroke-width="14" stroke-linejoin="round"/>
+    <line x1="800" y1="380" x2="800" y2="780" stroke="#2c1f14" stroke-width="9"/>
+    <line x1="706" y1="567" x2="894" y2="567" stroke="#2c1f14" stroke-width="9"/>
+    <line x1="648" y1="673" x2="952" y2="673" stroke="#2c1f14" stroke-width="9"/>
+    <polygon points="740,780 770,660 830,660 860,780" fill="#3a2a1a"/>
+    <polygon points="740,780 770,660 800,660 800,780" fill="#5a4630"/>
+    <rect x="500" y="780" width="600" height="26" rx="6" fill="url(#deckWood)"/>
+    <g fill="#4a3018">
+      <rect x="540" y="806" width="16" height="40"/>
+      <rect x="1044" y="806" width="16" height="40"/>
+    </g>
+    <g fill="#6b4a2a">
+      <rect x="620" y="730" width="52" height="50" rx="4"/>
+      <rect x="928" y="730" width="52" height="50" rx="4"/>
+    </g>
+    <polygon points="812,500 852,500 832,640 800,640" fill="#ffffff" opacity="0.35"/>
+  </g>
+
+  <g>
+    <polygon points="560,420 700,700 620,700 480,420" fill="#fff8e2" opacity="0.22" filter="url(#birchBlur)"/>
+    <polygon points="1050,400 1180,700 1110,700 980,400" fill="#fff8e2" opacity="0.22" filter="url(#birchBlur)"/>
+  </g>
+
+  <use href="#fern" transform="translate(450,940) scale(1.2)"/>
+  <use href="#fern" transform="translate(1150,940) scale(1.2)"/>
+  <use href="#fern" transform="translate(650,970) scale(0.9)"/>
+  <use href="#fern" transform="translate(950,970) scale(0.9)"/>
+  <use href="#fern" transform="translate(150,960) scale(1.0)"/>
+  <use href="#fern" transform="translate(1450,960) scale(1.0)"/>
+
+  <g fill="#ffffff">
+    <ellipse cx="220" cy="860" rx="7" ry="7"/>
+    <ellipse cx="380" cy="900" rx="6" ry="6"/>
+    <ellipse cx="1240" cy="900" rx="6" ry="6"/>
+    <ellipse cx="1390" cy="860" rx="7" ry="7"/>
+    <ellipse cx="800" cy="880" rx="6" ry="6"/>
+  </g>
+  <g fill="#ffd94e">
+    <circle cx="220" cy="860" r="2.6"/>
+    <circle cx="380" cy="900" r="2.4"/>
+    <circle cx="1240" cy="900" r="2.4"/>
+    <circle cx="1390" cy="860" r="2.6"/>
+    <circle cx="800" cy="880" r="2.4"/>
+  </g>
+
+  <g stroke="#2b2b2b" stroke-width="4" fill="none" stroke-linecap="round">
+    <path d="M 600 180 Q 612 168 624 180 Q 636 168 648 180"/>
+    <path d="M 690 220 Q 700 211 710 220 Q 720 211 730 220"/>
+    <path d="M 1000 150 Q 1012 138 1024 150 Q 1036 138 1048 150"/>
+  </g>
+
+  <g fill="#16281a">
+    <polygon points="0,1000 0,950 60,962 120,945 200,968 280,948 360,970 440,950 520,970 600,952 680,972 760,952 840,972 920,952 1000,970 1080,950 1160,970 1240,948 1320,968 1400,945 1480,965 1600,950 1600,1000"/>
+  </g>
+</svg>

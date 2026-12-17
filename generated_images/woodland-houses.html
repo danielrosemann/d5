@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Woodland Houses</title>
+<style>
+  body {
+    margin: 0;
+    padding: 32px;
+    background: #141a14;
+    color: #f2ede0;
+    font-family: Georgia, serif;
+  }
+  h1 {
+    text-align: center;
+    font-weight: normal;
+    letter-spacing: 2px;
+  }
+  p.sub {
+    text-align: center;
+    color: #b8b09a;
+  }
+  h2 {
+    text-align: center;
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin-top: 56px;
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    max-width: 1400px;
+    margin: 32px auto 0;
+  }
+  figure {
+    margin: 0;
+    background: #1e261e;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    padding: 14px 18px;
+    font-size: 18px;
+  }
+  figcaption span {
+    display: block;
+    font-size: 14px;
+    color: #b8b09a;
+    margin-top: 4px;
+  }
+  @media (max-width: 900px) {
+    .gallery { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <h1>Woodland Houses</h1>
+  <p class="sub">Four hand-designed houses surrounded by nature</p>
+  <h2>Illustrated versions</h2>
+  <div class="gallery">
+    <figure>
+      <img src="house-woods-dusk.svg" alt="Log cabin in a pine forest at dusk">
+      <figcaption>Dusk in the Pines<span>Log cabin with glowing windows under a sunset sky and rising moon.</span></figcaption>
+    </figure>
+    <figure>
+      <img src="house-woods-autumn.svg" alt="Stone cottage in an autumn forest">
+      <figcaption>Autumn Cottage<span>Stone cottage with a thatched roof among red and gold maples.</span></figcaption>
+    </figure>
+    <figure>
+      <img src="house-woods-birch.svg" alt="Glass A-frame cabin in a birch forest">
+      <figcaption>Birch Light<span>Modern glass A-frame between white birches on a bright morning.</span></figcaption>
+    </figure>
+    <figure>
+      <img src="house-woods-lakeside.svg" alt="Cabin by a misty lake at dawn">
+      <figcaption>Lakeside Dawn<span>Quiet cabin on the shore with mist, a dock and a red canoe.</span></figcaption>
+    </figure>
+  </div>
+  <h2>Photographic versions</h2>
+  <div class="gallery">
+    <figure>
+      <img src="house-woods-photo-dusk.jpg" alt="Log cabin in a pine forest at dusk, photo">
+      <figcaption>Dusk in the Pines<span>Log cabin glowing against a burnt-orange sunset.</span></figcaption>
+    </figure>
+    <figure>
+      <img src="house-woods-photo-autumn.jpg" alt="Stone cottage in an autumn forest, photo">
+      <figcaption>Autumn Cottage<span>Mossy stone cottage under red and gold maples.</span></figcaption>
+    </figure>
+    <figure>
+      <img src="house-woods-photo-birch.jpg" alt="Glass A-frame cabin in a birch forest, photo">
+      <figcaption>Birch Light<span>Glass A-frame between white birches in morning sun.</span></figcaption>
+    </figure>
+    <figure>
+      <img src="house-woods-photo-lakeside.jpg" alt="Cabin by a misty lake at dawn, photo">
+      <figcaption>Lakeside Dawn<span>Cabin on still water with mist, dock and red canoe.</span></figcaption>
+    </figure>
+  </div>
+</body>
+</html>
