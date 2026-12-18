@@ -1,7 +1,7 @@
 /* Guestbook / Signin / Shortener / Go — ported from archive/app-static/apps.js. */
 import { createSignal, onCleanup, createEffect, createMemo, Show } from "solid-js";
 import { storeGet, storeSet, esc } from "../store.js";
-import { getIdentity, setIdentity } from "../identity.js";
+import { getIdentity } from "../identity.js";
 
 export function bbcode(s) {
   return esc(s)
