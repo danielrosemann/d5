@@ -1,0 +1,109 @@
+# Native-Port Backlog (Kampagne 3 A3)
+
+140 Segmente, Stand 2026-12-18. Status-Verteilung: {'Standalone for now': 44, 'Web project': 49, 'Ported': 36, 'Standalone module': 11}
+
+## Kandidaten (Standalone/Web)
+
+- ai-chat-website-chat (AI & LLM, Python, Web/JS): Standalone for now: Python app. Planned port into the d5 app.
+- ai-chat-website-super-fast-ai-chat (AI & LLM, Web/JS): Web project: candidate to integrate into the d5 web app.
+- ai-chat-website-talkativecloud (AI & LLM, Web/JS): Web project: candidate to integrate into the d5 web app.
+- web-scraping-chatbot (AI & LLM, Python, Web/JS): Standalone for now: Python app. Planned port into the d5 app.
+- bodymassindex (Archive, Python): Standalone for now: Python app. Planned port into the d5 app.
+- calculator (Archive, Python): Standalone for now: Python app. Planned port into the d5 app.
+- chat-app (Archive, Web/JS): Web project: candidate to integrate into the d5 web app.
+- die-klasse-bruch (Archive, Python): Standalone for now: Python app. Planned port into the d5 app.
+- drachen-im-asphalt (Archive, Python): Standalone for now: Python app. Planned port into the d5 app.
+- goose-desktop-companion (Archive, Python): Standalone for now: Python app. Planned port into the d5 app.
+- kilometerzaehler (Archive, Python): Standalone for now: Python app. Planned port into the d5 app.
+- modernize-website-design (Archive, Web/JS): Web project: candidate to integrate into the d5 web app.
+- rebioot (Archive, Web/JS): Web project: candidate to integrate into the d5 web app.
+- tokyo-metro-pricing (Archive, Python): Standalone for now: Python app. Planned port into the d5 app.
+- wetter-daten-analyse (Archive, Python): Standalone for now: Python app. Planned port into the d5 app.
+- browser-game-online-game-backend (Browser Games, Other): Standalone module: kept as-is, integration not yet planned in detail.
+- tamagotchi-game (Browser Games, Web/JS): Web project: candidate to integrate into the d5 web app.
+- aktienwerk (Cloud & SaaS, Python): Standalone for now: Python app. Planned port into the d5 app.
+- hosting-club-discord-bot (Cloud & SaaS, Web/JS): Web project: candidate to integrate into the d5 web app.
+- hosting-club-redesign (Cloud & SaaS, Web/JS): Web project: candidate to integrate into the d5 web app.
+- hosting-club-site (Cloud & SaaS, Web/JS): Web project: candidate to integrate into the d5 web app.
+- minisaas (Cloud & SaaS, Web/JS): Web project: candidate to integrate into the d5 web app.
+- secure-vps-setup (Cloud & SaaS, Other): Standalone module: kept as-is, integration not yet planned in detail.
+- uptime-site (Cloud & SaaS, Web/JS): Web project: candidate to integrate into the d5 web app.
+- ai-chat-webui (GitHub, Web/JS): Web project: candidate to integrate into the d5 web app.
+- cooperating-screen (GitHub, Web/JS): Web project: candidate to integrate into the d5 web app.
+- drosemann (GitHub, Other): Standalone module: kept as-is, integration not yet planned in detail.
+- ed-docs (GitHub, Web/JS): Web project: candidate to integrate into the d5 web app.
+- forgecms (GitHub, Python, Web/JS): Standalone for now: Python app. Planned port into the d5 app.
+- forum-for-nerds (GitHub, Python, Web/JS, PHP): Standalone for now: Python app. Planned port into the d5 app.
+- forum-for-nerds-blog-cms-and-community-platforms-blog (GitHub, Web/JS): Web project: candidate to integrate into the d5 web app.
+- forum-for-nerds-blog-cms-and-community-platforms-blogforge (GitHub, Python, Web/JS): Standalone for now: Python app. Planned port into the d5 app.
+- forum-for-nerds-blog-cms-and-community-platforms-blog-forum-with-z-ai (GitHub, Web/JS): Web project: candidate to integrate into the d5 web app.
+- forum-for-nerds-blog-cms-and-community-platforms-blog-website-frontend-backend (GitHub, Web/JS, PHP): Web project: candidate to integrate into the d5 web app.
+- forum-for-nerds-blog-cms-and-community-platforms-forumino (GitHub, Web/JS): Web project: candidate to integrate into the d5 web app.
+- infra-pilot (GitHub, Python, Web/JS): Standalone for now: Python app. Planned port into the d5 app.
+- stranded-horizons (GitHub, Python, Web/JS): Standalone for now: Python app. Planned port into the d5 app.
+- it-security-learning-platform (Learning, Web/JS): Web project: candidate to integrate into the d5 web app.
+- katzen-python (Learning, Python): Standalone for now: Python app. Planned port into the d5 app.
+- python-code (Learning, Python): Standalone for now: Python app. Planned port into the d5 app.
+- traumalang (Learning, Python): Standalone for now: Python app. Planned port into the d5 app.
+- d5niel (Websites, Web/JS): Web project: candidate to integrate into the d5 web app.
+- jonathan-site (Websites, Web/JS): Web project: candidate to integrate into the d5 web app.
+- portfolio (Websites, Web/JS): Web project: candidate to integrate into the d5 web app.
+- link-shortener (Productivity, PHP): Standalone module: kept as-is, integration not yet planned in detail.
+- notenest (Productivity, Web/JS): Web project: candidate to integrate into the d5 web app.
+- photoshare (Productivity, Web/JS): Web project: candidate to integrate into the d5 web app.
+- sharebox (Productivity, Web/JS): Web project: candidate to integrate into the d5 web app.
+- old-party-planner (Business, Web/JS): Web project: candidate to integrate into the d5 web app.
+- party-planner (Business, Web/JS): Web project: candidate to integrate into the d5 web app.
+- scalable-arnoldc-ecommerce (Business, Web/JS): Web project: candidate to integrate into the d5 web app.
+- audio-visualizer (Utilities, Web/JS): Web project: candidate to integrate into the d5 web app.
+- clearcall (Utilities, Web/JS): Web project: candidate to integrate into the d5 web app.
+- data-optimization (Utilities, Other): Standalone module: kept as-is, integration not yet planned in detail.
+- ui-optimization (Utilities, Web/JS): Web project: candidate to integrate into the d5 web app.
+- youtube-downloader (Utilities, Python): Standalone for now: Python app. Planned port into the d5 app.
+- ai (AI & LLM, Other): Standalone module: kept as-is, integration not yet planned in detail.
+- ai-discord-chatbot (AI & LLM, Web/JS): Web project: candidate to integrate into the d5 web app.
+- ai-productivity-dashboard (AI & LLM, Web/JS): Web project: candidate to integrate into the d5 web app.
+- chatbot-html-css-javascript-and-python (AI & LLM, Python, Web/JS): Standalone for now: Python app. Planned port into the d5 app.
+- llama-coder (AI & LLM, Other): Standalone module: kept as-is, integration not yet planned in detail.
+- cascadeprojects (Archive, Web/JS): Web project: candidate to integrate into the d5 web app.
+- guestbook-html-css-javascript (Archive, Web/JS, PHP): Web project: candidate to integrate into the d5 web app.
+- landing-page-revamp (Archive, Web/JS): Web project: candidate to integrate into the d5 web app.
+- php-signin (Archive, PHP): Standalone module: kept as-is, integration not yet planned in detail.
+- python-spammer (Archive, Python): Standalone for now: Python app. Planned port into the d5 app.
+- webscrapemaster (Archive, Python, Web/JS): Standalone for now: Python app. Planned port into the d5 app.
+- 2048 (Browser Games, Web/JS): Web project: candidate to integrate into the d5 web app.
+- color-cascade-browser-video-game (Browser Games, Web/JS): Web project: candidate to integrate into the d5 web app.
+- guess-the-number (Browser Games, Python, Web/JS): Standalone for now: Python app. Planned port into the d5 app.
+- hangmen (Browser Games, Python, Web/JS): Standalone for now: Python app. Planned port into the d5 app.
+- ping-pong (Browser Games, Python): Standalone for now: Python app. Planned port into the d5 app.
+- snake (Browser Games, Python): Standalone for now: Python app. Planned port into the d5 app.
+- tank-shooter-browser (Browser Games, Web/JS): Web project: candidate to integrate into the d5 web app.
+- tic-tac-toe (Browser Games, Python): Standalone for now: Python app. Planned port into the d5 app.
+- netip-cloud (Cloud & SaaS, Web/JS): Web project: candidate to integrate into the d5 web app.
+- vercel-clone (Cloud & SaaS, Python, Web/JS): Standalone for now: Python app. Planned port into the d5 app.
+- vercel-like-lxc-container-platform (Cloud & SaaS, Python, Web/JS): Standalone for now: Python app. Planned port into the d5 app.
+- cssundhtml (Learning, Web/JS): Web project: candidate to integrate into the d5 web app.
+- programmierenlernen01 (Learning, Python): Standalone for now: Python app. Planned port into the d5 app.
+- python-programming (Learning, Python): Standalone for now: Python app. Planned port into the d5 app.
+- nexarena (Minecraft Concepts, Other): Standalone module: kept as-is, integration not yet planned in detail.
+- old-python-openworldminigame (Minecraft Concepts, Python): Standalone for now: Python app. Planned port into the d5 app.
+- open-world-minigame (Minecraft Concepts, Python): Standalone for now: Python app. Planned port into the d5 app.
+- internetwebsite (Websites, Web/JS): Web project: candidate to integrate into the d5 web app.
+- minecraftseite (Websites, Web/JS): Web project: candidate to integrate into the d5 web app.
+- personal-website (Websites, Web/JS): Web project: candidate to integrate into the d5 web app.
+- shadowunity-website (Websites, Web/JS): Web project: candidate to integrate into the d5 web app.
+- website (Websites, Web/JS): Web project: candidate to integrate into the d5 web app.
+- document-recovery (Productivity, Other): Standalone module: kept as-is, integration not yet planned in detail.
+- pichosty (Productivity, Python, Web/JS): Standalone for now: Python app. Planned port into the d5 app.
+- react-todo (Productivity, Other): Standalone module: kept as-is, integration not yet planned in detail.
+- splitwise (Productivity, Python): Standalone for now: Python app. Planned port into the d5 app.
+- todo (Productivity, Python): Standalone for now: Python app. Planned port into the d5 app.
+- agentenplattform (Business, Python, Web/JS): Standalone for now: Python app. Planned port into the d5 app.
+- securestream-vpn (Business, Python, Web/JS): Standalone for now: Python app. Planned port into the d5 app.
+- video-platform (Business, Python, Web/JS): Standalone for now: Python app. Planned port into the d5 app.
+- zapfile-html-css-javascript (Business, Web/JS, PHP): Web project: candidate to integrate into the d5 web app.
+- keyboard-automation-tool-python (Utilities, Python): Standalone for now: Python app. Planned port into the d5 app.
+- sorting-script (Utilities, Python): Standalone for now: Python app. Planned port into the d5 app.
+- speedtest (Utilities, Python, Web/JS): Standalone for now: Python app. Planned port into the d5 app.
+- ai-chat-website-ai (AI & LLM, Python, Web/JS): Standalone for now: Python app. Planned port into the d5 app.
+- volcan-chico (Websites, Web/JS): Web project: candidate to integrate into the d5 web app.
