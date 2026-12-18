@@ -8458,3 +8458,36 @@ mit gueltigem Goose-Programmgeruest (n main()/print, pruefbar mit goose check)
 und dem VOLLSTAENDIGEN Original-Code als //-Inline-Doku. Kein Original-Code wurde
 geloescht oder veraendert. Die .goose-Dateien sind mechanische Spiegel (Geruest steht
 und kompiliert, Logik-Port per Hand verfeinern). Stand: 2026-11-16.
+
+## 5-minute quickstart
+
+```bash
+git clone https://github.com/danielrosemann/d5.git
+cd d5/app
+npm install
+npm run dev
+```
+
+Open http://localhost:5173 — feed, tools, games and all 140 segments
+in one shell. `npm run build` produces the production bundle.
+
+## Supported tools and platforms
+
+![SolidJS](https://img.shields.io/badge/SolidJS-2C4F7C?style=flat-square&logo=solid&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+
+## Resources
+
+- [Vision](vision.md) · [Consolidation plan](CONSOLIDATION-PLAN.md)
+- [Unification](docs/UNIFICATION.md) · [Native-port backlog](docs/native-port-backlog.md)
+- [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+- [Code of conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md)
+- [Cheat sheet](cheat-sheet.md) · [Agent rules](AGENTS.md)
+
+## Star history
+
+[![Star History Chart](https://api.star-history.com/svg?repos=danielrosemann/d5&type=Date)](https://star-history.com/#danielrosemann/d5&Date)
