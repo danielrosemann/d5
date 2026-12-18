@@ -481,7 +481,7 @@ export function ViewStream() {
   function poll() { tick(); return sload("streampoll", null); }
   function holds() { tick(); const v = sload("holds", []); return Array.isArray(v) ? v : []; }
   function follows() { tick(); const v = sload("streamfollows", []); return Array.isArray(v) ? v : []; }
-  const lastSent = {};
+  const lastSent2 = {};
   function sendChat() {
     const nm = (chatName().trim() || me || "Gast").slice(0, 30);
     const txt = chatMsg().trim();
@@ -496,12 +496,12 @@ export function ViewStream() {
     if (handleCmd(nm, txt, mod)) { setChatMsg(""); return; }
     const slow = sload("slow", 0);
     if (slow > 0 && !mod && !isVip(nm)) {
-      const last = lastSent[nm] || 0;
+      const last = lastSent2[nm] || 0;
       if (Date.now() - last < slow * 1000) {
         setOut("Langsamer Modus: noch " + Math.ceil((slow * 1000 - (Date.now() - last)) / 1000) + "s warten.");
         return;
       }
-      lastSent[nm] = Date.now();
+      lastSent2[nm] = Date.now();
     }
     if (sload("folonly", false) && !mod && !isVip(nm)) {
       if (followers().indexOf(nm) < 0) { setOut("Follower-Only-Chat: erst Kanal folgen (Button oben)."); return; }
