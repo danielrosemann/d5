@@ -18,3 +18,9 @@ _merge_shadowcore.ps1.tmp
 node_modules/
 dist/
 app/tools/__pycache__/
+
+# Secrets: never commit real env files (examples stay allowed)
+.env
+**/.env
+!.env.example
+!**/.env.example
