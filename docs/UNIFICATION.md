@@ -137,7 +137,7 @@ shells and was already failing (diverged styles, missing lockfile made the
 build lane fail too). The new gate validates one shell: catalog shape and
 coverage, disk-vs-flag agreement, RUNNABLE/PORTED integrity (every slug
 cataloged, every entry file present, every tool id real, sections covering all
-57 tools exactly once), import/export resolution, brace balance, style-class
+61 tools exactly once), import/export resolution, brace balance, style-class
 coverage, and a repo-wide sweep for stale pre-unification slugs and mirror
 stragglers.
 
@@ -338,7 +338,7 @@ build scripts plus a pom and were kept.
 D55 — Counts follow the merge. Shell copy, package description, docs, and the
 launch film stats line now say 140; the film historical 152-separate-places line
 stays as history. The film 30-embedded/48-tools numbers were already stale before
-this task (9 embeds, 57 tools) and are untouched. check.py needed no changes —
+this task (9 embeds, 61 tools) and are untouched. check.py needed no changes —
 it validates catalog-vs-disk generically.
 
 D56 — Two web candidates ported native: Orb Runner + OS Picker. gpt-5-mini-game
@@ -367,7 +367,7 @@ shipped explanations in a results review.
 
 `python tools/check.py` → ALL OK (152 catalog entries valid and complete,
 registry↔disk agreement both ways, flags match disk, RUNNABLE/PORTED
-integrity with all entry files present, 57 tools covered by sections exactly
+integrity with all entry files present, 61 tools covered by sections exactly
 once, all 58 component imports resolve, balances hold, every style hook
 defined, zero stale pre-unification slugs outside the archive, zero mirror
 stragglers). Move counts: 6,949 mirrors + 247 d5lang-port files + 152 projects
