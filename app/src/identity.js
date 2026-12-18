@@ -3,7 +3,7 @@
    replaces storeGet/storeSet later without changing callers. */
 import { storeGet, storeSet } from "./store.js";
 export function getIdentity() {
-  return storeGet("identity", { name: "Daniel", handle: "@daniel", color: "#1d9bf0", createdAt: null });
+  return storeGet("identity", { name: "d5niel", handle: "@d5_iel", color: "#1d9bf0", createdAt: null });
 }
 export function setIdentity(patch) {
   const next = { ...getIdentity(), ...patch };

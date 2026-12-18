@@ -9,6 +9,7 @@ import { ViewLock, ViewTablist, ViewAutosave, ViewRestart, ViewChest, ViewRandit
 import { ViewFortune, ViewApocalypse, ViewHearth, ViewRealms, ViewChall, ViewStreuland } from "./tools/McMisc.jsx";
 import { ViewTrip } from "./tools/Trip.jsx";
 import { ViewStream } from "./tools/Stream.jsx";
+import { getIdentity } from "./identity.js";
 
 const [catalog, setCatalog] = createSignal([]);
 const [catErr, setCatErr] = createSignal("");
@@ -213,7 +214,7 @@ function seededPosts() {
   ];
 }
 function userPost(x) {
-  return { who: "d5niel", handle: "@d5_iel", badge: "you", body: x.text, time: new Date(x.time).toLocaleTimeString(), likes: "0", reposts: "0", replies: "0", views: "0" };
+  const id = getIdentity(); return { who: id.name, handle: id.handle, badge: "you", body: x.text, time: new Date(x.time).toLocaleTimeString(), likes: "0", reposts: "0", replies: "0", views: "0" };
 }
 function sourceWhy(e) {
   const s = (e.stack || "") + " " + (e.status || "");
@@ -455,8 +456,8 @@ function Profile() {
   const rec = createMemo(() => storeGet("d5_recent", []).map(toolById).filter(Boolean));
   return (
     <>
-      <h2>d5niel</h2>
-      <p class="meta">@d5_iel · the builder. One brain, 140 segments.</p>
+      <h2>{getIdentity().name}</h2>
+      <p class="meta">{getIdentity().handle} · the builder. One brain, 140 segments.</p>
       <div class="cards">
         <div class="card">{TOOLS.length} tools</div>
         <div class="card">{catalog().length} segments</div>
