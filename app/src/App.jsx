@@ -10,6 +10,7 @@ import { ViewFortune, ViewApocalypse, ViewHearth, ViewRealms, ViewChall, ViewStr
 import { ViewTrip } from "./tools/Trip.jsx";
 import { ViewStream } from "./tools/Stream.jsx";
 import { getIdentity } from "./identity.js";
+import { WhatHappened } from "./WhatHappened.jsx";
 
 const [catalog, setCatalog] = createSignal([]);
 const [catErr, setCatErr] = createSignal("");
@@ -654,6 +655,7 @@ export default function App() {
           <LeftNav hash={hash} />
           <main class="center">
             <CenterHead hash={hash} />
+            <WhatHappened />
             <div id="view">
               {(() => {
                 const r = route();
