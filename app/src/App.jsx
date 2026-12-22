@@ -1,14 +1,68 @@
-import { createSignal, onCleanup, For, Show, createMemo, createEffect } from "solid-js";
+import { createSignal, onCleanup, For, Show, createMemo, createEffect, lazy, Suspense } from "solid-js";
 import { Dynamic } from "solid-js/web";
-import { ViewCalc, ViewBmi, ViewBruch, ViewTokyo, ViewVerbrauch, ViewWetter } from "./tools/CalcTools.jsx";
-import { ViewSnake, ViewTictactoe, ViewPong, ViewHangman, ViewGuess, View2048, ViewTank, ViewTama, ViewViz, ViewPark, ViewOrb, ViewOsquiz, ViewShoot, ViewCcna } from "./tools/Games.jsx";
-import { ViewBedwars, ViewBuildffa, ViewClanwars } from "./tools/McGames.jsx";
-import { ViewGuestbook, ViewSignin, ViewShortener, ViewGo } from "./tools/Apps.jsx";
-import { ViewSplitwise, ViewSpeedtest, ViewSorting, ViewTodo, ViewNotes, ViewDataopt } from "./tools/Apps2.jsx";
-import { ViewLock, ViewTablist, ViewAutosave, ViewRestart, ViewChest, ViewRanditem, ViewQuests, ViewLobby, ViewDirect, ViewElytra, ViewHorde, ViewTemplate, ViewAnticheat, ViewRolesync, ViewSandstone, ViewArena, ViewLocate, ViewTnt, ViewVoice, ViewHello, ViewPseudo } from "./tools/McTools.jsx";
-import { ViewFortune, ViewApocalypse, ViewHearth, ViewRealms, ViewChall, ViewStreuland } from "./tools/McMisc.jsx";
-import { ViewTrip } from "./tools/Trip.jsx";
-import { ViewStream } from "./tools/Stream.jsx";
+import { storeGet, storeSet } from "./store.js";
+const ViewCalc = lazy(() => import("./tools/CalcTools.jsx").then((m) => ({ default: m.ViewCalc })));
+const ViewBmi = lazy(() => import("./tools/CalcTools.jsx").then((m) => ({ default: m.ViewBmi })));
+const ViewBruch = lazy(() => import("./tools/CalcTools.jsx").then((m) => ({ default: m.ViewBruch })));
+const ViewTokyo = lazy(() => import("./tools/CalcTools.jsx").then((m) => ({ default: m.ViewTokyo })));
+const ViewVerbrauch = lazy(() => import("./tools/CalcTools.jsx").then((m) => ({ default: m.ViewVerbrauch })));
+const ViewWetter = lazy(() => import("./tools/CalcTools.jsx").then((m) => ({ default: m.ViewWetter })));
+const ViewSnake = lazy(() => import("./tools/Games.jsx").then((m) => ({ default: m.ViewSnake })));
+const ViewTictactoe = lazy(() => import("./tools/Games.jsx").then((m) => ({ default: m.ViewTictactoe })));
+const ViewPong = lazy(() => import("./tools/Games.jsx").then((m) => ({ default: m.ViewPong })));
+const ViewHangman = lazy(() => import("./tools/Games.jsx").then((m) => ({ default: m.ViewHangman })));
+const ViewGuess = lazy(() => import("./tools/Games.jsx").then((m) => ({ default: m.ViewGuess })));
+const View2048 = lazy(() => import("./tools/Games.jsx").then((m) => ({ default: m.View2048 })));
+const ViewTank = lazy(() => import("./tools/Games.jsx").then((m) => ({ default: m.ViewTank })));
+const ViewTama = lazy(() => import("./tools/Games.jsx").then((m) => ({ default: m.ViewTama })));
+const ViewViz = lazy(() => import("./tools/Games.jsx").then((m) => ({ default: m.ViewViz })));
+const ViewPark = lazy(() => import("./tools/Games.jsx").then((m) => ({ default: m.ViewPark })));
+const ViewOrb = lazy(() => import("./tools/Games.jsx").then((m) => ({ default: m.ViewOrb })));
+const ViewOsquiz = lazy(() => import("./tools/Games.jsx").then((m) => ({ default: m.ViewOsquiz })));
+const ViewShoot = lazy(() => import("./tools/Games.jsx").then((m) => ({ default: m.ViewShoot })));
+const ViewCcna = lazy(() => import("./tools/Games.jsx").then((m) => ({ default: m.ViewCcna })));
+const ViewBedwars = lazy(() => import("./tools/McGames.jsx").then((m) => ({ default: m.ViewBedwars })));
+const ViewBuildffa = lazy(() => import("./tools/McGames.jsx").then((m) => ({ default: m.ViewBuildffa })));
+const ViewClanwars = lazy(() => import("./tools/McGames.jsx").then((m) => ({ default: m.ViewClanwars })));
+const ViewGuestbook = lazy(() => import("./tools/Apps.jsx").then((m) => ({ default: m.ViewGuestbook })));
+const ViewSignin = lazy(() => import("./tools/Apps.jsx").then((m) => ({ default: m.ViewSignin })));
+const ViewShortener = lazy(() => import("./tools/Apps.jsx").then((m) => ({ default: m.ViewShortener })));
+const ViewGo = lazy(() => import("./tools/Apps.jsx").then((m) => ({ default: m.ViewGo })));
+const ViewSplitwise = lazy(() => import("./tools/Apps2.jsx").then((m) => ({ default: m.ViewSplitwise })));
+const ViewSpeedtest = lazy(() => import("./tools/Apps2.jsx").then((m) => ({ default: m.ViewSpeedtest })));
+const ViewSorting = lazy(() => import("./tools/Apps2.jsx").then((m) => ({ default: m.ViewSorting })));
+const ViewTodo = lazy(() => import("./tools/Apps2.jsx").then((m) => ({ default: m.ViewTodo })));
+const ViewNotes = lazy(() => import("./tools/Apps2.jsx").then((m) => ({ default: m.ViewNotes })));
+const ViewDataopt = lazy(() => import("./tools/Apps2.jsx").then((m) => ({ default: m.ViewDataopt })));
+const ViewLock = lazy(() => import("./tools/McTools.jsx").then((m) => ({ default: m.ViewLock })));
+const ViewTablist = lazy(() => import("./tools/McTools.jsx").then((m) => ({ default: m.ViewTablist })));
+const ViewAutosave = lazy(() => import("./tools/McTools.jsx").then((m) => ({ default: m.ViewAutosave })));
+const ViewRestart = lazy(() => import("./tools/McTools.jsx").then((m) => ({ default: m.ViewRestart })));
+const ViewChest = lazy(() => import("./tools/McTools.jsx").then((m) => ({ default: m.ViewChest })));
+const ViewRanditem = lazy(() => import("./tools/McTools.jsx").then((m) => ({ default: m.ViewRanditem })));
+const ViewQuests = lazy(() => import("./tools/McTools.jsx").then((m) => ({ default: m.ViewQuests })));
+const ViewLobby = lazy(() => import("./tools/McTools.jsx").then((m) => ({ default: m.ViewLobby })));
+const ViewDirect = lazy(() => import("./tools/McTools.jsx").then((m) => ({ default: m.ViewDirect })));
+const ViewElytra = lazy(() => import("./tools/McTools.jsx").then((m) => ({ default: m.ViewElytra })));
+const ViewHorde = lazy(() => import("./tools/McTools.jsx").then((m) => ({ default: m.ViewHorde })));
+const ViewTemplate = lazy(() => import("./tools/McTools.jsx").then((m) => ({ default: m.ViewTemplate })));
+const ViewAnticheat = lazy(() => import("./tools/McTools.jsx").then((m) => ({ default: m.ViewAnticheat })));
+const ViewRolesync = lazy(() => import("./tools/McTools.jsx").then((m) => ({ default: m.ViewRolesync })));
+const ViewSandstone = lazy(() => import("./tools/McTools.jsx").then((m) => ({ default: m.ViewSandstone })));
+const ViewArena = lazy(() => import("./tools/McTools.jsx").then((m) => ({ default: m.ViewArena })));
+const ViewLocate = lazy(() => import("./tools/McTools.jsx").then((m) => ({ default: m.ViewLocate })));
+const ViewTnt = lazy(() => import("./tools/McTools.jsx").then((m) => ({ default: m.ViewTnt })));
+const ViewVoice = lazy(() => import("./tools/McTools.jsx").then((m) => ({ default: m.ViewVoice })));
+const ViewHello = lazy(() => import("./tools/McTools.jsx").then((m) => ({ default: m.ViewHello })));
+const ViewPseudo = lazy(() => import("./tools/McTools.jsx").then((m) => ({ default: m.ViewPseudo })));
+const ViewFortune = lazy(() => import("./tools/McMisc.jsx").then((m) => ({ default: m.ViewFortune })));
+const ViewApocalypse = lazy(() => import("./tools/McMisc.jsx").then((m) => ({ default: m.ViewApocalypse })));
+const ViewHearth = lazy(() => import("./tools/McMisc.jsx").then((m) => ({ default: m.ViewHearth })));
+const ViewRealms = lazy(() => import("./tools/McMisc.jsx").then((m) => ({ default: m.ViewRealms })));
+const ViewChall = lazy(() => import("./tools/McMisc.jsx").then((m) => ({ default: m.ViewChall })));
+const ViewStreuland = lazy(() => import("./tools/McMisc.jsx").then((m) => ({ default: m.ViewStreuland })));
+const ViewTrip = lazy(() => import("./tools/Trip.jsx").then((m) => ({ default: m.ViewTrip })));
+const ViewStream = lazy(() => import("./tools/Stream.jsx").then((m) => ({ default: m.ViewStream })));
 
 const [catalog, setCatalog] = createSignal([]);
 const [catErr, setCatErr] = createSignal("");
@@ -165,22 +219,54 @@ const SECTIONS = [
   { id: "stories", title: "Worlds & stories", ids: ["hello", "pseudo", "fortune", "apocalypse", "hearth", "realms", "chall", "streuland"] },
 ];
 
-function storeGet(k, fb) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? fb : v; } catch { return fb; } }
-function storeSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ } }
-function favs() { return storeGet("d5_fav", []); }
+const SHELL_KEYS = [["d5_fav", "fav"], ["d5_recent", "recent"], ["d5_feed", "feed"]];
+function migrateShellKeys() {
+  for (const pair of SHELL_KEYS) {
+    const oldKey = pair[0];
+    const nextKey = pair[1];
+    let current = null;
+    try {
+      current = localStorage.getItem("d5:" + nextKey);
+    } catch {
+      current = null;
+    }
+    if (current != null) continue;
+    let raw = null;
+    try {
+      raw = localStorage.getItem(oldKey);
+    } catch {
+      raw = null;
+    }
+    if (raw == null) continue;
+    let parsed = null;
+    try {
+      parsed = JSON.parse(raw);
+    } catch {
+      continue;
+    }
+    storeSet(nextKey, parsed);
+    try {
+      localStorage.removeItem(oldKey);
+    } catch {
+      continue;
+    }
+  }
+}
+migrateShellKeys();
+function favs() { return storeGet("fav", []); }
 function isFav(id) { return favs().includes(id); }
 const [favVer, setFavVer] = createSignal(0);
 function toggleFav(id) {
   const f = favs();
   const i = f.indexOf(id);
   if (i >= 0) f.splice(i, 1); else f.push(id);
-  storeSet("d5_fav", f);
+  storeSet("fav", f);
   setFavVer((v) => v + 1);
 }
 function pushRecent(id) {
-  const r = storeGet("d5_recent", []).filter((x) => x !== id);
+  const r = storeGet("recent", []).filter((x) => x !== id);
   r.unshift(id);
-  storeSet("d5_recent", r.slice(0, 8));
+  storeSet("recent", r.slice(0, 8));
 }
 function toolById(id) { return TOOLS.find((t) => t.id === id) || null; }
 function bySlug(s) { return catalog().find((e) => e.slug === s) || null; }
@@ -194,16 +280,16 @@ function searchAll(q) {
   return { tools, entries: entries.slice(0, 12) };
 }
 const [feedVer, setFeedVer] = createSignal(0);
-function getFeed() { return storeGet("d5_feed", []); }
+function getFeed() { return storeGet("feed", []); }
 function addFeedPost(text) {
   const posts = getFeed();
   posts.unshift({ text, time: Date.now(), id: Date.now() });
-  storeSet("d5_feed", posts.slice(0, 50));
+  storeSet("feed", posts.slice(0, 50));
   setFeedVer((v) => v + 1);
 }
 function seededPosts() {
   return [
-    { who: "d5 · ecosystem", handle: "@d5", badge: "all 140 segments", body: "d5 merges every experiment into one super-app — games, tools, Minecraft ports, and 140 segments share one shell and one d5: state.", time: "now", likes: "1.2K", reposts: "241", replies: "89", views: "48K" },
+    { who: "d5 · ecosystem", handle: "@d5", badge: "all " + catalog().length + " segments", body: "d5 merges every experiment into one super-app — games, tools, Minecraft ports, and " + catalog().length + " segments share one shell and one d5: state.", time: "now", likes: "1.2K", reposts: "241", replies: "89", views: "48K" },
     { who: "BedWars (web)", handle: "@minecraft", badge: "native", body: "Native rewrite of the Java BedWars plugin — generators, shop tiers, bed armor, events. Open #/tool/bedwars to play.", time: "2h", likes: "842", reposts: "112", replies: "41", views: "23K" },
     { who: "Snake · Play", handle: "@games", badge: "play", body: "Classic snake with the For You feed — high score, swipe, and instant retry. Everything runs static, no backend.", time: "4h", likes: "610", reposts: "88", replies: "23", views: "19K" },
     { who: "Guestbook · Everyday", handle: "@tools", badge: "localStorage", body: "BBCode guestbook now posts into the same d5: store as the composer. Write once, appears in Following.", time: "5h", likes: "432", reposts: "54", replies: "18", views: "12K" },
@@ -270,7 +356,7 @@ function Home() {
     feedVer();
     return [...getFeed().map(userPost), ...seededPosts()].slice(0, 12);
   });
-  const cont = createMemo(() => storeGet("d5_recent", []).map(toolById).filter(Boolean).slice(0, 3));
+  const cont = createMemo(() => storeGet("recent", []).map(toolById).filter(Boolean).slice(0, 3));
   return (
     <>
       <Show when={cont().length}>
@@ -316,7 +402,8 @@ function Explore(props) {
     <>
       <h2>Explore</h2>
       <p class="meta">Search every tool and every segment in one place.</p>
-      <input type="search" placeholder="Search d5…" value={box()} onInput={(e) => setBox(e.target.value)} class="search" />
+      <label for="explore-search" class="meta">Search tools and segments</label>
+      <input id="explore-search" type="search" placeholder="Search d5…" value={box()} onInput={(e) => setBox(e.target.value)} class="search" />
       <div class="cards">
         <Show when={!box().trim()}>
           <For each={TOOLS.slice(0, 16)}>{(t) => (
@@ -361,9 +448,11 @@ function Segments(props) {
     <>
       <h2>Segments</h2>
       <p class="meta">{catalog().length} entries. Native ports open directly — this shelf keeps every source segment and embed.</p>
-      <input type="search" placeholder="filter…" value={filter()} onInput={(e) => setFilter(e.target.value)} />
+      <Show when={catErr()}><p class="meta">{catErr()}</p></Show>
+      <label for="segments-filter" class="meta">Filter segments</label>
+      <input id="segments-filter" type="search" placeholder="filter…" value={filter()} onInput={(e) => setFilter(e.target.value)} />
       <div class="cards">
-        <For each={list()}>{(e) => (
+        <For each={list()} fallback={<p class="meta">{catErr() || "No segments match."}</p>}>{(e) => (
           <div class="card">
             <strong>{e.name}</strong>
             <p class="meta">{e.category} · {e.stack}</p>
@@ -388,15 +477,29 @@ function Segment(props) {
     const e = entry();
     setReadme("Loading README…");
     if (!e) return;
-    fetch(import.meta.env.BASE_URL + e.path + "/README.md").then((r) => {
-      if (!r.ok) throw 0;
-      return r.text();
-    }).then((t) => setReadme(t.slice(0, 4000))).catch(() => {
-      setReadme(e.hasReadme ? "README present in repo (fetch blocked — serve via the dev server)." : "No README in repo.");
-    });
+    if (!e.hasReadme) {
+      setReadme("No README in repo.");
+      return;
+    }
+    const base = import.meta.env.BASE_URL + e.path + "/";
+    const names = ["README.md", "README", "readme.md", "readme"];
+    let i = 0;
+    const next = () => {
+      if (i >= names.length) {
+        setReadme("README present in repo (fetch blocked — serve via the dev server).");
+        return;
+      }
+      const url = base + names[i];
+      i += 1;
+      fetch(url).then((r) => {
+        if (!r.ok) throw 0;
+        return r.text();
+      }).then((t) => setReadme(t.slice(0, 4000))).catch(next);
+    };
+    next();
   });
   return (
-    <Show when={entry()} fallback={<><h2>Not found</h2><p class="meta">No segment with slug {props.slug}</p></>}>
+    <Show when={entry()} fallback={<><h2>{catErr() ? "Segments unavailable" : "Not found"}</h2><p class="meta">{catErr() || ("No segment with slug " + props.slug)}</p></>}>
       <h2>{entry().name}</h2>
       <p class="meta">{entry().category} · {entry().stack}</p>
       <p class="meta">{entry().status}</p>
@@ -405,7 +508,7 @@ function Segment(props) {
         <a class="btn" href={"#/tool/" + PORTED[entry().slug]}>Open the working port</a>
       </Show>
       <Show when={!PORTED[entry().slug] && RUNNABLE[entry().slug]}>
-        <iframe class="embed" title={entry().name} src={import.meta.env.BASE_URL + entry().path + "/" + RUNNABLE[entry().slug]} />
+        <iframe class="embed" title={entry().name} sandbox="allow-scripts" src={import.meta.env.BASE_URL + entry().path + "/" + RUNNABLE[entry().slug]} />
         <p class="meta">Embedded from {entry().path}/{RUNNABLE[entry().slug]}</p>
       </Show>
       <Show when={!PORTED[entry().slug] && !RUNNABLE[entry().slug]}>
@@ -451,11 +554,11 @@ function Profile() {
     favVer();
     return favs().length;
   });
-  const rec = createMemo(() => storeGet("d5_recent", []).map(toolById).filter(Boolean));
+  const rec = createMemo(() => storeGet("recent", []).map(toolById).filter(Boolean));
   return (
     <>
       <h2>d5niel</h2>
-      <p class="meta">@d5_iel · the builder. One brain, 140 segments.</p>
+      <p class="meta">@d5_iel · the builder. One brain, {catalog().length} segments.</p>
       <div class="cards">
         <div class="card">{TOOLS.length} tools</div>
         <div class="card">{catalog().length} segments</div>
@@ -564,7 +667,8 @@ function CenterHead({ hash }) {
       <div class="composer">
         <div class="composer-row">
           <div class="avatar sm">d</div>
-          <input placeholder="What's happening?" maxlength="280" value={draft()}
+          <label for="composer-input" class="meta">Write a post</label>
+          <input id="composer-input" placeholder="What's happening?" maxlength="280" value={draft()}
             onInput={(e) => setDraft(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter" && e.ctrlKey) doPost(); }} />
         </div>
@@ -589,7 +693,7 @@ function Rails() {
     ["InfraPilot", "infra-pilot"]];
   return (
     <aside class="right">
-      <div class="searchbox"><input placeholder="Search" onInput={(e) => {
+      <div class="searchbox"><label for="rail-search" class="meta">Search</label><input id="rail-search" placeholder="Search" onInput={(e) => {
         const v = e.target.value.trim();
         if (v) location.hash = "#/explore/" + encodeURIComponent(v);
       }} /><span>⌕</span></div>
@@ -609,30 +713,37 @@ function Rails() {
       </section>
       <section class="rail-card">
         <h3>Segments</h3>
-        <p class="meta">140 segments in one registry. Native ports open instantly, the rest is source.</p>
+        <p class="meta">{catalog().length} segments in one registry. Native ports open instantly, the rest is source.</p>
         <a class="btn small ghost" href="#/segments">Browse segments</a>
       </section>
     </aside>
   );
 }
 
+function safeDecode(s) {
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return s;
+  }
+}
 export default function App() {
   ensureCatalog();
   const hash = useHash();
   const route = createMemo(() => {
     const h = hash() || "#/";
     if (h === "#/" || h === "" || h === "#/home") return { kind: "home" };
-    if (h.startsWith("#/explore")) return { kind: "explore", q: decodeURIComponent(h.slice(10) || "") };
-    if (h.startsWith("#/segments")) return { kind: "segments", q: decodeURIComponent(h.slice(11) || "") };
-    if (h.startsWith("#/segment/")) return { kind: "segment", slug: decodeURIComponent(h.slice(10)) };
+    if (h.startsWith("#/explore")) return { kind: "explore", q: safeDecode(h.slice(10) || "") };
+    if (h.startsWith("#/segments")) return { kind: "segments", q: safeDecode(h.slice(11) || "") };
+    if (h.startsWith("#/segment/")) return { kind: "segment", slug: safeDecode(h.slice(10)) };
     if (h.startsWith("#/tool/")) {
       const rest = h.slice(7).split("/");
-      return { kind: "tool", id: rest[0], arg: rest[1] && decodeURIComponent(rest[1]) };
+      return { kind: "tool", id: rest[0], arg: rest[1] && safeDecode(rest[1]) };
     }
-    if (h.startsWith("#/go/")) return { kind: "go", code: decodeURIComponent(h.slice(5)) };
+    if (h.startsWith("#/go/")) return { kind: "go", code: safeDecode(h.slice(5)) };
     if (h === "#/library") return { kind: "segments", q: "" };
-    if (h.startsWith("#/catalog")) return { kind: "segments", q: decodeURIComponent(h.slice(10) || "") };
-    if (h.startsWith("#/project/")) return { kind: "segment", slug: decodeURIComponent(h.slice(10)) };
+    if (h.startsWith("#/catalog")) return { kind: "segments", q: safeDecode(h.slice(10) || "") };
+    if (h.startsWith("#/project/")) return { kind: "segment", slug: safeDecode(h.slice(10)) };
     if (h === "#/tools") return { kind: "tools", sectionId: null };
     if (h === "#/play") return { kind: "tools", sectionId: "play" };
     if (h === "#/minecraft") return { kind: "tools", sectionId: "minecraft" };
@@ -646,13 +757,13 @@ export default function App() {
     return TOOLS.length + " tools · " + catalog().length + " segments · " + favs().length + " fav";
   };
   return (
-    <Show when={catalog().length || catErr()} fallback={<main id="view"><p class="meta">Loading segments…</p></main>}>
-      <Show when={!catErr()} fallback={<main id="view"><h2>Segments unavailable</h2><p class="meta">{catErr()}</p></main>}>
-        <div class="shell">
-          <LeftNav hash={hash} />
-          <main class="center">
-            <CenterHead hash={hash} />
-            <div id="view">
+    <>
+      <div class="shell">
+        <LeftNav hash={hash} />
+        <main class="center">
+          <CenterHead hash={hash} />
+          <div id="view">
+            <Suspense fallback={<p class="meta">Loading…</p>}>
               {(() => {
                 const r = route();
                 if (r.kind === "home") return <Home />;
@@ -667,12 +778,12 @@ export default function App() {
                 if (r.kind === "following") return <Following />;
                 return <><h2>Not found</h2><p class="meta">{r.h}</p></>;
               })()}
-            </div>
-          </main>
-          <Rails />
-        </div>
-        <footer class="foot"><p>d5 super-app · static build · no backend · <span>{counts()}</span></p></footer>
-      </Show>
-    </Show>
+            </Suspense>
+          </div>
+        </main>
+        <Rails />
+      </div>
+      <footer class="foot"><p>d5 super-app · static build · no backend · <span>{counts()}</span></p></footer>
+    </>
   );
 }
