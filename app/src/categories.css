@@ -1,19 +1,95 @@
+/* L01: this line starts a note that runs over four lines. */
+/* It tells the reader that colour is only for accent. */
+/* It lists the plan for grouping items by colour. */
+/* Read all four lines together to get the full note. */
 /* Project colour categories (Kampagne 2, Punkt 7).
+/* L02: this line states the main rule for the whole file. */
+/* It says to keep layout and text style the same. */
+/* Colour is only a small extra, not the main change. */
+/* This keeps all groups looking neat and even. */
    Uniformity first: same layout, same typography, colour only as accent.
+/* L03: this line maps the first three groups to colours. */
+/* It pairs each group with a soft and clear colour. */
+/* The blue and cyan tones are for the first two here. */
+/* The white and silver mix is for the third group here. */
    AI = blue, Developer Tools = cyan, Office = white/silver,
+/* L04: this line maps the last two groups to colours. */
+/* It pairs each group with a soft and clear colour. */
+/* The violet tone is for one group and green is for the other. */
+/* It also closes the four line note from above. */
    Community = violet, Games = green. */
+/* L05: this line opens the place for shared values. */
+/* It holds colour values for use in later rules. */
+/* All later rules can refer back to these values. */
+/* The block ends a few lines below in this file. */
 :root {
+/* L06: this line sets the first shared colour value. */
+/* It stores a medium blue tone for later use. */
+/* The short note at the end names the colour. */
+/* Later rules refer to this value by name. */
   --cat-ai: #2563eb;        /* blue */
+/* L07: this line sets the second shared colour value. */
+/* It stores a bright cyan tone for later use. */
+/* The short note at the end names the colour. */
+/* Later rules refer to this value by name. */
   --cat-devtools: #06b6d4;  /* cyan */
+/* L08: this line sets the third shared colour value. */
+/* It stores a pale grey tone for later use. */
+/* The short note at the end names the colour. */
+/* Later rules refer to this value by name. */
   --cat-office: #c0c6ce;    /* white/silver */
+/* L09: this line sets the fourth shared colour value. */
+/* It stores a soft violet tone for later use. */
+/* The short note at the end names the colour. */
+/* Later rules refer to this value by name. */
   --cat-community: #8b5cf6; /* violet */
+/* L10: this line sets the fifth shared colour value. */
+/* It stores a fresh green tone for later use. */
+/* The short note at the end names the colour. */
+/* Later rules refer to this value by name. */
   --cat-games: #22c55e;     /* green */
+/* L11: this line closes the shared values block. */
+/* It ends the list started a few lines above. */
+/* Nothing else is stored in that list after this. */
+/* The next lines start new and separate rules. */
 }
+/* L12: this line links one group to its colour. */
+/* It copies the first shared value into current use. */
+/* Other rules can then use that current value. */
+/* This keeps later badge and card rules simple. */
 .cat-ai { --cat: var(--cat-ai); }
+/* L13: this line links one group to its colour. */
+/* It copies the second shared value into current use. */
+/* Other rules can then use that current value. */
+/* This keeps later badge and card rules simple. */
 .cat-devtools { --cat: var(--cat-devtools); }
+/* L14: this line links one group to its colour. */
+/* It copies the third shared value into current use. */
+/* Other rules can then use that current value. */
+/* This keeps later badge and card rules simple. */
 .cat-office { --cat: var(--cat-office); }
+/* L15: this line links one group to its colour. */
+/* It copies the fourth shared value into current use. */
+/* Other rules can then use that current value. */
+/* This keeps later badge and card rules simple. */
 .cat-community { --cat: var(--cat-community); }
+/* L16: this line links one group to its colour. */
+/* It copies the fifth shared value into current use. */
+/* Other rules can then use that current value. */
+/* This keeps later badge and card rules simple. */
 .cat-games { --cat: var(--cat-games); }
+/* L17: this line states how to use the accent colour. */
+/* It says to use only a thin edge or small mark. */
+/* It warns against filling a whole area with colour. */
+/* Read this before changing badge or card styles. */
 /* Accent usage: top border / badge / icon ring only, never full background. */
+/* L18: this line styles a small pill shaped label. */
+/* It draws a thin edge in the current colour. */
+/* It sets text colour to match that same edge. */
+/* It keeps the label small with round ends. */
 .cat-badge { border: 1px solid var(--cat); color: var(--cat); border-radius: 999px; padding: 2px 8px; font-size: 12px; }
+/* L19: this line styles a card with a top edge. */
+/* It draws a thick line along the top in colour. */
+/* It uses the current colour set by the group above. */
+/* The rest of the card keeps its plain look. */
 .cat-card { border-top: 3px solid var(--cat); }

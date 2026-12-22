@@ -1,209 +1,1045 @@
+/* L001: This starts page setup for print output. */
+/* It opens a block for page rules. */
+/* It comes first in the file. */
+/* It sets the stage for print size. */
 @page {
+/* L002: This sets space around the printed page. */
+/* It controls white space at edges. */
+/* It keeps margins even for reading. */
+/* It helps fit more on paper. */
   margin: 14mm 12mm;
+/* L003: This ends the page setup block. */
+/* It closes the first rule. */
+/* It wraps up top settings. */
+/* It returns to base level. */
 }
+/* L004: This blank splits page setup from print rules. */
+/* It sits after the first block. */
+/* It gives air between groups. */
+/* It makes the file easy to scan. */
 
+/* L005: This starts rules only for print output. */
+/* It opens the main print block. */
+/* It groups all print changes. */
+/* It keeps screen rules apart. */
 @media print {
+/* L006: This lists the top part for base text. */
+/* It starts a group for plain output. */
+/* It names the whole doc area. */
+/* It pairs with the next line. */
   html,
+/* L007: This opens base text rules for print. */
+/* It starts a block for body output. */
+/* It sets plain look for reading. */
+/* It works with the line above. */
   body {
+/* L008: This sets plain back for clear print. */
+/* It makes back white to save ink. */
+/* It avoids dark fills on paper. */
+/* It keeps text easy to read. */
     background: #fff;
+/* L009: This sets dark text for print output. */
+/* It makes words black for reading. */
+/* It avoids light gray on paper. */
+/* It keeps contrast strong. */
     color: #000;
+/* L010: This ends the base text block. */
+/* It closes the first print group. */
+/* It wraps up plain color rules. */
+/* It returns to print block level. */
   }
+/* L011: This blank splits base text from body size. */
+/* It sits after the base group. */
+/* It gives air between rule sets. */
+/* It makes groups easy to spot. */
 
+/* L012: This opens body size rules for print. */
+/* It starts a fresh block for text. */
+/* It tunes reading size for paper. */
+/* It follows the blank gap above. */
   body {
+/* L013: This sets reading size for body text. */
+/* It picks a small size for paper. */
+/* It keeps lines compact but clear. */
+/* It helps fit more on a sheet. */
     font-size: 11pt;
+/* L014: This sets line gap for easy reading. */
+/* It adds air between text lines. */
+/* It avoids cramped lines on paper. */
+/* It helps eyes move down smooth. */
     line-height: 1.5;
+/* L015: This ends the body size block. */
+/* It closes the size group. */
+/* It wraps up text spacing rules. */
+/* It returns to print block level. */
   }
+/* L016: This blank splits body size from box layout. */
+/* It sits after the size block. */
+/* It gives air before the next group. */
+/* It keeps file sections apart. */
 
+/* L017: This opens layout rules for outer box. */
+/* It starts a block for wide layout. */
+/* It tunes the outer wrap for paper. */
+/* It follows the blank gap above. */
   .shell {
+/* L018: This sets block flow for print layout. */
+/* It stacks parts top to bottom. */
+/* It avoids side by side on paper. */
+/* It keeps order clear for reading. */
     display: block;
+/* L019: This lifts width limits for print output. */
+/* It lets lines use full paper width. */
+/* It avoids narrow screen limits. */
+/* It helps fill the sheet well. */
     max-width: none;
+/* L020: This ends the outer box block. */
+/* It closes the layout group. */
+/* It wraps up width rules. */
+/* It returns to print block level. */
   }
+/* L021: This blank splits outer box from middle box. */
+/* It sits after the layout block. */
+/* It gives air between layout groups. */
+/* It makes sections easy to find. */
 
+/* L022: This opens rules for middle area. */
+/* It starts a block for main content. */
+/* It tunes the middle wrap for paper. */
+/* It follows the blank gap above. */
   .center {
+/* L023: This lifts width limits for middle area. */
+/* It lets content use full width. */
+/* It avoids narrow screen limits. */
+/* It helps fill the sheet well. */
     max-width: none;
+/* L024: This drops edge lines for clean print. */
+/* It removes rims to save ink. */
+/* It keeps output plain and tidy. */
+/* It avoids boxes on paper. */
     border: none;
+/* L025: This ends the middle area block. */
+/* It closes the middle group. */
+/* It wraps up clean print rules. */
+/* It returns to print block level. */
   }
+/* L026: This blank splits middle group from next group. */
+/* It sits after the middle block. */
+/* It gives air between layout parts. */
+/* It keeps sections apart for reading. */
 
+/* L027: This opens pad rules for main area. */
+/* It starts a block for inner space. */
+/* It tunes inner gaps for paper. */
+/* It follows the blank gap above. */
   #view {
+/* L028: This sets inner gaps for main area. */
+/* It adds space at the bottom only. */
+/* It keeps top tight for print. */
+/* It helps end space look even. */
     padding: 0 0 20px;
+/* L029: This ends the main area block. */
+/* It closes the pad group. */
+/* It wraps up gap rules. */
+/* It returns to print block level. */
   }
+/* L030: This blank splits main area from hide list. */
+/* It sits after the pad block. */
+/* It gives air before long group. */
+/* It keeps hide rules apart. */
 
+/* L031: This starts a long hide list for print. */
+/* It names the first part to hide. */
+/* It opens a group of skip items. */
+/* It pairs with many lines below. */
   .left,
+/* L032: This adds a next part to hide list. */
+/* It keeps the hide group going. */
+/* It marks one more skip item. */
+/* It links to lines around it. */
   .right,
+/* L033: This adds a top part to hide list. */
+/* It keeps the hide group going. */
+/* It marks one more skip item. */
+/* It links to lines around it. */
   .center-head,
+/* L034: This adds a bottom part to hide list. */
+/* It keeps the hide group going. */
+/* It marks one more skip item. */
+/* It links to lines around it. */
   .foot,
+/* L035: This adds a tab part to hide list. */
+/* It keeps the hide group going. */
+/* It marks one more skip item. */
+/* It links to lines around it. */
   .trip-tabs,
+/* L036: This adds a strip part to hide list. */
+/* It keeps the hide group going. */
+/* It marks one more skip item. */
+/* It links to lines around it. */
   .card-row,
+/* L037: This adds a press part to hide list. */
+/* It keeps the hide group going. */
+/* It marks one more skip item. */
+/* It links to lines around it. */
   .btn,
+/* L038: This adds a mark part to hide list. */
+/* It keeps the hide group going. */
+/* It marks one more skip item. */
+/* It links to lines around it. */
   .fav,
+/* L039: This adds a wide mark to hide list. */
+/* It keeps the hide group going. */
+/* It marks one more skip item. */
+/* It links to lines around it. */
   .fav-wide,
+/* L040: This adds a click part to hide list. */
+/* It keeps the hide group going. */
+/* It marks one more skip item. */
+/* It links to lines around it. */
   button,
+/* L041: This adds an entry field to hide list. */
+/* It keeps the hide group going. */
+/* It marks one more skip item. */
+/* It links to lines around it. */
   input[type="password"],
+/* L042: This adds a draw area to hide list. */
+/* It keeps the hide group going. */
+/* It marks one more skip item. */
+/* It links to lines around it. */
   canvas,
+/* L043: This adds a clip part to hide list. */
+/* It keeps the hide group going. */
+/* It marks one more skip item. */
+/* It links to lines around it. */
   video,
+/* L044: This adds a sound part to hide list. */
+/* It keeps the hide group going. */
+/* It marks one more skip item. */
+/* It links to lines around it. */
   audio,
+/* L045: This adds a frame part to hide list. */
+/* It keeps the hide group going. */
+/* It marks one more skip item. */
+/* It links to lines around it. */
   iframe,
+/* L046: This adds a link part to hide list. */
+/* It keeps the hide group going. */
+/* It marks one more skip item. */
+/* It links to lines around it. */
   #view > a[href="#/tools"],
+/* L047: This adds an upload line to hide list. */
+/* It keeps the hide group going. */
+/* It marks one more skip item. */
+/* It links to lines around it. */
   .tool-form label:has(input[type="file"]),
+/* L048: This ends hide list and opens its block. */
+/* It closes the long name group. */
+/* It starts rules for hidden parts. */
+/* It follows many list lines above. */
   .tool-form label:has(input[type="password"]) {
+/* L049: This drops hidden parts from print output. */
+/* It skips those parts on paper. */
+/* It keeps print clean and short. */
+/* It saves ink and space. */
     display: none !important;
+/* L050: This ends the hide rules block. */
+/* It closes the skip group. */
+/* It wraps up hidden part rules. */
+/* It returns to print block level. */
   }
+/* L051: This blank splits hide rules from title text. */
+/* It sits after the hide block. */
+/* It gives air before title group. */
+/* It keeps sections apart for reading. */
 
+/* L052: This opens rules for top title. */
+/* It starts a block for large text. */
+/* It tunes the first title for paper. */
+/* It follows the blank gap above. */
   h1 {
+/* L053: This sets large size for top title. */
+/* It picks a big size for paper. */
+/* It keeps title clear to read. */
+/* It stands apart from body text. */
     font-size: 18pt;
+/* L054: This sets dark tone for top title. */
+/* It makes title black for print. */
+/* It keeps contrast strong on paper. */
+/* It matches plain text tone. */
     color: #000;
+/* L055: This drops inner gaps for top title. */
+/* It keeps title tight on paper. */
+/* It removes extra space around. */
+/* It helps title sit close to text. */
     padding: 0;
+/* L056: This sets outer gaps for top title. */
+/* It adds small space below title. */
+/* It keeps top tight for print. */
+/* It helps break after title. */
     margin: 0 0 8px;
+/* L057: This ends the top title block. */
+/* It closes the title group. */
+/* It wraps up large text rules. */
+/* It returns to print block level. */
   }
+/* L058: This blank splits top title from next title. */
+/* It sits after the title block. */
+/* It gives air between title groups. */
+/* It keeps sections apart for reading. */
 
+/* L059: This opens rules for second title. */
+/* It starts a block for mid text. */
+/* It tunes the next title for paper. */
+/* It follows the blank gap above. */
   h2 {
+/* L060: This sets mid size for second title. */
+/* It picks a clear size for paper. */
+/* It keeps title smaller than top. */
+/* It stands apart from body text. */
     font-size: 16pt;
+/* L061: This sets dark tone for second title. */
+/* It makes title black for print. */
+/* It keeps contrast strong on paper. */
+/* It matches plain text tone. */
     color: #000;
+/* L062: This drops inner gaps for second title. */
+/* It keeps title tight on paper. */
+/* It removes extra space around. */
+/* It helps title sit close to text. */
     padding: 0;
+/* L063: This sets outer gaps for second title. */
+/* It adds small space below title. */
+/* It keeps top tight for print. */
+/* It helps break after title. */
     margin: 0 0 8px;
+/* L064: This starts fresh sheet before second title. */
+/* It pushes title to next sheet. */
+/* It keeps sections apart on paper. */
+/* It helps reading long docs. */
     break-before: page;
+/* L065: This ends the second title block. */
+/* It closes the title group. */
+/* It wraps up mid text rules. */
+/* It returns to print block level. */
   }
+/* L066: This blank splits second title from single rule. */
+/* It sits after the title block. */
+/* It gives air before lone group. */
+/* It keeps sections apart for reading. */
 
+/* L067: This opens a fix for first of its kind. */
+/* It starts a block for top of group. */
+/* It tunes the first title in an area. */
+/* It follows the blank gap above. */
   #view h2:first-of-type {
+/* L068: This skips sheet jump for first title. */
+/* It keeps first title with prior text. */
+/* It avoids lone gap at top. */
+/* It helps start look tidy. */
     break-before: avoid;
+/* L069: This ends the first title fix block. */
+/* It closes the lone group. */
+/* It wraps up small tweak rules. */
+/* It returns to print block level. */
   }
+/* L070: This blank splits title fix from third title. */
+/* It sits after the lone block. */
+/* It gives air before next group. */
+/* It keeps sections apart for reading. */
 
+/* L071: This opens rules for third title. */
+/* It starts a block for small text. */
+/* It tunes the small title for paper. */
+/* It follows the blank gap above. */
   h3 {
+/* L072: This sets small size for third title. */
+/* It picks a modest size for paper. */
+/* It keeps title above body size. */
+/* It stands apart from plain text. */
     font-size: 13pt;
+/* L073: This sets dark tone for third title. */
+/* It makes title black for print. */
+/* It keeps contrast strong on paper. */
+/* It matches plain text tone. */
     color: #000;
+/* L074: This drops inner gaps for third title. */
+/* It keeps title tight on paper. */
+/* It removes extra space around. */
+/* It helps title sit close to text. */
     padding: 0;
+/* L075: This sets outer gaps for third title. */
+/* It adds space above and below. */
+/* It keeps title apart from text. */
+/* It helps breaks look even. */
     margin: 12px 0 6px;
+/* L076: This keeps next lines with third title. */
+/* It avoids split after title. */
+/* It keeps title with first lines. */
+/* It helps reading stay smooth. */
     break-after: avoid;
+/* L077: This keeps third title whole on sheet. */
+/* It avoids split inside title block. */
+/* It keeps title on one sheet. */
+/* It helps layout stay tidy. */
     break-inside: avoid;
+/* L078: This ends the third title block. */
+/* It closes the small title group. */
+/* It wraps up small text rules. */
+/* It returns to print block level. */
   }
+/* L079: This blank splits third title from plain text. */
+/* It sits after the title block. */
+/* It gives air before text group. */
+/* It keeps sections apart for reading. */
 
+/* L080: This starts plain text color group. */
+/* It names a text part for dark tone. */
+/* It opens a list of text items. */
+/* It pairs with lines below. */
   p,
+/* L081: This adds a block part to text group. */
+/* It keeps the color group going. */
+/* It marks one more text item. */
+/* It links to lines around it. */
   div,
+/* L082: This adds a short part to text group. */
+/* It keeps the color group going. */
+/* It marks one more text item. */
+/* It links to lines around it. */
   span,
+/* L083: This adds a caption part to text group. */
+/* It keeps the color group going. */
+/* It marks one more text item. */
+/* It links to lines around it. */
   label,
+/* L084: This adds a bold part to text group. */
+/* It keeps the color group going. */
+/* It marks one more text item. */
+/* It links to lines around it. */
   strong,
+/* L085: This adds a cell part to text group. */
+/* It keeps the color group going. */
+/* It marks one more text item. */
+/* It links to lines around it. */
   td,
+/* L086: This ends text list and opens its block. */
+/* It closes the name group. */
+/* It starts rules for dark tone. */
+/* It follows many list lines above. */
   th {
+/* L087: This sets dark tone for plain text. */
+/* It makes words black for print. */
+/* It keeps contrast strong on paper. */
+/* It matches title tone. */
     color: #000;
+/* L088: This ends the plain text block. */
+/* It closes the color group. */
+/* It wraps up dark tone rules. */
+/* It returns to print block level. */
   }
+/* L089: This blank splits plain text from small notes. */
+/* It sits after the text block. */
+/* It gives air before note group. */
+/* It keeps sections apart for reading. */
 
+/* L090: This starts small note color group. */
+/* It names a note part for soft tone. */
+/* It opens a list of note items. */
+/* It pairs with the next line. */
   .meta,
+/* L091: This ends note list and opens its block. */
+/* It closes the name group. */
+/* It starts rules for soft tone. */
+/* It follows one list line above. */
   .handle {
+/* L092: This sets soft tone for small notes. */
+/* It makes notes gray for print. */
+/* It keeps notes apart from body. */
+/* It stays dark enough to read. */
     color: #333;
+/* L093: This sets tiny size for small notes. */
+/* It picks a small size for paper. */
+/* It keeps notes below body size. */
+/* It helps notes look light. */
     font-size: 9pt;
+/* L094: This ends the small note block. */
+/* It closes the note group. */
+/* It wraps up soft tone rules. */
+/* It returns to print block level. */
   }
+/* L095: This blank splits small notes from link rules. */
+/* It sits after the note block. */
+/* It gives air before link group. */
+/* It keeps sections apart for reading. */
 
+/* L096: This opens rules for links in print. */
+/* It starts a block for linked text. */
+/* It tunes links for paper use. */
+/* It follows the blank gap above. */
   a {
+/* L097: This sets dark tone for links in print. */
+/* It makes links black for paper. */
+/* It avoids blue ink on sheets. */
+/* It keeps contrast strong. */
     color: #000;
+/* L098: This drops underlines for links in print. */
+/* It keeps links plain on paper. */
+/* It avoids extra marks on sheets. */
+/* It helps print look clean. */
     text-decoration: none;
+/* L099: This ends the link rules block. */
+/* It closes the link group. */
+/* It wraps up plain link rules. */
+/* It returns to print block level. */
   }
+/* L100: This blank splits link rules from web link fix. */
+/* It sits after the link block. */
+/* It gives air before next group. */
+/* It keeps sections apart for reading. */
 
+/* L101: This opens fix for web links in print. */
+/* It starts a block for link tails. */
+/* It tunes outer links for paper. */
+/* It follows the blank gap above. */
   #view a[href^="http"]:after {
+/* L102: This shows link address after link text. */
+/* It adds address in round marks. */
+/* It helps readers find sources later. */
+/* It keeps print useful with no clicks. */
     content: " (" attr(href) ")";
+/* L103: This sets tiny size for link tails. */
+/* It picks a small size for paper. */
+/* It keeps tails below body size. */
+/* It helps tails look light. */
     font-size: 9pt;
+/* L104: This sets soft tone for link tails. */
+/* It makes tails gray for print. */
+/* It keeps tails apart from body. */
+/* It stays dark enough to read. */
     color: #333;
+/* L105: This lets long addresses wrap on sheet. */
+/* It splits long words across lines. */
+/* It avoids wide overflow on paper. */
+/* It keeps tails tidy on sheet. */
     word-break: break-all;
+/* L106: This ends the web link fix block. */
+/* It closes the tail group. */
+/* It wraps up address rules. */
+/* It returns to print block level. */
   }
+/* L107: This blank splits link fix from small image. */
+/* It sits after the tail block. */
+/* It gives air before image group. */
+/* It keeps sections apart for reading. */
 
+/* L108: This opens rules for small image. */
+/* It starts a block for face box. */
+/* It tunes the image for paper. */
+/* It follows the blank gap above. */
   .avatar {
+/* L109: This sets light back for small image. */
+/* It keeps image pale to save ink. */
+/* It avoids dark fills on paper. */
+/* It keeps face clear to see. */
     background: #eee !important;
+/* L110: This sets dark tone for small image. */
+/* It makes text black for print. */
+/* It keeps contrast strong on paper. */
+/* It matches plain text tone. */
     color: #000 !important;
+/* L111: This adds thin edge for small image. */
+/* It draws a soft rim on paper. */
+/* It keeps image apart from text. */
+/* It helps image stand out a bit. */
     border: 1px solid #999;
+/* L112: This ends the small image block. */
+/* It closes the image group. */
+/* It wraps up pale back rules. */
+/* It returns to print block level. */
   }
+/* L113: This blank splits small image from tag box. */
+/* It sits after the image block. */
+/* It gives air before tag group. */
+/* It keeps sections apart for reading. */
 
+/* L114: This opens rules for tag box. */
+/* It starts a block for small marks. */
+/* It tunes the tag for paper. */
+/* It follows the blank gap above. */
   .badge {
+/* L115: This sets dark tone for tag box. */
+/* It makes tag text black for print. */
+/* It keeps contrast strong on paper. */
+/* It matches plain text tone. */
     color: #000;
+/* L116: This sets soft edge tone for tag box. */
+/* It makes rims gray for print. */
+/* It keeps edges light on paper. */
+/* It saves ink while clear. */
     border-color: #999;
+/* L117: This ends the tag box block. */
+/* It closes the tag group. */
+/* It wraps up edge tone rules. */
+/* It returns to print block level. */
   }
+/* L118: This blank splits tag box from list block. */
+/* It sits after the tag block. */
+/* It gives air before list group. */
+/* It keeps sections apart for reading. */
 
+/* L119: This opens rules for list block. */
+/* It starts a block for stacked items. */
+/* It tunes the list for paper. */
+/* It follows the blank gap above. */
   .cards {
+/* L120: This sets block flow for list block. */
+/* It stacks items top to bottom. */
+/* It avoids side by side on paper. */
+/* It keeps order clear for reading. */
     display: block;
+/* L121: This ends the list block. */
+/* It closes the list group. */
+/* It wraps up flow rules. */
+/* It returns to print block level. */
   }
+/* L122: This blank splits list block from item rows. */
+/* It sits after the list block. */
+/* It gives air before item group. */
+/* It keeps sections apart for reading. */
 
+/* L123: This starts item row color group. */
+/* It names an item part for print. */
+/* It opens a list of item kinds. */
+/* It pairs with the next line. */
   .card,
+/* L124: This ends item list and opens its block. */
+/* It closes the name group. */
+/* It starts rules for item rows. */
+/* It follows one list line above. */
   .feed-card {
+/* L125: This sets plain back for item rows. */
+/* It makes backs white to save ink. */
+/* It avoids dark fills on paper. */
+/* It keeps text easy to read. */
     background: #fff;
+/* L126: This adds soft line below item rows. */
+/* It draws a thin rim on paper. */
+/* It splits items for clear reading. */
+/* It saves ink while clear. */
     border-bottom: 1px solid #999;
+/* L127: This sets inner gaps for item rows. */
+/* It adds space above and below. */
+/* It keeps items apart on paper. */
+/* It helps rows look even. */
     padding: 8px 0;
+/* L128: This keeps item rows whole on sheet. */
+/* It avoids split inside row block. */
+/* It keeps each row on one sheet. */
+/* It helps layout stay tidy. */
     break-inside: avoid;
+/* L129: This ends the item rows block. */
+/* It closes the item group. */
+/* It wraps up row rules. */
+/* It returns to print block level. */
   }
+/* L130: This blank splits item rows from body text size. */
+/* It sits after the item block. */
+/* It gives air before text group. */
+/* It keeps sections apart for reading. */
 
+/* L131: This opens size rules for body text. */
+/* It starts a block for main words. */
+/* It tunes text size for paper. */
+/* It follows the blank gap above. */
   .feed-body {
+/* L132: This sets reading size for body text. */
+/* It picks a small size for paper. */
+/* It keeps lines compact but clear. */
+/* It helps fit more on a sheet. */
     font-size: 11pt;
+/* L133: This ends the body text block. */
+/* It closes the text group. */
+/* It wraps up size rules. */
+/* It returns to print block level. */
   }
+/* L134: This blank splits body text from action line. */
+/* It sits after the text block. */
+/* It gives air before action group. */
+/* It keeps sections apart for reading. */
 
+/* L135: This opens rules for action line. */
+/* It starts a block for small links. */
+/* It tunes the line for paper. */
+/* It follows the blank gap above. */
   .feed-actions {
+/* L136: This sets soft tone for action line. */
+/* It makes line gray for print. */
+/* It keeps line apart from body. */
+/* It stays dark enough to read. */
     color: #333;
+/* L137: This sets gaps in action line. */
+/* It adds space between items. */
+/* It keeps links apart on paper. */
+/* It helps line look even. */
     gap: 16px;
+/* L138: This ends the action line block. */
+/* It closes the action group. */
+/* It wraps up soft tone rules. */
+/* It returns to print block level. */
   }
+/* L139: This blank splits action line from entry box. */
+/* It sits after the action block. */
+/* It gives air before entry group. */
+/* It keeps sections apart for reading. */
 
+/* L140: This opens rules for entry box. */
+/* It starts a block for entry area. */
+/* It tunes the box for paper. */
+/* It follows the blank gap above. */
   .tool-form {
+/* L141: This lifts width limits for entry box. */
+/* It lets box use full paper width. */
+/* It avoids narrow screen limits. */
+/* It helps fill the sheet well. */
     max-width: none;
+/* L142: This drops inner gaps for entry box. */
+/* It keeps box tight on paper. */
+/* It removes extra space around. */
+/* It helps box sit close to text. */
     padding: 0;
+/* L143: This sets small gaps in entry box. */
+/* It adds space between fields. */
+/* It keeps parts apart on paper. */
+/* It helps box look even. */
     gap: 6px;
+/* L144: This ends the entry box block. */
+/* It closes the entry group. */
+/* It wraps up box rules. */
+/* It returns to print block level. */
   }
+/* L145: This blank splits entry box from field list. */
+/* It sits after the entry block. */
+/* It gives air before field group. */
+/* It keeps sections apart for reading. */
 
+/* L146: This starts field look group for print. */
+/* It names a field part for plain tone. */
+/* It opens a list of field kinds. */
+/* It pairs with lines below. */
   .tool-form input,
+/* L147: This adds a drop list to field group. */
+/* It keeps the field group going. */
+/* It marks one more field kind. */
+/* It links to lines around it. */
   .tool-form select,
+/* L148: This adds a long text box to field group. */
+/* It keeps the field group going. */
+/* It marks one more field kind. */
+/* It links to lines around it. */
   .tool-form textarea,
+/* L149: This ends field list and opens its block. */
+/* It closes the name group. */
+/* It starts rules for plain fields. */
+/* It follows many list lines above. */
   .search {
+/* L150: This sets plain back for fields in print. */
+/* It makes backs white to save ink. */
+/* It avoids dark fills on paper. */
+/* It keeps text easy to read. */
     background: #fff;
+/* L151: This sets dark text for fields in print. */
+/* It makes words black for paper. */
+/* It keeps contrast strong on sheets. */
+/* It matches plain text tone. */
     color: #000;
+/* L152: This adds thin edge for fields in print. */
+/* It draws a soft rim on paper. */
+/* It keeps fields apart from text. */
+/* It helps fields stand out a bit. */
     border: 1px solid #999;
+/* L153: This sets reading size for fields in print. */
+/* It picks a small size for paper. */
+/* It keeps fields below body size. */
+/* It helps fit more on a sheet. */
     font-size: 10pt;
+/* L154: This ends the field look block. */
+/* It closes the field group. */
+/* It wraps up plain field rules. */
+/* It returns to print block level. */
   }
+/* L155: This blank splits field look from find box. */
+/* It sits after the field block. */
+/* It gives air before find group. */
+/* It keeps sections apart for reading. */
 
+/* L156: This opens rules for find box. */
+/* It starts a block for find area. */
+/* It tunes the box for paper. */
+/* It follows the blank gap above. */
   .search {
+/* L157: This sets outer gaps for find box. */
+/* It adds space above and below. */
+/* It keeps box apart from text. */
+/* It helps breaks look even. */
     margin: 8px 0;
+/* L158: This makes find box use full width. */
+/* It lets box fill paper across. */
+/* It avoids narrow screen limits. */
+/* It helps box look even. */
     width: 100%;
+/* L159: This ends the find box block. */
+/* It closes the find group. */
+/* It wraps up box rules. */
+/* It returns to print block level. */
   }
+/* L160: This blank splits find box from output box. */
+/* It sits after the find block. */
+/* It gives air before output group. */
+/* It keeps sections apart for reading. */
 
+/* L161: This starts output look group for print. */
+/* It names an output part for plain tone. */
+/* It opens a list of output kinds. */
+/* It pairs with the next line. */
   .result,
+/* L162: This ends output list and opens its block. */
+/* It closes the name group. */
+/* It starts rules for plain output. */
+/* It follows one list line above. */
   pre {
+/* L163: This sets plain back for output in print. */
+/* It makes backs white to save ink. */
+/* It avoids dark fills on paper. */
+/* It keeps text easy to read. */
     background: #fff;
+/* L164: This sets dark text for output in print. */
+/* It makes words black for paper. */
+/* It keeps contrast strong on sheets. */
+/* It matches plain text tone. */
     color: #000;
+/* L165: This adds thin edge for output in print. */
+/* It draws a soft rim on paper. */
+/* It keeps output apart from text. */
+/* It helps output stand out a bit. */
     border: 1px solid #999;
+/* L166: This sets reading size for output in print. */
+/* It picks a small size for paper. */
+/* It keeps output below body size. */
+/* It helps fit more on a sheet. */
     font-size: 10pt;
+/* L167: This keeps gaps but wraps long lines. */
+/* It saves spaces in output text. */
+/* It moves long lines down a row. */
+/* It avoids wide overflow on paper. */
     white-space: pre-wrap;
+/* L168: This lets long words wrap on sheet. */
+/* It splits long words across lines. */
+/* It avoids wide overflow on paper. */
+/* It keeps output tidy on sheet. */
     word-break: break-word;
+/* L169: This ends the output look block. */
+/* It closes the output group. */
+/* It wraps up plain output rules. */
+/* It returns to print block level. */
   }
+/* L170: This blank splits output look from grid rules. */
+/* It sits after the output block. */
+/* It gives air before grid group. */
+/* It keeps sections apart for reading. */
 
+/* L171: This opens rules for grid in print. */
+/* It starts a block for rows and cells. */
+/* It tunes the grid for paper. */
+/* It follows the blank gap above. */
   table {
+/* L172: This makes grid use full width. */
+/* It lets grid fill paper across. */
+/* It avoids narrow screen limits. */
+/* It helps grid look even. */
     width: 100%;
+/* L173: This joins cell edges into one line. */
+/* It removes double rims in grid. */
+/* It keeps grid tidy on paper. */
+/* It saves ink while clear. */
     border-collapse: collapse;
+/* L174: This sets outer gaps for grid in print. */
+/* It adds space above and below. */
+/* It keeps grid apart from text. */
+/* It helps breaks look even. */
     margin: 8px 0;
+/* L175: This sets reading size for grid in print. */
+/* It picks a small size for paper. */
+/* It keeps grid below body size. */
+/* It helps fit more on a sheet. */
     font-size: 10pt;
+/* L176: This ends the grid rules block. */
+/* It closes the grid group. */
+/* It wraps up grid look rules. */
+/* It returns to print block level. */
   }
+/* L177: This blank splits grid rules from cell rules. */
+/* It sits after the grid block. */
+/* It gives air before cell group. */
+/* It keeps sections apart for reading. */
 
+/* L178: This starts cell look group for print. */
+/* It names a cell kind for plain tone. */
+/* It opens a list of cell kinds. */
+/* It pairs with the next line. */
   th,
+/* L179: This ends cell list and opens its block. */
+/* It closes the name group. */
+/* It starts rules for plain cells. */
+/* It follows one list line above. */
   td {
+/* L180: This adds thin edge for cells in print. */
+/* It draws a soft rim on paper. */
+/* It keeps cells apart for reading. */
+/* It helps grid stand out a bit. */
     border: 1px solid #666;
+/* L181: This sets inner gaps for cells in print. */
+/* It adds space inside each cell. */
+/* It keeps text off rims on paper. */
+/* It helps cells look even. */
     padding: 4px 8px;
+/* L182: This lines cell text to the start side. */
+/* It keeps words at start of cell. */
+/* It avoids middle gaps on paper. */
+/* It helps scan rows fast. */
     text-align: left;
+/* L183: This sets dark text for cells in print. */
+/* It makes words black for paper. */
+/* It keeps contrast strong on sheets. */
+/* It matches plain text tone. */
     color: #000;
+/* L184: This sets plain back for cells in print. */
+/* It makes backs white to save ink. */
+/* It avoids dark fills on paper. */
+/* It keeps text easy to read. */
     background: #fff;
+/* L185: This ends the cell look block. */
+/* It closes the cell group. */
+/* It wraps up plain cell rules. */
+/* It returns to print block level. */
   }
+/* L186: This blank splits cell look from top row. */
+/* It sits after the cell block. */
+/* It gives air before top group. */
+/* It keeps sections apart for reading. */
 
+/* L187: This opens rules for top row. */
+/* It starts a block for top cells. */
+/* It tunes the top row for paper. */
+/* It follows the blank gap above. */
   th {
+/* L188: This sets light back for top row. */
+/* It keeps top pale to save ink. */
+/* It splits top from body rows. */
+/* It helps scan first row fast. */
     background: #eee;
+/* L189: This ends the top row block. */
+/* It closes the top group. */
+/* It wraps up light back rules. */
+/* It returns to print block level. */
   }
+/* L190: This blank splits top row from line rows. */
+/* It sits after the top block. */
+/* It gives air before line group. */
+/* It keeps sections apart for reading. */
 
+/* L191: This opens rules for line rows. */
+/* It starts a block for plain rows. */
+/* It tunes the rows for paper. */
+/* It follows the blank gap above. */
   tr {
+/* L192: This keeps line rows whole on sheet. */
+/* It avoids split inside row block. */
+/* It keeps each row on one sheet. */
+/* It helps layout stay tidy. */
     break-inside: avoid;
+/* L193: This ends the line rows block. */
+/* It closes the line group. */
+/* It wraps up whole row rules. */
+/* It returns to print block level. */
   }
+/* L194: This blank splits line rows from route part. */
+/* It sits after the line block. */
+/* It gives air before route group. */
+/* It keeps sections apart for reading. */
 
+/* L195: This opens rules for route part. */
+/* It starts a block for route lines. */
+/* It tunes the part for paper. */
+/* It follows the blank gap above. */
   .trip-leg {
+/* L196: This adds side edge for route part. */
+/* It draws a dark rim on paper. */
+/* It keeps route apart from text. */
+/* It helps route stand out a bit. */
     border-left: 2px solid #333;
+/* L197: This keeps route part whole on sheet. */
+/* It avoids split inside route block. */
+/* It keeps part on one sheet. */
+/* It helps layout stay tidy. */
     break-inside: avoid;
+/* L198: This ends the route part block. */
+/* It closes the route group. */
+/* It wraps up side edge rules. */
+/* It returns to print block level. */
   }
+/* L199: This blank splits route part from check line. */
+/* It sits after the route block. */
+/* It gives air before check group. */
+/* It keeps sections apart for reading. */
 
+/* L200: This opens rules for check line. */
+/* It starts a block for check area. */
+/* It tunes the line for paper. */
+/* It follows the blank gap above. */
   .trip-check {
+/* L201: This sets outer gaps for check line. */
+/* It adds small space around line. */
+/* It keeps line apart from text. */
+/* It helps breaks look even. */
     margin: 4px 0;
+/* L202: This keeps check line whole on sheet. */
+/* It avoids split inside check block. */
+/* It keeps line on one sheet. */
+/* It helps layout stay tidy. */
     break-inside: avoid;
+/* L203: This ends the check line block. */
+/* It closes the check group. */
+/* It wraps up gap rules. */
+/* It returns to print block level. */
   }
+/* L204: This blank splits check line from pic line. */
+/* It sits after the check block. */
+/* It gives air before pic group. */
+/* It keeps sections apart for reading. */
 
+/* L205: This opens rules for pic line. */
+/* It starts a block for pic area. */
+/* It tunes the pics for paper. */
+/* It follows the blank gap above. */
   .trip-img {
+/* L206: This sets soft edge tone for pic line. */
+/* It makes rims gray for print. */
+/* It keeps edges light on paper. */
+/* It saves ink while clear. */
     border-color: #999;
+/* L207: This caps pic width to sheet width. */
+/* It stops pics wider than paper. */
+/* It keeps pics inside margins. */
+/* It helps layout stay tidy. */
     max-width: 100%;
+/* L208: This ends the pic line block. */
+/* It closes the pic group. */
+/* It wraps up edge tone rules. */
+/* It returns to print block level. */
   }
+/* L209: This ends the main print block. */
+/* It closes the last open group. */
+/* It wraps up all print rules. */
+/* It ends the file in a clean way. */
 }

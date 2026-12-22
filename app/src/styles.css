@@ -1,98 +1,490 @@
+/* L01: top file note that sums up the page in plain words. */
+/* this note does not change how the page looks at all. */
+/* it sits first so later rules read in clear order. */
+/* leave this note as is when you edit nearby rules. */
 /* d5 super-app — Twitter-like 3-column shell */
+/* L02: base rule that makes size math stay simple for all parts. */
+/* it keeps padding inside the stated width and height. */
+/* it runs before all other rules so all share the same base. */
+/* do not remove this base or many parts will shift size. */
 *{box-sizing:border-box}
+/* L03: page wide rule for dark back and light text. */
+/* it clears outer gaps and sets plain system text. */
+/* it gives the whole page one shared tone and feel. */
+/* keep dark back with light text for clear contrast. */
 html,body{margin:0;background:#000;color:#e7e9ea;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif}
+/* L04: link rule that keeps links in light text tone. */
+/* it drops the line under links for a clean look. */
+/* it sets the base for all link states that follow. */
+/* keep links plain so they blend with nearby text. */
 a{color:#e7e9ea;text-decoration:none}
+/* L05: hover rule that keeps links plain on hover. */
+/* it stops extra lines from showing during hover. */
+/* it builds on the plain link base just above. */
+/* leave it plain to avoid flicker on hover. */
 a:hover{text-decoration:none}
+/* L06: outer frame that holds three lanes side by side. */
+/* it caps width and stays full tall and centered. */
+/* it parents side and middle lanes that come next. */
+/* keep side by side flow so lanes do not stack. */
 .shell{display:flex;max-width:1265px;margin:0 auto;min-height:100vh}
+/* L07: left lane that stays fixed while middle scrolls. */
+/* it uses full tall size with a soft side line. */
+/* it stacks brand mark and link list top to bottom. */
+/* keep it fixed so side links stay in view. */
 .left{width:275px;flex:0 0 275px;border-right:1px solid #2f3336;padding:8px 12px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+/* L08: brand mark wrap with soft space on all sides. */
+/* it gives the top mark room to breathe. */
+/* it sits at the very top of the left lane. */
+/* keep soft space so the mark does not crowd links. */
 .logo{padding:6px 12px 14px}
+/* L09: brand mark text made big and very bold. */
+/* it uses tight line height for a solid mark. */
+/* it lives inside the brand wrap just above. */
+/* keep it bold so the mark stays easy to spot. */
 .logo .x{font-size:28px;font-weight:900;letter-spacing:.5px;line-height:1}
+/* L10: link list stacked top to bottom with small gaps. */
+/* it keeps links in one neat column. */
+/* it groups all side links under one parent. */
+/* keep small gaps so links feel even. */
 .nav{display:flex;flex-direction:column;gap:2px}
+/* L11: side link row with icon and label side by side. */
+/* it uses round ends and roomy touch space. */
+/* each link in the list shares this same row shape. */
+/* keep rows roomy so they are easy to tap. */
 .nav a{display:flex;align-items:center;gap:18px;padding:10px 12px;border-radius:999px;font-size:18px;line-height:1}
+/* L12: hover tint for side links in dark gray. */
+/* it shows which row the pointer is over. */
+/* it pairs with the plain link row just above. */
+/* keep the tint soft so it does not shout. */
 .nav a:hover{background:#181818}
+/* L13: active link made bold to show current spot. */
+/* it marks where the viewer is now. */
+/* it builds on the same row shape as other links. */
+/* keep bold only for the current spot. */
 .nav a.on{font-weight:700}
+/* L14: active link icon made bold to match text. */
+/* it keeps icon and label in same weight. */
+/* it follows the active link rule just above. */
+/* keep both bold so the pair looks as one. */
 .nav a.on .ic{font-weight:700}
+/* L15: small icon box with centered mark. */
+/* it keeps all icons in one neat width. */
+/* it lines up icons across all side links. */
+/* keep width fixed so labels start aligned. */
 .ic{width:26px;text-align:center;font-size:20px}
+/* L16: wide round send button in light tone. */
+/* it sits below the link list with clear space. */
+/* it draws the eye as the main action. */
+/* keep it bold and round so it stands out. */
 .post-cta{margin-top:16px;background:#e7e9ea;color:#000;border:none;border-radius:999px;padding:14px;font-size:17px;font-weight:700;cursor:pointer}
+/* L17: hover shade for the wide send button. */
+/* it gives soft feedback on hover. */
+/* it pairs with the send button just above. */
+/* keep shade close so change feels calm. */
 .post-cta:hover{background:#d7dbdc}
+/* L18: small user row pinned to the lane bottom. */
+/* it lines face circle and names side by side. */
+/* it closes the left lane stack at the foot. */
+/* keep it at the foot so it stays found. */
 .user-mini{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:999px}
+/* L19: hover tint for the small user row. */
+/* it shows the row can be pressed. */
+/* it matches other soft hover tints nearby. */
+/* keep tint soft for a calm feel. */
 .user-mini:hover{background:#181818}
+/* L20: round face circle with warm back tone. */
+/* it centers one letter in the middle. */
+/* it anchors the user row at the left edge. */
+/* keep it round so faces feel soft. */
 .avatar{width:40px;height:40px;border-radius:50%;background:#ffbf5e;color:#000;font-weight:800;display:grid;place-items:center;flex:0 0 40px}
+/* L21: small face size kept same as base face. */
+/* it holds the round shape in tight spots. */
+/* it reuses the same face circle idea. */
+/* keep size fixed so rows stay even. */
 .avatar.sm{width:40px;height:40px}
+/* L22: name stack with two lines in a column. */
+/* it lets long names trim without push. */
+/* it sits right of the face circle. */
+/* keep stack narrow so the row stays tidy. */
 .user-meta{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+/* L23: display name made a bit strong. */
+/* it stands above the handle line. */
+/* it is the top line of the name stack. */
+/* keep it plain so it reads fast. */
 .user-meta strong{font-size:15px}
+/* L24: handle line in soft gray tone. */
+/* it sits under the display name. */
+/* it fades back so the name leads. */
+/* keep it dim so hierarchy stays clear. */
 .user-meta span{font-size:14px;color:#71767b}
+/* L25: three dot hint pushed to the row end. */
+/* it shows more actions live here. */
+/* it sits at the far edge of user rows. */
+/* keep it dim so it does not pull focus. */
 .dots{margin-left:auto;color:#71767b}
+/* L26: middle lane that grows and holds posts. */
+/* it caps width with a soft side line. */
+/* it sits between side lane and right lane. */
+/* keep it fluid so it fills free space. */
 .center{flex:1 1 auto;max-width:600px;border-right:1px solid #2f3336;min-width:0}
+/* L27: sticky top bar that stays while posts scroll. */
+/* it uses a blurred dark back for depth. */
+/* it heads the middle lane content. */
+/* keep it stuck so tabs stay in reach. */
 .center-head{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.65);backdrop-filter:blur(12px);border-bottom:1px solid #2f3336}
+/* L28: tab row with items lined in one line. */
+/* it splits the top bar into even taps. */
+/* it sits inside the sticky top bar. */
+/* keep one line so tabs stay side by side. */
 .tabs{display:flex;align-items:center;border-bottom:1px solid #2f3336}
+/* L29: single tab that shares space evenly. */
+/* it uses dim text until picked. */
+/* each tab in the row shares this shape. */
+/* keep text centered for even taps. */
 .tabs .tab{flex:1;text-align:center;padding:14px 0;font-size:15px;font-weight:700;color:#71767b;position:relative}
+/* L30: picked tab shown in bright text. */
+/* it marks which list is in view. */
+/* it lifts one tab above dim peers. */
+/* keep bright only for the picked tab. */
 .tabs .tab.on{color:#e7e9ea}
+/* L31: small blue bar under the picked tab. */
+/* it anchors the picked state with color. */
+/* it sits at the foot of the picked tab. */
+/* keep bar short so it feels crisp. */
 .tabs .tab.on::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:56px;height:4px;background:#1d9bf0;border-radius:999px}
+/* L32: small add mark with side space. */
+/* it sits near tabs in dim tone. */
+/* it gives a tiny extra tap spot. */
+/* keep side space so it breathes. */
 .plus{padding:0 16px;color:#71767b}
+/* L33: write box with thick base line. */
+/* it sets the new post area apart. */
+/* it sits under tabs at the top of posts. */
+/* keep thick base so posts start clearly. */
 .composer{padding:12px 16px;border-bottom:8px solid #16181c}
+/* L34: write row with items lined center. */
+/* it pairs face circle with text field. */
+/* it is the top line of the write box. */
+/* keep items centered for a neat row. */
 .composer-row{display:flex;gap:12px;align-items:center}
+/* L35: plain text field that fills free space. */
+/* it shows bright text on dark back. */
+/* it lives inside the write row. */
+/* keep it borderless so it feels light. */
 .composer-row input{flex:1;background:transparent;border:none;outline:none;color:#e7e9ea;font-size:18px}
+/* L36: hint text in the write field in dim tone. */
+/* it fades till real text is typed. */
+/* it pairs with the plain text field above. */
+/* keep hint dim so typed text leads. */
 .composer-row input::placeholder{color:#71767b}
+/* L37: action row split left and right ends. */
+/* it holds small icons and send button. */
+/* it sits at the foot of the write box. */
+/* keep split so actions do not crowd. */
 .composer-actions{display:flex;justify-content:space-between;align-items:center;margin-top:10px;margin-left:52px}
+/* L38: small blue icon row with wide gaps. */
+/* it marks tools for the new post. */
+/* it sits at the left of the action row. */
+/* keep gaps wide so icons breathe. */
 .tool-icons{color:#1d9bf0;font-size:16px;letter-spacing:8px}
+/* L39: small round blue send button. */
+/* it sits at the right of the action row. */
+/* it sends the text from the write box. */
+/* keep it round so it matches peers. */
 .mini-post{background:#1d9bf0;color:#fff;border:none;border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer}
+/* L40: main list wrap with foot space below. */
+/* it keeps last posts clear of the edge. */
+/* it holds all post blocks in order. */
+/* keep foot space so scrolling ends soft. */
 #view{padding-bottom:40px}
+/* L41: one post block with soft base line. */
+/* it pads text clear of edges. */
+/* each post in the list shares this shell. */
+/* keep base line so posts split cleanly. */
 .feed-card{border-bottom:1px solid #2f3336;padding:12px 16px}
+/* L42: hover shade for one post block. */
+/* it lifts the row under the pointer. */
+/* it pairs with the post block just above. */
+/* keep shade near dark so it stays calm. */
 .feed-card:hover{background:#080808}
+/* L43: post top row lined center with gaps. */
+/* it groups face and names in one line. */
+/* it heads each single post block. */
+/* keep gaps small so the row feels tight. */
 .feed-head{display:flex;gap:10px;align-items:center}
+/* L44: post author name made bold. */
+/* it leads the post top row. */
+/* it pairs with dim handle nearby. */
+/* keep bold so author stands out. */
 .feed-head .name{font-weight:700}
+/* L45: post handle in dim small text. */
+/* it sits right of the bold name. */
+/* it fades so the name leads. */
+/* keep it small so the row stays light. */
 .feed-head .handle{color:#71767b;font-size:14px}
+/* L46: small blue badge with round ends. */
+/* it marks extra state by the name. */
+/* it sits in the post top row. */
+/* keep it tiny so it does not shout. */
 .feed-head .badge{color:#1d9bf0;font-size:12px;border:1px solid #1d9bf0;border-radius:999px;padding:1px 6px}
+/* L47: post text with loose line gaps. */
+/* it sits under the post top row. */
+/* it holds the main words of the post. */
+/* keep gaps loose so text reads easy. */
 .feed-body{margin-top:6px;font-size:15px;line-height:1.4}
+/* L48: small dim note under post text. */
+/* it shows time or extra detail. */
+/* it closes the post text block. */
+/* keep it dim so post text leads. */
 .feed-body .meta{color:#71767b;font-size:13px}
+/* L49: post action row with wide gaps. */
+/* it lines reply and share taps. */
+/* it sits at the foot of each post. */
+/* keep gaps wide for easy taps. */
 .feed-actions{display:flex;gap:28px;margin-top:8px;color:#71767b;font-size:14px}
+/* L50: post action link kept in dim tone. */
+/* it blends with the action row. */
+/* each tap in the row shares this tone. */
+/* keep dim till hover lifts one. */
 .feed-actions a{color:#71767b}
+/* L51: hover lift for post action links in blue. */
+/* it shows which tap is under pointer. */
+/* it pairs with the dim action tone above. */
+/* keep blue only for hover state. */
 .feed-actions a:hover{color:#1d9bf0}
+/* L52: grid wrap that stacks cards in one lane. */
+/* it holds many small cards in order. */
+/* it parents all plain cards below. */
+/* keep one lane so cards stack neatly. */
 .cards{display:grid;grid-template-columns:1fr;gap:0}
+/* L53: plain card with soft base line. */
+/* it pads content clear of edges. */
+/* each card in the grid shares this base. */
+/* keep back clear so page tone shows. */
 .card{border-bottom:1px solid #2f3336;padding:12px 16px;background:transparent;border-radius:0}
+/* L54: card title made a touch strong. */
+/* it leads the card content. */
+/* it is the top stressed line in cards. */
+/* keep size modest so cards stay calm. */
 .card strong{font-size:15px}
+/* L55: tiny dim note used across cards. */
+/* it shows extra detail in small text. */
+/* it sits under titles in many spots. */
+/* keep it dim so titles lead. */
 .meta{color:#71767b;font-size:13px}
+/* L56: search wrap that anchors icon inside. */
+/* it holds field and icon as one. */
+/* it sits near the top of the side lane. */
+/* keep wrap loose so field breathes. */
 .searchbox{position:relative;margin:12px 16px}
+/* L57: round find field in dark gray tone. */
+/* it fills its wrap with room for icon. */
+/* it shows bright text on dark back. */
+/* keep ends round to match peers. */
 .searchbox input{width:100%;background:#202327;border:1px solid #000;border-radius:999px;padding:12px 16px 12px 44px;color:#e7e9ea;outline:none}
+/* L58: blue edge when find field is picked. */
+/* it shows where typing will land. */
+/* it pairs with the find field above. */
+/* keep blue edge only for focus state. */
 .searchbox input:focus{border-color:#1d9bf0}
+/* L59: find icon set inside the field left. */
+/* it stays centered top to bottom. */
+/* it sits over the field without push. */
+/* keep it dim so typed text leads. */
 .searchbox span{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#71767b}
+/* L60: side box with soft dark back. */
+/* it groups trends or notes in one card. */
+/* it sits in the side lane flow. */
+/* keep corners round for a soft card. */
 .rail-card{background:#16181c;border-radius:16px;padding:12px 16px;margin:12px 16px}
+/* L61: side box head with space below. */
+/* it leads the side box content. */
+/* it clears outer gaps for tight stack. */
+/* keep head bold so sections read fast. */
 .rail-card h3{margin:0 0 8px;font-size:18px}
+/* L62: plain light button with round ends. */
+/* it fits inline with nearby text. */
+/* it is the base for button kinds below. */
+/* keep it bold so label reads clear. */
 .btn{display:inline-block;background:#e7e9ea;color:#000;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px}
+/* L63: small button with tighter space. */
+/* it fits in dense rows. */
+/* it reuses the plain button base above. */
+/* keep space tight so it stays small. */
 .btn.small{padding:6px 14px}
+/* L64: ghost button with clear back and edge. */
+/* it feels light next to solid peers. */
+/* it reuses the plain button shape. */
+/* keep edge soft so it stays quiet. */
 .btn.ghost{background:transparent;color:#e7e9ea;border:1px solid #536471}
+/* L65: foot note centered in dim small text. */
+/* it closes lists with quiet detail. */
+/* it sits at the far bottom of lanes. */
+/* keep it centered so it feels final. */
 .foot{text-align:center;color:#71767b;padding:20px;font-size:13px}
+/* L66: tall frame box for outside views. */
+/* it fills width with bright back. */
+/* it holds set pages inside the flow. */
+/* keep edge soft so frame reads clear. */
 .embed{width:100%;height:70vh;border:1px solid #2f3336;background:#fff}
+/* L67: draw area capped to parent width. */
+/* it stops wide art from spilling. */
+/* it applies to all draw spots. */
+/* keep cap so layout never breaks. */
 canvas{max-width:100%}
+/* L68: form stack in one neat column. */
+/* it caps width with even gaps. */
+/* it parents fields and buttons below. */
+/* keep column so fields stack cleanly. */
 .tool-form{display:flex;flex-direction:column;gap:8px;max-width:560px;padding:12px 16px}
+/* L69: form fields sharing one soft dark look. */
+/* it covers text and choice and long text. */
+/* each field in the stack shares this tone. */
+/* keep look shared so forms feel as one. */
 .tool-form input,.tool-form select,.tool-form textarea{padding:8px;font-size:15px;background:#202327;color:#e7e9ea;border:1px solid #2f3336;border-radius:8px}
+/* L70: base press control in blue with round ends. */
+/* it shows a hand pointer on hover. */
+/* it applies where no other button rule wins. */
+/* keep it round to match peer buttons. */
 button{padding:8px 14px;font-size:15px;cursor:pointer;background:#1d9bf0;color:#fff;border:0;border-radius:999px}
+/* L71: output box that keeps line breaks. */
+/* it uses dark back with bright text. */
+/* it shows plain results after actions. */
+/* keep breaks kept so text stays true. */
 .result{background:#16181c;border:1px solid #2f3336;padding:10px;white-space:pre-wrap;border-radius:8px;color:#e7e9ea}
+/* L72: hover dim for plain buttons. */
+/* it gives soft press feedback. */
+/* it pairs with all plain button kinds. */
+/* keep dim slight so text stays clear. */
 .btn:hover{filter:brightness(.92)}
+/* L73: wide round find line with side gaps. */
+/* it fills most of its parent lane. */
+/* it shows bright text on dark back. */
+/* keep ends round to match peers. */
 .search{width:calc(100% - 32px);margin:12px 16px;padding:10px 14px;background:#202327;color:#e7e9ea;border:1px solid #2f3336;border-radius:999px}
+/* L74: small star mark button in warm tone. */
+/* it shows saved state with soft edge. */
+/* it sits near cards and rows. */
+/* keep it small so it stays quiet. */
 .fav{color:#ffd75e;background:none;border:1px solid #2f3336;border-radius:999px;padding:4px 10px}
+/* L75: large head with side space. */
+/* it leads sections with clear size. */
+/* it sits above groups of cards. */
+/* keep size large so sections split well. */
 h2{padding:12px 16px 0;font-size:20px}
+/* L76: mid head with side space. */
+/* it leads smaller groups. */
+/* it sits above tight blocks. */
+/* keep space above so heads breathe. */
 h3{padding:16px 16px 0}
+/* L77: small game square in dark tone. */
+/* it shows bright mark on dark back. */
+/* each square in the game shares this look. */
+/* keep edge soft so grid reads clear. */
 .ttt button{background:#202327;color:#e7e9ea;border:1px solid #2f3336}
+/* L78: path tab row that can wrap lines. */
+/* it holds many small taps in flow. */
+/* it sits above path lists. */
+/* keep wrap on so tabs never spill. */
 .trip-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 16px}
+/* L79: path tap with round ends and edge. */
+/* each tap in the path row shares shape. */
+/* it gives small targets for picks. */
+/* keep ends round for soft taps. */
 .trip-tabs a{padding:6px 12px;border:1px solid #2f3336;border-radius:999px}
+/* L80: picked path tap in blue with bright text. */
+/* it marks the current path view. */
+/* it lifts one tap above dim peers. */
+/* keep blue only for picked state. */
 .trip-tabs a.on{background:#1d9bf0;border-color:#1d9bf0;color:#fff}
+/* L81: path photo capped to parent width. */
+/* it uses soft round corners and edge. */
+/* it sits inside path cards. */
+/* keep cap so photos never spill. */
 .trip-img{max-width:100%;border:1px solid #2f3336;border-radius:12px}
+/* L82: path time stack in one column. */
+/* it orders legs top to bottom. */
+/* it parents all leg rows below. */
+/* keep gaps small so order reads clear. */
 .trip-timeline{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+/* L83: path leg row with time at left. */
+/* it pairs time with detail side by side. */
+/* each leg in the stack shares this row. */
+/* keep left edge so path feels linked. */
 .trip-leg{display:grid;grid-template-columns:60px 1fr;gap:10px;padding:6px 8px;border-left:2px solid #2f3336}
+/* L84: card row lined center with small gaps. */
+/* it groups small items in one line. */
+/* it sits inside cards near the foot. */
+/* keep gaps small so row feels tight. */
 .card-row{display:flex;gap:8px;align-items:center;margin-top:8px}
+/* L85: wide star mark with round ends. */
+/* it spans with side gaps in warm tone. */
+/* it marks saved spots in path views. */
+/* keep it wide so it taps easy. */
 .fav-wide{color:#ffd75e;background:none;border:1px solid #2f3336;border-radius:999px;padding:8px 14px;margin:8px 16px}
+/* L86: check line shown as block with pointer. */
+/* it gives a clear tap target. */
+/* it sits in path lists with side gaps. */
+/* keep block so taps land easy. */
 .trip-check{display:block;margin:4px 16px;cursor:pointer}
+/* L87: check box with space at right. */
+/* it sits left of its label text. */
+/* it pairs with the check line above. */
+/* keep right space so box breathes. */
 .trip-check input{margin-right:6px}
+/* L88: mid screen rule that hides the right lane. */
+/* it lets outer frame fill full width. */
+/* it kicks in when space gets tight. */
+/* keep hide so middle keeps room. */
 @media(max-width:1000px){.right{display:none}.shell{max-width:100%}}
+/* L89: small screen rule that starts phone layout. */
+/* it opens a block for narrow tweaks. */
+/* later lines live inside this block. */
+/* keep block start matched with block end. */
 @media(max-width:720px){
+/* L90: outer frame stacked top to bottom on phones. */
+/* it swaps side by side for stacked flow. */
+/* it runs inside the small screen block. */
+/* keep stacked so lanes do not squeeze. */
   .shell{flex-direction:column}
+/* L91: side lane turned into a top bar on phones. */
+/* it spans full width with base line. */
+/* it wraps brand and links in one row flow. */
+/* keep wrap on so links do not spill. */
   .left{width:100%;flex:none;height:auto;border-right:none;border-bottom:1px solid #2f3336;position:static;flex-direction:row;align-items:center;flex-wrap:wrap}
+/* L92: link list turned to a wrap row on phones. */
+/* it lets links flow side by side. */
+/* it reuses the same link list parent. */
+/* keep gaps tight for small screens. */
   .nav{flex-direction:row;flex-wrap:wrap;gap:0}
+/* L93: side links made smaller on phones. */
+/* it trims space for tight top bar. */
+/* each link keeps row shape but smaller. */
+/* keep text small so more links fit. */
   .nav a{font-size:14px;padding:8px 10px}
+/* L94: icon box freed to auto width on phones. */
+/* it lets icons hug their marks. */
+/* it loosens the fixed width from above. */
+/* keep auto so top bar stays short. */
   .ic{width:auto}
+/* L95: wide send button hidden on phones. */
+/* it clears space in the top bar. */
+/* it pairs with hidden user row below. */
+/* keep hidden so bar stays tidy. */
   .post-cta{display:none}
+/* L96: small user row hidden on phones. */
+/* it clears space in the top bar. */
+/* it follows the hidden send button above. */
+/* keep hidden so bar stays tidy. */
   .user-mini{display:none}
+/* L97: middle lane freed to full width on phones. */
+/* it drops the side line for clean edge. */
+/* it fills space left by hidden lanes. */
+/* keep full width so posts use all space. */
   .center{max-width:100%;border-right:none}
+/* L98: close mark for the small screen block. */
+/* it ends the phone layout tweaks. */
+/* it pairs with the block start above. */
+/* keep this mark so the file stays valid. */
 }
