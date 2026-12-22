@@ -1,10 +1,11 @@
 import { fileURLToPath } from "node:url";
 import { createReadStream, statSync } from "node:fs";
-import { join, extname } from "node:path";
+import { join, extname, resolve, sep } from "node:path";
 import { defineConfig } from "vite";
 import solid from "vite-plugin-solid";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
+const segmentsDir = join(root, "segments");
 const MIME = {
   ".html": "text/html", ".js": "text/javascript", ".json": "application/json",
   ".css": "text/css", ".md": "text/markdown", ".png": "image/png",
@@ -18,10 +19,15 @@ function repoServe() {
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         if (req.method !== "GET") return next();
-        const url = decodeURIComponent(req.url.split("?")[0]);
-        let file = null;
-        if (url.startsWith("/segments/")) file = join(root, "segments", url.slice("/segments/".length));
-        if (!file) return next();
+        let url;
+        try {
+          url = decodeURIComponent(req.url.split("?")[0]);
+        } catch {
+          return next();
+        }
+        if (!url.startsWith("/segments/")) return next();
+        const file = resolve(segmentsDir, url.slice("/segments/".length));
+        if (file !== segmentsDir && !file.startsWith(segmentsDir + sep)) return next();
         try {
           if (!statSync(file).isFile()) return next();
         } catch {
