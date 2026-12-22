@@ -1,3 +1,15 @@
+# [L01] this line tells the build to skip the history folder
+# it keeps past change data out of the shipped image
+# leaving it out makes the image small and the send fast
+# without it each build would send unneeded past data
 .git/
+# [L02] this line tells the build to skip the fetched parts folder
+# those parts are made fresh inside the build from the list
+# skipping them keeps the send small and avoids mix ups
+# without it each build would send a heavy extra folder
 node_modules/
+# [L03] this line tells the build to skip the old output folder
+# fresh output is made during the build so old output is stale
+# skipping it keeps stale files from hiding fresh work
+# without it old files could mask true build faults
 dist/

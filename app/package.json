@@ -21,5 +21,157 @@
   },
   "engines": {
     "node": ">=18"
+  },
+  "_docs": {
+    "line-01": [
+      "This line opens the whole file block.",
+      "All lines below sit inside this block.",
+      "There is only one such block in the file.",
+      "Do not move or drop this line."
+    ],
+    "line-02": [
+      "This line gives the short name of the work.",
+      "It uses two spaces at the start.",
+      "Keep the name short and plain.",
+      "Do not change the line shape."
+    ],
+    "line-03": [
+      "This line gives the current release number.",
+      "It uses three small numbers with dots.",
+      "Raise the numbers when a new send goes out.",
+      "Keep the two space indent as it is."
+    ],
+    "line-04": [
+      "This line stops outside sharing by mistake.",
+      "The value true means keep it closed.",
+      "Leave the value as true.",
+      "Keep the comma at the end of the line."
+    ],
+    "line-05": [
+      "This line gives a plain short summary.",
+      "It tells what the folder holds in one line.",
+      "Keep the summary short and true.",
+      "Do not add line breaks inside this line."
+    ],
+    "line-06": [
+      "This line sets how files load each other.",
+      "The value means each file stays closed by choice.",
+      "Leave this line as it is.",
+      "Do not drop the comma at the end."
+    ],
+    "line-07": [
+      "This line starts the list of short run orders.",
+      "Each order below runs one small job.",
+      "The list ends a few lines below.",
+      "Keep the open mark at the end of the line."
+    ],
+    "line-08": [
+      "This line starts the work aid for daily use.",
+      "Use it while changing files and checking by eye.",
+      "It stops when the aid is closed.",
+      "Keep the comma at the end of the line."
+    ],
+    "line-09": [
+      "This line makes the final files for sharing.",
+      "Run it when the work is done and checked.",
+      "It writes the done files into one place.",
+      "Keep the comma at the end of the line."
+    ],
+    "line-10": [
+      "This line shows the done files nearby.",
+      "Use it to look at the work before sharing.",
+      "It serves files from this folder only.",
+      "Keep the comma at the end of the line."
+    ],
+    "line-11": [
+      "This line runs all small checks at once.",
+      "Use it before sharing any change.",
+      "It runs one check and then the next check.",
+      "Keep the comma at the end of the line."
+    ],
+    "line-12": [
+      "This line runs the first small check.",
+      "It checks the small text rules used here.",
+      "Run it alone when that part changes.",
+      "Keep the comma at the end of the line."
+    ],
+    "line-13": [
+      "This line runs the next small check.",
+      "It checks the shape of the work.",
+      "Run it alone when that part changes.",
+      "Do not drop this line, it has no end comma."
+    ],
+    "line-14": [
+      "This line closes the list of short run orders.",
+      "It ends the block that started above.",
+      "Keep the two space indent as it is.",
+      "Keep the comma, more lines come after."
+    ],
+    "line-15": [
+      "This line starts the list of run time needs.",
+      "Each need below is used while running.",
+      "The list ends a few lines below.",
+      "Do not add notes inside this block."
+    ],
+    "line-16": [
+      "This line names the one view aid for running.",
+      "It helps show boxes and text on the page.",
+      "Do not change the number range by hand.",
+      "It has no end comma, it is the last need."
+    ],
+    "line-17": [
+      "This line closes the list of run time needs.",
+      "It ends the block that started above.",
+      "Keep the two space indent as it is.",
+      "Keep the comma, more lines come after."
+    ],
+    "line-18": [
+      "This line starts the list of build time needs.",
+      "These needs are only for making the work.",
+      "They are not needed after the build is done.",
+      "The list ends a few lines below."
+    ],
+    "line-19": [
+      "This line names the main build aid.",
+      "It joins files into done files for sharing.",
+      "Do not change the number range by hand.",
+      "Keep the comma at the end of the line."
+    ],
+    "line-20": [
+      "This line names the helper for the view aid.",
+      "It lets the build aid grasp the view aid files.",
+      "Do not change the number range by hand.",
+      "It has no end comma, it is the last need."
+    ],
+    "line-21": [
+      "This line closes the list of build time needs.",
+      "It ends the block that started above.",
+      "Keep the two space indent as it is.",
+      "Keep the comma, more lines come after."
+    ],
+    "line-22": [
+      "This line starts the list of run time marks.",
+      "It says what must be in place to run.",
+      "The list ends a few lines below.",
+      "Keep the open mark at the end of the line."
+    ],
+    "line-23": [
+      "This line sets the lowest run time level.",
+      "Use that level or a newer level.",
+      "Older levels may fail in plain ways.",
+      "It has no end comma, it is the last need."
+    ],
+    "line-24": [
+      "This line closes the run time marks block.",
+      "It ends the block that started above.",
+      "Keep the two space indent as it is.",
+      "A comma now follows, more lines come after."
+    ],
+    "line-25": [
+      "This line closes the whole file block.",
+      "It must stay as the very last line.",
+      "Do not add lines below it.",
+      "Do not add a comma after it."
+    ]
   }
 }
