@@ -1,6 +1,6 @@
 /* Native game ports from archive/app-static/games.js — Solid signals + onCleanup. */
 import { createSignal, createEffect, onCleanup, For, Show } from "solid-js";
-import { storeGet, storeSet } from "../store.js";
+import { storeGet, storeSet, storeMigrateRawKey } from "../store.js";
 import { CCNADATA } from "../ccna-data.js";
 
 function useKeys(handler) {
@@ -783,7 +783,8 @@ export function ViewOrb() {
   let cv;
   const W = 900, H = 600, RADIUS = 160;
   const [status, setStatus] = createSignal("Click or tap to start — click again to flip direction. Dodge thorns, collect seeds.");
-  const [best, setBest] = createSignal(storeGet("d5:orb-high", 0));
+  storeMigrateRawKey("d5:d5:orb-high", "orb-high");
+  const [best, setBest] = createSignal(storeGet("orb-high", 0));
   let angle = 0, dir = 1, speed = 0.0016, score = 0, elapsed = 0;
   let spawnTimer = 0, spawnInterval = 1500, hardTimer = 0;
   let started = false, over = false, raf = 0, last = 0;
@@ -853,7 +854,7 @@ export function ViewOrb() {
   function finish() {
     over = true;
     blip("sawtooth", 120, 40, 0.005, 0.4);
-    if (score > best()) { setBest(score); storeSet("d5:orb-high", score); }
+    if (score > best()) { setBest(score); storeSet("orb-high", score); }
     setStatus("Game over — score " + score + ", best " + Math.max(score, best()) + ". Click to play again.");
   }
   function step(dt) {

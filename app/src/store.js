@@ -14,6 +14,15 @@ export function storeSet(key, value) {
     /* storage unavailable — silent like the original */
   }
 }
+export function storeMigrateRawKey(fromRawKey, toKey) {
+  try {
+    if (localStorage.getItem("d5:" + toKey) != null) return;
+    const source = localStorage.getItem(fromRawKey);
+    if (source == null) return;
+    localStorage.setItem("d5:" + toKey, source);
+    localStorage.removeItem(fromRawKey);
+  } catch {}
+}
 export function esc(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
