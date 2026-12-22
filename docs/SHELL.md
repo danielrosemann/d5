@@ -18,7 +18,7 @@ in `archive/app-static/`.
   Theme Park Tycoon, Orb Runner, OS Picker, Action Shooter, CCNA Quiz, Dice.
 - `app/src/tools/McGames.jsx` — BedWars, BuildFFA, ClanWars (native web rewrites).
 - `app/src/tools/Apps.jsx` — Guestbook (BBCode), Login Demo, Link Shortener
-  + `#/go` resolver.
+  - `#/go` resolver.
 - `app/src/tools/Apps2.jsx` — Splitwise, Speedtest, Sortier-Planer, ToDo,
   NoteNest (AES-GCM), Edge-Payload-Decoder.
 - `app/src/tools/McTools.jsx` — SessionLock, Tablist, Autosaver, BroadcastRestart,
@@ -52,7 +52,7 @@ cd app
 npm run dev
 ```
 
-Then open http://localhost:5173/ in your browser.
+Then open <http://localhost:5173/> in your browser.
 
 Production build served the same way the Dockerfile serves it:
 
