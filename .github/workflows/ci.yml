@@ -55,6 +55,7 @@ jobs:
             superapp:
               - 'app/src/**'
               - 'app/public/**'
+              - 'app/segments/**'
               - 'app/index.html'
               - 'app/vite.config.js'
               - 'app/server.py'
@@ -135,6 +136,8 @@ jobs:
 
   # ── Full Codebase Test Sweep ─────────────────────────────────────
   all-tests:
+    needs: changes
+    if: ${{ needs.changes.outputs.cli == 'true' || needs.changes.outputs.dashboard == 'true' || needs.changes.outputs.discord == 'true' || needs.changes.outputs.infrastructure == 'true' || needs.changes.outputs.orchestrator == 'true' || needs.changes.outputs.scripts == 'true' || needs.changes.outputs.services == 'true' }}
     runs-on: ubuntu-latest
     name: Full Codebase Tests
     strategy:
