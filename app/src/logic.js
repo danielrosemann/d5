@@ -16,6 +16,7 @@ export const CALC_OPS = [
 export function factorial(a) {
   a = Math.trunc(a);
   if (a < 0) return "Error: Cannot calculate factorial of negative number";
+  if (a > 170) return "Error: Cannot calculate factorial above 170";
   if (a === 0) return 1;
   let r = 1;
   for (let i = 2; i <= a; i++) r *= i;
@@ -24,6 +25,7 @@ export function factorial(a) {
 export function fibonacci(n) {
   n = Math.trunc(n);
   if (n <= 0) return "Error: Input must be positive";
+  if (n > 1000) return "Error: Input must be 1000 or less";
   if (n === 1 || n === 2) return 1;
   let a = 1, b = 1;
   for (let i = 3; i <= n; i++) { const t = a + b; a = b; b = t; }
@@ -58,8 +60,8 @@ export function bmi(weight, height) {
   if (!(weight > 0) || !(height > 0)) return "Gewicht und Grösse müssen positive Werte sein.";
   const v = weight / (height * height);
   const cat = v < 18.5 ? "Untergewicht"
-    : (v >= 18.5 && v < 24.9) ? "Normalgewicht"
-    : (v >= 25 && v < 29.9) ? "Übergewicht" : "Adipositas";
+    : v < 25 ? "Normalgewicht"
+    : v < 30 ? "Übergewicht" : "Adipositas";
   return "Ihr BMI beträgt: " + v.toFixed(2) + "\nSie haben: " + cat;
 }
 
@@ -121,6 +123,7 @@ export function runPseudo(src) {
     const t = lines[i].trim().split(/\s+/);
     if (t[0] === "LOOP") {
       const n = parseInt(t[1], 10) || 1;
+      if (n > 10000) return "LOOP ist auf maximal 10000 Wiederholungen begrenzt.";
       const body = [];
       i++;
       while (i < lines.length && /^\s/.test(lines[i])) { body.push(lines[i]); i++; }
