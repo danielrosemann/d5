@@ -40,6 +40,16 @@ LOCAL_DEVELOPMENT_ENVIRONMENTS = frozenset({"dev", "development", "local"})
 # chunked requests, before POST handlers parse or verify them.
 MAX_BODY_BYTES = int(os.getenv("MAX_BODY_BYTES", str(256 * 1024)))
 
+_auth_failure_counters = {}
+
+
+def _count_auth_failure(outcome: str) -> None:
+    _auth_failure_counters[outcome] = _auth_failure_counters.get(outcome, 0) + 1
+
+
+def reset_auth_failure_counters() -> None:
+    _auth_failure_counters.clear()
+
 
 async def _read_json_body(request: web.Request) -> Any:
     """Read and parse a JSON body bounded by MAX_BODY_BYTES.
@@ -954,16 +964,31 @@ async def build_webhook_app(bot_instance=None) -> web.Application:
     # Gated by LIVING_FLEET_ENABLED; handlers return 404 while disabled.
     import incidents
     import living_fleet
+
     app.router.add_get("/api/v1/fleet/creatures", living_fleet.fleet_list)
-    app.router.add_get("/api/v1/fleet/creatures/{workload_id}", living_fleet.fleet_detail)
-    app.router.add_post("/api/v1/fleet/creatures/{workload_id}/rename", living_fleet.fleet_rename)
+    app.router.add_get(
+        "/api/v1/fleet/creatures/{workload_id}", living_fleet.fleet_detail
+    )
+    app.router.add_post(
+        "/api/v1/fleet/creatures/{workload_id}/rename", living_fleet.fleet_rename
+    )
     app.router.add_post("/api/v1/incidents", incidents.incident_create)
     app.router.add_get("/api/v1/incidents", incidents.incident_list)
     app.router.add_get("/api/v1/incidents/{incident_id}", incidents.incident_detail)
-    app.router.add_post("/api/v1/incidents/{incident_id}/status", incidents.incident_status)
-    app.router.add_post("/api/v1/incidents/{incident_id}/notes", incidents.incident_note)
-    app.router.add_post("/api/v1/incidents/{incident_id}/assign", incidents.incident_assign)
-    app.router.add_post("/api/v1/incidents/{incident_id}/escalate", incidents.incident_escalate)
-    app.router.add_get("/api/v1/incidents/{incident_id}/postmortem", incidents.incident_postmortem)
+    app.router.add_post(
+        "/api/v1/incidents/{incident_id}/status", incidents.incident_status
+    )
+    app.router.add_post(
+        "/api/v1/incidents/{incident_id}/notes", incidents.incident_note
+    )
+    app.router.add_post(
+        "/api/v1/incidents/{incident_id}/assign", incidents.incident_assign
+    )
+    app.router.add_post(
+        "/api/v1/incidents/{incident_id}/escalate", incidents.incident_escalate
+    )
+    app.router.add_get(
+        "/api/v1/incidents/{incident_id}/postmortem", incidents.incident_postmortem
+    )
 
     return app

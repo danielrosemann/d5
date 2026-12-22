@@ -1,6 +1,7 @@
 """Unit tests for the `ipilot flags` command group."""
 
 import importlib
+from types import SimpleNamespace
 from unittest.mock import MagicMock
 
 import pytest
@@ -112,3 +113,18 @@ class TestFlagClient:
         ]
         methods = [c[0][0] for c in calls]
         assert methods == ["GET", "GET", "POST", "PATCH", "POST"]
+
+
+class TestGetClient:
+    def test_reads_config(self, monkeypatch):
+        module = importlib.import_module("cli.ipilot.commands.feature_flags")
+        captured = {}
+
+        def fake_load_config(profile=None):
+            captured["profile"] = profile
+            return {"api_url": "http://x/", "token": "t"}
+
+        monkeypatch.setattr(module, "load_config", fake_load_config)
+        api = module._get_client(SimpleNamespace(obj={"profile": "p1"}))
+        assert captured == {"profile": "p1"}
+        assert api.base_url == "http://x"

@@ -29,7 +29,7 @@ def parse_ts(value: Any) -> datetime.datetime | None:
 
 
 def newest_touch(flag: Dict[str, Any]) -> datetime.datetime | None:
-    touches = [parse_ts(flag.get("updated_at")), parse_ts(flag.get("created_at"))]
+    touches = [parse_ts(flag.get("updated_at"))]
     for rule in (flag.get("rules") or {}).values():
         touches.append(parse_ts(rule.get("updated_at")))
     touches = [t for t in touches if t]

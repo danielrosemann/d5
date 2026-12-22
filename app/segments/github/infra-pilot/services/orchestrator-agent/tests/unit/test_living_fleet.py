@@ -1,8 +1,7 @@
 """Focused tests for the Living Fleet mood engine and creature store."""
 
-import pytest
-
 import living_fleet
+import pytest
 
 
 @pytest.fixture()
@@ -17,10 +16,19 @@ def isolated_store(monkeypatch, tmp_path):
 class TestComputeMood:
     def test_ghost_wins_over_everything(self):
         vitals = {"health": 100, "energy": 100, "hunger": 100}
-        assert living_fleet.compute_mood(vitals, {"running": True}, down_minutes=400) == "ghost"
+        assert (
+            living_fleet.compute_mood(vitals, {"running": True}, down_minutes=400)
+            == "ghost"
+        )
 
     def test_confirmed_stopped_is_sick_never_thriving(self):
-        vitals = {"health": 100, "energy": 100, "hunger": 100, "hygiene": 100, "morale": 100}
+        vitals = {
+            "health": 100,
+            "energy": 100,
+            "hunger": 100,
+            "hygiene": 100,
+            "morale": 100,
+        }
         assert living_fleet.compute_mood(vitals, {"running": False}) == "sick"
 
     def test_unknown_running_state_can_thrive(self):
@@ -32,7 +40,10 @@ class TestComputeMood:
         assert living_fleet.compute_mood(vitals, {}) == "content"
 
     def test_failed_healthcheck_is_sick(self):
-        assert living_fleet.compute_mood({"health": None}, {"healthcheck_ok": False}) == "sick"
+        assert (
+            living_fleet.compute_mood({"health": None}, {"healthcheck_ok": False})
+            == "sick"
+        )
 
     def test_stale_deploy_is_hungry(self):
         vitals = {k: None for k in living_fleet.VITAL_FNS} | {"hunger": 10}

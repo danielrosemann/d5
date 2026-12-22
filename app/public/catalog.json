@@ -716,7 +716,7 @@
     "stack": "Other",
     "status": "Standalone module: kept as-is, integration not yet planned in detail.",
     "path": "segments/ai/llama-coder",
-    "hasReadme": false,
+    "hasReadme": true,
     "hasLicense": false
   },
   {

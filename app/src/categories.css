@@ -1,0 +1,19 @@
+/* Project colour categories (Kampagne 2, Punkt 7).
+   Uniformity first: same layout, same typography, colour only as accent.
+   AI = blue, Developer Tools = cyan, Office = white/silver,
+   Community = violet, Games = green. */
+:root {
+  --cat-ai: #2563eb;        /* blue */
+  --cat-devtools: #06b6d4;  /* cyan */
+  --cat-office: #c0c6ce;    /* white/silver */
+  --cat-community: #8b5cf6; /* violet */
+  --cat-games: #22c55e;     /* green */
+}
+.cat-ai { --cat: var(--cat-ai); }
+.cat-devtools { --cat: var(--cat-devtools); }
+.cat-office { --cat: var(--cat-office); }
+.cat-community { --cat: var(--cat-community); }
+.cat-games { --cat: var(--cat-games); }
+/* Accent usage: top border / badge / icon ring only, never full background. */
+.cat-badge { border: 1px solid var(--cat); color: var(--cat); border-radius: 999px; padding: 2px 8px; font-size: 12px; }
+.cat-card { border-top: 3px solid var(--cat); }

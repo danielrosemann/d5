@@ -62,7 +62,10 @@ const ViewRealms = lazy(() => import("./tools/McMisc.jsx").then((m) => ({ defaul
 const ViewChall = lazy(() => import("./tools/McMisc.jsx").then((m) => ({ default: m.ViewChall })));
 const ViewStreuland = lazy(() => import("./tools/McMisc.jsx").then((m) => ({ default: m.ViewStreuland })));
 const ViewTrip = lazy(() => import("./tools/Trip.jsx").then((m) => ({ default: m.ViewTrip })));
-const ViewStream = lazy(() => import("./tools/Stream.jsx").then((m) => ({ default: m.ViewStream })));
+const ViewStream = lazy(() => import("./tools/Stream.jsx").then((m) => ({ default: m.ViewStream})));
+const ViewDice = lazy(() => import("./tools/Games.jsx").then((m) => ({ default: m.ViewDice })));
+import { getIdentity } from "./identity.js";
+import { WhatHappened } from "./WhatHappened.jsx";
 
 const [catalog, setCatalog] = createSignal([]);
 const [catErr, setCatErr] = createSignal("");
@@ -168,6 +171,7 @@ const TOOLS = [
   { id: "osquiz", title: "OS Picker", desc: "Port of archive/10billionvaluation: 4-question OS recommender.", View: ViewOsquiz },
   { id: "shoot", title: "Action Shooter", desc: "Port of games/shooter-html-css-javascript-and-python: arrows + space shooter.", View: ViewShoot },
   { id: "ccna", title: "CCNA Quiz", desc: "Port of learning/fun-ccna-learning: 14 quizzes, 79 questions.", View: ViewCcna },
+  { id: "dice", title: "Dice", desc: "Roll any dice, totals plus saved history.", View: ViewDice },
   { id: "trip", title: "Trip to the Makers", desc: "Meta HQ pilgrimage: timed days, checklist, budget, sights, videos.", View: ViewTrip },
   { id: "park", title: "Theme Park Tycoon", desc: "Build rides, attract visitors, reach €5000.", View: ViewPark },
   { id: "bedwars", title: "BedWars (web)", desc: "Native rewrite of the Java BedWars plugin: generators, shop tiers, bed armor, events.", View: ViewBedwars },
@@ -214,7 +218,7 @@ const TOOLS = [
 
 const SECTIONS = [
   { id: "everyday", title: "Everyday", ids: ["calc", "bmi", "bruch", "tokyo", "verbrauch", "wetter", "todo", "notes", "shortener", "splitwise", "guestbook", "signin", "speedtest", "sorting", "dataopt", "lock"] },
-  { id: "play", title: "Play", ids: ["snake", "tictactoe", "pong", "hangman", "guess", "play2048", "tank", "tama", "viz", "park", "trip", "stream", "orb", "osquiz", "shoot", "ccna"] },
+  { id: "play", title: "Play", ids: ["snake", "tictactoe", "pong", "hangman", "guess", "play2048", "tank", "tama", "viz", "park", "trip", "stream", "orb", "osquiz", "shoot", "ccna", "dice"] },
   { id: "minecraft", title: "Minecraft & servers", ids: ["bedwars", "buildffa", "clanwars", "lobby", "direct", "quests", "chest", "randitem", "arena", "locate", "tnt", "voice", "autosave", "restart", "tablist", "elytra", "horde", "template", "anticheat", "rolesync", "sandstone"] },
   { id: "stories", title: "Worlds & stories", ids: ["hello", "pseudo", "fortune", "apocalypse", "hearth", "realms", "chall", "streuland"] },
 ];
@@ -298,7 +302,7 @@ function seededPosts() {
   ];
 }
 function userPost(x) {
-  return { who: "d5niel", handle: "@d5_iel", badge: "you", body: x.text, time: new Date(x.time).toLocaleTimeString(), likes: "0", reposts: "0", replies: "0", views: "0" };
+  const id = getIdentity(); return { who: id.name, handle: id.handle, badge: "you", body: x.text, time: new Date(x.time).toLocaleTimeString(), likes: "0", reposts: "0", replies: "0", views: "0" };
 }
 function sourceWhy(e) {
   const s = (e.stack || "") + " " + (e.status || "");
@@ -557,8 +561,8 @@ function Profile() {
   const rec = createMemo(() => storeGet("recent", []).map(toolById).filter(Boolean));
   return (
     <>
-      <h2>d5niel</h2>
-      <p class="meta">@d5_iel · the builder. One brain, {catalog().length} segments.</p>
+      <h2>{getIdentity().name}</h2>
+      <p class="meta">{getIdentity().handle} · the builder. One brain, {catalog().length} segments.</p>
       <div class="cards">
         <div class="card">{TOOLS.length} tools</div>
         <div class="card">{catalog().length} segments</div>
@@ -756,7 +760,7 @@ export default function App() {
     favVer();
     return TOOLS.length + " tools · " + catalog().length + " segments · " + favs().length + " fav";
   };
-  return (
+  return (
     <>
       <div class="shell">
         <LeftNav hash={hash} />
@@ -764,6 +768,7 @@ export default function App() {
           <CenterHead hash={hash} />
           <div id="view">
             <Suspense fallback={<p class="meta">Loading…</p>}>
+              <WhatHappened />
               {(() => {
                 const r = route();
                 if (r.kind === "home") return <Home />;

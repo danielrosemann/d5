@@ -1,6 +1,7 @@
 /* Guestbook / Signin / Shortener / Go — ported from archive/app-static/apps.js. */
 import { createSignal, onCleanup, createEffect, createMemo, Show } from "solid-js";
 import { storeGet, storeSet, esc } from "../store.js";
+import { getIdentity } from "../identity.js";
 
 export function bbcode(s) {
   return esc(s)
@@ -46,7 +47,8 @@ function gbNorm(raw) {
 }
 const GB_COLORS = ["#1d9bf0", "#e91e63", "#4caf50", "#ff9800", "#9c27b0", "#607d8b"];
 function gbProfile() {
-  const p = storeGet("gbprofile", {});
+  const id = getIdentity();
+  const p = { ...storeGet("gbprofile", {}), color: id.color };
   const bio = p && typeof p.bio === "string" ? p.bio.slice(0, 160) : "";
   const color = p && GB_COLORS.indexOf(p.color) >= 0 ? p.color : "#1d9bf0";
   const banner = p && GB_COLORS.indexOf(p.banner) >= 0 ? p.banner : "#16181c";

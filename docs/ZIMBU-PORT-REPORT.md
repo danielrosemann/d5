@@ -9,8 +9,8 @@ Mechanischer Voll-Port des `d5`-Projekts nach [Zimbu](https://moolenaar.net/z/zi
 - **0 Dateien geloescht, 0 Originale veraendert.** Jedes `.zimbu` enthaelt den
   VOLLSTAENDIGEN Original-Code als `#`-Inline-Doku plus Zimbu-Modulgeruest
   (`MODULE <datei>_<ext>` / `IMPORT IO` / `FUNC Main() int`).
-- Skripte: [tools/port-to-zimbu.ps1](../tools/port-to-zimbu.ps1) (Port, idempotent),
-  [tools/verify-zimbu.ps1](../tools/verify-zimbu.ps1) (Pruefung, idempotent).
+- Skripte: `tools/port-to-zimbu.ps1` (Port, idempotent),
+  `tools/verify-zimbu.ps1` (Pruefung, idempotent).
   Beide enthalten keine Loeschbefehle (`Remove-Item`-Check: False).
 
 ## Abdeckung

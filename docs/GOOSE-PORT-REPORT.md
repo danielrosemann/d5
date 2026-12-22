@@ -12,8 +12,8 @@ Mechanischer Voll-Port des `d5`-Projekts nach [Goose](https://github.com/aardapp
 - **0 Dateien geloescht, 0 Original-Code veraendert.** Jedes `.goose` enthaelt den
   VOLLSTAENDIGEN Original-Code als `//`-Inline-Doku plus gueltigem Goose-Programmgeruest
   (`fn main()` / `print`, Dateiendung `.goose`).
-- Skripte: [tools/port-to-goose.ps1](../tools/port-to-goose.ps1) (Port, idempotent),
-  [tools/verify-goose.ps1](../tools/verify-goose.ps1) (Pruefung, idempotent).
+- Skripte: `tools/port-to-goose.ps1` (Port, idempotent),
+  `tools/verify-goose.ps1` (Pruefung, idempotent).
   Beide enthalten keine Loeschbefehle (`Remove-Item`-Check: False) und nutzen
   `-LiteralPath` (auch `[id]`-Pfade werden gespiegelt).
 

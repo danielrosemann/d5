@@ -12,3 +12,4 @@ app/tools/check.py text diff
 app/tools/d5lang.py text diff
 app/server.py text diff
 archive/README.md text diff
+d5-mockup.html text diff
