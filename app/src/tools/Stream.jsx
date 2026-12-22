@@ -1,6 +1,6 @@
 /* Stream Studio — Twitch-artiges lokales Streaming (Solid-Port von archive/app-static/stream.js). */
 import { createSignal, onCleanup } from "solid-js";
-import { storeGet, storeSet, esc } from "../store.js";
+import { esc } from "../store.js";
 
 const P = "d5stream_";
 function sload(k, d) {
@@ -69,7 +69,7 @@ export function ViewStream() {
   const me = gme();
   const lastSent = {};
   function bump() { setTick((t) => t + 1); }
-  function persistLive(v) { try { storeSet("live", v); } catch { /* ignore */ } }
+  function persistLive(v) { ssave("live", v); }
   // Views zaehlen (echte lokale Kanalaufrufe)
   try {
     const vv = parseInt(localStorage.getItem(P + "views") || "0", 10) || 0;

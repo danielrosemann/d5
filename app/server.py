@@ -1,6 +1,7 @@
 import mimetypes
 import os
 import pathlib
+import shutil
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote, urlsplit
 
@@ -23,6 +24,7 @@ class D5Handler(BaseHTTPRequestHandler):
 
     def send_missing(self):
         self.send_response(404)
+        self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
 
     def serve(self, head_only):
@@ -44,15 +46,26 @@ class D5Handler(BaseHTTPRequestHandler):
             resolved = resolved / "index.html"
         if not resolved.is_file():
             return self.send_missing()
-        body = resolved.read_bytes()
+        try:
+            size = resolved.stat().st_size
+        except OSError:
+            return self.send_missing()
+        relative = resolved.relative_to(anchored)
+        fingerprinted = base == DIST and len(relative.parts) > 1 and relative.parts[0] == "assets"
         mime, _ = mimetypes.guess_type(str(resolved))
         self.send_response(200)
         self.send_header("Content-Type", mime or "application/octet-stream")
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(size))
+        if fingerprinted:
+            self.send_header("Cache-Control", "public, max-age=31536000, immutable")
+        else:
+            self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
-        if not head_only:
-            self.wfile.write(body)
+        if head_only:
+            return
+        with resolved.open("rb") as source:
+            shutil.copyfileobj(source, self.wfile, 65536)
 
 
 if __name__ == "__main__":

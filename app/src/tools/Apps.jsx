@@ -74,10 +74,10 @@ function gbThreadInfo(list, en) {
   return { i: 1, n: sibs.length };
 }
 function gbFeedRead() {
-  try { const v = JSON.parse(localStorage.getItem("d5_feed")); return Array.isArray(v) ? v : []; }
-  catch { return []; }
+  const v = storeGet("feed", []);
+  return Array.isArray(v) ? v : [];
 }
-function gbFeedWrite(feed) { localStorage.setItem("d5_feed", JSON.stringify(feed.slice(0, 50))); }
+function gbFeedWrite(feed) { storeSet("feed", feed.slice(0, 50)); }
 const GB_PAGE = 10;
 function gbTags(text) {
   const tags = {};
@@ -121,8 +121,15 @@ export function ViewGuestbook(props) {
       } catch { /* ignore */ }
     });
   }
-  boot.forEach((e) => { e.views++; });
-  try { storeSet("guestbook", boot); } catch { /* ignore */ }
+  const only = (props && props.arg) || null;
+  let touched = dueSched.length > 0;
+  if (only) {
+    const hit = boot.find((e) => e.id === only);
+    if (hit) { hit.views++; touched = true; }
+  }
+  if (touched) {
+    try { storeSet("guestbook", boot); } catch { /* ignore */ }
+  }
   const [entries, setEntries] = createSignal(boot);
   let me = "";
   try { me = sessionStorage.getItem("d5:session") || ""; } catch { /* ignore */ }
@@ -836,15 +843,28 @@ export function ViewGuestbook(props) {
   );
 }
 
-function hash(s) {
-  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
-  for (let i = 0; i < s.length; i++) {
-    const ch = s.charCodeAt(i);
-    h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677);
-  }
-  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-  return (h2 >>> 0).toString(16) + (h1 >>> 0).toString(16);
+const LOGIN_ITERS = 210000;
+const LOGIN_ENC = new TextEncoder();
+function loginReady() {
+  return typeof crypto !== "undefined" && !!crypto.subtle && !!crypto.getRandomValues;
+}
+function loginB64(buf) {
+  const b = new Uint8Array(buf);
+  let s = "";
+  for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+  return btoa(s);
+}
+function loginUnb64(s) {
+  const bin = atob(s);
+  const b = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
+  return b;
+}
+function loginHash(pw, salt, iters) {
+  return crypto.subtle.importKey("raw", LOGIN_ENC.encode(pw), "PBKDF2", false, ["deriveBits"])
+    .then((base) => crypto.subtle.deriveBits(
+      { name: "PBKDF2", salt, iterations: iters, hash: "SHA-256" }, base, 256))
+    .then((bits) => loginB64(bits));
 }
 
 export function ViewSignin() {
@@ -858,24 +878,44 @@ export function ViewSignin() {
     setOut(cur ? "Eingeloggt als: " + cur + " (Logout: einfach anderen Benutzer anmelden oder Sitzung schließen)" : "Nicht eingeloggt.");
   }
   createEffect(refresh);
+  function needReady() {
+    if (loginReady()) return true;
+    setOut("Anmeldung braucht eine sichere Verbindung (https oder localhost).");
+    return false;
+  }
   return (
     <div class="tool-form">
+      <p class="meta">Lokale Demo: Konten liegen nur in diesem Browser, kein Server prüft sie. Die Sitzung ist ein frei setzbarer Wert im Browser und lässt sich fälschen. Keine echten Passwörter verwenden.</p>
       <label>Benutzername <input value={user()} onInput={(e) => setUser(e.target.value)} placeholder="Benutzername" /></label>
       <label>Passwort <input type="password" value={pass()} onInput={(e) => setPass(e.target.value)} placeholder="Passwort" /></label>
       <button type="button" onClick={() => {
-        const u = users();
-        if (u[user()] && u[user()] === hash(pass())) {
-          try { sessionStorage.setItem("d5:session", user()); } catch { /* ignore */ }
-          setOut("Login erfolgreich: " + user());
-        } else setOut("Fehler: ungültige Anmeldedaten.");
-        refresh();
+        if (!needReady()) return;
+        const name = user();
+        const entry = users()[name];
+        if (!entry || typeof entry !== "object" || !entry.salt || !entry.hash) {
+          setOut("Fehler: ungültige Anmeldedaten.");
+          refresh();
+          return;
+        }
+        loginHash(pass(), loginUnb64(entry.salt), entry.iter || LOGIN_ITERS).then((h) => {
+          if (h === entry.hash) {
+            try { sessionStorage.setItem("d5:session", name); } catch { /* ignore */ }
+            setOut("Login erfolgreich: " + name);
+          } else setOut("Fehler: ungültige Anmeldedaten.");
+          refresh();
+        }).catch(() => setOut("Fehler: ungültige Anmeldedaten."));
       }}>Login</button>
       <button type="button" onClick={() => {
+        if (!needReady()) return;
         if (!user() || !pass()) { setOut("Benutzername und Passwort eingeben."); return; }
         const u = users();
         if (u[user()]) { setOut("Benutzer existiert bereits."); return; }
-        u[user()] = hash(pass()); storeSet("users", u);
-        setOut("Registriert: " + user() + ". Jetzt einloggen.");
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        loginHash(pass(), salt, LOGIN_ITERS).then((h) => {
+          u[user()] = { salt: loginB64(salt), iter: LOGIN_ITERS, hash: h };
+          storeSet("users", u);
+          setOut("Registriert: " + user() + ". Jetzt einloggen.");
+        }).catch(() => setOut("Registrieren fehlgeschlagen."));
       }}>Registrieren</button>
       <button type="button" onClick={() => {
         try { sessionStorage.removeItem("d5:session"); } catch { /* ignore */ }
@@ -887,6 +927,12 @@ export function ViewSignin() {
 }
 
 const B62 = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+function shortCode() {
+  const rnd = crypto.getRandomValues(new Uint8Array(6));
+  let code = "";
+  for (let i = 0; i < 6; i++) code += B62[rnd[i] % 62];
+  return code;
+}
 export function ViewShortener() {
   const [links, setLinks] = createSignal(storeGet("shortlinks", {}));
   const [url, setUrl] = createSignal("");
@@ -896,8 +942,7 @@ export function ViewShortener() {
     if (!/^https?:\/\/.+\..+/.test(u)) { setOut("Bitte eine gültige http(s)-URL eingeben."); return; }
     let code;
     do {
-      code = "";
-      for (let i = 0; i < 6; i++) code += B62[Math.floor(Math.random() * 62)];
+      code = shortCode();
     } while (links()[code]);
     const next = { ...links(), [code]: { url: u, visits: 0 } };
     setLinks(next); storeSet("shortlinks", next);

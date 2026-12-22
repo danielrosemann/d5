@@ -118,7 +118,12 @@ export function ViewSpeedtest() {
       const payload = new Uint8Array(200 * 1024);
       for (let i = 0; i < payload.length; i++) payload[i] = i % 251;
       const t0 = performance.now();
-      fetch(bust("./index.html"), { method: "POST", body: payload }).then(() => {
+      fetch(bust("./index.html"), { method: "POST", body: payload }).then((r) => {
+        if (!r.ok) {
+          lines.push("Upload: vom Server abgewiesen (HTTP " + r.status + ") — nicht messbar.");
+          setOut(lines.join("\n"));
+          return;
+        }
         const s = (performance.now() - t0) / 1000;
         lines.push("Upload (200 KB in " + s.toFixed(2) + " s): " + (200 * 8 / s / 1024).toFixed(2) + " Mbps");
         setOut(lines.join("\n"));
@@ -261,13 +266,21 @@ export function ViewTodo() {
 /* ---------- NoteNest (AES-GCM) ---------- */
 const ENC = new TextEncoder();
 const DEC = new TextDecoder();
-function keyFrom(p, salt) {
+const PBKDF2_OLD = 50000;
+const PBKDF2_NEW = 210000;
+function subtleReady() {
+  return typeof crypto !== "undefined" && !!crypto.subtle;
+}
+function keyFrom(p, salt, iters) {
   return crypto.subtle.importKey("raw", ENC.encode(p), "PBKDF2", false, ["deriveKey"]).then((base) =>
-    crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 50000, hash: "SHA-256" },
+    crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: iters || PBKDF2_NEW, hash: "SHA-256" },
       base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]));
 }
 function saltFor(n) {
   return n.salt ? unb64(n.salt) : ENC.encode("d5-notenest");
+}
+function itersFor(n) {
+  return n.iter || PBKDF2_OLD;
 }
 const b64 = (buf) => { const b = new Uint8Array(buf); let s = ""; for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); };
 const unb64 = (s) => { const bin = atob(s); const b = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return b; };
@@ -280,15 +293,17 @@ export function ViewNotes() {
   const [plain, setPlain] = createSignal({});
   function saveNote() {
     if (!pw() || !title().trim()) { setOut("Passwort und Titel eingeben."); return; }
+    if (!subtleReady()) { setOut("Verschlüsselung braucht eine sichere Verbindung (https oder localhost)."); return; }
     const salt = crypto.getRandomValues(new Uint8Array(16));
-    keyFrom(pw(), salt).then((k) => {
+    keyFrom(pw(), salt, PBKDF2_NEW).then((k) => {
       const iv = crypto.getRandomValues(new Uint8Array(12));
       return crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, ENC.encode(body())).then((ct) => {
-        const next = [{ title: title().trim(), salt: b64(salt), iv: b64(iv), data: b64(ct) }, ...items()];
+        const next = [{ title: title().trim(), salt: b64(salt), iv: b64(iv), data: b64(ct), iter: PBKDF2_NEW }, ...items()];
         setItems(next); storeSet("notes", next);
         setTitle(""); setBody("");
+        setOut("Gespeichert.");
       });
-    });
+    }).catch(() => setOut("Verschlüsseln fehlgeschlagen."));
   }
   return (
     <div class="tool-form">
@@ -306,7 +321,8 @@ export function ViewNotes() {
             <p class="meta">
               <button type="button" onClick={() => {
                 if (!pw()) { alert("Erst Passwort eingeben."); return; }
-                keyFrom(pw(), saltFor(n)).then((kk) =>
+                if (!subtleReady()) { alert("Entschlüsselung braucht eine sichere Verbindung (https oder localhost)."); return; }
+                keyFrom(pw(), saltFor(n), itersFor(n)).then((kk) =>
                   crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(n.iv) }, kk, unb64(n.data))
                 ).then((pt) => {
                   setPlain({ ...plain(), [i()]: DEC.decode(pt) });

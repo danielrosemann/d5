@@ -92,6 +92,18 @@ for names, module in imports:
         found = re.search(r"(export function " + re.escape(name) + r"\b"
                           r"|export const " + re.escape(name) + r"\b)", source) is not None
         check(name + " exported from " + module, found)
+lazy_views = re.findall(r'const (\w+) = lazy\(\(\) => import\("\./tools/([^"]+)\.jsx"\)\.then\(\(m\) => \(\{\s*default:\s*m\.(\w+)\s*\}\)\)\)\);', shell)
+check("lazy views parsed", len(lazy_views) > 0)
+for alias, module, name in lazy_views:
+    check("lazy view " + alias + " names its export", alias == name)
+    path = SRC / "tools" / (module + ".jsx")
+    check("tools/" + module + ".jsx exists", path.is_file())
+    if not path.is_file():
+        continue
+    source = read_text(path)
+    found = re.search(r"(export function " + re.escape(name) + r"\b"
+                      r"|export const " + re.escape(name) + r"\b)", source) is not None
+    check(name + " exported from " + module, found)
 
 for path in sorted(SRC.rglob("*.jsx")) + [SRC / "logic.js", SRC / "store.js", SRC / "trip-data.js"]:
     text = read_text(path)
