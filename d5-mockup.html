@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>d5 — super-app mockup</title>
+<style>
+:root{
+  --ink: var(--foreground, #ece9dd);
+  --soft: #b3ae9d;
+  --faint: #85816f;
+  --card: var(--card, #171a13);
+  --card2: #20241a;
+  --line: var(--border, #30352b);
+  --acid: #d7ff3f;
+  --amber: #e8a33d;
+  --danger: #e0654a;
+  --r: var(--radius, 10px);
+  --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
+}
+html, body{ margin:0; padding:0; }
+body{ color:var(--ink); font-family:system-ui, "Segoe UI", Roboto, sans-serif; font-size:15px; line-height:1.55; }
+.mock{ max-width:880px; margin:0 auto; }
+.page{ background:var(--background, #101210); padding:44px 30px 60px; }
+a{ color:var(--acid); }
+:focus-visible{ outline:2px solid var(--acid); outline-offset:2px; }
+/* masthead */
+.kicker{ font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--soft); }
+.mast h1{ font-family:var(--serif); font-size:clamp(36px, 7vw, 58px); line-height:1.02; letter-spacing:-.02em; margin:.35em 0 .3em; font-weight:700; }
+.mast h1 em{ font-style:normal; color:var(--acid); }
+.lede{ max-width:60ch; color:var(--soft); font-size:16px; margin:0 0 6px; }
+.numerals{ display:grid; grid-template-columns:repeat(6, 1fr); gap:0; margin:30px 0 8px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.numerals div{ padding:14px 10px 12px 0; }
+.numerals b{ display:block; font-family:var(--serif); font-size:30px; font-weight:700; line-height:1; }
+.numerals b.acid{ color:var(--acid); }
+.numerals span{ font-family:var(--mono); font-size:11px; color:var(--faint); }
+.meta{ font-family:var(--mono); font-size:12px; color:var(--faint); }
+/* index */
+.index{ display:flex; flex-wrap:wrap; gap:8px; margin:26px 0 0; padding:0; list-style:none; }
+.index a{ display:inline-block; font-family:var(--mono); font-size:12px; color:var(--ink); text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:6px 12px; background:transparent; }
+.index a:hover{ border-color:var(--acid); color:var(--acid); }
+/* sections */
+section.block{ margin-top:56px; }
+.sec-head{ display:flex; align-items:baseline; gap:14px; border-top:2px solid var(--ink); padding-top:10px; margin-bottom:6px; }
+.sec-no{ font-family:var(--serif); font-style:italic; font-size:15px; color:var(--acid); white-space:nowrap; }
+.sec-head h2{ font-family:var(--serif); font-size:27px; margin:0; letter-spacing:-.01em; }
+.sec-sub{ color:var(--soft); max-width:64ch; margin:6px 0 18px; }
+.sec-sub code, p code, li code{ font-family:var(--mono); font-size:.86em; background:var(--card2); padding:1px 6px; border-radius:5px; }
+/* shell mock */
+.frame{ border:1px solid var(--line); border-radius:var(--r); background:var(--card); overflow:hidden; }
+.routebar{ display:flex; align-items:center; gap:10px; padding:9px 14px; border-bottom:1px solid var(--line); font-family:var(--mono); font-size:12px; color:var(--soft); background:#12140e; }
+.routebar .dots{ display:flex; gap:6px; }
+.routebar .dots i{ width:9px; height:9px; border-radius:50%; background:#3a4034; font-style:normal; }
+.routebar .dots i:first-child{ background:var(--acid); }
+.routebar strong{ color:var(--acid); font-weight:600; }
+.shell-scroll{ overflow-x:auto; }
+.shell{ display:grid; grid-template-columns:128px minmax(0,1fr) 138px; min-width:600px; min-height:380px; font-size:12.5px; }
+.shell nav{ border-right:1px solid var(--line); padding:12px 8px; display:flex; flex-direction:column; gap:2px; }
+.shell nav .logo{ font-family:var(--serif); font-weight:700; font-size:19px; padding:0 8px 10px; }
+.shell nav .logo small{ color:var(--acid); }
+.shell nav button{ appearance:none; border:0; background:transparent; color:var(--soft); text-align:left; font:inherit; padding:7px 8px; border-radius:7px; cursor:pointer; }
+.shell nav button:hover{ background:var(--card2); color:var(--ink); }
+.shell nav button[aria-current="true"]{ background:var(--card2); color:var(--acid); font-weight:600; }
+.shell .center{ padding:14px; border-right:1px solid var(--line); min-width:0; }
+.shell .rail{ padding:14px 12px; display:flex; flex-direction:column; gap:12px; }
+.pane{ display:none; }
+.pane.active{ display:block; }
+.composer{ border:1px solid var(--line); border-radius:8px; padding:10px; margin-bottom:12px; background:#12140e; }
+.composer input{ width:100%; box-sizing:border-box; background:transparent; border:0; color:var(--ink); font:inherit; margin-bottom:8px; }
+.composer input::placeholder{ color:var(--faint); }
+.btn{ appearance:none; border:1px solid var(--acid); background:var(--acid); color:#14160f; font:inherit; font-size:12px; font-weight:700; border-radius:999px; padding:5px 14px; cursor:pointer; }
+.btn.ghost{ background:transparent; color:var(--acid); }
+.post{ border-top:1px solid var(--line); padding:10px 2px; }
+.post .who{ font-weight:700; }
+.post .who span{ font-weight:400; color:var(--faint); font-family:var(--mono); font-size:11px; }
+.post p{ margin:4px 0; }
+.post .tag{ font-family:var(--mono); font-size:11px; color:var(--acid); }
+.railcard{ border:1px solid var(--line); border-radius:8px; padding:10px; background:#12140e; }
+.railcard h4{ margin:0 0 6px; font-size:12px; }
+.railcard ul{ margin:0; padding-left:16px; color:var(--soft); }
+.live{ display:inline-block; font-family:var(--mono); font-size:10px; background:var(--danger); color:#fff; border-radius:4px; padding:1px 6px; margin-bottom:4px; }
+.tiles{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.tiles div{ border:1px solid var(--line); border-radius:8px; padding:9px; background:#12140e; }
+.tiles b{ display:block; font-size:12.5px; }
+.tiles span{ font-family:var(--mono); font-size:11px; color:var(--faint); }
+.mock-note{ font-family:var(--mono); font-size:11.5px; color:var(--faint); margin-top:10px; }
+/* controls + lists */
+.controls{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+.controls input, .controls select{ background:#12140e; border:1px solid var(--line); color:var(--ink); font:inherit; font-size:13px; border-radius:8px; padding:7px 10px; }
+.controls input{ flex:1 1 200px; }
+.chiprow{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+.chiprow button{ appearance:none; border:1px solid var(--line); background:transparent; color:var(--soft); font-family:var(--mono); font-size:11.5px; border-radius:999px; padding:5px 11px; cursor:pointer; }
+.chiprow button[aria-pressed="true"]{ border-color:var(--acid); color:var(--acid); }
+.count{ font-family:var(--mono); font-size:12px; color:var(--faint); margin:0 0 10px; }
+.toolgrid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.tool{ border:1px solid var(--line); border-radius:8px; padding:9px 11px; background:var(--card); }
+.tool b{ font-size:13.5px; }
+.tool .tid{ font-family:var(--mono); font-size:11px; color:var(--acid); margin-right:7px; }
+.tool p{ margin:3px 0 0; font-size:12.5px; color:var(--soft); }
+.tool .grp{ font-family:var(--mono); font-size:10.5px; color:var(--faint); display:block; margin-top:3px; }
+.reglist{ border:1px solid var(--line); border-radius:var(--r); background:var(--card); max-height:430px; overflow:auto; }
+.regrow{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 12px; padding:7px 12px; border-bottom:1px solid var(--line); font-size:13px; align-items:baseline; }
+.regrow:last-child{ border-bottom:0; }
+.regrow .slug{ font-family:var(--mono); font-size:12.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.regrow .cat{ font-family:var(--mono); font-size:11px; color:var(--faint); grid-column:1; }
+.badge{ font-family:var(--mono); font-size:10.5px; border-radius:999px; padding:2px 9px; white-space:nowrap; border:1px solid; grid-row:span 2; align-self:center; }
+.b-embed{ color:var(--acid); border-color:var(--acid); }
+.b-port{ color:var(--amber); border-color:var(--amber); }
+.b-src{ color:var(--soft); border-color:var(--line); }
+/* ledger + misc */
+.flow{ list-style:none; margin:0 0 18px; padding:0; display:grid; gap:0; border:1px solid var(--line); border-radius:var(--r); background:var(--card); overflow:hidden; }
+.flow li{ padding:12px 16px; border-bottom:1px solid var(--line); display:grid; grid-template-columns:34px 1fr; gap:12px; }
+.flow li:last-child{ border-bottom:0; }
+.flow .n{ font-family:var(--serif); font-style:italic; font-size:19px; color:var(--acid); }
+.flow b{ display:block; }
+.flow p{ margin:2px 0 0; color:var(--soft); font-size:13.5px; }
+.flow code{ font-family:var(--mono); font-size:.85em; background:var(--card2); padding:1px 6px; border-radius:5px; }
+.keys{ width:100%; border-collapse:collapse; font-size:13px; }
+.keys th{ font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--faint); text-align:left; padding:6px 10px; border-bottom:1px solid var(--line); }
+.keys td{ padding:7px 10px; border-bottom:1px solid var(--line); }
+.keys td:first-child{ font-family:var(--mono); font-size:12.5px; color:var(--acid); white-space:nowrap; }
+.keys tr:last-child td{ border-bottom:0; }
+pre.cmd{ background:var(--code-background, #0b0d08); border:1px solid var(--line); border-radius:var(--r); padding:14px 16px; font-family:var(--mono); font-size:12.5px; line-height:1.7; overflow-x:auto; color:var(--ink); }
+pre.cmd .c{ color:var(--faint); }
+pre.cmd .p{ color:var(--acid); }
+.twocol{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.check{ list-style:none; margin:0; padding:0; }
+.check li{ padding:8px 0 8px 26px; position:relative; border-bottom:1px solid var(--line); font-size:13.5px; }
+.check li:last-child{ border-bottom:0; }
+.check li::before{ content:"✓"; position:absolute; left:4px; color:var(--acid); font-family:var(--mono); }
+ol.road{ margin:0; padding:0; list-style:none; counter-reset:r; }
+ol.road li{ counter-increment:r; padding:12px 0 12px 54px; position:relative; border-bottom:1px solid var(--line); }
+ol.road li:last-child{ border-bottom:0; }
+ol.road li::before{ content:counter(r, decimal-leading-zero); position:absolute; left:0; top:10px; font-family:var(--serif); font-size:24px; color:var(--acid); }
+ol.road b{ display:block; }
+ol.road p{ margin:2px 0 0; color:var(--soft); font-size:13.5px; }
+footer{ margin-top:60px; border-top:1px solid var(--line); padding-top:14px; font-family:var(--mono); font-size:11.5px; color:var(--faint); }
+@media (max-width:640px){ .page{ padding:30px 16px 48px; } .numerals{ grid-template-columns:repeat(3, 1fr); } .toolgrid, .twocol{ grid-template-columns:1fr; } }
+@media (prefers-reduced-motion: reduce){ *{ transition:none !important; animation:none !important; } }
+</style>
+</head>
+<body>
+<main class="mock"><div class="page">
+<header class="mast">
+<div class="kicker">d5 · super-app ecosystem · one repo</div>
+<h1>One app.<br><em>140 surfaces.</em></h1>
+<p class="lede">d5 merges years of experiments, tools, games, bots, plugins and sites into one connected SolidJS shell. The catalog is the registry, native tools are the built-in features, and <code>d5:*</code> keys in localStorage are the shared state layer holding it together.</p>
+<div class="numerals" aria-label="project numbers">
+<div><b class="acid">140</b><span>segments</span></div>
+<div><b>12</b><span>categories</span></div>
+<div><b>9</b><span>embedded</span></div>
+<div><b>61</b><span>native tools</span></div>
+<div><b>1</b><span>shell · SolidJS</span></div>
+<div><b>100%</b><span>history kept</span></div>
+</div>
+<p class="meta">by Daniel Rosemann · Vite + SolidJS · hash routing · serve: cd app → npm run dev → :5173</p>
+<ul class="index">
+<li><a href="#shell">01 shell</a></li>
+<li><a href="#tools">02 tools</a></li>
+<li><a href="#registry">03 registry</a></li>
+<li><a href="#state">04 state</a></li>
+<li><a href="#history">05 history</a></li>
+<li><a href="#run">06 run</a></li>
+<li><a href="#roadmap">07 roadmap</a></li>
+</ul>
+</header>
+<section class="block" id="shell">
+<div class="sec-head"><span class="sec-no">01 / shell</span><h2>The Twitter-like shell</h2></div>
+<p class="sec-sub">Three columns — left nav, center timeline, right rail — with hash routing (<code>#/</code>, <code>#/explore</code>, <code>#/segments</code>, <code>#/tool/&lt;id&gt;</code>, <code>#/play</code>, <code>#/minecraft</code>, <code>#/profile</code>, <code>#/more</code>). This frame is clickable: switch routes, try the composer.</p>
+<div class="frame" role="region" aria-label="interactive shell mockup">
+<div class="routebar"><span class="dots"><i></i><i></i><i></i></span><span>localhost:5173/</span><strong id="routeLabel">#/</strong></div>
+<div class="shell-scroll"><div class="shell">
+<nav aria-label="mock navigation">
+<div class="logo">d5<small>●</small></div>
+<button data-route="home" aria-current="true">Home</button>
+<button data-route="segments" aria-current="false">Segments</button>
+<button data-route="tools" aria-current="false">Tools</button>
+<button data-route="play" aria-current="false">Play</button>
+<button data-route="minecraft" aria-current="false">Minecraft</button>
+<button data-route="profile" aria-current="false">Profile</button>
+<button data-route="more" aria-current="false">More</button>
+</nav>
+<div class="center">
+<div class="pane active" data-pane="home">
+<div class="composer"><input id="composerInput" maxlength="140" placeholder="Post to the guestbook feed…" aria-label="compose a post"><button class="btn" id="composerBtn">Post</button></div>
+<div id="feed">
+<div class="post"><div class="who">daniel <span>· #/tool/guestbook · 2m</span></div><p>Settled the WG bills with Splitwise and pinned the receipt thread. One balance left: €12.40.</p><span class="tag">↗ #/tool/splitwise</span></div>
+<div class="post"><div class="who">daniel <span>· #/tool/play2048 · 1h</span></div><p>New 2048 high: 4096. Screenshot or it didn't happen — it's in NoteNest, encrypted.</p><span class="tag">↗ #/tool/notes</span></div>
+<div class="post"><div class="who">trip bot <span>· #/tool/trip · 3h</span></div><p>Day 2 checklist: Meta HQ tour ✓, checklist synced to <span class="tag">d5-trip-checklist</span>.</p></div>
+</div>
+</div>
+<div class="pane" data-pane="segments">
+<div class="tiles" id="segTiles"></div>
+<p class="mock-note">12 categories · 140 entries · registry: catalog.json</p>
+</div>
+<div class="pane" data-pane="tools">
+<div class="tiles" id="toolTiles"></div>
+<p class="mock-note">4 groups · 61 native tools · full list in §02 below</p>
+</div>
+<div class="pane" data-pane="play">
+<div class="tiles">
+<div><b>Snake</b><span>#/tool/snake · canvas</span></div>
+<div><b>2048</b><span>#/tool/play2048</span></div>
+<div><b>TankBlaster</b><span>#/tool/tank</span></div>
+<div><b>Theme Park Tycoon</b><span>#/tool/park · €5000 goal</span></div>
+<div><b>Stream Studio</b><span>#/tool/stream · live + VOD</span></div>
+<div><b>Trip to the Makers</b><span>#/tool/trip · EN/DE</span></div>
+</div>
+</div>
+<div class="pane" data-pane="minecraft">
+<div class="tiles">
+<div><b>BedWars (web)</b><span>generators · shop tiers</span></div>
+<div><b>BuildFFA (web)</b><span>arena FFA · K/D</span></div>
+<div><b>ClanWars (web)</b><span>clans · ratings</span></div>
+<div><b>Lobby + ConnectHub</b><span>server selector</span></div>
+<div><b>QuestSystem</b><span>quest tracker</span></div>
+<div><b>AntiCheat</b><span>CPS detector demo</span></div>
+</div>
+<p class="mock-note">Java plugins can't run in a browser — these are native web rewrites.</p>
+</div>
+<div class="pane" data-pane="profile">
+<div class="post"><div class="who">daniel <span>· @drosemann · local profile</span></div><p>140 segments collected · 61 tools shipped · favorites in <span class="tag">d5_fav</span>, recents in <span class="tag">d5_recent</span>.</p></div>
+<div class="tiles"><div><b>Favorites</b><span>★ starred segments</span></div><div><b>Recents</b><span>last visited</span></div></div>
+</div>
+<div class="pane" data-pane="more">
+<div class="tiles"><div><b>Launch film</b><span>/launch · 1:1</span></div><div><b>D5 language</b><span>d5lang · C99</span></div><div><b>Shortlinks</b><span>#/go/&lt;code&gt;</span></div><div><b>Following</b><span>#/following</span></div></div>
+</div>
+</div>
+<aside class="rail">
+<div class="railcard"><span class="live">LIVE</span><h4>Stream Studio</h4><ul><li>chat + emotes</li><li>polls + predictions</li><li>clips + VODs</li></ul></div>
+<div class="railcard"><h4>Trending tools</h4><ul><li>#/tool/notes</li><li>#/tool/speedtest</li><li>#/tool/ccna</li></ul></div>
+<div class="railcard"><h4>Speedtest</h4><ul><li>ping: live</li><li>down: live probe</li></ul></div>
+</aside>
+</div></div>
+</div>
+<p class="mock-note">Mock only — the real shell is SolidJS at <span style="font-family:var(--mono)">app/src/App.jsx</span>. Timers and listeners clean up via onCleanup, so leaving a tool page never leaks a loop.</p>
+</section>
+<section class="block" id="tools">
+<div class="sec-head"><span class="sec-no">02 / tools</span><h2>61 native tools, 4 groups</h2></div>
+<p class="sec-sub">Server backends (MySQL, SQLite, PHP, Flask) were replaced with <code>localStorage</code> + WebCrypto so every tool runs fully in-browser under <code>#/tool/&lt;id&gt;</code>. Ports stay faithful — including original quirks like the BMI 24.9–25 gap — and quirks are documented, not silently fixed.</p>
+<div class="controls"><input id="toolSearch" placeholder="Filter tools — try “quiz”, “minecraft”, “calc”…" aria-label="filter tools"></div>
+<div class="chiprow" id="groupChips" role="group" aria-label="tool groups">
+<button data-g="all" aria-pressed="true">all 61</button>
+<button data-g="everyday" aria-pressed="false">everyday · 16</button>
+<button data-g="play" aria-pressed="false">play · 16</button>
+<button data-g="minecraft" aria-pressed="false">minecraft &amp; servers · 21</button>
+<button data-g="stories" aria-pressed="false">worlds &amp; stories · 8</button>
+</div>
+<p class="count" id="toolCount"></p>
+<div class="toolgrid" id="toolGrid"></div>
+</section>
+<section class="block" id="registry">
+<div class="sec-head"><span class="sec-no">03 / registry</span><h2>The segment registry</h2></div>
+<p class="sec-sub">All 140 segments live under <code>app/segments/&lt;category&gt;/&lt;slug&gt;/</code> in 12 categories. Status is honest and machine-checked: <code>RUNNABLE</code> entries must exist on disk, the rest are native ports or source-only with a stated reason. Search the full list:</p>
+<div class="controls">
+<input id="regSearch" placeholder="Search 140 segments…" aria-label="search segments">
+<select id="regCat" aria-label="filter by category"><option value="all">all categories</option></select>
+<select id="regStatus" aria-label="filter by status"><option value="all">all statuses</option><option value="embed">embedded · 9</option><option value="port">ported · 57</option><option value="src">source-only</option></select>
+</div>
+<p class="count" id="regCount"></p>
+<div class="reglist" id="regList" role="list"></div>
+<p class="mock-note">embedded = iframe surface · ported = native #/tool rewrite · source-only = README + reason (needs server, desktop APIs, or a runtime the browser lacks)</p>
+</section>
+<section class="block" id="state">
+<div class="sec-head"><span class="sec-no">04 / state</span><h2>One shared state layer</h2></div>
+<p class="sec-sub">No accounts server yet — the connective tissue is a single <code>localStorage</code> namespace. Every feature reads and writes <code>d5:*</code> keys through the <code>storeGet</code> / <code>storeSet</code> helpers, so a guestbook post, a split bill, a note and a game score can reference each other.</p>
+<ol class="flow">
+<li><span class="n">a.</span><div><b>Registry loads once</b><p><code>catalog.json</code> — slug, name, category, stack, status, path — is fetched at startup and drives segments, embeds and the speedtest probe.</p></div></li>
+<li><span class="n">b.</span><div><b>Surfaces resolve</b><p>Static web segments embed via iframe from <code>/segments/…</code> (mapped by Vite dev middleware and <code>server.py</code> alike); ported desktop and server segments render as native tool views.</p></div></li>
+<li><span class="n">c.</span><div><b>Everything persists under <code>d5:</code></b><p>One prefix, one shape. Favorites, recents, posts, notes and checklists survive rebuilds because keys match the retired shell exactly.</p></div></li>
+</ol>
+<table class="keys"><thead><tr><th>key</th><th>holds</th></tr></thead><tbody>
+<tr><td>d5_fav</td><td>starred segments and tools</td></tr>
+<tr><td>d5_recent</td><td>recently visited surfaces</td></tr>
+<tr><td>d5-trip-checklist</td><td>Trip to the Makers checklist state (EN/DE)</td></tr>
+<tr><td>d5:notes / d5:todo</td><td>encrypted notes (AES-GCM, per-note salt) and tasks</td></tr>
+<tr><td>d5:short / #/go</td><td>base62 shortlinks with visit counters</td></tr>
+</tbody></table>
+</section>
+<section class="block" id="history">
+<div class="sec-head"><span class="sec-no">05 / history</span><h2>Preserve everything</h2></div>
+<p class="sec-sub">The merge kept every project intact: code, full Git history, READMEs and licenses. Nothing is deleted to make room — retired code moves to <code>archive/</code>, never to the void.</p>
+<ol class="flow">
+<li><span class="n">i.</span><div><b>Subtree merges, original hashes</b><p>Each project came in via <code>git subtree</code> — one merge per project — so commits keep their authors, dates and hashes. Side branches and tags survive under <code>refs/projects/&lt;project&gt;/</code>.</p></div></li>
+<li><span class="n">ii.</span><div><b>Duplicates collapsed, never lost</b><p>152 imported trees became 140 catalog entries; 12 exact duplicates point at their twins. Four repos had no readable history and were imported as labeled snapshots.</p></div></li>
+<li><span class="n">iii.</span><div><b>Honest status, verified</b><p><code>app/tools/check.py</code> fails on orphans, dead embeds and stale references. “Integrated” means checked, not assumed.</p></div></li>
+</ol>
+</section>
+<section class="block" id="run">
+<div class="sec-head"><span class="sec-no">06 / run</span><h2>Run &amp; verify</h2></div>
+<div class="twocol">
+<div><pre class="cmd"><span class="c"># dev shell on :5173</span>
+<span class="p">cd</span> app
+npm run dev
+
+<span class="c"># production, same as Docker</span>
+npm run build
+npm run preview  <span class="c"># :3000 via server.py</span>
+
+<span class="c"># tests + consistency gate</span>
+npm test</pre></div>
+<div><ul class="check">
+<li>Shell builds (Vite + SolidJS)</li>
+<li>d5lang builds and passes tests (C99, plain gcc)</li>
+<li><code>check.py</code>: no orphan segments, no dead embeds</li>
+<li>infra-pilot service lanes green</li>
+<li>One Node manifest only: <code>app/package.json</code></li>
+<li>Production server is dependency-free <code>server.py</code></li>
+</ul></div>
+</div>
+</section>
+<section class="block" id="roadmap">
+<div class="sec-head"><span class="sec-no">07 / roadmap</span><h2>Where it is going</h2></div>
+<ol class="road">
+<li><b>Shrink the “standalone for now” backlog</b><p>Per-project rewrites from INTEGRATION.md: Java plugins into the browser game, Python apps into the app, websites into the app.</p></li>
+<li><b>Deepen the connective tissue</b><p>Shared profile over the login demo, cross-feature references over the <code>d5:</code> store — then a server-backed layer (feed, graph, sync) when single-device becomes the constraint.</p></li>
+<li><b>Keep the single shell honest</b><p>One registry, one toolset, status claims verified by <code>check.py</code>. “Twitter für d5” first — posts, follows, profiles — then chats and groups, then mini-apps.</p></li>
+<li><b>Dogfood the language</b><p><code>app/d5lang/</code> grows with the super-app; the early D5 port stays preserved under <code>archive/d5lang-port/</code>.</p></li>
+</ol>
+</section>
+<footer>mockup built from the repo itself — architecture.md · vision.md · memory.md · docs/SHELL.md · docs/INTEGRATION.md · app/src/App.jsx (RUNNABLE / PORTED / TOOLS) · tool count 61 counted from TOOLS, docs say 57 — docs are stale, code wins.</footer>
+<script>
+const CATS = {"ai":"AI & LLM","archive":"Archive","business":"Business","cloud":"Cloud & hosting","games":"Games","github":"GitHub repos","learning":"Learning","minecraft-concepts":"MC concepts","minecraft-plugins":"MC plugins","productivity":"Productivity","utilities":"Utilities","websites":"Websites"};
+const SEGS = {
+ai:["ai","ai-chat-website-ai","ai-chat-website-chat","ai-chat-website-super-fast-ai-chat","ai-chat-website-talkativecloud","ai-discord-chatbot","ai-productivity-dashboard","chatbot-html-css-javascript-and-python","gpt-5-mini-game","llama-coder","web-scraping-chatbot"],
+archive:["10billionvaluation","bodymassindex","calculator","cascadeprojects","chat-app","die-klasse-bruch","drachen-im-asphalt","goose-desktop-companion","guestbook-html-css-javascript","helloworld","kilometerzaehler","landing-page-revamp","modernize-website-design","php-signin","pillars-of-fortune","python-spammer","rebioot","tokyo-metro-pricing","webscrapemaster","wetter-daten-analyse"],
+business:["agentenplattform","hearthrift","old-party-planner","party-planner","scalable-arnoldc-ecommerce","securestream-vpn","video-platform","zapfile-html-css-javascript"],
+cloud:["aktienwerk","hosting-club-discord-bot","hosting-club-redesign","hosting-club-site","minisaas","netip-cloud","secure-vps-setup","uptime-site","vercel-clone","vercel-like-lxc-container-platform"],
+games:["2048","browser-game","browser-game-online-game-backend","browser-game-open-world-minigame","color-cascade-browser-video-game","guess-the-number","hangmen","ping-pong","shooter-html-css-javascript-and-python","snake","tamagotchi-game","tank-shooter-browser","tic-tac-toe"],
+github:["ai-chat-webui","cooperating-screen","drosemann","ed-docs","forgecms","forum-for-nerds","forum-for-nerds-blog-cms-and-community-platforms-blog","forum-for-nerds-blog-cms-and-community-platforms-blog-forum-with-z-ai","forum-for-nerds-blog-cms-and-community-platforms-blog-website-frontend-backend","forum-for-nerds-blog-cms-and-community-platforms-blogforge","forum-for-nerds-blog-cms-and-community-platforms-forumino","infra-pilot","stranded-horizons","streuland"],
+learning:["cssundhtml","fun-ccna-learning","it-security-learning-platform","katzen-python","programmierenlernen01","pseudocode","python-code","python-programming","traumalang"],
+"minecraft-concepts":["apocalypseunleashed","challenges-source","nexarena","old-python-openworldminigame","open-world-minigame"],
+"minecraft-plugins":["arena-auto-reset","automatic-login-plugin","autosaver-minecraft","bedwars","broadcast-restart-plugin","buildffa-revamp","chestspawner","clan-wars","connecthub-java-mc-plugin","directserverconnect","elytra-plugin","horden-plugin","locate-structure-minecraft","minecraft-anticheat","minecraft-minigame-template","questsystem","randomitem","rolesync","sandstone-remover-pocketmine","sessionlockplugin","tablist","tnt-remover","voicechat"],
+productivity:["document-recovery","link-shortener","notenest","photoshare","pichosty","react-todo","sharebox","splitwise","todo"],
+utilities:["audio-visualizer","clearcall","data-optimization","keyboard-automation-tool-python","sessionlock","sorting-script","speedtest","ui-optimization","youtube-downloader"],
+websites:["d5niel","internetwebsite","jonathan-site","minecraftseite","personal-website","portfolio","shadowunity-website","volcan-chico","website"]};
+const EMBED = new Set(["stranded-horizons","uptime-site","clearcall","securestream-vpn","zapfile-html-css-javascript","color-cascade-browser-video-game","cascadeprojects","browser-game","volcan-chico"]);
+const PORT = {"calculator":"calc","bodymassindex":"bmi","die-klasse-bruch":"bruch","tokyo-metro-pricing":"tokyo","kilometerzaehler":"verbrauch","wetter-daten-analyse":"wetter","snake":"snake","tic-tac-toe":"tictactoe","ping-pong":"pong","guestbook-html-css-javascript":"guestbook","link-shortener":"shortener","splitwise":"splitwise","todo":"todo","speedtest":"speedtest","sorting-script":"sorting","bedwars":"bedwars","buildffa-revamp":"buildffa","clan-wars":"clanwars","automatic-login-plugin":"signin","autosaver-minecraft":"autosave","broadcast-restart-plugin":"restart","chestspawner":"chest","connecthub-java-mc-plugin":"lobby","directserverconnect":"direct","elytra-plugin":"elytra","horden-plugin":"horde","minecraft-minigame-template":"template","minecraft-anticheat":"anticheat","questsystem":"quests","randomitem":"randitem","rolesync":"rolesync","sandstone-remover-pocketmine":"sandstone","sessionlockplugin":"lock","tablist":"tablist","voicechat":"voice","arena-auto-reset":"arena","locate-structure-minecraft":"locate","tnt-remover":"tnt","sessionlock":"lock","helloworld":"hello","pseudocode":"pseudo","pillars-of-fortune":"fortune","apocalypseunleashed":"apocalypse","challenges-source":"chall","hearthrift":"hearth","browser-game-open-world-minigame":"realms","streuland":"streuland","hangmen":"hangman","guess-the-number":"guess","2048":"play2048","tank-shooter-browser":"tank","tamagotchi-game":"tama","audio-visualizer":"viz","gpt-5-mini-game":"orb","10billionvaluation":"osquiz","shooter-html-css-javascript-and-python":"shoot","fun-ccna-learning":"ccna"};
+const TOOLS = [
+["calc","Calculator","25 ops, mirrors archive/calculator.","everyday"],["bmi","BMI Rechner","Thresholds verbatim incl. 24.9–25 gap.","everyday"],
+["bruch","Klasse Bruch","Fraction reduce via gcd.","everyday"],["tokyo","Tokyo Metro Pricing","Fare table by distance.","everyday"],
+["verbrauch","Kilometerzähler","Fuel consumption per 100 km.","everyday"],["wetter","Wetter Daten Analyse","Record parser + sort.","everyday"],
+["todo","ToDo","Task list, localStorage.","everyday"],["notes","NoteNest","AES-GCM notes, per-note salt.","everyday"],
+["shortener","Link Shortener","Base62 + visit counter, #/go resolver.","everyday"],["splitwise","Splitwise","Equal splits, balances, settle-up.","everyday"],
+["guestbook","Guestbook","Social feed v2 + DMs: threads, polls, pins, voice notes.","everyday"],["signin","Login Demo","Local auth demo.","everyday"],
+["speedtest","Speedtest","Live ping + download; honest upload.","everyday"],["sorting","Sortier-Planer","Extension map, exports .ps1/.sh movers.","everyday"],
+["dataopt","Edge-Payload-Decoder","Payload decoder.","everyday"],["lock","SessionLock","PIN lock screen.","everyday"],
+["snake","Snake","Canvas port of games/snake.","play"],["tictactoe","Tic-Tac-Toe","Human X vs random bot + tally.","play"],
+["pong","Ping Pong","W/S vs AI, first to 5, points shop.","play"],["hangman","Hangman","German words, 7 tries.","play"],
+["guess","Guess the Number","1–100, 10 tries.","play"],["play2048","2048","Slide and merge to 2048.","play"],
+["tank","TankBlaster","Dodge and shoot.","play"],["tama","Tamagotchi","Feed/play/sleep, localStorage.","play"],
+["viz","Audio Visualizer","Mic or demo tone bars.","play"],["park","Theme Park Tycoon","Build rides, reach €5000.","play"],
+["trip","Trip to the Makers","Meta HQ pilgrimage, 7 tabs, EN/DE.","play"],["stream","Stream Studio","Channel, live chat, polls, clips, VODs.","play"],
+["orb","Orb Runner","One-input orbital dodger.","play"],["osquiz","OS Picker","4-question OS recommender.","play"],
+["shoot","Action Shooter","Arrows + space shooter.","play"],["ccna","CCNA Quiz","14 quizzes, 79 questions.","play"],
+["bedwars","BedWars (web)","Generators, shop tiers, bed armor.","minecraft"],["buildffa","BuildFFA (web)","Arena FFA, kills/deaths/KD.","minecraft"],
+["clanwars","ClanWars (web)","Clans, battles, ratings.","minecraft"],["lobby","Lobby + ConnectHub","Server selector.","minecraft"],
+["direct","DirectServerConnect","Host/port ping.","minecraft"],["quests","QuestSystem","Quest tracker.","minecraft"],
+["chest","ChestSpawner","Loot chest generator.","minecraft"],["randitem","RandomItem","Timed random drops.","minecraft"],
+["arena","ArenaAutoReset","Reset timer.","minecraft"],["locate","LocateStructure","Seed-based finder.","minecraft"],
+["tnt","TNTRemover","Blast toggle.","minecraft"],["voice","VoiceChat","Channel sim.","minecraft"],
+["autosave","Autosaver","Interval world saves.","minecraft"],["restart","BroadcastRestart","Restart countdown.","minecraft"],
+["tablist","Tablist","Player list with ping.","minecraft"],["elytra","Elytra","Glide calculator.","minecraft"],
+["horde","Horden","Horde waves.","minecraft"],["template","MinigameTemplate","Starter-kit generator.","minecraft"],
+["anticheat","AntiCheat","CPS detector demo.","minecraft"],["rolesync","RoleSync","MC/Discord role mapper.","minecraft"],
+["sandstone","SandstoneRemover","Block filter sim.","minecraft"],["hello","HelloWorld","First-steps port.","stories"],
+["pseudo","Pseudocode Runner","SET/ADD/PRINT/LOOP interpreter.","stories"],["fortune","PillarsOfFortune","Timed loot pillar.","stories"],
+["apocalypse","ApocalypseUnleashed","Survive 15 disasters.","stories"],["hearth","Hearthrift","Daily + PvP rewards.","stories"],
+["realms","RealmOfWonders","Stats + achievements.","stories"],["chall","Challenges","Timed challenge runner.","stories"],
+["streuland","Streuland Invites","Invite-code signup flow.","stories"]];
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* shell tabs */
+const ROUTES = {home:"#/",segments:"#/segments",tools:"#tools",play:"#play",minecraft:"#minecraft",profile:"#profile",more:"#more"};
+$$(".shell nav button").forEach(b => b.addEventListener("click", () => {
+  $$(".shell nav button").forEach(x => x.setAttribute("aria-current", x === b ? "true" : "false"));
+  $$(".pane").forEach(p => p.classList.toggle("active", p.dataset.pane === b.dataset.route));
+  $("#routeLabel").textContent = ROUTES[b.dataset.route] || "#/";
+}));
+$("#segTiles").innerHTML = Object.keys(CATS).map(c => `<div><b>${esc(CATS[c])}</b><span>${SEGS[c].length} segments</span></div>`).join("");
+$("#toolTiles").innerHTML = ["everyday|Everyday|16 tools","play|Play|16 tools","minecraft|Minecraft & servers|21 tools","stories|Worlds & stories|8 tools"].map(t => { const [g,n,d] = t.split("|"); return `<div><b>${n}</b><span>#/tools · ${g} · ${d}</span></div>`; }).join("");
+/* composer */
+$("#composerBtn").addEventListener("click", () => {
+  const v = $("#composerInput").value.trim(); if (!v) return;
+  const d = document.createElement("div"); d.className = "post";
+  d.innerHTML = `<div class="who">you <span>· just now</span></div><p></p>`;
+  d.querySelector("p").textContent = v;
+  $("#feed").prepend(d); $("#composerInput").value = "";
+});
+$("#composerInput").addEventListener("keydown", e => { if (e.key === "Enter") $("#composerBtn").click(); });
+/* tools */
+let group = "all";
+function renderTools(){
+  const q = $("#toolSearch").value.trim().toLowerCase();
+  const list = TOOLS.filter(t => (group === "all" || t[3] === group) && (!q || (t[0]+t[1]+t[2]).toLowerCase().includes(q)));
+  $("#toolCount").textContent = `showing ${list.length} of ${TOOLS.length} tools`;
+  $("#toolGrid").innerHTML = list.map(t => `<div class="tool"><span class="tid">#/tool/${esc(t[0])}</span><b>${esc(t[1])}</b><p>${esc(t[2])}</p><span class="grp">${esc(t[3])}</span></div>`).join("") || `<p class="count">no tools match.</p>`;
+}
+$("#toolSearch").addEventListener("input", renderTools);
+$$("#groupChips button").forEach(b => b.addEventListener("click", () => {
+  group = b.dataset.g;
+  $$("#groupChips button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  renderTools();
+}));
+renderTools();
+/* registry */
+const FLAT = Object.keys(SEGS).flatMap(c => SEGS[c].map(s => ({slug:s, cat:c})));
+Object.keys(CATS).forEach(c => { const o = document.createElement("option"); o.value = c; o.textContent = `${CATS[c]} · ${SEGS[c].length}`; $("#regCat").appendChild(o); });
+function status(s){ if (EMBED.has(s)) return ["embed","embedded"]; if (PORT[s]) return ["port","→ #/tool/" + PORT[s]]; return ["src","source-only"]; }
+function renderReg(){
+  const q = $("#regSearch").value.trim().toLowerCase(), c = $("#regCat").value, st = $("#regStatus").value;
+  const list = FLAT.filter(r => {
+    const s = status(r.slug)[0];
+    return (c === "all" || r.cat === c) && (st === "all" || s === st) && (!q || r.slug.includes(q));
+  });
+  $("#regCount").textContent = `showing ${list.length} of ${FLAT.length} segments`;
+  $("#regList").innerHTML = list.map(r => { const [k,label] = status(r.slug);
+    return `<div class="regrow" role="listitem"><span class="slug">${esc(r.slug)}</span><span class="badge b-${k}">${esc(label)}</span><span class="cat">${esc(CATS[r.cat])} · app/segments/${esc(r.cat)}/${esc(r.slug)}/</span></div>`; }).join("") || `<div class="regrow"><span class="slug">no segments match.</span></div>`;
+}
+["regSearch","regCat","regStatus"].forEach(id => $("#"+id).addEventListener("input", renderReg));
+renderReg();
+</script>
+</div></main>
+</body>
+</html>
