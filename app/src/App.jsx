@@ -64,8 +64,11 @@ const ViewStreuland = lazy(() => import("./tools/McMisc.jsx").then((m) => ({ def
 const ViewTrip = lazy(() => import("./tools/Trip.jsx").then((m) => ({ default: m.ViewTrip })));
 const ViewStream = lazy(() => import("./tools/Stream.jsx").then((m) => ({ default: m.ViewStream})));
 const ViewDice = lazy(() => import("./tools/Games.jsx").then((m) => ({ default: m.ViewDice })));
-import { getIdentity } from "./identity.js";
+import { getIdentity, setIdentity } from "./identity.js";
 import { WhatHappened } from "./WhatHappened.jsx";
+import { emit, subscribe, unreadCount } from "./events.js";
+import { search as searchEverything } from "./search.js";
+import { startNotifications } from "./notifications.js";
 
 const [catalog, setCatalog] = createSignal([]);
 const [catErr, setCatErr] = createSignal("");
@@ -277,21 +280,31 @@ function bySlug(s) { return catalog().find((e) => e.slug === s) || null; }
 function rank(e) { return PORTED[e.slug] ? 0 : (RUNNABLE[e.slug] ? 1 : 2); }
 function searchAll(q) {
   q = (q || "").toLowerCase().trim();
-  if (!q) return { tools: [], entries: [] };
+  if (!q) return { tools: [], entries: [], events: [] };
   const tools = TOOLS.filter((t) => (t.id + " " + t.title + " " + t.desc).toLowerCase().includes(q)).slice(0, 12);
   const entries = catalog().filter((e) => (e.slug + " " + e.name + " " + e.category + " " + e.stack).toLowerCase().includes(q));
   entries.sort((a, b) => rank(a) - rank(b));
-  return { tools, entries: entries.slice(0, 12) };
+  const events = searchEverything(q, { limit: 8 }).filter((r) => r.kind === "event").slice(0, 6);
+  return { tools, entries: entries.slice(0, 12), events };
 }
 const [feedVer, setFeedVer] = createSignal(0);
+const [inboxVer, setInboxVer] = createSignal(0);
 function getFeed() { return storeGet("feed", []); }
 function addFeedPost(text) {
   const posts = getFeed();
-  posts.unshift({ text, time: Date.now(), id: Date.now() });
+  const post = { text, time: Date.now(), id: Date.now() };
+  posts.unshift(post);
   storeSet("feed", posts.slice(0, 50));
+  emit("feed_post", "feed", { id: post.id, text: post.text.slice(0, 80) });
   setFeedVer((v) => v + 1);
 }
-function seededPosts() {
+subscribe(() => {
+  setInboxVer((v) => v + 1);
+  setFeedVer((v) => v + 1);
+});
+startNotifications((note) => {
+  if (note && note.title) addToast(note.title);
+});function seededPosts() {
   return [
     { who: "d5 · ecosystem", handle: "@d5", badge: "all " + catalog().length + " segments", body: "d5 merges every experiment into one super-app — games, tools, Minecraft ports, and " + catalog().length + " segments share one shell and one d5: state.", time: "now", likes: "1.2K", reposts: "241", replies: "89", views: "48K" },
     { who: "BedWars (web)", handle: "@minecraft", badge: "native", body: "Native rewrite of the Java BedWars plugin — generators, shop tiers, bed armor, events. Open #/tool/bedwars to play.", time: "2h", likes: "842", reposts: "112", replies: "41", views: "23K" },
@@ -405,16 +418,16 @@ function Explore(props) {
   return (
     <>
       <h2>Explore</h2>
-      <p class="meta">Search every tool and every segment in one place.</p>
-      <label for="explore-search" class="meta">Search tools and segments</label>
-      <input id="explore-search" type="search" placeholder="Search d5…" value={box()} onInput={(e) => setBox(e.target.value)} class="search" />
+      <p class="meta">Search tools, segments, and recent activity in one place.</p>
+      <label for="explore-search" class="meta">Search everything</label>
+      <input id="explore-search" type="search" placeholder="Search d5" value={box()} onInput={(e) => setBox(e.target.value)} class="search" />
       <div class="cards">
         <Show when={!box().trim()}>
           <For each={TOOLS.slice(0, 16)}>{(t) => (
-            <FeedCard p={{ who: t.title, handle: "@tools " + t.id, badge: "tool", body: t.desc, time: "·", likes: "♥", reposts: "🔁", replies: "💬", views: "▭", tool: t.id }} />
+            <FeedCard p={{ who: t.title, handle: "@tools " + t.id, badge: "tool", body: t.desc, time: "now", likes: "0", reposts: "0", replies: "0", views: "0", tool: t.id }} />
           )}</For>
         </Show>
-        <Show when={box().trim() && !res().tools.length && !res().entries.length}>
+        <Show when={box().trim() && !res().tools.length && !res().entries.length && !res().events.length}>
           <p class="meta">No matches.</p>
         </Show>
         <Show when={box().trim()}>
@@ -422,16 +435,22 @@ function Explore(props) {
             <div class="feed-card">
               <div class="feed-head"><span class="name">{t.title}</span></div>
               <div class="feed-body">{t.desc}</div>
-              <a href={"#/tool/" + t.id} class="btn small">Open →</a>
+              <a href={"#/tool/" + t.id} class="btn small">Open</a>
             </div>
           )}</For>
           <For each={res().entries}>{(e) => (
             <div class="feed-card">
               <div class="feed-body">{e.name}</div>
-              <p class="meta">{e.category} · {e.stack}</p>
+              <p class="meta">{e.category} / {e.stack}</p>
               <a href={PORTED[e.slug] ? "#/tool/" + PORTED[e.slug] : "#/segment/" + encodeURIComponent(e.slug)}>
                 {PORTED[e.slug] ? "Open native port" : "Details"}
               </a>
+            </div>
+          )}</For>
+          <For each={res().events}>{(ev) => (
+            <div class="feed-card">
+              <div class="feed-head"><span class="name">{ev.title}</span></div>
+              <p class="meta">Recent activity / {new Date(ev.item.ts).toLocaleString()}</p>
             </div>
           )}</For>
         </Show>
@@ -439,7 +458,6 @@ function Explore(props) {
     </>
   );
 }
-
 function Segments(props) {
   const [filter, setFilter] = createSignal(props.q || "");
   createEffect(() => setFilter(props.q || ""));
@@ -559,18 +577,36 @@ function Profile() {
     return favs().length;
   });
   const rec = createMemo(() => storeGet("recent", []).map(toolById).filter(Boolean));
+  const ident = () => { inboxVer(); return getIdentity(); };
+  const [name, setName] = createSignal(ident().name || "");
+  const [handle, setHandle] = createSignal(ident().handle || "@d5_iel");
+  const [msg, setMsg] = createSignal("");
+  function saveProfile() {
+    const nextName = name().trim() || "d5niel";
+    let nextHandle = handle().trim() || "@d5_iel";
+    if (!nextHandle.startsWith("@")) nextHandle = "@" + nextHandle;
+    setIdentity({ name: nextName, handle: nextHandle });
+    emit("profile_updated", "profile", { name: nextName });
+    setMsg("Saved.");
+  }
   return (
     <>
-      <h2>{getIdentity().name}</h2>
-      <p class="meta">{getIdentity().handle} · the builder. One brain, {catalog().length} segments.</p>
+      <h2>{ident().name}</h2>
+      <p class="meta">{ident().handle} | one identity used across posts, guestbook, and sign-in.</p>
       <div class="cards">
         <div class="card">{TOOLS.length} tools</div>
         <div class="card">{catalog().length} segments</div>
         <div class="card">{favCount()} favorites</div>
         <div class="card">{posts().length} posts</div>
       </div>
+      <div class="tool-form">
+        <label>Name <input value={name()} onInput={(e) => setName(e.target.value)} placeholder="Your name" /></label>
+        <label>Handle <input value={handle()} onInput={(e) => setHandle(e.target.value)} placeholder="@name" /></label>
+        <button type="button" onClick={saveProfile}>Save identity</button>
+        <Show when={msg()}><p class="meta">{msg()}</p></Show>
+      </div>
       <h3>Your posts</h3>
-      <Show when={posts().length} fallback={<p class="meta">No posts yet — use the composer above.</p>}>
+      <Show when={posts().length} fallback={<p class="meta">No posts yet - use the composer above.</p>}>
         <For each={posts()}>{(x) => <FeedCard p={{ ...userPost(x), time: new Date(x.time).toLocaleString() }} />}</For>
       </Show>
       <Show when={rec().length}>
@@ -580,7 +616,6 @@ function Profile() {
     </>
   );
 }
-
 function More() {
   const links = [["Segments", "#/segments"], ["Tools", "#/tools"], ["Play", "#/play"], ["Minecraft", "#/minecraft"], ["Profile", "#/profile"]];
   return (
@@ -619,6 +654,12 @@ function ToolPage(props) {
 }
 
 const [draft, setDraft] = createSignal("");
+const [toasts, setToasts] = createSignal([]);
+function addToast(text) {
+  const toast = { id: Date.now() + Math.random(), text };
+  setToasts((all) => [toast, ...all].slice(0, 3));
+  setTimeout(() => setToasts((all) => all.filter((t) => t.id !== toast.id)), 3200);
+}
 function doPost() {
   const txt = draft().trim();
   if (!txt) return;
@@ -637,30 +678,31 @@ function LeftNav({ hash }) {
   const item = (k, href, ic, label) => (
     <a href={href} data-nav={k} class={on(k)}><span class="ic">{ic}</span> {label}</a>
   );
+  const ident = () => { inboxVer(); return getIdentity(); };
   return (
     <aside class="left">
       <div class="logo"><a href="#/" aria-label="d5 home"><span class="x">d5</span></a></div>
       <nav class="nav">
-        {item("home", "#/", "⌂", "Home")}
-        {item("explore", "#/explore", "◎", "Explore")}
-        {item("tools", "#/tools", "▦", "Tools")}
-        {item("play", "#/play", "♟", "Play")}
-        {item("minecraft", "#/minecraft", "⛏", "Minecraft")}
-        {item("segments", "#/segments", "▤", "Segments")}
-        {item("profile", "#/profile", "◉", "Profile")}
-        {item("more", "#/more", "○", "More")}
+        {item("home", "#/", "H", "Home")}
+        {item("explore", "#/explore", "E", "Explore")}
+        {item("tools", "#/tools", "T", "Tools")}
+        {item("play", "#/play", "P", "Play")}
+        {item("minecraft", "#/minecraft", "M", "Minecraft")}
+        {item("segments", "#/segments", "S", "Segments")}
+        {item("profile", "#/profile", "U", "Profile")}
+        {item("more", "#/more", "+", "More")}
       </nav>
       <button class="post-cta" onClick={doPost}>Post</button>
       <div class="user-mini">
-        <div class="avatar">d</div>
-        <div class="user-meta"><strong>d5niel</strong><span>@d5_iel</span></div>
-        <span class="dots">···</span>
+        <div class="avatar">{ident().name[0] ? ident().name[0].toUpperCase() : "D"}</div>
+        <div class="user-meta"><strong>{ident().name}</strong><span>{ident().handle}</span></div>
+        <span class="dots">...</span>
       </div>
     </aside>
   );
 }
-
 function CenterHead({ hash }) {
+  const ident = () => { inboxVer(); return getIdentity(); };
   return (
     <div class="center-head">
       <div class="tabs">
@@ -670,37 +712,37 @@ function CenterHead({ hash }) {
       </div>
       <div class="composer">
         <div class="composer-row">
-          <div class="avatar sm">d</div>
+          <div class="avatar sm">{ident().name[0] ? ident().name[0].toUpperCase() : "D"}</div>
           <label for="composer-input" class="meta">Write a post</label>
           <input id="composer-input" placeholder="What's happening?" maxlength="280" value={draft()}
             onInput={(e) => setDraft(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter" && e.ctrlKey) doPost(); }} />
         </div>
         <div class="composer-actions">
-          <span class="tool-icons">▣ ▭ ☰ ☺ ◐ ⌖ ⚑</span>
+          <span class="tool-icons">post as {ident().name}</span>
           <button class="mini-post" onClick={doPost}>Post</button>
         </div>
       </div>
     </div>
   );
 }
-
 function Rails() {
   const counts = () => {
     favVer();
-    return TOOLS.length + " tools · " + catalog().length + " segments · " + favs().length + " fav";
+    inboxVer();
+    return TOOLS.length + " tools | " + catalog().length + " segments | " + favs().length + " fav | " + unreadCount() + " unread";
   };
   const trending = [["#d5 super-app", catalog().length + " segments"],
-    ["Minecraft in browser", "bedwars · buildffa"],
-    ["Play daily", "snake · 2048 · pong"],
-    ["Everyday tools", "calc · splitwise · todo"],
+    ["Minecraft in browser", "bedwars / buildffa"],
+    ["Play daily", "snake / 2048 / pong"],
+    ["Everyday tools", "calc / splitwise / todo"],
     ["InfraPilot", "infra-pilot"]];
   return (
     <aside class="right">
       <div class="searchbox"><label for="rail-search" class="meta">Search</label><input id="rail-search" placeholder="Search" onInput={(e) => {
         const v = e.target.value.trim();
         if (v) location.hash = "#/explore/" + encodeURIComponent(v);
-      }} /><span>⌕</span></div>
+      }} /><span>go</span></div>
       <section class="rail-card">
         <h3>Your ecosystem</h3>
         <p class="meta">{counts()}</p>
@@ -723,7 +765,6 @@ function Rails() {
     </aside>
   );
 }
-
 function safeDecode(s) {
   try {
     return decodeURIComponent(s);
@@ -760,7 +801,8 @@ export default function App() {
     favVer();
     return TOOLS.length + " tools · " + catalog().length + " segments · " + favs().length + " fav";
   };
-  return (
+  return (
+
     <>
       <div class="shell">
         <LeftNav hash={hash} />
@@ -788,7 +830,10 @@ export default function App() {
         </main>
         <Rails />
       </div>
-      <footer class="foot"><p>d5 super-app · static build · no backend · <span>{counts()}</span></p></footer>
+      <div class="toast-stack" aria-live="polite">
+        <For each={toasts()}>{(t) => <div class="toast">{t.text}</div>}</For>
+      </div>
+      <footer class="foot"><p>d5 super-app | static build | no backend | <span>{counts()}</span></p></footer>
     </>
   );
 }
