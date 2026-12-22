@@ -283,7 +283,7 @@ disk; renaming once more is cheap if vetoed.
 
 D47 — Config followed the layout. `server.py` and `vite.config.js` map
 `/segments` from the repo root; `check.py` points at the new paths; the
-Dockerfile uses explicit COPYs plus a slim `.dockerignore`; CI lanes run at
+Dockerfile uses explicit COPY instructions plus a slim `.dockerignore`; CI lanes run at
 root and dependabot watches `/`.
 
 D48 — Segment consumers swept and fixed. A repo-wide sweep for references

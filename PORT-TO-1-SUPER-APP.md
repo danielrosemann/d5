@@ -5,7 +5,7 @@
 Goal: merge everything under `!Coding-Enviroment` into the single `d5`
 super-app (`app/` + `projects/` + `app/catalog.*`), then delete every
 repo/feature from `!Coding-Enviroment` that is already implemented in `d5`.
-Prior art: [docs/D5-PORT-REPORT.md](/absolute/path/to/docs/D5-PORT-REPORT.md)
+Prior art: [docs/D5-PORT-REPORT.md](docs/D5-PORT-REPORT.md)
 (149 projects ported: 30 embedded, 21 native tools, 98 source-view).
 
 Method: listed every directory in `!Coding-Enviroment` (11 top folders),

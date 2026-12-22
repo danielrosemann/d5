@@ -1,0 +1,7 @@
+# Sites that answer automated link checkers with 403/timeout although
+# the pages exist (GNU/FSF bot protection, moolenaar.net unreachable).
+exclude = [
+  "gnu\\.org",
+  "fsf\\.org",
+  "moolenaar\\.net",
+]

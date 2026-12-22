@@ -831,8 +831,3 @@ Verträgen leichter als der Ausstieg aus schlechten Behörden?
 Wenn diese drei Fragen mit Ja beantwortet werden, ist der privatisierte Staat
 kein Rückbau von Zivilisation, sondern ihre nächste Organisationsform. Wenn
 eine davon kippt, greift das Rückholrecht — und auch das steht so in der Verfassung.
-
-
-
-
-
