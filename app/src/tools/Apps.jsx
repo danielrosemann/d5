@@ -72,10 +72,10 @@ function gbThreadInfo(list, en) {
   return { i: 1, n: sibs.length };
 }
 function gbFeedRead() {
-  try { const v = JSON.parse(localStorage.getItem("d5_feed")); return Array.isArray(v) ? v : []; }
-  catch { return []; }
+  const v = storeGet("feed", []);
+  return Array.isArray(v) ? v : [];
 }
-function gbFeedWrite(feed) { localStorage.setItem("d5_feed", JSON.stringify(feed.slice(0, 50))); }
+function gbFeedWrite(feed) { storeSet("feed", feed.slice(0, 50)); }
 const GB_PAGE = 10;
 function gbTags(text) {
   const tags = {};

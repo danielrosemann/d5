@@ -150,7 +150,7 @@ const PORTED = {
 
 const TOOLS = [
   { id: "calc", title: "Calculator", desc: "25 ops, mirrors archive/calculator.", View: ViewCalc },
-  { id: "bmi", title: "BMI Rechner", desc: "Mirrors bodymassindex thresholds verbatim.", View: ViewBmi },
+  { id: "bmi", title: "BMI Rechner", desc: "BMI with chained thresholds.", View: ViewBmi },
   { id: "bruch", title: "Klasse Bruch", desc: "Fraction reduce via gcd.", View: ViewBruch },
   { id: "tokyo", title: "Tokyo Metro Pricing", desc: "Fare table by distance.", View: ViewTokyo },
   { id: "verbrauch", title: "Kilometerzähler", desc: "Fuel consumption per 100 km.", View: ViewVerbrauch },
