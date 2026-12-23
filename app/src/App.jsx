@@ -1,5 +1,5 @@
 import { createSignal, onCleanup, For, Show, createMemo, createEffect, lazy, Suspense } from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { Dynamic } from "@solidjs/web";
 import { storeGet, storeSet } from "./store.js";
 const ViewCalc = lazy(() => import("./tools/CalcTools.jsx").then((m) => ({ default: m.ViewCalc })));
 const ViewBmi = lazy(() => import("./tools/CalcTools.jsx").then((m) => ({ default: m.ViewBmi })));

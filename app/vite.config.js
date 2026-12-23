@@ -22,7 +22,7 @@ import { defineConfig } from "vite";
 // it turns view code into plain code the browser step can use
 // it is needed so the page parts load and update well
 // without it the view files would not run
-import solid from "vite-plugin-solid";
+import solid from "@solidjs/vite-plugin";
 // [L06] this blank line breaks the import block from what comes next
 // it gives the eye a rest between two unlike parts
 // it makes the top imports easy to spot as one group
