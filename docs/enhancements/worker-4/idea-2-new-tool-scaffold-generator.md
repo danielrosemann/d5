@@ -1,0 +1,515 @@
+# Idea 2: The `new-tool` Scaffolding Generator — Adding a Tool Becomes a Wizard, Not an Archaeology Expedition
+
+**TL;DR:** Adding the 61st tool to d5 today means reverse-engineering five
+scattered conventions by reading mega-files: export a `ViewX` from the right
+one of 9 tool modules (`app/src/tools/*.jsx`, e.g. `Games.jsx` at 53 KB),
+import it into `app/src/App.jsx` (line 3–11 import block), add a
+`{ id: "…" }` row to the `TOOLS` array, cover it in exactly one `SECTIONS`
+entry, optionally map a catalog slug in `PORTED`/`RUNNABLE`, use only CSS
+classes from the 98-line `app/src/styles.css` (or `check.py` fails), and
+persist state through one of three mutually inconsistent storage conventions
+(`store.js`'s `d5:` prefix, `App.jsx`'s raw `d5_fav` keys, `Stream.jsx`'s
+`d5stream_` prefix) — with the only feedback being `app/tools/check.py`'s
+regex-scraped assertions after the fact. This proposal builds `new-tool`, an
+interactive scaffolding generator (`npm run new-tool`) that asks five
+questions (tool id, title, section, kind, source segment), then emits a
+working tool stub — view file with cleanup-correct timer/listener patterns,
+registry insertions expressed as a reviewable patch, a test stub, and a docs
+stub — verified by running the gates before it prints "done". Estimated
+effect: new-tool authoring time drops from hours of convention-hunting to
+minutes; every generated tool satisfies `check.py`, the test suite, and the
+storage contract by construction; and conventions gain a single executable
+definition (the templates) instead of nine implicit copies.
+
+---
+
+## 1. The idea
+
+### 1.1 One-paragraph statement
+
+Ship a `new-tool` generator that encodes d5's tool-authoring conventions as
+versioned templates plus a registry-patching engine: the contributor answers
+a short interactive questionnaire (or passes flags for scripting), the tool
+generates the view module, inserts the `TOOLS`/`SECTIONS`/import/optional-
+`PORTED` entries into `app/src/App.jsx` as a unified diff the contributor
+reviews before applying, writes a co-located test stub and a docs stub, and
+finally runs `check.py` plus the affected tests to prove the scaffold is
+green before the contributor writes a single line of tool logic. Templates
+come in four kinds — `form` (calculator-style input→result), `game-canvas`
+(canvas + `requestAnimationFrame` loop with `onCleanup`), `quiz` (question
+runner with persisted progress), and `crud-local` (list with localStorage
+persistence) — each demonstrating the current best practice for storage,
+cleanup, styling, and i18n so generated tools teach while they scaffold.
+
+### 1.2 What "done" looks like
+
+A contributor runs `npm run new-tool` from `app/`, types `pomodoro` as the
+id, picks section `tools`, kind `form`, and a display title. The generator
+prints a plan (files to create, the exact `App.jsx` hunks to insert), asks
+for confirmation, then creates `app/src/tools/Pomodoro.jsx` (or the per-tool
+directory layout once worker-1 Idea 3 lands — the generator targets an
+abstract layout adapter, see Section 3), patches the registry, writes
+`Pomodoro.test.js` with one passing smoke test, and runs `check.py` green.
+`npm run dev` shows the new tool in its section with a placeholder view.
+The contributor now replaces placeholder logic with real logic; at no point
+did they need to know that `SECTIONS` must cover every tool exactly once
+(`check.py` lines 78–82), that imports must match `export function ViewX`
+(line 92–94), or that classes must be subset of `styles.css` (line 113) —
+the scaffold already satisfies all three, and the generated test locks the
+contract. Non-interactive mode (`new-tool --id pomodoro --kind form --yes`)
+does the same for scripts and for CI's self-test (generate into a temp
+checkout, run gates, delete).
+
+Concretely, "done" means:
+
+1. `npm run new-tool` exists, interactive by default, `--yes` + flags for
+   scripting, `--dry-run` printing the plan without touching disk.
+2. Four kind-templates ship (`form`, `game-canvas`, `quiz`, `crud-local`),
+   each with: view stub, test stub, docs stub, and a manifest of which
+   conventions it demonstrates (cleanup, storage keys, CSS-only classes).
+3. Registry patching is diff-first: the contributor reviews the `App.jsx`
+   hunks (and any `styles.css` additions) before they apply; `--apply`
+   without review is impossible — `--yes` still prints the diff, it only
+   skips the prompt.
+4. Every generated scaffold passes `check.py` and its own generated test
+   out of the box, verified by the generator itself post-apply (it runs the
+   gates and reports; on red it rolls back the patch and says why).
+5. Template versions are pinned and tested: a CI job generates one tool of
+   each kind into a scratch checkout and asserts green gates, so template
+   rot is caught by automation, not by the next contributor.
+6. Generated files carry a header comment naming the template + version
+   (`// generated by new-tool@<hash> kind=form — safe to edit, see …`),
+   so future codemods and reviewers can distinguish scaffold from hand code.
+
+### 1.3 Scope and non-goals
+
+In scope: the generator CLI, the four templates, the registry-patch engine
+for today's flat `app/src/tools/*.jsx` + `App.jsx` layout, the layout
+adapter that retargets it to worker-1 Idea 3's per-tool directories when
+that lands, generated test/docs stubs, and the CI self-test.
+
+Explicitly out of scope: the per-tool module architecture itself
+(worker-1 Idea 3 owns the target layout; this generator *emits* it but does
+not *decide* it), registry/router restructuring (worker-1 Idea 1),
+storage unification (worker-1 Idea 2 — the templates consume whichever
+storage helper is canonical and switch when unification lands), and segment
+scaffolding (non-ported `app/segments/` projects keep their own shapes; the
+generator covers shell-native tools only, plus the `PORTED` mapping entry
+when the tool ports an existing segment).
+
+### 1.4 The core insight
+
+Every convention a contributor must discover by reading is a convention the
+project must teach forever; every convention a generator emits is a
+convention the project teaches once, in code, with tests. d5's tool
+conventions are currently all of the first kind: they exist as patterns
+across nine mega-modules, enforced after the fact by regex scraping in
+`check.py`. `new-tool` flips the polarity — the template becomes the
+definition, `check.py` becomes the backstop, and the nine implicit copies
+converge because every new tool starts from the same source. The generator
+is also the forcing function that keeps conventions honest: a convention
+too awkward to template is a convention that needs redesigning, and the
+template review process surfaces that pressure explicitly.
+
+---
+
+## 2. Justification
+
+### 2.1 The problem, concretely
+
+Enumerate what "add a tool" requires today, with the exact locations a
+newcomer must discover:
+
+**Convention 1 — the right mega-module.** `docs/SHELL.md` lines 14–33 list
+which tools live in which of the 9 files under `app/src/tools/`, but the
+mapping rule is implicit (game → `Games.jsx`, MC plugin demo →
+`McTools.jsx`, …). A new game means opening `Games.jsx` (53 KB, 14 views),
+finding where `ViewCcna` ends, and appending `ViewPomodoro` in matching
+style. Nothing validates the choice; a tool in the "wrong" file still works,
+so placement drifts and files grow without bound.
+
+**Convention 2 — the import block.** `app/src/App.jsx` lines 3–11 import
+every view explicitly (`import { ViewSnake, … } from "./tools/Games.jsx"`).
+Forget the import and the tool silently never renders (or crashes the route
+lookup, depending on how the id resolves). `check.py` lines 84–94 verify
+that imported names are exported — but only for names already imported; a
+tool row without an import fails elsewhere, confusingly.
+
+**Convention 3 — `TOOLS` + `SECTIONS` exact coverage.** `check.py` lines
+66–82 enforce that every `TOOLS` id appears in exactly one `SECTIONS`
+`ids` list. This is the single most common authoring failure: add the row,
+forget the section (tool invisible), or add to two sections (check red).
+The rule is documented nowhere except the checker's failure message.
+
+**Convention 4 — `PORTED`/`RUNNABLE` mapping.** If the tool ports a segment,
+`App.jsx` lines 37+ (`PORTED`) must map slug → tool id, and `check.py`
+lines 70–76 validate both directions (slug cataloged, tool id exists, entry
+file exists). Three more places to get right, three more failure messages
+to decode.
+
+**Convention 5 — CSS subset discipline.** `check.py` line 113 requires every
+`class="…"` literal used in JSX to be defined in `app/src/styles.css` (98
+lines). A contributor who writes `class="pomodoro-timer"` without adding
+the class breaks the gate; a contributor who doesn't know the rule uses
+inline styles (like much of `Games.jsx` does), fragmenting the styling
+approach further. Either way the feedback arrives late, at check time.
+
+**Convention 6 — storage roulette.** `app/src/store.js` offers
+`storeGet`/`storeSet` with a `d5:` prefix; `App.jsx` lines 168–169 redefine
+helpers with raw keys (`d5_fav`); `Stream.jsx` uses `d5stream_` + own
+helpers. A new tool author picks one by copying the nearest neighbor —
+perpetuating all three. (Unification is worker-1 Idea 2's job; the point
+here is that today there is no canonical answer to copy, and the generator
+at least makes the *current* answer uniform and switchable in one place.)
+
+**Convention 7 — cleanup discipline.** `docs/SHELL.md` lines 66–67 note that
+timers, `requestAnimationFrame` loops, and keyboard listeners must be
+cleaned with `onCleanup`. It is a prose note, not a scaffold: every canvas
+game reimplements the loop-teardown pattern slightly differently, and the
+prior review notes keyboard-only controls and single-bullet limitations
+showing how each port improvises. Nothing fails loudly when cleanup is
+missing — the app just leaks loops when navigating away.
+
+Seven conventions, five files, zero upfront guidance, enforcement only via
+post-hoc regex scraping. The measurable symptoms: tool PRs need multiple
+review rounds for mechanical issues; `Games.jsx`-style mega-files keep
+growing because "append to the big file" is the path of least resistance;
+and each new tool embeds its author's guesses, widening the consistency gap
+the next author must bridge.
+
+### 2.2 Who pays this cost
+
+**New tool authors** pay hours per tool in discovery and rework — the exact
+contributors the project should be converting fastest, since tools are d5's
+core content unit. **Reviewers** pay in mechanical review rounds (registry
+coverage, import wiring, CSS classes) that automation should have settled
+before the PR existed. **Future refactors** pay compound interest: every
+hand-wired tool is one more bespoke edge for worker-1's Ideas 1–3 (registry
+split, storage unification, per-tool modules) to migrate. A generator
+started *now* caps that growth immediately, even before the refactors land,
+because every new tool starts uniform.
+
+### 2.3 Repo evidence index
+
+| # | File | Lines / fact | What it proves |
+|---|------|--------------|----------------|
+| E1 | `app/src/App.jsx` | 3–11 import block | Every view explicitly imported; forget → silent break |
+| E2 | `app/src/App.jsx` | 25–35 `RUNNABLE`, 37+ `PORTED` | Slug↔tool mapping is hand-maintained |
+| E3 | `app/tools/check.py` | 64–82 registries + sections | Exact-coverage rule enforced post-hoc only |
+| E4 | `app/tools/check.py` | 84–94 import/export cross-check | Wiring validated by regex, not construction |
+| E5 | `app/tools/check.py` | 102–114 CSS subset check | Styling rule discovered via gate failure |
+| E6 | `app/src/styles.css` | 98 lines total | Tiny shared sheet; additions need care |
+| E7 | `app/src/store.js` | `d5:` prefix helpers | Canonical storage helper exists but is optional |
+| E8 | `app/src/App.jsx` | 168–169 local helpers | Second storage convention in the shell |
+| E9 | `app/src/tools/Stream.jsx` | `d5stream_` + own helpers | Third storage convention |
+| E10 | `app/src/tools/Games.jsx` | 53 KB, 14 views | Mega-module growth; per-tool-improvised loops |
+| E11 | `docs/SHELL.md` | 14–33 tool→file map, 66–67 cleanup note | Conventions documented as prose, not scaffolds |
+| E12 | `docs/INTEGRATION.md` | per-segment port status | `PORTED` mapping source of truth lives elsewhere |
+
+### 2.4 Alternatives considered
+
+**A. "Document the conventions thoroughly."** A `docs/ADDING-A-TOOL.md`
+checklist. Necessary but insufficient — it is actually Phase 0 of this
+proposal (write the checklist first, then automate it). Pure docs leave all
+seven failure modes in place; the generator is what converts the checklist
+from advice into construction. Rejected as the whole solution, adopted as
+the first step.
+
+**B. "Yeoman / plop / hygen off the shelf."** Mature generator frameworks
+with plugins. Rejected for three reasons: (1) they add a dependency and a
+plugin DSL the project must maintain for what is ultimately ~400 lines of
+prompt + template + patch logic; (2) none understands d5's registry-patch
+semantics (insert into `TOOLS`, exact-cover in `SECTIONS`) — the custom
+patch engine is needed regardless; (3) the project's tooling is deliberately
+dependency-light (`check.py` and `server.py` are stdlib-only; the JS side
+is Vite + Solid only). A small bespoke generator in the repo's own style
+fits better than a framework.
+
+**C. "Wait for worker-1 Idea 3, then scaffold the new layout."**
+Sequencing argument: why build a generator for the flat layout when
+per-tool directories are coming? Rejected because (1) new tools are being
+added *now* (two port PRs in recent history: `a3deb159`, `cdbe2cd5`) and
+each hand-wired tool is future migration debt; (2) the generator's layout
+adapter (Section 3) targets both layouts, so work is not thrown away — the
+Idea-3 landing becomes a template update, and the generator can even
+*migrate* old tools by regenerating their shells; (3) building the
+generator first pressure-tests the Idea-3 layout design ("is it
+templateable?") before migration begins.
+
+**D. "Codemod instead of generator: fix tools after authoring."**
+A `--fix` mode on `check.py` that inserts missing registry entries.
+Overlaps worker-1 Idea 5's `d5tool --fix` and solves the wrong moment: it
+repairs violations instead of preventing them, and cannot scaffold view
+logic, tests, or docs. The two compose (generator constructs, `--fix`
+repairs drift), but the generator is the higher-leverage half. Rejected as
+a substitute, embraced as a complement.
+
+**E. "GUI wizard in the dev server."** A `/new-tool` page in the shell.
+Appealing demo, poor fit: it requires the dev server running, cannot
+participate in scripted flows or CI self-tests, and mixes contributor
+tooling into the shipped bundle. Rejected; the CLI serves both humans and
+automation, and Idea 4's dev inspector can *link* to the CLI command without
+embedding it.
+
+---
+
+## 3. Implementation plan
+
+### Phase 0 — Write the checklist, then automate it (1 day)
+
+Create `docs/ADDING-A-TOOL.md`: the seven conventions from Section 2.1 as a
+numbered checklist with file paths, line anchors, and "how to verify" per
+step (`python tools/check.py` filter if worker-2 Idea 3 adds one, else full
+run). This doc is the generator's functional spec — every checklist item
+must map to exactly one generator behavior, and the mapping is reviewed
+explicitly. The doc also serves contributors who prefer hand-authoring and
+reviewers who need the rule list. Length target: under 120 lines.
+
+### Phase 1 — Template pack v1 for the flat layout (3 days)
+
+New directory `app/tools/new-tool/` (stdlib-only Python, same philosophy as
+`check.py`, so it runs without `npm install`):
+
+```
+app/tools/new-tool/
+  __main__.py        # CLI: prompts, flags, orchestration (~150 lines)
+  patch.py           # registry-patch engine for App.jsx (~150 lines)
+  templates/
+    form/view.jsx.tmpl
+    form/test.js.tmpl
+    form/doc.md.tmpl
+    game-canvas/view.jsx.tmpl
+    game-canvas/test.js.tmpl
+    game-canvas/doc.md.tmpl
+    quiz/view.jsx.tmpl
+    quiz/test.js.tmpl
+    quiz/doc.md.tmpl
+    crud-local/view.jsx.tmpl
+    crud-local/test.js.tmpl
+    crud-local/doc.md.tmpl
+    shared/header.tmpl   # generation header comment + version stamp
+```
+
+Template variables: `{{id}}` (kebab, e.g. `pomodoro`), `{{View}}`
+(PascalCase, e.g. `ViewPomodoro`), `{{title}}`, `{{section}}`,
+`{{module}}` (target mega-module file), `{{storageKey}}`, `{{date}}`,
+`{{templateVersion}}`. Deliberately no logic in templates (no
+conditionals/loops) — four explicit kinds beat one clever template, and
+reviewers can read each output without mentally executing a DSL.
+
+What each kind-template demonstrates (the teaching load):
+
+- `form`: controlled inputs, pure compute function imported from
+  `logic.js`-style module (new tools put pure logic in a co-located
+  `{{id}}-logic.js` from day one — pre-adopting worker-2 Idea 1's
+  testability pattern), result display, one `storeGet`/`storeSet` persisted
+  field using the canonical helper.
+- `game-canvas`: canvas ref, `requestAnimationFrame` loop started on mount
+  and cancelled in `onCleanup`, keyboard listeners added/removed in
+  `onCleanup`, resize handling, plus a touch-input stub (buttons overlay)
+  so the prior review's "keyboard-only" gap is not replicated.
+- `quiz`: question array, per-question answer signals, progress persisted
+  via `storeSet` after each answer (pre-adopting the persistence fix the
+  prior review demands for CCNA/OS-Quiz), guarded review screen (skip-safe
+  indexing — the exact `q.options[answers()[i()]]` crash class), score
+  history array in storage.
+- `crud-local`: list state initialized from `storeGet` with schema version
+  (`{v: 1, items: […]}` envelope — the migration-friendly shape worker-1
+  Idea 2 will standardize), add/remove/toggle, JSON import/export buttons
+  (cheap, high user value, demonstrates serialization).
+
+Every view stub uses only classes already in `app/src/styles.css` plus at
+most two new classes that the generator appends to `styles.css` in the same
+reviewable diff (keeping the `check.py` subset gate green by construction).
+
+The patch engine (`patch.py`) performs four insertions into `App.jsx`:
+(1) extend the import from the target module (alphabetical position, one
+name — never reformat the line beyond the insertion); (2) append the
+`TOOLS` row (sorted position by id, matching existing field order
+`{ id, title, … }` — read the first row's key order programmatically so the
+generator tracks the schema); (3) append the id to the chosen `SECTIONS`
+entry's `ids` list; (4) optionally add the `PORTED` slug→id line. It emits
+a unified diff, shows it, and applies only on confirmation. It refuses to
+run on a dirty `App.jsx` (uncommitted changes → "commit or stash first")
+unless `--force-dirty`, because patching atop unknown edits is how
+generators eat work.
+
+Post-apply verification: the generator runs `python tools/check.py` and the
+new tool's generated test (via `npm test -- <file>` when the harness from
+worker-2 Idea 1 exists; until then, a Node syntax check + the brace-balance
+subset). On failure it rolls back (it kept pre-patch copies) and prints the
+failing gate output — a scaffold that cannot prove itself green is a bug,
+never the contributor's problem.
+
+### Phase 2 — Layout adapter + Idea-3 readiness (2 days)
+
+Isolate every layout assumption (flat mega-module path, `App.jsx` block
+shapes, `styles.css` location) behind a `layouts/flat.py` adapter exposing:
+`view_path(id, kind)`, `test_path(id)`, `doc_path(id)`, `patch_registry(...)`
+→ diff, `verify(...)` → gate results. Then write `layouts/per_tool.py`
+against worker-1 Idea 3's proposed shape (`app/src/tools/<id>/view.jsx` +
+`manifest.json` + `style.css` + `view.test.js`) as far as the proposal
+specifies it, with a conformance test asserting both adapters produce
+gate-green scaffolds. When Idea 3 lands, flipping the default adapter is a
+one-line change plus template-path updates; until then `--layout per-tool`
+lets Idea-3 implementers dogfood the generator against their migration.
+
+### Phase 3 — Docs stub + registry reference wiring (1 day, with Idea 3)
+
+Each generation writes `docs/tools/<id>.md` from `doc.md.tmpl` (title,
+section, kind, storage keys table, "generated from template vX" footer)
+and appends the id to an index (`docs/tools/README.md`, alphabetized).
+This seeds Idea 3's per-tool docs corpus with uniform entries. Also: the
+generator gains `new-tool --list-kinds` (prints kinds + what each
+demonstrates — used by `docs/ADDING-A-TOOL.md` examples) and
+`new-tool --check <id>` (re-validates an existing tool against its
+template's conventions: storage helper used? cleanup present? — advisory
+WARNs only, never FAILs, so hand-evolved tools are not punished).
+
+### API and data shapes
+
+CLI contract:
+
+```
+npm run new-tool [-- --id <kebab> --title <str> --section <id>
+  --kind form|game-canvas|quiz|crud-local [--module <file>]
+  [--ported-from <slug>] [--yes] [--dry-run] [--layout flat|per-tool]]
+```
+
+Interactive prompts (when flags are absent): id (validated:
+`^[a-z0-9]+(-[a-z0-9]+)*$`, must not collide with existing tool ids or
+slugs), title, section (choice list read live from `SECTIONS` — never
+hardcoded), kind (choice + one-line description each), ported-from slug
+(optional, validated against `catalog.json` when present). `--dry-run`
+prints the file plan + full unified diff + "would run: …" gate list, exit 0,
+zero disk writes (assert in tests via read-only filesystem fixture or
+pre/post tree hash comparison).
+
+Template versioning: `app/tools/new-tool/VERSION` (semver-ish `1.0.0`;
+bump minor on template content change, major on generated-shape change)
+stamped into every generated header. A `MIGRATIONS.md` in the generator dir
+records what changed per version so authors of previously generated tools
+can forward-port manually.
+
+### Test plan summary
+
+- `app/tools/tests/test_new_tool.py`: id validation table;
+  template-render golden files (render each kind with fixed vars, diff
+  against checked-in expected output — intentional template changes update
+  goldens explicitly); patch-engine unit tests on a synthetic `App.jsx`
+  fixture (insert positions, alphabetical order, dirty-tree refusal,
+  rollback on gate failure with a stubbed gate runner); `--dry-run`
+  zero-write assertion via tree hashing.
+- CI self-test job: in a scratch copy of the tree, generate one tool per
+  kind non-interactively, run `check.py` + generated tests, assert green,
+  discard. This is the anti-rot guarantee: templates cannot drift from the
+  gates because the gates run against fresh output on every PR touching
+  the generator or the gates.
+- Manual acceptance: a contributor unfamiliar with the registry adds a real
+  tool using only the generator + `docs/ADDING-A-TOOL.md`, records time
+  and confusions; target < 20 minutes to a green scaffold with placeholder
+  logic.
+
+---
+
+## 4. Risks and mitigations
+
+**R1 — Patch engine mangles `App.jsx`.** Regex/insertion patching of a
+hand-edited file can misplace hunks or duplicate entries. Mitigation:
+diff-first review (nothing applies unseen); dirty-tree refusal by default;
+pre-patch backups with automatic rollback on gate failure; patch-engine
+unit tests against a synthetic fixture plus a recorded real `App.jsx`
+snapshot; and narrow insertion semantics (append one name/one row/one id —
+never reflow or reformat surrounding code).
+
+**R2 — Templates encode today's mistakes.** Generating sixty tools with the
+wrong storage helper or an awkward quiz shape multiplies the cleanup when
+worker-1 Idea 2 (storage) or the i18n work lands. Mitigation: templates
+import shared helpers rather than inlining patterns (switching the helper
+updates all generated tools' *imports* in one codemod, or leaves them
+working via re-export shims); the `VERSION` stamp + `MIGRATIONS.md` make
+forward-ports explicit; and template review requires sign-off from the
+owning workstream (storage template lines reviewed against Idea 2's
+contract, quiz persistence against the prior review's fix list).
+
+**R3 — Generator vs Idea-3 layout race.** If per-tool directories land
+while the generator targets flat files, new scaffolds arrive in the old
+shape. Mitigation: the layout adapter (Phase 2) exists precisely for this —
+the flat adapter is the default, the per-tool adapter is built against the
+proposal early, and the cutover is a default-flag flip coordinated in the
+Idea-3 rollout plan. Worst case, flat scaffolds are mechanically migratable
+because they are uniform (the migration script's easiest input).
+
+**R4 — Interactive prompts don't work everywhere.** Windows console
+encoding, non-TTY CI, screen readers. Mitigation: pure-stdin/stdout
+prompts, no cursor manipulation libraries; every prompt has a flag
+equivalent; `--yes` + flags is the documented scripting path; prompts
+degrade to numbered-choice lists (no arrow-key menus). Test the CLI under
+piped stdin in CI.
+
+**R5 — "Generated" stigma: reviewers rubber-stamp scaffold PRs.**
+Auto-generated code can slide through review unexamined, including
+placeholder logic. Mitigation: generated placeholders are loud (`TODO(tool
+author): replace placeholder logic` + a rendered "Under construction" view
+that is obviously not shippable); Idea 5's PR template includes a
+"placeholder logic replaced?" checkbox for tool PRs; and the generated test
+asserts the placeholder renders, so replacing logic requires updating the
+test — the diff then shows real thought.
+
+**R6 — Scope creep into a framework.** Feature requests accumulate
+(migration mode, GUI, plugin kinds). Mitigation: the kind list is closed at
+four until two real tools demand a fifth with evidence; the layout adapter
+is the only extension point; everything else is a new proposal, not a
+generator flag. Keep `__main__.py` + `patch.py` under ~500 lines combined
+or split deliberately with tests.
+
+**R7 — Python/Node split confusion.** Contributors may expect a JS CLI
+(`npm run new-tool` sounds like Node). Mitigation: the npm script is the
+stable interface (`npm run new-tool` → `python tools/new-tool/`); stdlib
+Python keeps the pre-install story working (same rationale as `check.py`
+and `doctor.py`); document the choice once in `docs/ADDING-A-TOOL.md` and
+move on.
+
+---
+
+## 5. Rollout and next steps
+
+**Week 1 — Checklist + `form` kind end-to-end.** Land `docs/ADDING-A-TOOL.md`,
+the CLI skeleton, the patch engine, and one complete kind (`form`). Prove it
+by generating a real (small) tool with the generator and merging it — the
+first generated tool is the proposal's own acceptance test. Wire the CI
+self-test for the single kind.
+
+**Week 2 — Remaining kinds + adapter.** Land `game-canvas`, `quiz`,
+`crud-local` templates with goldens, the layout adapter with the per-tool
+draft, and `new-tool --check`. Extend the CI self-test to all four kinds.
+Announce in `CONTRIBUTING.md` (Idea 1): "new tools start with
+`npm run new-tool`".
+
+**Week 3 — Dogfood + harden.** Require the next two real tool PRs to use
+the generator; collect friction notes; fix prompts, defaults, and error
+messages. Add the second real generated tool to the tree as the
+multi-kind proof.
+
+**Next steps after rollout:**
+
+1. Measure: time-to-green-scaffold per kind (target < 20 min for a
+   first-timer); count of tool PRs needing registry-fixup rounds (target:
+   zero — the generator's whole point).
+2. Migrate assist: when worker-1 Idea 3 lands, add `new-tool --migrate-flat
+   <id>` to re-emit an existing flat tool's shell in per-tool layout
+   (logic preserved, wiring regenerated) — turning the generator into the
+   migration engine.
+3. Template governance: template changes need golden updates + a
+   `MIGRATIONS.md` entry; major template versions get a changelog line
+   (Idea 5's process).
+4. Feed Idea 4: the dev inspector links "scaffold a sibling tool" to the
+   exact CLI command with the current section prefilled.
+5. Sunset check: one quarter after landing, audit — do newly added tools
+   still all originate from the generator? Every hand-wired newcomer is an
+   interview: what did the generator lack?
+
+**Definition of success:** every new tool merged after rollout starts from
+`new-tool`; zero tool PRs fail `check.py` on registry coverage, imports, or
+CSS classes; and a first-time author reaches a green scaffold in under
+twenty minutes using only the generator and its checklist.
