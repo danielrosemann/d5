@@ -2,6 +2,7 @@
 import { createSignal, onCleanup, createEffect, createMemo, Show } from "solid-js";
 import { storeGet, storeSet, esc } from "../store.js";
 import { getIdentity } from "../identity.js";
+import { emit } from "../events.js";
 
 export function bbcode(s) {
   return esc(s)
@@ -100,10 +101,12 @@ function gbLoad(key) {
 function gbPushNotif(type, post, by) {
   if (!post || post.name === by) return;
   const notifs = gbLoad("gbnotifs");
-  notifs.unshift({ id: gbId(), type, postId: post.id, by, ts: Date.now(), read: false });
+  const note = { id: gbId(), type, postId: post.id, by, ts: Date.now(), read: false };
+  notifs.unshift(note);
   try { storeSet("gbnotifs", notifs.slice(0, 30)); } catch { /* ignore */ }
+  const eventType = type === "like" ? "guestbook_like" : type === "repost" ? "guestbook_repost" : "guestbook_reply";
+  emit(eventType, "guestbook", { postId: post.id, by });
 }
-
 export function ViewGuestbook(props) {
   const hl = () => (props && props.arg) || null;
   const boot = storeGet("guestbook", []).map(gbNorm);
@@ -131,10 +134,9 @@ export function ViewGuestbook(props) {
     try { storeSet("guestbook", boot); } catch { /* ignore */ }
   }
   const [entries, setEntries] = createSignal(boot);
-  let me = "";
-  try { me = sessionStorage.getItem("d5:session") || ""; } catch { /* ignore */ }
-  const [name, setName] = createSignal(me);
-  const [email, setEmail] = createSignal("");
+  const ident = getIdentity();
+  const me = ident.name || "";
+  const [name, setName] = createSignal(ident.name || "");  const [email, setEmail] = createSignal("");
   const [message, setMessage] = createSignal("");
   const [filter, setFilter] = createSignal("");
   const [sort, setSort] = createSignal("new");
@@ -245,14 +247,14 @@ export function ViewGuestbook(props) {
     const e = gbNorm(base);
     try {
       const feed = gbFeedRead();
-      feed.unshift({ text: e.name + ": " + (e.message.length > 140 ? e.message.slice(0, 139) + "…" : e.message), time: e.ts, id: "gb-" + e.id });
+      feed.unshift({ text: e.name + ": " + (e.message.length > 140 ? e.message.slice(0, 139) + "..." : e.message), time: e.ts, id: "gb-" + e.id });
       gbFeedWrite(feed);
     } catch { save([e, ...entries()]); setOut("Gespeichert (Home-Feed-Spiegel blockiert: Speicher voll oder privat)."); return null; }
     save([e, ...entries()]);
+    emit("guestbook_entry", "guestbook", { id: e.id, name: e.name });
     setPage(1);
     return e;
-  }
-  function clearComposer() {
+  }  function clearComposer() {
     setMessage(""); setPollQ(""); setPollOpts(["", ""]); setTparts(["", ""]); setQuote(null);
   }
   function send() {
@@ -868,14 +870,14 @@ function loginHash(pw, salt, iters) {
 }
 
 export function ViewSignin() {
-  const [user, setUser] = createSignal("");
+  const [user, setUser] = createSignal(getIdentity().name || "");
   const [pass, setPass] = createSignal("");
   const [out, setOut] = createSignal("");
   const users = () => storeGet("users", {});
   function refresh() {
     let cur = null;
     try { cur = sessionStorage.getItem("d5:session"); } catch { /* ignore */ }
-    setOut(cur ? "Eingeloggt als: " + cur + " (Logout: einfach anderen Benutzer anmelden oder Sitzung schließen)" : "Nicht eingeloggt.");
+    setOut(cur ? "Eingeloggt als: " + cur + " (Logout: einfach anderen Benutzer anmelden oder Sitzung schlie-en)" : "Nicht eingeloggt.");
   }
   createEffect(refresh);
   function needReady() {
@@ -885,7 +887,7 @@ export function ViewSignin() {
   }
   return (
     <div class="tool-form">
-      <p class="meta">Lokale Demo: Konten liegen nur in diesem Browser, kein Server prüft sie. Die Sitzung ist ein frei setzbarer Wert im Browser und lässt sich fälschen. Keine echten Passwörter verwenden.</p>
+      <p class="meta">Lokale Demo: Konten liegen nur in diesem Browser, kein Server prueft sie. Die Sitzung ist ein frei setzbarer Wert im Browser und laesst sich faelschen. Keine echten Passwoerter verwenden.</p>
       <label>Benutzername <input value={user()} onInput={(e) => setUser(e.target.value)} placeholder="Benutzername" /></label>
       <label>Passwort <input type="password" value={pass()} onInput={(e) => setPass(e.target.value)} placeholder="Passwort" /></label>
       <button type="button" onClick={() => {
@@ -893,17 +895,20 @@ export function ViewSignin() {
         const name = user();
         const entry = users()[name];
         if (!entry || typeof entry !== "object" || !entry.salt || !entry.hash) {
-          setOut("Fehler: ungültige Anmeldedaten.");
+          setOut("Fehler: ungueltige Anmeldedaten.");
           refresh();
           return;
         }
         loginHash(pass(), loginUnb64(entry.salt), entry.iter || LOGIN_ITERS).then((h) => {
           if (h === entry.hash) {
             try { sessionStorage.setItem("d5:session", name); } catch { /* ignore */ }
+            const current = getIdentity();
+            setIdentity({ name: name, handle: "@" + String(name).toLowerCase().replace(/[^a-z0-9_]+/g, "").slice(0, 15) || current.handle });
+            emit("profile_updated", "signin", { name });
             setOut("Login erfolgreich: " + name);
-          } else setOut("Fehler: ungültige Anmeldedaten.");
+          } else setOut("Fehler: ungueltige Anmeldedaten.");
           refresh();
-        }).catch(() => setOut("Fehler: ungültige Anmeldedaten."));
+        }).catch(() => setOut("Fehler: ungueltige Anmeldedaten."));
       }}>Login</button>
       <button type="button" onClick={() => {
         if (!needReady()) return;
