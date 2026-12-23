@@ -45,3 +45,34 @@ The live shell source (`app/src/`, `app/server.py`, `app/vite.config.js`, `app/t
 
 - Added: this archive note, `docs/enhancements/` (26 files).
 - Unchanged: all app source, catalog, CI, and the 5 `ProgrammingProjects/` repositories.
+
+## Follow-up: first implementation slice (2026-12-23)
+
+### Additional prompt
+
+The user quoted the line "Committed the 25 enhancement proposals (docs/enhancements/, 26 files) that the audit flagged as floating uncommitted in the working tree. They are plans only; no features were implemented yet." and commented: "Please implement these proposals".
+
+### Re-check of audit findings against current HEAD
+
+Current HEAD (`b9dcbfa8`, `feat/unified-identity-inbox-search`) already fixed several findings from `docs/AUDIT-2026-12-22.md`:
+
+- Finding 1 (catalog fetch hides the whole app): `catErr` is now only rendered in the `Segments` and `Segment` views (`app/src/App.jsx:484,540`).
+- Finding 2 (unsandboxed embeds): `app/src/App.jsx:533` now uses `sandbox="allow-scripts"`.
+- Finding 5 (malformed hash crashes router): `safeDecode` wraps `decodeURIComponent` at `app/src/App.jsx:768`.
+- Finding 16 (hard-coded README name): `app/src/App.jsx:507` tries `README.md`, `README`, `readme.md`, `readme`.
+- Finding 18 (everything in one bundle): `app/src/App.jsx:4-66` now uses `lazy()` for every tool view.
+
+The remaining audit findings are still open and were not part of this slice.
+
+### Decisions
+
+1. Implementing all 25 ten-page proposals cannot be finished and committed in one session, and several proposals explicitly require new dependencies or build/test runs that `AGENTS.md` rules 2 and 3 forbid here. Only a complete, dependency-free first slice was implemented.
+2. Chose Worker 2 idea 2 (`docs/enhancements/worker-2/idea-2-catalog-resilience-degraded-mode.md`), Phases 0 and 1, as that slice: retry with backoff and timeout, shallow catalog shape validation, versioned last-known-good cache capped at 7 days, four catalog states (`loading`, `ready`, `stale`, `failed`), and a working Retry action in the segment views. This hardens the catalog path that audit finding 1 touched, with no new dependencies, no view comments, and only existing CSS classes.
+3. Skipped the Vitest test file proposed in that document because Vitest is a new dependency. Verified by reading the full diff and checking brace/bracket balance gates in `app/tools/check.py:540-560`, plus class coverage at `app/tools/check.py:570-630`.
+4. The other 24 proposals and Phases 2–5 of idea 2 (error boundaries, storage differentiation, inline view validation, telemetry) remain open for later sessions.
+
+### Files changed in the implementation slice
+
+- `app/src/resilience.js` (new) — `ok`, `err`, `fetchWithRetry`, `checkCatalogShape`, `readCachedCatalog`, `writeCachedCatalog`, `loadCatalog`.
+- `app/src/App.jsx` — replaced the single-shot `ensureCatalog` fetch with `loadCatalog`, added `catState`/`catErr`, and added Retry controls on `Segments` and `Segment`.
+- This archive note — recorded the re-check results and decisions above.

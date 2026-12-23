@@ -69,17 +69,28 @@ import { WhatHappened } from "./WhatHappened.jsx";
 import { emit, subscribe, unreadCount } from "./events.js";
 import { search as searchEverything } from "./search.js";
 import { startNotifications } from "./notifications.js";
+import { loadCatalog } from "./resilience.js";
 
-const [catalog, setCatalog] = createSignal([]);
-const [catErr, setCatErr] = createSignal("");
-let catLoaded = false;
-function ensureCatalog() {
-  if (catLoaded) return;
-  catLoaded = true;
-  fetch(import.meta.env.BASE_URL + "catalog.json").then((r) => {
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    return r.json();
-  }).then((d) => setCatalog(d)).catch((e) => setCatErr("Segments failed to load (" + e.message + ") — serve via the dev server."));
+const [catState, setCatState] = createSignal({ state: "loading", catalog: [], cachedAt: null, error: null });
+const catalog = () => catState().catalog;
+function catErr() {
+  const s = catState();
+  if (s.state === "loading" || s.state === "ready") return "";
+  const reason = s.error ? s.error.message : "Segments could not be loaded.";
+  if (s.state === "stale") {
+    return "Segments unavailable — showing cached copy from " + new Date(s.cachedAt).toLocaleDateString() + " (" + reason + ").";
+  }
+  return "Segments could not load (" + reason + ") — serve via the dev server.";
+}
+let catPending = false;
+async function ensureCatalog() {
+  if (catPending) return;
+  catPending = true;
+  try {
+    setCatState(await loadCatalog());
+  } finally {
+    catPending = false;
+  }
 }
 
 const RUNNABLE = {
@@ -469,8 +480,13 @@ function Segments(props) {
   return (
     <>
       <h2>Segments</h2>
-      <p class="meta">{catalog().length} entries. Native ports open directly — this shelf keeps every source segment and embed.</p>
-      <Show when={catErr()}><p class="meta">{catErr()}</p></Show>
+      <p class="meta">{catState().state === "loading" ? "Loading segments…" : catalog().length + " entries. Native ports open directly — this shelf keeps every source segment and embed."}</p>
+      <Show when={catErr()}>
+        <div class="card">
+          <p class="meta">{catErr()}</p>
+          <button class="btn ghost small" onClick={ensureCatalog}>Retry</button>
+        </div>
+      </Show>
       <label for="segments-filter" class="meta">Filter segments</label>
       <input id="segments-filter" type="search" placeholder="filter…" value={filter()} onInput={(e) => setFilter(e.target.value)} />
       <div class="cards">
@@ -521,7 +537,11 @@ function Segment(props) {
     next();
   });
   return (
-    <Show when={entry()} fallback={<><h2>{catErr() ? "Segments unavailable" : "Not found"}</h2><p class="meta">{catErr() || ("No segment with slug " + props.slug)}</p></>}>
+    <Show when={entry()} fallback={<>
+      <h2>{catErr() ? "Segments unavailable" : "Not found"}</h2>
+      <p class="meta">{catErr() || ("No segment with slug " + props.slug)}</p>
+      <Show when={catErr()}><button class="btn ghost small" onClick={ensureCatalog}>Retry</button></Show>
+    </>}>
       <h2>{entry().name}</h2>
       <p class="meta">{entry().category} · {entry().stack}</p>
       <p class="meta">{entry().status}</p>
