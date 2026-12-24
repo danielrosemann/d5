@@ -1,18 +1,12 @@
 /* Stream Studio — Twitch-artiges lokales Streaming (Solid-Port von archive/app-static/stream.js). */
 import { createSignal, onCleanup } from "solid-js";
-import { esc } from "../store.js";
+import { esc, storeGet, storeSet } from "../store.js";
+import { sessionName } from "../identity.js";
 
-const P = "d5stream_";
-function sload(k, d) {
-  try { const v = JSON.parse(localStorage.getItem(P + k)); return v == null ? d : v; }
-  catch { return d; }
-}
-function ssave(k, v) {
-  try { localStorage.setItem(P + k, JSON.stringify(v)); return true; }
-  catch { return false; }
-}
+const SP = "stream-";
+function sload(k, d) { return storeGet(SP + k, d); }
+function ssave(k, v) { return storeSet(SP + k, v); }
 function sid() { return "st" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); }
-function gme() { try { return sessionStorage.getItem("d5:session") || ""; } catch { return ""; } }
 function nameColor(n) {
   let h = 0;
   for (let i = 0; i < n.length; i++) h = ((h * 31) + n.charCodeAt(i)) >>> 0;
@@ -50,7 +44,7 @@ export function ViewStream() {
   const [chan, setChan] = createSignal(sload("chan", { title: "d5 Live", category: "Just Chatting" }));
   const [live, setLive] = createSignal(sload("live", { on: false, startedAt: 0 }));
   const [tick, setTick] = createSignal(0);
-  const [chatName, setChatName] = createSignal(gme());
+  const [chatName, setChatName] = createSignal(sessionName());
   const [chatMsg, setChatMsg] = createSignal("");
   const [audioOnly, setAudioOnly] = createSignal(false);
   const [camOn, setCamOn] = createSignal(false);
@@ -66,15 +60,12 @@ export function ViewStream() {
   let videoRef, chatBoxRef;
   let stream = null, rec = null, recChunks = [], recMime = "video/webm", recStart = 0, recTimer = null;
   let upTimer = null, earnTimer = null;
-  const me = gme();
+  const me = sessionName();
   const lastSent = {};
   function bump() { setTick((t) => t + 1); }
   function persistLive(v) { ssave("live", v); }
   // Views zaehlen (echte lokale Kanalaufrufe)
-  try {
-    const vv = parseInt(localStorage.getItem(P + "views") || "0", 10) || 0;
-    localStorage.setItem(P + "views", JSON.stringify(vv + 1));
-  } catch { /* ignore */ }
+  storeSet(SP + "views", storeGet(SP + "views", 0) + 1);
   function views() { tick(); return sload("views", 0); }
   function stats() { tick(); return sload("stats", { streams: 0, liveMinutes: 0, chats: 0 }); }
   function chat() { tick(); const v = sload("chat", []); return Array.isArray(v) ? v : []; }

@@ -1,8 +1,4 @@
-// L01: fixed store name saved once for reuse below
-// holds one short text value for the browser store
-// other lines read this same value when saving
-// plain text label to find saved items later
-const KEY = "d5-events";
+import { storeGet, storeSet } from "./store.js";
 // L02: largest count of saved items to retain
 // keeps the saved list from growing too large
 // used later when trimming old saved items
@@ -18,75 +14,14 @@ const listeners = new Set();
 // makes the file easier to scan by eye
 // carries no code and changes nothing
 
-// L05: start of a small block that reads saved items
-// names the read step for use by later lines
-// no inputs are needed for this read step
-// opening line of the read block follows here
 function load() {
-// L06: begin a safe attempt that may fail quietly
-// protects the read from bad stored text
-// if the read fails we use a backup below
-// plain guard around the next read line
-  try {
-// L07: read saved text from the browser store
-// parse the text into a list or use empty list
-// fall back to empty when nothing was saved
-// return the found list to the caller above
-    return JSON.parse(localStorage.getItem(KEY)) || [];
-// L08: backup path when the safe attempt fails
-// runs only if the read line had trouble
-// keeps the app from stopping on bad text
-// leads into a safe empty return next
-  } catch {
-// L09: give back an empty list as safe result
-// used when stored text was missing or broken
-// lets later lines work with a plain list
-// simple fallback with no saved items
-    return [];
-// L10: end of the backup path for bad reads
-// closes the safe attempt started above
-// marks the end of error handling here
-// return to normal flow after this line
-  }
-// L11: end of the small read block above
-// closes the named read step
-// later lines can now call this read step
-// normal close of a short block
+  const v = storeGet("events", []);
+  return Array.isArray(v) ? v : [];
 }
-// L12: blank line adds visual space in the file
-// separates the read step from the save step
-// helps the eye find each small block
-// carries no code and changes nothing
 
-// L13: start of a small block that writes items
-// takes a list of items to be stored
-// names the write step for use by later lines
-// opening line of the write block follows here
 function save(events) {
-// L14: begin a safe attempt that may fail quietly
-// protects the write from store trouble
-// if the write fails we simply skip below
-// plain guard around the next write line
-  try {
-// L15: turn the list into text and store it
-// keep only the newest items up to the limit
-// use the shared store name and number above
-// write the trimmed text to the browser store
-    localStorage.setItem(KEY, JSON.stringify(events.slice(-MAX)));
-// L16: backup path when the safe write fails
-// runs only if the store write had trouble
-// does nothing and lets the app continue
-// quiet end to the safe write attempt
-  } catch {}
-// L17: end of the small write block above
-// closes the named write step
-// later lines can now call this write step
-// normal close of a short block
+  storeSet("events", events.slice(-MAX));
 }
-// L18: blank line adds visual space in the file
-// separates the write step from public actions
-// helps the eye find the next export block
-// carries no code and changes nothing
 
 // L19: start of a public step to add one item
 // takes a kind and an origin plus extra data

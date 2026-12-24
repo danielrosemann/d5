@@ -237,40 +237,6 @@ const SECTIONS = [
   { id: "stories", title: "Worlds & stories", ids: ["hello", "pseudo", "fortune", "apocalypse", "hearth", "realms", "chall", "streuland"] },
 ];
 
-const SHELL_KEYS = [["d5_fav", "fav"], ["d5_recent", "recent"], ["d5_feed", "feed"]];
-function migrateShellKeys() {
-  for (const pair of SHELL_KEYS) {
-    const oldKey = pair[0];
-    const nextKey = pair[1];
-    let current = null;
-    try {
-      current = localStorage.getItem("d5:" + nextKey);
-    } catch {
-      current = null;
-    }
-    if (current != null) continue;
-    let raw = null;
-    try {
-      raw = localStorage.getItem(oldKey);
-    } catch {
-      raw = null;
-    }
-    if (raw == null) continue;
-    let parsed = null;
-    try {
-      parsed = JSON.parse(raw);
-    } catch {
-      continue;
-    }
-    storeSet(nextKey, parsed);
-    try {
-      localStorage.removeItem(oldKey);
-    } catch {
-      continue;
-    }
-  }
-}
-migrateShellKeys();
 function favs() { return storeGet("fav", []); }
 function isFav(id) { return favs().includes(id); }
 const [favVer, setFavVer] = createSignal(0);
