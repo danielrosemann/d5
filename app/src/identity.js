@@ -1,4 +1,6 @@
 import { storeGet, storeSet } from "./store.js";
+import { apiAvailable, apiLogin, apiRegister, apiLogout, apiUser } from "./api.js";
+import { emit } from "./events.js";
 
 const SESSION_KEY = "d5:session-v2";
 const SECRET_KEY = "session-secret";
@@ -50,6 +52,10 @@ export function signInSession(name) {
 }
 
 export function sessionName() {
+  if (apiAvailable()) {
+    const serverUser = storeGet("server-user", "");
+    return serverUser && serverUser === getIdentity().name ? serverUser : "";
+  }
   let raw = null;
   try {
     raw = sessionStorage.getItem(SESSION_KEY);
@@ -79,8 +85,51 @@ export function sessionName() {
 }
 
 export function signOutSession() {
+  storeSet("server-user", "");
   try {
     sessionStorage.removeItem(SESSION_KEY);
     sessionStorage.removeItem("d5:session");
   } catch {}
+}
+
+function applyServerUser(user) {
+  setIdentity({
+    name: user.name,
+    handle: user.handle,
+    createdAt: getIdentity().createdAt || new Date().toISOString()
+  });
+  signOutSession();
+  storeSet("server-user", user.name);
+  emit("profile_updated", "signin", { name: user.name });
+  return user;
+}
+
+export async function apiSignIn(name, password) {
+  const user = await apiLogin(name, password);
+  return user ? applyServerUser(user) : null;
+}
+
+export async function apiSignUp(name, password, handle) {
+  const user = await apiRegister(name, password, handle);
+  return user ? applyServerUser(user) : null;
+}
+
+export async function apiSignOut() {
+  await apiLogout();
+  signOutSession();
+}
+
+export async function syncIdentity() {
+  const user = await apiUser();
+  if (!user) {
+    storeSet("server-user", "");
+    return null;
+  }
+  setIdentity({ name: user.name, handle: user.handle });
+  storeSet("server-user", user.name);
+  return user;
+}
+
+export function isServerAuth() {
+  return apiAvailable();
 }

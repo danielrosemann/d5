@@ -1,4 +1,5 @@
 import { storeGet, storeSet } from "./store.js";
+import { apiAvailable, checkApi, apiPostEvent, apiGetEvents } from "./api.js";
 // L02: largest count of saved items to retain
 // keeps the saved list from growing too large
 // used later when trimming old saved items
@@ -88,6 +89,9 @@ export function emit(type, source, payload = {}) {
 // gives each one the same new record
 // lets open views react right away
   for (const fn of listeners) fn(event);
+  if (apiAvailable()) {
+    (async () => { await apiPostEvent(event); })().catch(() => {});
+  }
 // L32: give the new record back to the caller
 // lets the caller use the made item at once
 // includes the stamp and seen flag above
@@ -248,3 +252,50 @@ export function subscribe(fn) {
 // last line of the file ends here
 // normal close of a short block
 }
+
+let syncing = false;
+
+export async function syncServerEvents() {
+  if (syncing || !apiAvailable()) return;
+  syncing = true;
+  try {
+    const lastSeq = Number(storeGet("events-server-seq", 0)) || 0;
+    const incoming = await apiGetEvents(lastSeq);
+    if (!incoming || !incoming.length) return;
+    const events = load();
+    const seen = new Set(events.map((e) => e.id));
+    const me = storeGet("identity", {}).name;
+    const arrived = [];
+    for (const item of incoming) {
+      if (!item || typeof item.id !== "string" || seen.has(item.id)) continue;
+      const event = {
+        id: item.id,
+        type: item.type,
+        source: item.source,
+        payload: item.payload || {},
+        ts: item.ts,
+        read: false
+      };
+      events.push(event);
+      seen.add(event.id);
+      if (!item.actor || item.actor !== me) arrived.push(event);
+    }
+    save(events);
+    for (const event of arrived) {
+      for (const fn of listeners) fn(event);
+    }
+  } finally {
+    syncing = false;
+  }
+}
+
+let bootSynced = false;
+
+function bootSync() {
+  if (bootSynced) return;
+  bootSynced = true;
+  syncServerEvents();
+}
+
+if (apiAvailable()) bootSync();
+else checkApi().then((ok) => { if (ok) bootSync(); });

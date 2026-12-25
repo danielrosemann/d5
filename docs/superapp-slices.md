@@ -4,6 +4,7 @@
 
 - "how would you bring this app to a real superapp with connected services like x or wechat?"
 - "implement all slides. document all decisions in markdown. push everything to the same or multiple branches on github."
+- "good please spin up a few sub agents to implement the rest of the slices"
 
 "Slides" means the seven slices from the previous answer (Slice 0 to Slice 6).
 
@@ -29,8 +30,8 @@ So Slice 0 was narrowed to the real remaining foundation work: finish the one st
 | Slice | Decision | Why | Status |
 | --- | --- | --- | --- |
 | 0 — Foundation | One `d5:` localStorage namespace with automatic one-time migration of all legacy keys; one verified session contract shared by Signin and Stream Studio. Keep PBKDF2 hashes, keep iframe sandbox. | Everything later rests on identity and shared state. Four conventions (`d5:`, `d5_*`, `d5-*`, `d5stream_*`) make cross-service references unreliable. | **Landed** |
-| 1 — Twitter for d5 | Add a stdlib Python + SQLite API to `app/server.py` for accounts, profiles, follow graph, posts, and SSE realtime; swap `storeGet`/`storeSet` and `identity.js` to an API adapter with localStorage offline cache. | Matches `README.MD:14` (build the social network first). Keeping the store API unchanged means callers do not move. Needs a hosting decision from `docs/phase5-plan.md:5`. | Not landed |
-| 2 — Server event log | Mirror `events.js` on the server so `inbox.js`, `notifications.js`, `search.js`, `WhatHappened.jsx`, and cross-tool activity cards work across users and devices. | `wiring.js` already emits typed events from economy, letters, guestbook, and feed. Moving the event log server-side is what turns 61 tools into connected services. | Not landed |
+| 1 — Twitter for d5 | Add a stdlib Python + SQLite API to `app/server.py` for accounts, profiles, follow graph, posts, and SSE realtime; swap `storeGet`/`storeSet` and `identity.js` to an API adapter with localStorage offline cache. | Matches `README.MD:14` (build the social network first). Keeping the store API unchanged means callers do not move. Needs a hosting decision from `docs/phase5-plan.md:5`. | **Landed on `feature/slice-1-server`** |
+| 2 — Server event log | Mirror `events.js` on the server so `inbox.js`, `notifications.js`, `search.js`, `WhatHappened.jsx`, and cross-tool activity cards work across users and devices. | `wiring.js` already emits typed events from economy, letters, guestbook, and feed. Moving the event log server-side is what turns 61 tools into connected services. | **Landed on `feature/slice-1-server`** |
 | 3 — Chats and groups | Server-backed rooms and DMs; reuse Stream Studio chat and ClearCall room UI as clients; add "share into chat" targets for tool results. | Follows `README.MD:14` (chats and groups come after the feed). Reuses existing UI instead of starting a second messenger. | Not landed |
 | 4 — Mini-app platform | A manifest in `catalog.json` plus a `postMessage` bridge into the sandboxed iframe: `d5.identity`, `d5.share`, `d5.emit`, `d5.storage`, `d5.wallet`. First-party tools call JS modules directly. | WeChat's mini-program model works because isolated apps share login, sharing, and payments through one contract. The iframe sandbox for this already exists. | Not landed |
 | 5 — External services | Add X OAuth login, share-to-X, and oEmbed links; consider ActivityPub for the feed/follow graph and Matrix for chat federation. Do not promise WeChat friend or timeline import. | X API access is tier-limited and paid; WeChat is a closed ecosystem whose Official Account and Mini Program APIs require Chinese business verification and do not expose a general social graph to third parties. Building the same capabilities inside d5 is achievable; importing WeChat's graph is not. | Not landed |
@@ -86,3 +87,42 @@ Honest limit: this stops casual session forgery by setting a raw username, but i
 - `app/src/tools/Stream.jsx` — `stream-` namespace, shared session name.
 - `app/src/tools/Apps.jsx` — shared session, missing `setIdentity` import fixed.
 - `docs/SHELL.md`, `docs/phase5-plan.md`, `docs/superapp-slices.md` — documentation.
+
+## Slice 1 and 2 — implementation record
+
+These two slices landed on `feature/slice-1-server`. The full endpoint contract, JSON examples, and local run instructions live in [docs/superapp-api.md](superapp-api.md). Nothing here changes the Slice 0 decisions: canonical keys stay `d5:`, `store.js` stays the only localStorage owner, and `identity.js` stays the only sessionStorage owner. Existing browser-only demo accounts are not copied to the server; users register a server account once.
+
+### What the server stores
+
+`app/server.py` grows from a static file server into a single stdlib Python + SQLite service with no new dependencies. The database lives at `app/data/d5.db`, or wherever the `D5_DB` environment variable points; that file is gitignored. Six tables hold the shared state:
+
+| Table | What it holds |
+| --- | --- |
+| `users` | Account name, PBKDF2 password hash and salt, handle, profile fields. |
+| `sessions` | Random session tokens tied to a user. |
+| `follows` | Who follows whom. |
+| `posts` | Feed posts and their authors. |
+| `post_likes` | Which user liked which post. |
+| `events` | The shared activity log mirrored from `events.js`. |
+
+The server also keeps serving the built `app/dist` files and `app/segments`, so one process serves both the app and the API.
+
+### How login and the cookie work
+
+Registration and login use PBKDF2-HMAC-SHA256 with 210,000 iterations and a random salt per account, matching the iteration count already used in the browser demo. On a successful login the server creates a session row and sends a `d5_session` cookie marked `HttpOnly` and `SameSite=Lax`. `HttpOnly` means page JavaScript cannot read the token, so a script on the page cannot steal it; `SameSite=Lax` limits when the browser sends it on cross-site requests. `GET /api/me` uses the cookie to answer who is signed in, and `POST /api/auth/logout` deletes the session row and clears the cookie. The browser no longer decides whether a session is valid.
+
+### How the client falls back offline
+
+`app/src/api.js` is the adapter that talks to `/api`. When the server answers normally, the shared feed, profile, and social data come from SQLite and the `d5_session` cookie. When the server cannot be reached, the adapter falls back to the browser's `d5:` localStorage cache through `store.js`, so the app still opens and existing local data stays usable offline. Reads that succeed online refresh that cache. `store.js` remains the sole localStorage owner and `identity.js` the sole sessionStorage owner; the adapter does not write to either directly. The `storeGet`/`storeSet` signature stays unchanged so the existing feed and profile callers do not need a rewrite.
+
+### How events are shared
+
+`app/src/events.js` now mirrors events to the server with `POST /api/events` and pulls the server history with `GET /api/events`. Whenever server state changes, `/api/stream` sends an SSE `event: change` notification so open tabs refresh without a page reload. That lets `inbox.js`, `notifications.js`, `search.js`, `WhatHappened.jsx`, and cross-tool activity cards see events from other users and other devices instead of only the current browser. Local event caching through `store.js` is kept so the same views still work when offline, and pending local events sync back when the server returns.
+
+### What is still local-only
+
+The 61 tools keep their own `d5:` localStorage state: preferences, game high scores, the trip checklist, Stream Studio settings, and local tool histories. Emitting an event shares the activity notice; it does not move every tool's private state onto the server. Profile and feed caches also remain in the browser for offline fallback. Server-backed chat rooms, mini-app storage, and cross-service wallet state belong to later slices, not this branch.
+
+### Honest security limits
+
+This is real server-backed login, not a finished production security system. There is no MFA, no rate limiting on login or posting, no end-to-end encryption, and no moderation or reporting yet — those are Slice 6. Sessions travel in a cookie over plain HTTP in local development, so this is not ready to expose on the public internet without HTTPS, backups, and the rest of Slice 6. Everything is one SQLite-backed service; splitting into microservices is deferred until one part becomes the bottleneck.

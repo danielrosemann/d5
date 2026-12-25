@@ -233,6 +233,9 @@ export default defineConfig({
 // failing fast shows clashes right away for a quick fix
 // without it a busy port would hide behind a new number
     strictPort: true,
+    proxy: {
+      "/api": "http://127.0.0.1:3000",
+    },
 // [L48] this line closes the group of local server choices
 // it ends the block that was opened above
 // closing here keeps the main settings shape correct

@@ -64,9 +64,13 @@ const ViewStreuland = lazy(() => import("./tools/McMisc.jsx").then((m) => ({ def
 const ViewTrip = lazy(() => import("./tools/Trip.jsx").then((m) => ({ default: m.ViewTrip })));
 const ViewStream = lazy(() => import("./tools/Stream.jsx").then((m) => ({ default: m.ViewStream})));
 const ViewDice = lazy(() => import("./tools/Games.jsx").then((m) => ({ default: m.ViewDice })));
-import { getIdentity, setIdentity } from "./identity.js";
+import { getIdentity, setIdentity, syncIdentity } from "./identity.js";
+import {
+  apiAvailable, checkApi, apiGetFeed, apiCreatePost, apiSaveProfile,
+  apiUser, apiSocial, apiFollow, apiUnfollow, apiStream
+} from "./api.js";
 import { WhatHappened } from "./WhatHappened.jsx";
-import { emit, subscribe, unreadCount } from "./events.js";
+import { emit, subscribe, unreadCount, syncServerEvents } from "./events.js";
 import { search as searchEverything } from "./search.js";
 import { startNotifications } from "./notifications.js";
 import { loadCatalog } from "./resilience.js";
@@ -266,14 +270,40 @@ function searchAll(q) {
 }
 const [feedVer, setFeedVer] = createSignal(0);
 const [inboxVer, setInboxVer] = createSignal(0);
-function getFeed() { return storeGet("feed", []); }
-function addFeedPost(text) {
+function getFeed() {
+  return apiAvailable() ? storeGet("feed-server", []) : storeGet("feed", []);
+}
+function serverMode() {
+  feedVer();
+  return apiAvailable();
+}
+async function refreshServerFeeds() {
+  if (!apiAvailable()) return;
+  const [all, following] = await Promise.all([apiGetFeed("all"), apiGetFeed("following")]);
+  if (all) storeSet("feed-server", all.slice(0, 50));
+  if (following) storeSet("feed-server-following", following.slice(0, 50));
+  setFeedVer((v) => v + 1);
+}
+async function addFeedPost(text) {
+  if (apiAvailable()) {
+    const post = await apiCreatePost(text);
+    if (!post) {
+      addToast("Post could not be sent.");
+      return false;
+    }
+    const posts = storeGet("feed-server", []);
+    storeSet("feed-server", [post, ...posts].slice(0, 50));
+    syncServerEvents();
+    setFeedVer((v) => v + 1);
+    return true;
+  }
   const posts = getFeed();
   const post = { text, time: Date.now(), id: Date.now() };
   posts.unshift(post);
   storeSet("feed", posts.slice(0, 50));
   emit("feed_post", "feed", { id: post.id, text: post.text.slice(0, 80) });
   setFeedVer((v) => v + 1);
+  return true;
 }
 subscribe(() => {
   setInboxVer((v) => v + 1);
@@ -292,7 +322,22 @@ startNotifications((note) => {
   ];
 }
 function userPost(x) {
-  const id = getIdentity(); return { who: id.name, handle: id.handle, badge: "you", body: x.text, time: new Date(x.time).toLocaleTimeString(), likes: "0", reposts: "0", replies: "0", views: "0" };
+  const id = getIdentity();
+  const fromServer = x.author !== undefined || x.createdAt !== undefined;
+  const who = fromServer ? (x.author || id.name) : id.name;
+  const handle = fromServer ? (x.handle || id.handle) : id.handle;
+  const when = x.createdAt ? new Date(x.createdAt).toLocaleTimeString() : new Date(x.time).toLocaleTimeString();
+  return {
+    who,
+    handle,
+    badge: who === id.name ? "you" : "",
+    body: x.text,
+    time: when,
+    likes: String(x.likes !== undefined ? x.likes : "0"),
+    reposts: String(x.reposts !== undefined ? x.reposts : "0"),
+    replies: String(x.replies !== undefined ? x.replies : "0"),
+    views: String(x.views !== undefined ? x.views : "0")
+  };
 }
 function sourceWhy(e) {
   const s = (e.stack || "") + " " + (e.status || "");
@@ -346,16 +391,33 @@ function FeedCard({ p }) {
 }
 
 function Home() {
+  const [scope, setScope] = createSignal("all");
   const posts = createMemo(() => {
     feedVer();
+    scope();
+    if (apiAvailable() && scope() === "following") {
+      return storeGet("feed-server-following", []).map(userPost).slice(0, 12);
+    }
     return [...getFeed().map(userPost), ...seededPosts()].slice(0, 12);
   });
   const cont = createMemo(() => storeGet("recent", []).map(toolById).filter(Boolean).slice(0, 3));
+  async function switchScope(next) {
+    setScope(next);
+    const data = await apiGetFeed(next);
+    if (data) storeSet(next === "all" ? "feed-server" : "feed-server-following", data.slice(0, 50));
+    setFeedVer((v) => v + 1);
+  }
   return (
     <>
       <Show when={cont().length}>
         <h3>Continue — pick up where you left off</h3>
         <div class="cards"><For each={cont()}>{(t) => <ToolCard t={t} />}</For></div>
+      </Show>
+      <Show when={serverMode()}>
+        <div class="tabs">
+          <button type="button" class={"tab" + (scope() === "all" ? " on" : "")} onClick={() => switchScope("all")}>Everyone</button>
+          <button type="button" class={"tab" + (scope() === "following" ? " on" : "")} onClick={() => switchScope("following")}>Following</button>
+        </div>
       </Show>
       <div><For each={posts()}>{(p) => <FeedCard p={p} />}</For></div>
       <p class="meta"><a href="#/segments">Browse all {catalog().length} segments →</a></p>
@@ -556,7 +618,10 @@ function ToolsFiltered(props) {
 function Profile() {
   const posts = createMemo(() => {
     feedVer();
-    return getFeed();
+    const all = getFeed();
+    if (!apiAvailable()) return all;
+    const me = getIdentity().name.toLowerCase();
+    return all.filter((x) => String(x.author || "").toLowerCase() === me);
   });
   const favCount = createMemo(() => {
     favVer();
@@ -567,12 +632,46 @@ function Profile() {
   const [name, setName] = createSignal(ident().name || "");
   const [handle, setHandle] = createSignal(ident().handle || "@d5_iel");
   const [msg, setMsg] = createSignal("");
-  function saveProfile() {
+  const [social, setSocial] = createSignal({ following: [], followers: [] });
+  async function refreshSocial() {
+    if (!apiAvailable()) return;
+    const data = await apiSocial();
+    if (data) setSocial(data);
+  }
+  createEffect(() => {
+    feedVer();
+    refreshSocial();
+  });
+  async function toggleServerFollow(nm) {
+    const isFollowing = social().following.includes(nm);
+    const data = isFollowing ? await apiUnfollow(nm) : await apiFollow(nm);
+    if (data && Array.isArray(data.following)) {
+      setSocial((s) => ({ ...s, following: data.following }));
+      emit("follow_changed", "social", { name: nm, following: !isFollowing });
+      setFeedVer((v) => v + 1);
+      refreshServerFeeds();
+    }
+  }
+  async function saveProfile() {
     const nextName = name().trim() || "d5niel";
     let nextHandle = handle().trim() || "@d5_iel";
     if (!nextHandle.startsWith("@")) nextHandle = "@" + nextHandle;
+    const serverUser = apiAvailable() ? await apiUser() : null;
+    if (serverUser) {
+      const saved = await apiSaveProfile({ name: nextName, handle: nextHandle });
+      if (!saved) {
+        setMsg("Could not save on server.");
+        return;
+      }
+      await syncIdentity();
+      emit("profile_updated", "profile", { name: saved.name });
+      setInboxVer((v) => v + 1);
+      setMsg("Saved.");
+      return;
+    }
     setIdentity({ name: nextName, handle: nextHandle });
     emit("profile_updated", "profile", { name: nextName });
+    setInboxVer((v) => v + 1);
     setMsg("Saved.");
   }
   return (
@@ -591,9 +690,23 @@ function Profile() {
         <button type="button" onClick={saveProfile}>Save identity</button>
         <Show when={msg()}><p class="meta">{msg()}</p></Show>
       </div>
+      <Show when={serverMode()}>
+        <h3>Social</h3>
+        <p class="meta">Following {social().following.length} · Followers {social().followers.length}</p>
+        <div class="cards">
+          <For each={social().followers}>{(nm) => (
+            <div class="card">
+              <strong>{nm}</strong>{" "}
+              <button type="button" onClick={() => toggleServerFollow(nm)}>
+                {social().following.includes(nm) ? "Unfollow" : "Follow"}
+              </button>
+            </div>
+          )}</For>
+        </div>
+      </Show>
       <h3>Your posts</h3>
       <Show when={posts().length} fallback={<p class="meta">No posts yet - use the composer above.</p>}>
-        <For each={posts()}>{(x) => <FeedCard p={{ ...userPost(x), time: new Date(x.time).toLocaleString() }} />}</For>
+        <For each={posts()}>{(x) => <FeedCard p={{ ...userPost(x), time: x.createdAt ? new Date(x.createdAt).toLocaleString() : new Date(x.time).toLocaleString() }} />}</For>
       </Show>
       <Show when={rec().length}>
         <h3>Recent</h3>
@@ -646,10 +759,11 @@ function addToast(text) {
   setToasts((all) => [toast, ...all].slice(0, 3));
   setTimeout(() => setToasts((all) => all.filter((t) => t.id !== toast.id)), 3200);
 }
-function doPost() {
+async function doPost() {
   const txt = draft().trim();
   if (!txt) return;
-  addFeedPost(txt);
+  const ok = await addFeedPost(txt);
+  if (ok === false) return;
   setDraft("");
   if ((location.hash || "#/") !== "#/") location.hash = "#/";
 }
@@ -760,6 +874,28 @@ function safeDecode(s) {
 }
 export default function App() {
   ensureCatalog();
+  let disposed = false;
+  let stopStream = null;
+  checkApi().then((ok) => {
+    if (!ok || disposed) return;
+    syncIdentity();
+    refreshServerFeeds();
+    syncServerEvents();
+    stopStream = apiStream((change) => {
+      if (!change || !change.kind) return;
+      if (change.kind === "events") {
+        setInboxVer((v) => v + 1);
+        syncServerEvents();
+      } else {
+        setFeedVer((v) => v + 1);
+        refreshServerFeeds();
+      }
+    });
+  });
+  onCleanup(() => {
+    disposed = true;
+    if (stopStream) stopStream();
+  });
   const hash = useHash();
   const route = createMemo(() => {
     const h = hash() || "#/";
