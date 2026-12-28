@@ -298,20 +298,8 @@ export function ViewSplitwise() {
 // it is a plain grid with no text of its own
 // it closes after the people loop line
           <table>
-// L061: this line shows the head row of the rest table
-// it names the person side and the sum side
-// it sits first inside the rest table block
-// it helps read the rows that come next
             <tr><th>Person</th><th>Saldo</th></tr>
-// L062: this line shows one row per person with rest sum
-// it walks the people list in order
-// it calls the rest helper for each person row
-// it shows the sum with two digits after dot
             <For each={db().users}>{(u) => <tr><td>{u}</td><td>{balance(u).toFixed(2)}</td></tr>}</For>
-// L063: this line ends the rest sum table block
-// it closes the grid opened above
-// it sits right before the end of the show block
-// it returns flow to the outer show part
           </table>
 // L064: this line ends the rest sum show block
 // it closes the show or dummy logic above
@@ -333,20 +321,8 @@ export function ViewSplitwise() {
 // it is a plain grid with no text of its own
 // it closes after the cost loop line
           <table>
-// L068: this line shows the head row of the cost table
-// it names what sum from and shared with sides
-// it sits first inside the cost table block
-// it helps read the rows that come next
             <tr><th>Was</th><th>Betrag</th><th>Von</th><th>Geteilt mit</th></tr>
-// L069: this line shows one row per cost entry in turn
-// it walks the cost list in saved order
-// it shows note sum payer and member names
-// it joins member names with commas for calm read
             <For each={db().expenses}>{(x) => <tr><td>{x.desc}</td><td>{x.amount.toFixed(2)}</td><td>{x.payer}</td><td>{x.members.join(", ")}</td></tr>}</For>
-// L070: this line ends the cost table block
-// it closes the grid opened above
-// it sits right before the end of the show block
-// it returns flow to the outer show part
           </table>
 // L071: this line ends the cost show block
 // it closes the show or dummy logic above
@@ -368,20 +344,8 @@ export function ViewSplitwise() {
 // it is a plain grid with no text of its own
 // it closes after the pay loop line
           <table>
-// L075: this line shows the head row of the pay table
-// it names the from to side and the sum side
-// it sits first inside the pay table block
-// it helps read the rows that come next
             <tr><th>Von → An</th><th>Betrag</th></tr>
-// L076: this line shows one row per pay entry in turn
-// it walks the pay list in saved order
-// it shows sender taker and sum for each pay
-// it shows the sum with two digits after dot
             <For each={db().payments}>{(p) => <tr><td>{p.from} → {p.to}</td><td>{p.amount.toFixed(2)}</td></tr>}</For>
-// L077: this line ends the pay table block
-// it closes the grid opened above
-// it sits right before the end of the show block
-// it returns flow to the outer show part
           </table>
 // L078: this line ends the pay show block
 // it closes the show or dummy logic above
