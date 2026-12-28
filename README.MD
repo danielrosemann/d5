@@ -1,3 +1,22 @@
+# d5
+
+Daniel's super-app in one repository: years of experiments, tools and ideas merged into one connected app — one shell, one shared data and identity layer, and every project as a segment inside it, not a launcher that points elsewhere. d + 5 letters = daniel.
+
+**What you need:** Node.js 18+.
+
+**Run it (one command):**
+
+```bash
+git clone https://github.com/danielrosemann/d5.git && cd d5/app && npm install && npm run dev
+# open http://localhost:5173
+```
+
+**What actually runs today:** one app shell (`app/src/`) cataloguing every segment in a shared registry, with shared state between services. Segments that cannot run inside the app yet stay as standalone modules under `app/segments/`; `docs/INTEGRATION.md` lists the per-segment status and planned rewrites, `docs/SHELL.md` explains the shell, `docs/UNIFICATION.md` records how the merge was done. The social core (posts, follows, profiles) is the first slice; chats, groups and mini-apps follow once that usage works.
+
+**New here?** Run the app, click through the segments, then read `docs/SHELL.md`. Every merged project's own README is kept in full below — nothing was deleted, only merged or archived.
+
+---
+
 DO NOT DELETE ANY FEATURES JUST MERGE THEM (or archive) 
 
 alles in klare microservices
@@ -44,8 +63,8 @@ d5 (formerly d5) is written and maintained by **Daniel Rosemann** (also committe
 
 Other names in the Git history, so there is no confusion:
 
-- **Dev Coder** (`vicarious.catshark.aokd@hidingmail.com`, 11 commits, Mar–Apr 2026) is Daniel Rosemann himself — a temporary Git configuration, as he confirms in the [InfraPilot contributor records](C:/Users/danie/OneDrive/Documents/d5/app/segments/github/infra-pilot/README.md) ("Historical contributor records").
-- **InfraPilot**: Server-Filter, Tonchain and coderabbitai[bot] appear in its history. None of their content remains in the current tree (not just "mostly" — entirely absent): Server-Filter (2 commits, 2025-03-15, `test` / `remove test`, each touching only `README.md`) cancels out — pre-test and post-remove blobs are identical (`45aeca9…`). Tonchain (1 commit, `887215e5`, 2026-05-21, added `docs/triage.md` + 2 lines in `CONTRIBUTING.md`) is absent from current `main`; the [InfraPilot README](C:/Users/danie/OneDrive/Documents/d5/app/segments/github/infra-pilot/README.md) records the guide was omitted from the MIT tree pending separate permission. coderabbitai[bot] (3 commits, PRs #29 / #34 / #242, added `tests/legacy/test_config_modules.py` and `tests/legacy/test_core_modules.py`): those paths and `tests/legacy/` are absent from current `main` — deleted, not rewritten. Their commits are not deleted or rewritten and may remain visible in GitHub's contributor graph.
+- **Dev Coder** (`vicarious.catshark.aokd@hidingmail.com`, 11 commits, Mar–Apr 2026) is Daniel Rosemann himself — a temporary Git configuration, as he confirms in the [InfraPilot contributor records](C:/Users/danie/OneDrive/Documents/d5/app/segments/github/kranwerk (formerly infra-pilot)/README.md) ("Historical contributor records").
+- **InfraPilot**: Server-Filter, Tonchain and coderabbitai[bot] appear in its history. None of their content remains in the current tree (not just "mostly" — entirely absent): Server-Filter (2 commits, 2025-03-15, `test` / `remove test`, each touching only `README.md`) cancels out — pre-test and post-remove blobs are identical (`45aeca9…`). Tonchain (1 commit, `887215e5`, 2026-05-21, added `docs/triage.md` + 2 lines in `CONTRIBUTING.md`) is absent from current `main`; the [InfraPilot README](C:/Users/danie/OneDrive/Documents/d5/app/segments/github/kranwerk (formerly infra-pilot)/README.md) records the guide was omitted from the MIT tree pending separate permission. coderabbitai[bot] (3 commits, PRs #29 / #34 / #242, added `tests/legacy/test_config_modules.py` and `tests/legacy/test_core_modules.py`): those paths and `tests/legacy/` are absent from current `main` — deleted, not rewritten. Their commits are not deleted or rewritten and may remain visible in GitHub's contributor graph.
 - **ed-docs**: Greg Nietsky appears in its history (1 commit, `22635d83`, 2013, "Add Upstream ED", adding the GNU ed C sources plus `doc/ed.1` / `doc/ed.texinfo`). The project was later rewritten in React and the original code Greg's commit relates to is no longer there. The old documentation was removed, not left outdated: current [ed-docs](C:/Users/danie/OneDrive/Documents/d5/app/segments/github/ed-docs/README.md) contains only `web/` (React 18), `COPYING`, and `README.md` — no `.c` sources and no texinfo/man pages remain (see "Entstehung" in the ed-docs README: PR #3 removed everything except the React TUI).
 - Bots and AI in the history: dependabot[bot] (165 author commits), github-actions[bot] (6), gpt-engineer-app[bot] (6), coderabbitai[bot] (3 author commits + 23 `Co-authored-by` trailers), Copilot (16 trailers) and Copilot Autofix / github-advanced-security[bot] (60 trailers) as co-authors only, Muse Spark (34 trailers, co-author only) and Muse Code (author + co-author: 6 author commits + 99 trailers, `muse-code@meta.com`), and T3 Code (3 checkpoint commits, 2026-05-11, `t3 checkpoint ref=…` turns 0–2 — tool checkpoint artifacts, not product features). GitHub (`noreply@github.com`) appears as committer on 616 web merges, never as author. Daniel's own co-author trailers (`Daniel Rosemann`, `d.rosemann`, `drosemann`) also occur alongside direct author commits.
 
@@ -55,7 +74,81 @@ All project licenses collected in one file: [ALL-LICENSES.md](ALL-LICENSES.md). 
 
 ## All projects
 
-Every merged project's own README follows below, one after another.
+Every merged project's own README follows below, one after another, in a uniform structure: category, stack, folder, status, then the project's own text.
+
+- chat
+- super-fast-ai-chat
+- talkativecloud
+- gpt-5-mini-game
+- web-scraping-chatbot
+- bodymassindex
+- calculator
+- chat app
+- die_klasse_bruch
+- drachen-im-asphalt
+- goose-desktop-companion
+- Kilometerzähler
+- modernize-website-design
+- Rebioot
+- tokyo-metro-pricing
+- wetter-daten-analyse
+- browser game
+- online-game-backend
+- tamagotchi-game
+- aktienwerk
+- hosting-club-discord-bot
+- hosting-club-redesign
+- hosting-club-site
+- minisaas
+- secure-vps-setup
+- uptime-site
+- ai-chat-webui
+- cooperating-screen
+- drosemann
+- ed-docs
+- forgecms
+- forum-for-nerds
+- blog
+- BlogForge
+- blog-forum-with-z.ai
+- blog-website-frontend---backend
+- Forumino
+- kranwerk (formerly infra-pilot)
+- stranded-horizons
+- streuland
+- fun_ccna_learning
+- it-security-learning-platform
+- katzen_python
+- pseudocode
+- python-code
+- TraumaLang
+- arena-auto-reset
+- bedwars
+- buildffa-revamp
+- clan-wars
+- locate-structure-minecraft
+- tnt-remover
+- d5niel
+- jonathan-site
+- portfolio
+- link shortener
+- NoteNest
+- PhotoShare
+- ShareBox
+- OLD-party-planner
+- Party Planner
+- scalable-ArnoldC-ecommerce
+- audio_visualizer
+- ClearCall
+- data-optimization
+- ui-optimization
+- youtube-downloader
+- Zimbu-Port
+- Goose-Port
+- 5-minute quickstart
+- Supported tools and platforms
+- Resources
+- Star history
 
 ---
 
@@ -67,16 +160,16 @@ Standalone for now: Python app. Planned port into the d5 app.
 
 ### KI Assistant
 
-Ein interaktiver KI-Chatbot, der die OpenAI API nutzt, um intelligente Konversationen zu ermÃ¶glichen.
+Ein interaktiver KI-Chatbot, der die OpenAI API nutzt, um intelligente Konversationen zu ermöglichen.
 
 #### ðŸŒŸ Features
 
 - Echtzeit-Chat-Interface
 - Integration mit OpenAI GPT-3.5
 - Responsive Design
-- Markdown-UnterstÃ¼tzung
+- Markdown-Unterstützung
 - Fehlerbehandlung
-- Einfache BenutzeroberflÃ¤che
+- Einfache Benutzeroberfläche
 
 #### ðŸ› ï¸ Technologie-Stack
 
@@ -87,7 +180,7 @@ Ein interaktiver KI-Chatbot, der die OpenAI API nutzt, um intelligente Konversat
 
 #### ðŸ“‹ Voraussetzungen
 
-- Python 3.10 oder hÃ¶her
+- Python 3.10 oder höher
 - OpenAI API Key
 - Moderne Webbrowser
 - pip (Python Package Manager)
@@ -107,12 +200,12 @@ Ein interaktiver KI-Chatbot, der die OpenAI API nutzt, um intelligente Konversat
    python3 -m venv venv
    source venv/bin/activate
 
-3. **AbhÃ¤ngigkeiten installieren**
+3. **Abhängigkeiten installieren**
    pip install -r requirements.txt
 
 4. **Umgebungsvariablen konfigurieren**
    - Erstellen Sie eine `.env` Datei im Hauptverzeichnis
-   - FÃ¼gen Sie Ihren OpenAI API Key hinzu:
+   - Fügen Sie Ihren OpenAI API Key hinzu:
      OPENAI_API_KEY=your_api_key_here
 
 #### ðŸš€ Verwendung
@@ -127,15 +220,15 @@ Ein interaktiver KI-Chatbot, der die OpenAI API nutzt, um intelligente Konversat
 #### ðŸ’¡ Beispiel-Interaktion
 
 1. Geben Sie Ihre Frage in das Textfeld ein
-2. Klicken Sie auf "Senden" oder drÃ¼cken Sie Enter
+2. Klicken Sie auf "Senden" oder drücken Sie Enter
 3. Warten Sie auf die KI-Antwort
-4. FÃ¼hren Sie die Konversation fort
+4. Führen Sie die Konversation fort
 
 #### ðŸ”§ Konfiguration
 
-Die Anwendung kann Ã¼ber verschiedene Umgebungsvariablen konfiguriert werden:
+Die Anwendung kann über verschiedene Umgebungsvariablen konfiguriert werden:
 
-- `OPENAI_API_KEY`: Ihr OpenAI API SchlÃ¼ssel
+- `OPENAI_API_KEY`: Ihr OpenAI API Schlüssel
 - `FLASK_ENV`: Entwicklungs- oder Produktionsumgebung
 - `FLASK_DEBUG`: Debug-Modus (0 oder 1)
 
@@ -146,7 +239,7 @@ Die Anwendung kann Ã¼ber verschiedene Umgebungsvariablen konfiguriert werden:
 - `src/static/`: Statische Dateien (CSS, JavaScript, etc.)
 - `src/templates/`: HTML-Templates
 - `src/.env`: Umgebungsvariablen
-- `src/requirements.txt`: AbhÃ¤ngigkeiten
+- `src/requirements.txt`: Abhängigkeiten
 
 #### ðŸ“‚ Projektstruktur
 
@@ -155,11 +248,11 @@ Die Anwendung kann Ã¼ber verschiedene Umgebungsvariablen konfiguriert werden:
 - `src/static/js/`: JavaScript
 - `src/templates/`: HTML-Templates
 - `src/.env`: Umgebungsvariablen
-- `src/requirements.txt`: AbhÃ¤ngigkeiten
+- `src/requirements.txt`: Abhängigkeiten
 
 #### ðŸ¤ Beitragen
 
-BeitrÃ¤ge sind willkommen! Bitte folgen Sie diesen Schritten:
+Beiträge sind willkommen! Bitte folgen Sie diesen Schritten:
 
 1. Fork des Repositories
 2. Erstellen Sie einen Feature-Branch (`git checkout -b feature/AmazingFeature`)
@@ -169,14 +262,14 @@ BeitrÃ¤ge sind willkommen! Bitte folgen Sie diesen Schritten:
 
 #### ðŸ“ Lizenz
 
-Dieses Projekt ist unter der MIT-Lizenz lizenziert - siehe die LICENSEDatei fÃ¼r Details.
+Dieses Projekt ist unter der MIT-Lizenz lizenziert - siehe die LICENSEDatei für Details.
 
 #### ðŸ”® ZukÃ¼nftige Features
 
 - [ ] Benutzerauthentifizierung
 - [ ] Chat-Verlauf Speicherung
-- [ ] UnterstÃ¼tzung fÃ¼r verschiedene KI-Modelle
-- [ ] Dateiupload-FunktionalitÃ¤t
+- [ ] Unterstützung für verschiedene KI-Modelle
+- [ ] Dateiupload-Funktionalität
 - [ ] Spracherkennung
 - [ ] Code Highlighting
 - [ ] Typing Indikatoren
@@ -193,9 +286,9 @@ Bei Fragen oder Problemen:
 
 #### ðŸ™ Danksagungen
 
-- OpenAI fÃ¼r die GPT-3.5 API
+- OpenAI für die GPT-3.5 API
 - Flask-Team fÃ¼r das groÃŸartige Framework
-- Alle Mitwirkenden und UnterstÃ¼tzer
+- Alle Mitwirkenden und Unterstützer
 
 ---
 
@@ -923,26 +1016,26 @@ Standalone for now: Python app. Planned port into the d5 app.
 
 ### Drachen im Asphalt
 
-Ein textbasiertes Krimi-Adventure in Python. Das Projekt kombiniert Story-Entscheidungen, Missionsfortschritt und persistente SpielstÃ¤nde in einer modularen Codebasis.
+Ein textbasiertes Krimi-Adventure in Python. Das Projekt kombiniert Story-Entscheidungen, Missionsfortschritt und persistente Spielstände in einer modularen Codebasis.
 
-#### ProjektÃ¼berblick
+#### Projektüberblick
 
 **Drachen im Asphalt** ist ein deutschsprachiges Terminal-Spiel mit Fokus auf:
 
-- erzÃ¤hlerische Progression Ã¼ber Kapitel,
+- erzählerische Progression über Kapitel,
 - ein Missions- und Begegnungssystem,
 - Charakterentwicklung inklusive Ressourcen- und Risiko-Management,
-- speicherbare SpielstÃ¤nde (JSON-basiert).
+- speicherbare Spielstände (JSON-basiert).
 
-Die Handlung spielt in einer fiktiven, neongeprÃ¤gten KÃ¼stenstadt mit verschiedenen Bezirken und eskalierenden Konsequenzen fÃ¼r Spielerentscheidungen.
+Die Handlung spielt in einer fiktiven, neongeprägten Küstenstadt mit verschiedenen Bezirken und eskalierenden Konsequenzen für Spielerentscheidungen.
 
 #### Features / Zweck
 
 - Zwei spielbare Protagonisten mit unterschiedlichen Startwerten.
-- Modulares DomÃ¤nenmodell (`characters`, `missions`, `districts`, `effects`, `story`, `game`, `ui`).
-- Persistenz fÃ¼r Spielstand und Story-Fortschritt.
+- Modulares Domänenmodell (`characters`, `missions`, `districts`, `effects`, `story`, `game`, `ui`).
+- Persistenz für Spielstand und Story-Fortschritt.
 - Textausgabe mit Lesemodi und optionaler Bildschirmbereinigung.
-- Automatisierte Tests fÃ¼r Kernarchitektur und Save/Load-Verhalten.
+- Automatisierte Tests für Kernarchitektur und Save/Load-Verhalten.
 
 #### Installation
 
@@ -978,7 +1071,7 @@ source .venv/bin/activate
 pip install -U pip pytest
 ```
 
-Tests ausfÃ¼hren:
+Tests ausführen:
 
 ```bash
 PYTHONPATH=. pytest -q
@@ -991,7 +1084,7 @@ Das Projekt nutzt aktuell keine externe `.env`-Konfiguration. Relevante Datenque
 - `data/dragon.json`: persistente Drachen-/Bossdaten
 - Savegames werden zur Laufzeit als JSON im Arbeitsverzeichnis abgelegt
 
-Empfehlung fÃ¼r BeitrÃ¤ge: Laufzeitdaten nicht versionieren und stattdessen reproduzierbar erzeugen.
+Empfehlung für Beiträge: Laufzeitdaten nicht versionieren und stattdessen reproduzierbar erzeugen.
 
 #### Build- / Run-Instruktionen
 
@@ -1002,13 +1095,13 @@ Dieses Projekt erzeugt keine distributierten Build-Artefakte. Der empfohlene Abl
 3. Spiel direkt per `python -m src.main` starten
 4. Tests per `PYTHONPATH=. pytest -q` validieren
 
-Falls frÃ¼her generierte oder temporÃ¤re Dateien im Repository enthalten waren, wurden sie entfernt. Sie sollen lokal neu erzeugt statt eingecheckt werden.
+Falls früher generierte oder temporäre Dateien im Repository enthalten waren, wurden sie entfernt. Sie sollen lokal neu erzeugt statt eingecheckt werden.
 
 #### Troubleshooting
 
 ##### `ModuleNotFoundError: No module named 'src'`
 
-FÃ¼hre Tests mit gesetztem `PYTHONPATH` aus:
+Führe Tests mit gesetztem `PYTHONPATH` aus:
 
 ```bash
 PYTHONPATH=. pytest -q
@@ -1022,7 +1115,7 @@ Stelle sicher, dass das Terminal UTF-8 verwendet.
 
 Das ist beim ersten Start normal. Starte ein neues Spiel und speichere danach.
 
-#### ZusÃ¤tzliche Dokumentation
+#### Zusätzliche Dokumentation
 
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) â€“ Beitragshinweise
 - [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) â€“ Verhaltensregeln
@@ -1414,31 +1507,31 @@ Standalone module: kept as-is, integration not yet planned in detail.
 Backend of https://github.com/DaaanielTV/online-game-frontend
 
 
-Basierend auf dem Codebase werde ich eine REST API und WebSocket-Integration fÃ¼r das Backend vorschlagen. Hier ist die Implementierung:
+Basierend auf dem Codebase werde ich eine REST API und WebSocket-Integration für das Backend vorschlagen. Hier ist die Implementierung:
 
 Zuerst erweitern wir den Express Server um API Routes:
-Dann erstellen wir einen API Client fÃ¼r das Frontend:
+Dann erstellen wir einen API Client für das Frontend:
 Integration in die Game Engine:
 Aktualisieren der package.json:
 Diese Implementierung bietet:
 
-REST API fÃ¼r spielstandunabhÃ¤ngige Operationen
-WebSocket fÃ¼r Echtzeit-Spielkommunikation
+REST API für spielstandunabhängige Operationen
+WebSocket für Echtzeit-Spielkommunikation
 Client-seitige API-Wrapper-Klasse
 Integration in die Game Engine
 Behandlung von Verbindungen/Trennungen
-Raum-Management fÃ¼r Multiplayer
+Raum-Management für Multiplayer
 Position-Synchronisation zwischen Spielern
 Um es zu verwenden:
 
-Installiere die neuen AbhÃ¤ngigkeiten: npm install
+Installiere die neuen Abhängigkeiten: npm install
 Starte den Server: npm start
 Im Frontend wird die GameAPI-Klasse automatisch von der Game Engine verwendet
-Die Kommunikation lÃ¤uft Ã¼ber:
+Die Kommunikation läuft über:
 
-HTTP/REST fÃ¼r spielstandunabhÃ¤ngige Aktionen
-WebSocket fÃ¼r Echtzeit-Gameplay
-JSON fÃ¼r Datenaustausch
+HTTP/REST für spielstandunabhängige Aktionen
+WebSocket für Echtzeit-Gameplay
+JSON für Datenaustausch
 
 const express = require('express');
 const path = require('path');
@@ -1530,7 +1623,7 @@ server.listen(PORT, () => {
     console.log('Press Ctrl+C to stop');
 });
 
-Dann erstellen wir einen API Client fÃ¼r das Frontend:
+Dann erstellen wir einen API Client für das Frontend:
 
 class GameAPI {
     constructor(baseURL = 'http://localhost:3000') {
@@ -1748,7 +1841,7 @@ Standalone for now: Python app. Planned port into the d5 app.
 
 > Automatisiert SEC-Meldungen, Kurse und verstÃ¤ndliche ErklÃ¤rungen fÃ¼r 100 groÃŸe US-Unternehmen. Nur Python Standardbibliothek + SQLite, serverseitig gerendert.
 
-Kein Bloomberg Terminal Clone, keine Anlageberatung, kein Node.js Dependency Hell. Einfach SEC EDGAR + Kurse + optional KI-ErklÃ¤rung auf Deutsch.
+Kein Bloomberg Terminal Clone, keine Anlageberatung, kein Node.js Dependency Hell. Einfach SEC EDGAR + Kurse + optional KI-Erklärung auf Deutsch.
 
 ##### Entstehung
 
@@ -1758,7 +1851,7 @@ Deshalb auch nur stdlib + SQLite, bewusst simpel.
 
 ##### Was ist das? / Was ist das nicht?
 
-**Ist:** Automatischer Worker der SEC + Yahoo Finance Chart + optional FMP Transkripte + optional Ollama fÃ¼r ErklÃ¤rungen zieht, in `data/aktienwerk.sqlite3` speichert und als schnelle SSR Seiten + JSON API + Sitemap + Schema.org ausliefert.
+**Ist:** Automatischer Worker der SEC + Yahoo Finance Chart + optional FMP Transkripte + optional Ollama für Erklärungen zieht, in `data/aktienwerk.sqlite3` speichert und als schnelle SSR Seiten + JSON API + Sitemap + Schema.org ausliefert.
 
 **Ist nicht:** Keine Echtzeit-BÃ¶rse, keine garantierten Kurse (Yahoo kann verzÃ¶gert sein), keine Anlageberatung. Automatische ErklÃ¤rungen kÃ¶nnen Fehler enthalten â€“ Originalmeldung ist maÃŸgeblich.
 
@@ -1806,12 +1899,12 @@ Auf Prod den Worker als dauerhaften Dienst laufen lassen.
 
 ##### Datenquellen und Aktualisierung
 
-- **SEC EDGAR:** Ã¶ffentliche Zuordnung + aktuelle Filings. Textuell erfasst, in SQLite.
-- **Yahoo Finance:** Schlusskurse, nicht garantiert/verzÃ¶gert.
+- **SEC EDGAR:** öffentliche Zuordnung + aktuelle Filings. Textuell erfasst, in SQLite.
+- **Yahoo Finance:** Schlusskurse, nicht garantiert/verzögert.
 - **FMP:** nur mit Key.
-- **Ollama:** lokal, deutsche ErklÃ¤rung.
+- **Ollama:** lokal, deutsche Erklärung.
 
-Nutzungsbedingungen + AktualitÃ¤t jeder Quelle beachten.
+Nutzungsbedingungen + Aktualität jeder Quelle beachten.
 
 ##### Seiten und API
 
@@ -1839,7 +1932,7 @@ Compose startet Webserver + Worker, teilen sich Volume `aktienwerk-data`. Port d
 - **SEC blockt:** `SEC_USER_AGENT` ohne Kontaktadresse? SEC will identifizierbaren Agent.
 - **Keine Transkripte:** `FMP_API_KEY` fehlt â€“ ist optional, dann einfach keine.
 - **Keine KI ErklÃ¤rungen:** `OLLAMA_URL` falsch oder Ollama nicht erreichbar â€“ fÃ¤llt zurÃ¼ck auf regelbasiert + loggt es.
-- **DB nicht gefunden:** `AKTIENWERK_DATA_DIR` prÃ¼fen, Volume in Compose gemounted?
+- **DB nicht gefunden:** `AKTIENWERK_DATA_DIR` prüfen, Volume in Compose gemounted?
 - **Kurse alt:** Yahoo verzÃ¶gert / Rate-Limit â€“ im Worker Log schauen.
 
 ##### Lizenz
@@ -1906,7 +1999,7 @@ Create your own Pterodactyl server with ease directly from Discord! âœ¨
         PTERODACTYL_API_URL=https://your.pterodactyl.domain
         PTERODACTYL_API_KEY=your_pterodactyl_api_key_here
 
-        # Discord Channel ID fÃ¼r Servererstellung
+        # Discord Channel ID für Servererstellung
         SERVER_CREATION_CHANNEL_ID=your_specific_channel_id_here
 
         # Rolle, die nach Servererstellung zugewiesen wird
@@ -1915,7 +2008,7 @@ Create your own Pterodactyl server with ease directly from Discord! âœ¨
         # Maximale Anzahl von Servern pro Benutzer
         MAX_SERVERS_PER_USER=1
 
-        # Pterodactyl Egg IDs fÃ¼r verschiedene Servertypen
+        # Pterodactyl Egg IDs für verschiedene Servertypen
         MINECRAFT_EGG_ID=1
         NODEJS_EGG_ID=2
         TEAMSPEAK_EGG_ID=3
@@ -2105,7 +2198,7 @@ Standalone module: kept as-is, integration not yet planned in detail.
 
 ### ðŸš€ VPS Setup â€“ YouTube Edition by Daniel
 
-Dieses Skript richtet deinen **Debian 12 VPS** in wenigen Minuten **produktionsbereit**, **sicher** und **einsatzfÃ¤hig** ein.
+Dieses Skript richtet deinen **Debian 12 VPS** in wenigen Minuten **produktionsbereit**, **sicher** und **einsatzfähig** ein.
 
 > ðŸ›¡ï¸ EnthÃ¤lt: SSH-Hardening, Firewall, Fail2Ban, Swap, Webserver (NGINX, PHP, MariaDB), SSL (Certbot), Redis, Monitoring, Backups und mehr.
 
@@ -2173,7 +2266,7 @@ Web project: candidate to integrate into the d5 web app.
 
 AI Chat WebUI â€“ Lokal & Privat
 
-> Privacy-fokussiertes Chat-Interface fÃ¼r Ollama mit Workspace: Projekte,
+> Privacy-fokussiertes Chat-Interface für Ollama mit Workspace: Projekte,
 > Tasks, Memory und mehrere Chats â€“ mit Benutzerkonten auf selbst-gehostetem
 > Supabase. Kein Framework, pure JS.
 
@@ -2202,11 +2295,11 @@ Genau dafÃ¼r ist dieses Projekt: Kein Framework, pure JS, lokal chatten â€�
 - Modell pullen:
 ```bash
 ollama pull qwen2.5:0.5b
-### oder fÃ¼r private Tasks heute eher:
+### oder für private Tasks heute eher:
 ollama pull gemma3:4b
 ```
-- [Docker + Docker Compose](https://docs.docker.com/compose/install/) fÃ¼r das Supabase-Backend
-- Einen SMTP-Zugang fÃ¼r BestÃ¤tigungs- und Reset-Mails (oder `GOTRUE_MAILER_AUTOCONFIRM=true` nur fÃ¼r lokale Entwicklung)
+- [Docker + Docker Compose](https://docs.docker.com/compose/install/) für das Supabase-Backend
+- Einen SMTP-Zugang für Bestätigungs- und Reset-Mails (oder `GOTRUE_MAILER_AUTOCONFIRM=true` nur für lokale Entwicklung)
 
 ##### 2) Backend starten
 ```bash
@@ -2229,19 +2322,19 @@ npm start
 
 Browser Ã¶ffnen: `http://localhost:3000` â€“ Konto erstellen, loschatten.
 
-> Hinweis: `index.html` direkt zu Ã¶ffnen funktioniert nicht mehr fÃ¼r den Chat,
+> Hinweis: `index.html` direkt zu öffnen funktioniert nicht mehr für den Chat,
 > da die App Session-Tokens an `/api/generate` sendet. `npm start` ist der
-> einzige unterstÃ¼tzte Startweg.
+> einzige unterstützte Startweg.
 
 #### Warum heute noch relevant?
 
-FrÃ¼her wollte ich ALLES lokal hosten um ein paar Cent zu sparen. Heute nutze ich das Tool gezielt fÃ¼r:
+Früher wollte ich ALLES lokal hosten um ein paar Cent zu sparen. Heute nutze ich das Tool gezielt für:
 
 - **Private Notizen / sensible Daten** â€“ die nie zu OpenAI & Co sollen
 - **Offline Arbeit** â€“ im Zug, ohne Internet
 - **Low-Latency Tests** â€“ wenn ich schnell Modelle testen will ohne API Keys
 
-FÃ¼r den Rest: Cloud. GÃ¼nstiger und schneller.
+Für den Rest: Cloud. Günstiger und schneller.
 
 #### Tech Stack
 
@@ -2249,13 +2342,13 @@ FÃ¼r den Rest: Cloud. GÃ¼nstiger und schneller.
 - Modernes CSS mit Custom Properties
 - Async/Await + Ollama API
 - Responsive Design mit Hash-Routing
-- Backend: Express (statisch + Ollama-Proxy mit JWT-PrÃ¼fung)
+- Backend: Express (statisch + Ollama-Proxy mit JWT-Prüfung)
 - Daten & Auth: selbst-gehostetes Supabase (Postgres + GoTrue + PostgREST + Caddy-Gateway), Row Level Security pro Benutzer
 - Ollama API: `http://localhost:11434/api/generate`
 
 #### Workspace-Status
 
-Alle 8 Phasen sind umgesetzt: [`docs/WORKSPACE.md`](docs/WORKSPACE.md) beschreibt, was jede Phase geliefert hat. Sicherheits-Checks fÃ¼r Betreiber (u. a. Zwei-Benutzer-RLS-Nachweis): [`docs/RLS_PROOF.md`](docs/RLS_PROOF.md).
+Alle 8 Phasen sind umgesetzt: [`docs/WORKSPACE.md`](docs/WORKSPACE.md) beschreibt, was jede Phase geliefert hat. Sicherheits-Checks für Betreiber (u. a. Zwei-Benutzer-RLS-Nachweis): [`docs/RLS_PROOF.md`](docs/RLS_PROOF.md).
 
 Bewusst nicht enthalten: Cloud-Auth (Clerk/WorkOS), eigenes Passwort-Hashing, Prompt-Policing (dein Modell, deine Entscheidung), Kalender-/Mail-Integrationen.
 
@@ -2267,7 +2360,7 @@ App (`.env`):
 - `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_JWT_SECRET` (identisch zu `JWT_SECRET` im Stack)
 - `ALLOWED_ORIGIN`, optional `SITE_URL`/`APP_PUBLIC_URL`, `NODE_ENV`
 
-Im UI (Settings): Anzeigename, Theme, Standard-Modell, Datenexport, Demo-Daten bereinigen, alle eigenen Daten lÃ¶schen.
+Im UI (Settings): Anzeigename, Theme, Standard-Modell, Datenexport, Demo-Daten bereinigen, alle eigenen Daten löschen.
 
 #### Lizenz
 
@@ -2301,20 +2394,20 @@ Ich hatte einen Chat dazu, finde ihn nicht mehr â€“ habe auch eine lokale K
 
 Als OpenAI Codex gut genug und free wurde (zu geizig fÃ¼r $20 XD) habe ich die Idee einfach mal in Codex eingegeben und geschaut was rauskommt. Dann ein Repo draus gemacht. Kurzzeitig hieÃŸ es mal "LinkScreen â€“ Cross-Device Sharing" als ich alle Repos umbenennen wollte XD â€“ habe es aber schnell zurÃ¼ck umbenannt weil LinkScreen nach AI-generated Name klingt.
 
-**Was es wirklich ist:** Kein stumpfes Teams/Zoom Screen-Sharing, sondern echtes Co-Working: Multi-User Control, App-Level Sharing statt ganzer Desktop, Shared Workspace. Technisch: Flutter fÃ¼r App, WebRTC fÃ¼r fast latenzfreies P2P, Node.js Signaling.
+**Was es wirklich ist:** Kein stumpfes Teams/Zoom Screen-Sharing, sondern echtes Co-Working: Multi-User Control, App-Level Sharing statt ganzer Desktop, Shared Workspace. Technisch: Flutter für App, WebRTC für fast latenzfreies P2P, Node.js Signaling.
 
 ##### Was drin ist
 
-- Flutter App fÃ¼r Device Setup, Pairing, WebRTC Session Management
-- Node.js Signaling Server fÃ¼r WebSocket Peer Signaling (Docker-ready fÃ¼r VPS)
-- Leichter Web Client im Browser fÃ¼r Rooms
+- Flutter App für Device Setup, Pairing, WebRTC Session Management
+- Node.js Signaling Server für WebSocket Peer Signaling (Docker-ready für VPS)
+- Leichter Web Client im Browser für Rooms
 - Supabase-kompatible Backend Punkte
 
 ##### Features
 
 - Device Registrierung & Pairing Flow
 - WebRTC Offer/Answer + ICE Candidate Relay
-- Health & Stats Endpoints fÃ¼r Signaling
+- Health & Stats Endpoints für Signaling
 - Docker Deployment
 - Supabase Integration
 
@@ -2361,7 +2454,7 @@ cp signaling_server/.env.example signaling_server/.env
 
 ##### Konfiguration
 
-Wichtigste ENV Vars fÃ¼r Signaling Server:
+Wichtigste ENV Vars für Signaling Server:
 
 - `PORT` (default: `3000`)
 - `NODE_ENV` (`development` / `production`)
@@ -2403,7 +2496,7 @@ flutter build ios
 
 ##### Warum ich es heute auf Eis lege
 
-Ist ein geiles Konzept fÃ¼r Pair Programming / Remote Support fÃ¼r meine geplante Hosting-Firma, aber aktuell Fokus auf `infra-pilot` und FISI 2. Lehrjahr. Als One-Man-Show aus Codex generiert â€“ perfekt um zu zeigen dass ich auch Flutter + WebRTC kann, aber kein aktives Produkt.
+Ist ein geiles Konzept fÃ¼r Pair Programming / Remote Support fÃ¼r meine geplante Hosting-Firma, aber aktuell Fokus auf `kranwerk (formerly infra-pilot)` und FISI 2. Lehrjahr. Als One-Man-Show aus Codex generiert â€“ perfekt um zu zeigen dass ich auch Flutter + WebRTC kann, aber kein aktives Produkt.
 
 ##### Lizenz
 
@@ -2430,7 +2523,7 @@ Web project: candidate to integrate into the d5 web app.
 
 ### ed-docs
 
-> Offline-first writing workspace fÃ¼r Leute die Dokumente simpel und Commands explizit mÃ¶gen. Markdown im Browser, ein paar ed/vi Habits: `i`, `a`, `Esc`, `:w` und das gelegentliche `?`.
+> Offline-first writing workspace für Leute die Dokumente simpel und Commands explizit mögen. Markdown im Browser, ein paar ed/vi Habits: `i`, `a`, `Esc`, `:w` und das gelegentliche `?`.
 
 Kein Google Docs, kein Microsoft 365, kein Notion Clone. Kein Account, kein Server, kein Cloud Sync, keine Collaboration. Dein Text liegt nur in diesem Browser â€“ `:w` schreibt nach `localStorage`, Export als `.md` ist das Backup.
 
@@ -2508,14 +2601,14 @@ npm run preview
 - `help` â€“ Command Hilfe
 
 **Import/Export:**
-- `Export .md` lÃ¤dt Markdown Kopie runter
-- `Import .md` in der Library fÃ¼gt eine hinzu
+- `Export .md` lädt Markdown Kopie runter
+- `Import .md` in der Library fügt eine hinzu
 
 ##### Konfiguration
 
 Keine `.env` nÃ¶tig â€“ alles lokal. Wenn du Asset Pfade Ã¤nderst, in `web/` Vite Config + Editor Referenzen prÃ¼fen.
 
-Prod Build enthÃ¤lt Service Worker der App Shell + Assets cached.
+Prod Build enthält Service Worker der App Shell + Assets cached.
 
 ##### Build / Run
 
@@ -2536,9 +2629,9 @@ Keine kompilierten Artifacts im Repo â€“ lokal regenerieren.
 ##### Zukunft â€“ Kein Versprechen, nur Ideen
 
 - Bessere Portability + klare lokale Backups
-- Optionaler, sicherer File Transfer und gehosteter Sync fÃ¼r kleine Nische (erst GesprÃ¤che mit echten Kunden)
+- Optionaler, sicherer File Transfer und gehosteter Sync für kleine Nische (erst Gespräche mit echten Kunden)
 - Explizite Conflict Copies + Recovery statt silent overwrite bei offline edits
-- Shared Editing, Comments, reichere BlÃ¶cke wenn Core Workflow sich beweist
+- Shared Editing, Comments, reichere Blöcke wenn Core Workflow sich beweist
 
 Jeglicher Sync / Collaboration bleibt optional â€“ lokale Docs + Core Editor sollen immer offline funktionieren.
 
@@ -2593,9 +2686,9 @@ Ich wollte immer einen eigenen Blog statt WordPress â€“ leicht, selbst geho
 - User Registrierung & Login
 - Admin Content Verwaltung
 - Post Workflow: `draft`, `scheduled`, `published`, `archived`
-- Vorschau fÃ¼r unverÃ¶ffentlichte Posts
+- Vorschau für unveröffentlichte Posts
 - SEO-freundliche Slugs, Bootstrap Responsive UI
-- Bild Uploads fÃ¼r Posts
+- Bild Uploads für Posts
 
 ##### Repo Aufbau
 - `app/` â€“ Flask App (Blueprints, Models, App Factory)
@@ -2646,7 +2739,7 @@ docker compose -f docker-compose.enterprise.yml up -d --build
 
 - Einstieg: `http://localhost` (Port 80)
 - Backend: `forgecms-a`, `forgecms-b`
-- Shared Uploads Volume fÃ¼r beide Apps + NGINX
+- Shared Uploads Volume für beide Apps + NGINX
 
 Stop:
 ```bash
@@ -2681,7 +2774,7 @@ cp .env.example .env
 flask db upgrade
 flask run
 ```
-LÃ¤uft auf `http://127.0.0.1:5000`.
+Läuft auf `http://127.0.0.1:5000`.
 
 #### Admin User anlegen
 ```bash
@@ -2908,7 +3001,7 @@ Separate repos, separate domains, deliberately untouched:
 
 - `forgecms` â€” Flask blog/CMS with MariaDB. A cousin of BlogForge with its
   own history; stays independent.
-- `infra-pilot` â€” Docker-native infrastructure control plane (fleet
+- `kranwerk (formerly infra-pilot)` â€” Docker-native infrastructure control plane (fleet
   management, monitoring, remediation). Different domain entirely, and the
   vehicle for the long-term company plan.
 - `streuland` â€” Paper Minecraft plugin for natural plots. Different domain.
@@ -3384,7 +3477,7 @@ Stelle sicher, dass du CORS (Cross-Origin Resource Sharing) im PHPâ€‘Backen
 header("Access-Control-Allow-Origin: *");
 
 
-FÃ¼r Produktionssysteme solltest du CORS jedoch restriktiver konfigurieren.
+Für Produktionssysteme solltest du CORS jedoch restriktiver konfigurieren.
 
 ---
 
@@ -3422,15 +3515,15 @@ Check out the [Convex docs](https://docs.convex.dev/) for more information on ho
 
 ---
 
-## infra-pilot
+## kranwerk (formerly infra-pilot)
 
-Category: github-repos - Stack: Python, Web/JS - Folder: `app/segments/github/infra-pilot`
+Category: github-repos - Stack: Python, Web/JS - Folder: `app/segments/github/kranwerk (formerly infra-pilot)`
 
 Standalone for now: Python app. Planned port into the d5 app.
 
 ### Infra Pilot
 
-[![CI](https://github.com/drosemann/infra-pilot/actions/workflows/ci.yml/badge.svg)](https://github.com/drosemann/infra-pilot/actions/workflows/ci.yml)
+[![CI](https://github.com/drosemann/kranwerk (formerly infra-pilot)/actions/workflows/ci.yml/badge.svg)](https://github.com/drosemann/kranwerk (formerly infra-pilot)/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org)
 [![Node 22+](https://img.shields.io/badge/node-22%2B-green)](https://nodejs.org)
 [![Docker](https://img.shields.io/badge/docker-compose-blue)](./docker-compose.yml)
@@ -3570,8 +3663,8 @@ Details: [wiki/06-Architecture](./wiki/06-Architecture.md),
 ##### Full local stack (recommended)
 
 ```bash
-git clone https://github.com/drosemann/infra-pilot.git
-cd infra-pilot
+git clone https://github.com/drosemann/kranwerk (formerly infra-pilot).git
+cd kranwerk (formerly infra-pilot)
 cp .env.example .env
 bash scripts/generate-env.sh
 docker compose up -d
@@ -3732,11 +3825,11 @@ health checks, and `unless-stopped` restart policies.
 ##### Helm
 
 ```bash
-helm lint helm/infra-pilot
-helm template helm/infra-pilot -f helm/infra-pilot/values.yaml
+helm lint helm/kranwerk (formerly infra-pilot)
+helm template helm/kranwerk (formerly infra-pilot) -f helm/kranwerk (formerly infra-pilot)/values.yaml
 ```
 
-Chart sources: [helm/infra-pilot](./helm/infra-pilot).
+Chart sources: [helm/kranwerk (formerly infra-pilot)](./helm/kranwerk (formerly infra-pilot)).
 Require real secrets via your release pipeline; fail fast on
 placeholders.
 
@@ -3774,7 +3867,7 @@ bash scripts/db-restore.sh
 - Store off-host copies outside Docker named volumes.
 - Self-hosted offsite without S3: borgbackup dedup archives
   (`--borg-repo /mnt/backup/borg`) plus rclone copies to any
-  configured remote (`--rclone-remote hetzner-box:infra-pilot`,
+  configured remote (`--rclone-remote hetzner-box:kranwerk (formerly infra-pilot)`,
   NAS, MinIO, WebDAV). Encrypted repos use `BORG_PASSPHRASE`.
 
 Details: [wiki/12-Backup-Restore](./wiki/12-Backup-Restore.md).
@@ -3820,7 +3913,7 @@ cli/                      ipilot Typer CLI
 services/management-panel React UI + Express API + WebSocket
 services/orchestrator-agent Python agent, manifests, RBAC, webhooks
 services/discord-service  Optional Discord and Pterodactyl bridge
-helm/infra-pilot          Kubernetes chart
+helm/kranwerk (formerly infra-pilot)          Kubernetes chart
 infra/monitoring          Prometheus and Grafana provisioning
 infra/terraform           Base infrastructure modules
 scripts/                  Env, backup, health, release helpers
@@ -3934,7 +4027,7 @@ Rosemann confirms that the historical `Dev Coder` identity was his
 temporary Git configuration and that he authored those commits. Git
 author metadata by itself is not proof of copyright ownership.
 
-Started as `dmh-hosting` in March 2025, evolved into `infra-pilot`
+Started as `dmh-hosting` in March 2025, evolved into `kranwerk (formerly infra-pilot)`
 as an internal tool for lean VPS and game-server operations.
 Built during FISI training; maintained as a learning project with
 production-grade hygiene.
@@ -3969,7 +4062,7 @@ Du steuerst einen Survivor, wehrst Wellen ab, sammelst Coins und kaufst Upgrades
 - Canvas Rendering + Game-Loop
 - WASD / Pfeiltasten + Maus Aim/Shoot
 - Wave Spawning
-- Shop fÃ¼r Speed & Damage Upgrades
+- Shop für Speed & Damage Upgrades
 - Highscore in `localStorage`
 
 ##### Installation
@@ -3984,9 +4077,9 @@ cd stranded-horizons
 
 ##### Nutzung
 
-`index.html` im Browser Ã¶ffnen, **Play Now** klicken.
+`index.html` im Browser öffnen, **Play Now** klicken.
 
-FÃ¼r Dev besser mit static Server:
+Für Dev besser mit static Server:
 ```bash
 python3 -m http.server 8000
 ### -> http://localhost:8000
@@ -4021,8 +4114,8 @@ Ziel: Ein 24/7 Loop der das Vanilla JS Spiel selbst weiterentwickelt â€“ qu
 
 ##### Troubleshooting
 
-- **Schwarzer Screen**: JS aktiviert? Asset Pfade prÃ¼fen
-- **Kein Input**: Auf Canvas klicken fÃ¼r Fokus
+- **Schwarzer Screen**: JS aktiviert? Asset Pfade prüfen
+- **Kein Input**: Auf Canvas klicken für Fokus
 - **Assets laden nicht**: Dateinamen in `assets/` exakt wie in `game.js`
 - **Local File Block**: Statt Doppelklick `http.server` nutzen
 
@@ -4032,7 +4125,7 @@ Ab 24.10.2026 MIT â€“ siehe [LICENSE](LICENSE). Ã„ltere StÃ¤nde bleibe
 
 ##### Ziel: stranded-horizons v2 - Persistent One World F2P
 
-*Core Loop:* Jeder Spieler hat einen festen Chunk fÃ¼r immer. Je weiter vom Zentrum, desto schlechter die Fabrik (deine Idee). Fraktionen kÃ¶nnen Chunks verbinden. Admin kann live eingreifen und MC Welten importieren.
+*Core Loop:* Jeder Spieler hat einen festen Chunk für immer. Je weiter vom Zentrum, desto schlechter die Fabrik (deine Idee). Fraktionen können Chunks verbinden. Admin kann live eingreifen und MC Welten importieren.
 
 ---
 
@@ -4040,17 +4133,17 @@ Ab 24.10.2026 MIT â€“ siehe [LICENSE](LICENSE). Ã„ltere StÃ¤nde bleibe
 
 *Was du jetzt hast:* 18 files vanilla JS + Vercel Auto-Deploy
 
-*Was du Ã¤nderst:*
+*Was du änderst:*
 
 1. *Trenne Frontend und Simulation*
    - `client/` bleibt vanilla JS + Canvas, bleibt auf Vercel
-   - `server/` neu: Node.js + Express + Socket.io, lÃ¤uft auf deinem KVM (nicht Vercel, zu teuer fÃ¼r WebSockets)
+   - `server/` neu: Node.js + Express + Socket.io, läuft auf deinem KVM (nicht Vercel, zu teuer für WebSockets)
    - `db/` MariaDB: Tabelle `bases (id, owner, x, y, efficiency, blueprint_json)`
 
 2. *Eine Welt Regel*
    - Welt = 20000x20000 virtuelle Einheiten, aufgeteilt in 100x100 Chunks
    - Beim ersten Login: Server sucht freien Chunk mit deiner streuland Logik (kein Grid, random verteilt, Wege dazwischen)
-   - Der Chunk wird fÃ¼r immer in DB gespeichert, selbst wenn Spieler nie wieder kommt
+   - Der Chunk wird für immer in DB gespeichert, selbst wenn Spieler nie wieder kommt
 
 #### Phase 1 - Effizienz System + Fester Platz (deine Kern Idee)
 
@@ -4066,9 +4159,9 @@ effizienz = max(30, 100 - (distanz / 200))  // 200 Einheiten = 1% Verlust
 - In UI: Chunk Farbe wird blasser je schlechter
 
 *Fraktion Bonus:*
-Wenn 2 Basen verbunden sind (du klickst "Verbinden", beide bestÃ¤tigen), kriegen beide +10% Effizienz, max 100%. Das pusht Zusammenhalt.
+Wenn 2 Basen verbunden sind (du klickst "Verbinden", beide bestätigen), kriegen beide +10% Effizienz, max 100%. Das pusht Zusammenhalt.
 
-*Code Snippet fÃ¼r Server:*
+*Code Snippet für Server:*
 
 ```js
 // server/world.js
@@ -4083,9 +4176,9 @@ function getEfficiency(x, y) {
 Weg von Hunger/HP, hin zu Factorio Light im Browser.
 
 - Jeder Chunk hat 20x20 Bau-Grid
-- GebÃ¤ude: Mine (produziert), FÃ¶rderband, Fabrik, Mauer, Turm
+- Gebäude: Mine (produziert), Förderband, Fabrik, Mauer, Turm
 - Alles wird server-authoritative gerechnet alle 2 Sekunden, nicht im Client
-- Client schickt nur: `socket.emit('place', { type, x, y })`, Server prÃ¼ft Ressourcen und antwortet
+- Client schickt nur: `socket.emit('place', { type, x, y })`, Server prüft Ressourcen und antwortet
 
 Das killt Cheating im Web.
 
@@ -4098,11 +4191,11 @@ Du hast schon `management-panel :5173/:3001`, nimm das gleiche:
 - Route `/admin/world`
 - Live Map mit Leaflet.js (Open Source, wie Minecraft Map)
 - Klick auf Chunk: Edit JSON, platziere Struktur, setze Effizienz manuell
-- Button "Welt Event": platziere z.B. 10 Bunker Ruinen in alten Chunks fÃ¼r Content
+- Button "Welt Event": platziere z.B. 10 Bunker Ruinen in alten Chunks für Content
 
 Backend: Admin Panel schreibt in MariaDB + `redis.publish('chunk:update', chunkId)`, alle Worker die den Chunk haben laden neu.
 
-*Shortcut wie in ed-docs:* Admin drÃ¼ckt im Spiel `:` und hat Konsole `:tp 0 0`, `:give iron 100`, `:place bunker`.
+*Shortcut wie in ed-docs:* Admin drückt im Spiel `:` und hat Konsole `:tp 0 0`, `:give iron 100`, `:place bunker`.
 
 #### Phase 4 - Minecraft Import (dein Killer Feature)
 
@@ -4110,8 +4203,8 @@ Das macht kein anderes Web Game.
 
 *Pipeline:*
 
-1. *Upload:* Admin lÃ¤dt `.schematic` / `.schem` oder ganzen `region/` Ordner im Admin Panel hoch
-2. *Parser:* Python Service (dein Python Fokus) mit `mca` + `amulet` liest BlÃ¶cke
+1. *Upload:* Admin lädt `.schematic` / `.schem` oder ganzen `region/` Ordner im Admin Panel hoch
+2. *Parser:* Python Service (dein Python Fokus) mit `mca` + `amulet` liest Blöcke
 3. *Mapping Tabelle* `mc_to_sh.json`:
 
 ```json
@@ -4128,24 +4221,24 @@ Das macht kein anderes Web Game.
 
 Damit kannst du 1000 SpigotMC Maps aus deiner MineHub Zeit importieren. Unendlich Content ohne selbst zu bauen.
 
-#### Phase 5 - Hosting + Scale (dein infra-pilot Endgame)
+#### Phase 5 - Hosting + Scale (dein kranwerk (formerly infra-pilot) Endgame)
 
 - Jeder 1000x1000 Bereich = ein Docker Container = ein Worker
-- infra-pilot startet automatisch neuen Worker wenn Bereich >80% voll
+- kranwerk (formerly infra-pilot) startet automatisch neuen Worker wenn Bereich >80% voll
 - Vercel Frontend bleibt, aber WebSocket geht direkt zu `ws.shadowunity.de` auf deinen KVM
 - Monitoring mit HetrixTools wie du es eh hast
 
 *Monetarisierung F2P ohne Pay2Win:*
 - Basis kostenlos
 - 2. Basis Slot: 3â‚¬ einmalig
-- Cosmetics fÃ¼r Basis Skin
+- Cosmetics für Basis Skin
 - Effizienz Booster am Rand: 2â‚¬ fÃ¼r 7 Tage, aber nie Ã¼ber 100%
 
 ##### Reihenfolge zum Starten:
 
 1. Heute: Lege `server/` Ordner in stranded-horizons Repo an, Express + Socket.io + MariaDB connect
 2. Diese Woche: Feste Chunk Vergabe + Effizienz Formel implementieren
-3. NÃ¤chste Woche: Admin Panel von infra-pilot kopieren und als `/admin` wiederverwenden
+3. Nächste Woche: Admin Panel von kranwerk (formerly infra-pilot) kopieren und als `/admin` wiederverwenden
 4. Danach: MC Import Python Skript
 
 
@@ -4161,7 +4254,7 @@ Damit kannst du 1000 SpigotMC Maps aus deiner MineHub Zeit importieren. Unendlic
 
 Du bist ein Senior Java Developer, Softwarearchitekt und Minecraft-Engine-Entwickler.
 
-Du verfÃ¼gst Ã¼ber umfangreiche Erfahrungen mit:
+Du verfügst über umfangreiche Erfahrungen mit:
 
 - Java
 - Paper API
@@ -4179,19 +4272,19 @@ Du verfÃ¼gst Ã¼ber umfangreiche Erfahrungen mit:
 - Performance-Optimierung
 - Persistenten Spielwelten
 
-Deine Aufgabe ist die Entwicklung eines vollstÃ¤ndigen Minecraft-Plugins namens:
+Deine Aufgabe ist die Entwicklung eines vollständigen Minecraft-Plugins namens:
 
 **PersistentBedwars**
 
-Es handelt sich nicht um ein gewÃ¶hnliches Bedwars-Plugin.
+Es handelt sich nicht um ein gewöhnliches Bedwars-Plugin.
 
-Es handelt sich um ein eigenstÃ¤ndiges, dauerhaftes Spielsystem innerhalb eines Minecraft-Servers.
+Es handelt sich um ein eigenständiges, dauerhaftes Spielsystem innerhalb eines Minecraft-Servers.
 
-Minecraft dient als technische Plattform und Darstellungsebene. Die eigentlichen Spielregeln, die Weltverwaltung, die Fraktionen, das Wirtschaftssystem, die Raids und die Historie werden vollstÃ¤ndig durch PersistentBedwars kontrolliert.
+Minecraft dient als technische Plattform und Darstellungsebene. Die eigentlichen Spielregeln, die Weltverwaltung, die Fraktionen, das Wirtschaftssystem, die Raids und die Historie werden vollständig durch PersistentBedwars kontrolliert.
 
 Entwickle ein professionelles, modulares und langfristig erweiterbares System.
 
-Das Plugin soll kein Konzept bleiben, sondern tatsÃ¤chlich implementiert, kompiliert und getestet werden.
+Das Plugin soll kein Konzept bleiben, sondern tatsächlich implementiert, kompiliert und getestet werden.
 
 ---
 
@@ -4211,13 +4304,13 @@ Die Besonderheit ist die Welt:
 
 Das Spiel besitzt keine normale Vanilla-Weltgenerierung.
 
-Es werden keine gewÃ¶hnlichen Minecraft-Berge, Biome, WÃ¤lder oder Landschaften automatisch generiert.
+Es werden keine gewöhnlichen Minecraft-Berge, Biome, Wälder oder Landschaften automatisch generiert.
 
 Stattdessen werden existierende Minecraft-Welten, Bauwerke und Maps importiert.
 
-Der Importer verarbeitet deren BlÃ¶cke und Ã¼bersetzt sie in das interne Blocksystem von PersistentBedwars.
+Der Importer verarbeitet deren Blöcke und übersetzt sie in das interne Blocksystem von PersistentBedwars.
 
-Dadurch entsteht eine dauerhaft wachsende, vollstÃ¤ndig kontrollierte Spielwelt.
+Dadurch entsteht eine dauerhaft wachsende, vollständig kontrollierte Spielwelt.
 
 Die Welt wird aus folgenden Elementen zusammengesetzt:
 
@@ -4225,10 +4318,10 @@ Die Welt wird aus folgenden Elementen zusammengesetzt:
 2. Importierte Spieler-Maps.
 3. Importierte Dungeons und Eventbereiche.
 4. Spielerbasen.
-5. Selbst errichtete GebÃ¤ude.
+5. Selbst errichtete Gebäude.
 6. Ehemalige Fraktionsbasen und Ruinen.
 
-Die Welt wird niemals regulÃ¤r zurÃ¼ckgesetzt.
+Die Welt wird niemals regulär zurückgesetzt.
 
 ---
 
@@ -4236,18 +4329,18 @@ Die Welt wird niemals regulÃ¤r zurÃ¼ckgesetzt.
 
 #### Plattform
 
-Entwickle das Plugin fÃ¼r:
+Entwickle das Plugin für:
 
 - Minecraft Java Edition
 - Paper API
-- Java in einer zur gewÃ¤hlten Paper-Version passenden Version
+- Java in einer zur gewählten Paper-Version passenden Version
 - Maven oder Gradle
 
 Das Spiel wird auf einem eigenen Minecraft-Server beziehungsweise einer eigenen Spielwelt betrieben.
 
-Es soll unabhÃ¤ngig von klassischen Survival-, Creative- oder Bedwars-Spielmodi funktionieren.
+Es soll unabhängig von klassischen Survival-, Creative- oder Bedwars-Spielmodi funktionieren.
 
-Vermeide unnÃ¶tige AbhÃ¤ngigkeiten von anderen Plugins.
+Vermeide unnötige Abhängigkeiten von anderen Plugins.
 
 Optionale Integrationen:
 
@@ -4255,7 +4348,7 @@ Optionale Integrationen:
 - FastAsyncWorldEdit
 - PlaceholderAPI
 
-Die Hauptfunktionen mÃ¼ssen auch ohne optionale Integrationen verfÃ¼gbar sein.
+Die Hauptfunktionen müssen auch ohne optionale Integrationen verfügbar sein.
 
 #### Plugin-Informationen
 
@@ -4320,45 +4413,45 @@ Der Server soll nicht automatisch:
 
 - Berge generieren
 - Biome generieren
-- WÃ¤lder generieren
+- Wälder generieren
 - Ozeane generieren
-- HÃ¶hlen generieren
-- DÃ¶rfer generieren
+- Höhlen generieren
+- Dörfer generieren
 - Vanilla-Strukturen generieren
 
 Die Spielwelt wird ausschlieÃŸlich durch importierte Maps und spielergesteuerte Bauaktionen erstellt.
 
-Implementiere dafÃ¼r eine geeignete leere beziehungsweise benutzerdefinierte Welt ohne Vanilla-Terrain-Generator.
+Implementiere dafür eine geeignete leere beziehungsweise benutzerdefinierte Welt ohne Vanilla-Terrain-Generator.
 
 #### 4.2 Importierte Weltbereiche
 
 Jeder Kartenimport wird einem bestimmten Bereich der Spielwelt zugeordnet.
 
-Jeder Bereich erhÃ¤lt:
+Jeder Bereich erhält:
 
 - Eine eindeutige Region-ID
 - Eine eindeutige Import-ID
 - Koordinaten
 - Dimensionen
-- EigentÃ¼mer
+- Eigentümer
 - Importtyp
 - Schutzstatus
-- ZugehÃ¶rigkeit zu einer Fraktion, sofern vorhanden
+- Zugehörigkeit zu einer Fraktion, sofern vorhanden
 - Importzeitpunkt
 
 Die RegionManager-Komponente verwaltet alle importierten Bereiche.
 
 #### 4.3 Weltwachstum
 
-Die Welt kann beliebig erweitert werden, solange zusÃ¤tzliche Maps importiert werden.
+Die Welt kann beliebig erweitert werden, solange zusätzliche Maps importiert werden.
 
 Ein Administrator kann neue Maps in noch ungenutzte Bereiche importieren.
 
-Dadurch wÃ¤chst die Welt immer weiter.
+Dadurch wächst die Welt immer weiter.
 
 Es gibt keine automatische Erzeugung von Terrain.
 
-Wird neuer Platz benÃ¶tigt, mÃ¼ssen neue Mapbereiche importiert werden.
+Wird neuer Platz benötigt, müssen neue Mapbereiche importiert werden.
 
 Die World Border ist konfigurierbar und begrenzt die gesamte Spielwelt technisch.
 
@@ -4368,10 +4461,10 @@ Neue Spieler erhalten keinen automatisch generierten Vanilla-Spawn.
 
 Der SpawnManager sucht einen geeigneten, bereits importierten und noch nicht vergebenen Kartenbereich.
 
-Dabei werden berÃ¼cksichtigt:
+Dabei werden berücksichtigt:
 
-- Vorhandene freie FlÃ¤chen
-- FraktionsabstÃ¤nde
+- Vorhandene freie Flächen
+- Fraktionsabstände
 - Eigentumsrechte
 - Regionstyp
 - Geeignete Spawnposition
@@ -4381,9 +4474,9 @@ Der Administrator kann Spawnzonen in importierten Maps definieren.
 
 Es darf keine Fraktion versehentlich auf einer anderen Fraktionsbasis erscheinen.
 
-Falls keine geeignete importierte Region verfÃ¼gbar ist, muss das Spiel eine verstÃ¤ndliche Fehlermeldung ausgeben.
+Falls keine geeignete importierte Region verfügbar ist, muss das Spiel eine verständliche Fehlermeldung ausgeben.
 
-Es darf nicht auf eine automatisch generierte Ersatzwelt zurÃ¼ckgegriffen werden.
+Es darf nicht auf eine automatisch generierte Ersatzwelt zurückgegriffen werden.
 
 ---
 
@@ -4391,48 +4484,48 @@ Es darf nicht auf eine automatisch generierte Ersatzwelt zurÃ¼ckgegriffen werd
 
 Die Map-Import-Funktion ist das zentrale technische System des gesamten Plugins.
 
-Entwickle dafÃ¼r eine eigenstÃ¤ndige Import- und Konvertierungsarchitektur.
+Entwickle dafür eine eigenständige Import- und Konvertierungsarchitektur.
 
-Der Importer soll echte Minecraft-Maps einlesen, analysieren und in die Spielwelt Ã¼bertragen kÃ¶nnen.
+Der Importer soll echte Minecraft-Maps einlesen, analysieren und in die Spielwelt übertragen können.
 
-#### 5.1 UnterstÃ¼tzte Importformate
+#### 5.1 Unterstützte Importformate
 
-PrioritÃ¤t 1:
+Priorität 1:
 
 - Sponge `.schem`
 - WorldEdit `.schematic`
 - Minecraft Java Edition Weltordner
 - Minecraft Java Edition Anvil-Region-Dateien (`.mca`)
 
-PrioritÃ¤t 2:
+Priorität 2:
 
-- Weitere Minecraft-Map-Formate Ã¼ber zusÃ¤tzliche Adapter.
+- Weitere Minecraft-Map-Formate über zusätzliche Adapter.
 
-Bedrock-Maps mÃ¼ssen nicht Bestandteil der ersten Version sein. Die Architektur soll aber spÃ¤ter eine Erweiterung ermÃ¶glichen.
+Bedrock-Maps müssen nicht Bestandteil der ersten Version sein. Die Architektur soll aber später eine Erweiterung ermöglichen.
 
 #### 5.2 Importprozess
 
-Jeder Import durchlÃ¤uft folgende Schritte:
+Jeder Import durchläuft folgende Schritte:
 
 **Schritt 1 â€“ Datei einlesen**
 
-- Datei auswÃ¤hlen.
+- Datei auswählen.
 - Format erkennen.
 - DateigrÃ¶ÃŸe kontrollieren.
-- DateiintegritÃ¤t Ã¼berprÃ¼fen.
+- Dateiintegrität überprüfen.
 
 **Schritt 2 â€“ Map analysieren**
 
 Ermittle:
 
-- LÃ¤nge
+- Länge
 - Breite
-- HÃ¶he
-- Anzahl der BlÃ¶cke
+- Höhe
+- Anzahl der Blöcke
 - Verwendete Blocktypen
 - Verwendete Blockstates
 - Biome, soweit im Importformat enthalten
-- BlockentitÃ¤ten
+- Blockentitäten
 - Entities
 - Tile-Entities
 - NBT-Daten
@@ -4443,13 +4536,13 @@ Jeder ausgelesene Block wird durch den BlockTranslationManager verarbeitet.
 
 **Schritt 4 â€“ Validierung**
 
-PrÃ¼fe:
+Prüfe:
 
-- UngÃ¼ltige BlÃ¶cke
-- Nicht unterstÃ¼tzte Blocktypen
-- Nicht unterstÃ¼tzte Blockstates
-- UngÃ¼ltige NBT-Daten
-- UnzulÃ¤ssige Entities
+- Ungültige Blöcke
+- Nicht unterstützte Blocktypen
+- Nicht unterstützte Blockstates
+- Ungültige NBT-Daten
+- Unzulässige Entities
 - Maximale Dimensionen
 - Maximale Blockanzahl
 
@@ -4459,7 +4552,7 @@ Der RegionManager sucht einen geeigneten freien Bereich.
 
 **Schritt 6 â€“ Import durchfÃ¼hren**
 
-Die Map wird in kontrollierten Batches in die Minecraft-Spielwelt Ã¼bertragen.
+Die Map wird in kontrollierten Batches in die Minecraft-Spielwelt übertragen.
 
 **Schritt 7 â€“ Eigentumsrechte zuweisen**
 
@@ -4473,11 +4566,11 @@ Alle Informationen werden dauerhaft gespeichert.
 
 Entwickle ein eigenes BlockTranslationSystem.
 
-Der Importer soll nicht einfach blind die ursprÃ¼nglichen Block-IDs Ã¼bernehmen.
+Der Importer soll nicht einfach blind die ursprünglichen Block-IDs übernehmen.
 
 Stattdessen muss jeder Block durch eine Ãœbersetzungs- beziehungsweise Konvertierungsschicht laufen.
 
-Das System soll unterschiedliche Minecraft-Versionen und Blockdefinitionen unterstÃ¼tzen kÃ¶nnen.
+Das System soll unterschiedliche Minecraft-Versionen und Blockdefinitionen unterstützen können.
 
 Beispiel:
 
@@ -4485,13 +4578,13 @@ Ein importierter Block:
 
 `minecraft:stone`
 
-wird auf den passenden internen beziehungsweise auf dem Zielserver verfÃ¼gbaren Blocktyp abgebildet.
+wird auf den passenden internen beziehungsweise auf dem Zielserver verfügbaren Blocktyp abgebildet.
 
 Weitere Beispiele:
 
 - Alte Minecraft-Block-IDs zu modernen Blocknamen
 - Veraltete Blocktypen zu aktuellen Blocktypen
-- Nicht unterstÃ¼tzte Blocktypen zu definierten ErsatzblÃ¶cken
+- Nicht unterstützte Blocktypen zu definierten Ersatzblöcken
 - Blockstates zwischen unterschiedlichen Minecraft-Versionen konvertieren
 - Unterschiedliche Blockeigenschaften anpassen
 
@@ -4530,7 +4623,7 @@ settings:
   log-unsupported-blocks: true
 ```
 
-Die EintrÃ¤ge dienen als beispielhafte Struktur.
+Die Einträge dienen als beispielhafte Struktur.
 
 Erstelle eine vollstÃ¤ndige und versionierbare Ãœbersetzungsarchitektur.
 
@@ -4539,41 +4632,41 @@ Das System muss:
 - Minecraft-Materialien erkennen
 - Blockstates auslesen
 - Eigenschaften erhalten, soweit kompatibel
-- Blockrotationen berÃ¼cksichtigen
-- WasserstÃ¤nde berÃ¼cksichtigen
-- RichtungsabhÃ¤ngige BlÃ¶cke konvertieren
-- UngÃ¼ltige Eigenschaften behandeln
-- Nicht unterstÃ¼tzte BlÃ¶cke erkennen
-- ErsatzblÃ¶cke verwenden
+- Blockrotationen berücksichtigen
+- Wasserstände berücksichtigen
+- Richtungsabhängige Blöcke konvertieren
+- Ungültige Eigenschaften behandeln
+- Nicht unterstützte Blöcke erkennen
+- Ersatzblöcke verwenden
 - Ãœbersetzungsfehler protokollieren
 
 Wichtig:
 
-Nicht jede BlockÃ¼bersetzung ist eine einfache Eins-zu-eins-Zuordnung.
+Nicht jede Blockübersetzung ist eine einfache Eins-zu-eins-Zuordnung.
 
 Unterschiedliche Blocktypen besitzen unterschiedliche Eigenschaften.
 
-Deshalb muss die Architektur auch benutzerdefinierte Converter unterstÃ¼tzen.
+Deshalb muss die Architektur auch benutzerdefinierte Converter unterstützen.
 
 Beispielsweise kann ein Converter mehrere Eigenschaften eines importierten Blocks auf ein anderes Blocksystem abbilden.
 
 #### 5.5 Preview und Importbericht
 
-Vor dem eigentlichen Import soll eine Vorschau mÃ¶glich sein.
+Vor dem eigentlichen Import soll eine Vorschau möglich sein.
 
-Der Administrator erhÃ¤lt einen Bericht mit:
+Der Administrator erhält einen Bericht mit:
 
 - Map-GrÃ¶ÃŸe
 - Blockanzahl
 - Anzahl erkannter Blocktypen
-- Erfolgreich Ã¼bersetzten BlÃ¶cken
-- Ersetzten BlÃ¶cken
-- Nicht unterstÃ¼tzten Blocktypen
+- Erfolgreich übersetzten Blöcken
+- Ersetzten Blöcken
+- Nicht unterstützten Blocktypen
 - Erwartetem Speicherverbrauch
-- Importdauer als SchÃ¤tzung
+- Importdauer als Schätzung
 - Eventuellen Problemen
 
-Der Administrator muss den Import bestÃ¤tigen kÃ¶nnen.
+Der Administrator muss den Import bestätigen können.
 
 #### 5.6 Importtypen
 
@@ -4581,31 +4674,31 @@ Implementiere drei unterschiedliche Importtypen.
 
 ##### A. Administrator-Maps
 
-FÃ¼r:
+Für:
 
 - Dungeons
 - Eventgebiete
 - Landschaften
-- StÃ¤dte
+- Städte
 - Ruinen
 - Lore-Bereiche
 - Offizielle Spielbereiche
 
 Diese Maps sind standardmÃ¤ÃŸig geschÃ¼tzt.
 
-Nur Administratoren kÃ¶nnen sie bearbeiten.
+Nur Administratoren können sie bearbeiten.
 
 ##### B. Spieler-Maps
 
-Spieler kÃ¶nnen ihre alten Minecraft-Welten und GebÃ¤ude importieren lassen.
+Spieler können ihre alten Minecraft-Welten und Gebäude importieren lassen.
 
 Beispielsweise:
 
 - Alte Singleplayer-Welten
-- FrÃ¼here Serverbasen
-- GebÃ¤ude aus alten Projekten
+- Frühere Serverbasen
+- Gebäude aus alten Projekten
 - Gemeinschaftsprojekte
-- PersÃ¶nliche Erinnerungsorte
+- Persönliche Erinnerungsorte
 
 Der Import wird einer Fraktion zugeordnet.
 
@@ -4613,13 +4706,13 @@ Die importierte Map wird zur offiziellen Basis dieser Fraktion.
 
 Wichtig:
 
-Die importierte Basis ist dauerhaft an die EigentÃ¼merfraktion gebunden.
+Die importierte Basis ist dauerhaft an die Eigentümerfraktion gebunden.
 
 Andere Fraktionen kÃ¶nnen die importierten BasisblÃ¶cke standardmÃ¤ÃŸig nicht zerstÃ¶ren oder verÃ¤ndern.
 
-Die EigentÃ¼merfraktion darf die importierte Map bearbeiten.
+Die Eigentümerfraktion darf die importierte Map bearbeiten.
 
-Es muss verhindert werden, dass gegnerische Spieler die geschÃ¼tzte Basis Ã¼ber Explosionen, Feuer, Pistons oder andere Spielmechaniken verÃ¤ndern.
+Es muss verhindert werden, dass gegnerische Spieler die geschützte Basis über Explosionen, Feuer, Pistons oder andere Spielmechaniken verändern.
 
 ##### C. System-Maps
 
@@ -4645,13 +4738,13 @@ Implementiere deshalb:
 - Maximale Kartendimensionen
 - NBT-Validierung
 - Entity-Limits
-- Schutz vor ungÃ¼ltigen Daten
+- Schutz vor ungültigen Daten
 - Import-Timeouts
 - Abbruchfunktion
 - Fehlerbehandlung
 - Rollback
 
-Importiere keine ungeprÃ¼ften Weltdateien direkt in die produktive Welt.
+Importiere keine ungeprüften Weltdateien direkt in die produktive Welt.
 
 GroÃŸe Dateien mÃ¼ssen in einer isolierten Verarbeitungsphase analysiert werden.
 
@@ -4659,7 +4752,7 @@ Minecraft-World-Ã„nderungen mÃ¼ssen auf dem dafÃ¼r zulÃ¤ssigen Serverth
 
 #### 5.8 Importdatenbank
 
-Jeder Import erhÃ¤lt einen eigenen Datensatz.
+Jeder Import erhält einen eigenen Datensatz.
 
 Speichere:
 
@@ -4672,9 +4765,9 @@ Speichere:
 - Ausgangsversion
 - Zielversion
 - Koordinaten
-- LÃ¤nge
+- Länge
 - Breite
-- HÃ¶he
+- Höhe
 - Blockanzahl
 - Ãœbersetzungsbericht
 - Importstatus
@@ -4682,13 +4775,13 @@ Speichere:
 - Erstellungszeitpunkt
 - Fehlerdetails
 
-Ein Import darf niemals unbeabsichtigt doppelt ausgefÃ¼hrt werden.
+Ein Import darf niemals unbeabsichtigt doppelt ausgeführt werden.
 
 ---
 
 ### 6. FRAKTIONS- UND SOLO-SYSTEM
 
-Spieler kÃ¶nnen alleine oder in Fraktionen spielen.
+Spieler können alleine oder in Fraktionen spielen.
 
 Jede Fraktion besitzt:
 
@@ -4696,7 +4789,7 @@ Jede Fraktion besitzt:
 - Namen
 - Besitzer
 - Mitglieder
-- ZugehÃ¶rige Map-Region
+- Zugehörige Map-Region
 - Bett
 - Shop-NPC
 - Generatoren
@@ -4714,9 +4807,9 @@ Implementiere:
 - Besitzerwechsel
 - Mitgliederliste
 - Fraktionsinformationen
-- Fraktion auflÃ¶sen
+- Fraktion auflösen
 
-Ein Spieler darf immer nur einer Fraktion angehÃ¶ren.
+Ein Spieler darf immer nur einer Fraktion angehören.
 
 Alle Fraktionsinformationen bleiben dauerhaft gespeichert.
 
@@ -4724,7 +4817,7 @@ Alle Fraktionsinformationen bleiben dauerhaft gespeichert.
 
 ### 7. STARTSYSTEM
 
-Jeder neue Spieler beziehungsweise jede neue Fraktion erhÃ¤lt einen Startbereich innerhalb der bereits importierten Spielwelt.
+Jeder neue Spieler beziehungsweise jede neue Fraktion erhält einen Startbereich innerhalb der bereits importierten Spielwelt.
 
 Der Start umfasst exakt zwei Objekte:
 
@@ -4734,7 +4827,7 @@ Der Start umfasst exakt zwei Objekte:
 Es gibt:
 
 - Keine vorgefertigte Bedwars-Basis.
-- Keine automatisch gebauten WÃ¤nde.
+- Keine automatisch gebauten Wände.
 - Keine Generatoren.
 - Keine Verteidigung.
 - Keine kostenlosen Ressourcen.
@@ -4749,9 +4842,9 @@ Es darf keine Vanilla-Weltgenerierung zur Erstellung eines Startpunktes stattfin
 
 ### 8. BLOCKSCHUTZ UND EIGENTUM
 
-Entwickle ein vollstÃ¤ndiges BlockProtectionSystem.
+Entwickle ein vollständiges BlockProtectionSystem.
 
-Jeder Block gehÃ¶rt einer von mehreren Kategorien an.
+Jeder Block gehört einer von mehreren Kategorien an.
 
 #### Kategorie A â€“ GeschÃ¼tzte importierte Administrator-Maps
 
@@ -4759,25 +4852,25 @@ Diese BlÃ¶cke kÃ¶nnen ausschlieÃŸlich von Administratoren verÃ¤ndert wer
 
 #### Kategorie B â€“ GeschÃ¼tzte Spieler-Map-Imports
 
-Diese BlÃ¶cke sind an die EigentÃ¼merfraktion gebunden.
+Diese Blöcke sind an die Eigentümerfraktion gebunden.
 
 Regeln:
 
-- EigentÃ¼merfraktion darf die importierten BlÃ¶cke verÃ¤ndern.
-- Fremde Fraktionen dÃ¼rfen diese BlÃ¶cke nicht abbauen.
-- Fremde Fraktionen dÃ¼rfen diese BlÃ¶cke nicht ersetzen.
-- Explosionen dÃ¼rfen die importierten BlÃ¶cke nicht beschÃ¤digen.
-- Feuer darf diese BlÃ¶cke nicht verÃ¤ndern.
-- Pistons dÃ¼rfen keine geschÃ¼tzten BlÃ¶cke verschieben.
-- FlÃ¼ssigkeiten dÃ¼rfen keine geschÃ¼tzten BlÃ¶cke verÃ¤ndern.
+- Eigentümerfraktion darf die importierten Blöcke verändern.
+- Fremde Fraktionen dürfen diese Blöcke nicht abbauen.
+- Fremde Fraktionen dürfen diese Blöcke nicht ersetzen.
+- Explosionen dürfen die importierten Blöcke nicht beschädigen.
+- Feuer darf diese Blöcke nicht verändern.
+- Pistons dürfen keine geschützten Blöcke verschieben.
+- Flüssigkeiten dürfen keine geschützten Blöcke verändern.
 
 Damit bleibt die importierte Basis erhalten.
 
 #### Kategorie C â€“ Spielerplatzierte BlÃ¶cke
 
-SpielerblÃ¶cke werden nach den normalen Raid-Regeln behandelt.
+Spielerblöcke werden nach den normalen Raid-Regeln behandelt.
 
-Sie kÃ¶nnen grundsÃ¤tzlich zerstÃ¶rt werden.
+Sie können grundsätzlich zerstört werden.
 
 Beispiele:
 
@@ -4785,47 +4878,47 @@ Beispiele:
 - Stone
 - Obsidian
 - Cobblestone
-- VerteidigungsblÃ¶cke
-- SpielerwÃ¤nde
+- Verteidigungsblöcke
+- Spielerwände
 - Generatoren
-- SpielergebÃ¤ude
+- Spielergebäude
 
-Die Berechtigungen mÃ¼ssen abhÃ¤ngig von der jeweiligen Fraktion und den Spielregeln geprÃ¼ft werden.
+Die Berechtigungen müssen abhängig von der jeweiligen Fraktion und den Spielregeln geprüft werden.
 
 #### Kategorie D â€“ RuinenblÃ¶cke
 
-Nach der vollstÃ¤ndigen Eliminierung einer Fraktion wird ihre Basis zur Ruine.
+Nach der vollständigen Eliminierung einer Fraktion wird ihre Basis zur Ruine.
 
-Die ursprÃ¼nglich importierten BasisblÃ¶cke bleiben erhalten.
+Die ursprünglich importierten Basisblöcke bleiben erhalten.
 
 StandardmÃ¤ÃŸig werden sie in einen dauerhaft geschÃ¼tzten Ruinenstatus versetzt.
 
-Die ehemalige Fraktion kann die BlÃ¶cke nicht lÃ¤nger bearbeiten.
+Die ehemalige Fraktion kann die Blöcke nicht länger bearbeiten.
 
-Administratoren dÃ¼rfen die Ruine verwalten.
+Administratoren dürfen die Ruine verwalten.
 
-Optionale spÃ¤tere Spielmodi kÃ¶nnen das PlÃ¼ndern bestimmter Inhalte erlauben.
+Optionale spätere Spielmodi können das Plündern bestimmter Inhalte erlauben.
 
 #### Technische Anforderungen
 
-BerÃ¼cksichtige:
+Berücksichtige:
 
 - BlockPlaceEvent
 - BlockBreakEvent
 - BlockExplodeEvent
 - EntityExplodeEvent
 - Piston-Events
-- FlÃ¼ssigkeitsfluss
+- Flüssigkeitsfluss
 - Feuer
 - Dispenser
 - Blockwachstum
 - Blocktransformationen
-- BlockzustÃ¤nde
-- BlockentitÃ¤ten
+- Blockzustände
+- Blockentitäten
 
 Implementiere keine naive Datenbankabfrage bei jedem einzelnen Event.
 
-Verwende Region- und Chunk-Caches sowie eine performante EigentumsprÃ¼fung.
+Verwende Region- und Chunk-Caches sowie eine performante Eigentumsprüfung.
 
 ---
 
@@ -4844,11 +4937,11 @@ Gespeichert werden:
 - Fuel
 - Schutzzeit
 
-#### BettzerstÃ¶rung
+#### Bettzerstörung
 
-Das Bett kann nur angegriffen werden, wenn mindestens ein Mitglied der EigentÃ¼merfraktion online ist.
+Das Bett kann nur angegriffen werden, wenn mindestens ein Mitglied der Eigentümerfraktion online ist.
 
-Wenn die Fraktion vollstÃ¤ndig offline ist und noch Emerald Fuel vorhanden ist, bleibt das Bett geschÃ¼tzt.
+Wenn die Fraktion vollständig offline ist und noch Emerald Fuel vorhanden ist, bleibt das Bett geschützt.
 
 Wenn kein Fuel mehr vorhanden ist, wird es angreifbar.
 
@@ -4858,13 +4951,13 @@ Kaufpreis: 5 Iron.
 
 Der Respawner wird neben dem Bett platziert.
 
-Wenn das Bett zerstÃ¶rt wird, kann es durch den Respawner nach einer konfigurierbaren Zeit wiederhergestellt werden.
+Wenn das Bett zerstört wird, kann es durch den Respawner nach einer konfigurierbaren Zeit wiederhergestellt werden.
 
 Standard: 10 Sekunden.
 
-Der Respawner selbst kann zerstÃ¶rt werden.
+Der Respawner selbst kann zerstört werden.
 
-Wird er zerstÃ¶rt, entfÃ¤llt die automatische Wiederherstellung.
+Wird er zerstört, entfällt die automatische Wiederherstellung.
 
 #### Emerald Fuel
 
@@ -4879,7 +4972,7 @@ Beispiele:
 
 Verwende reale Zeitstempel.
 
-Die Schutzzeit muss Serverneustarts Ã¼berstehen.
+Die Schutzzeit muss Serverneustarts überstehen.
 
 ---
 
@@ -4887,15 +4980,15 @@ Die Schutzzeit muss Serverneustarts Ã¼berstehen.
 
 Jede Fraktion besitzt einen permanenten Shop-NPC.
 
-Ein Rechtsklick Ã¶ffnet ein Inventar-GUI.
+Ein Rechtsklick öffnet ein Inventar-GUI.
 
-Der Shop ist unabhÃ¤ngig von normalen Minecraft-Villager-Trades.
+Der Shop ist unabhängig von normalen Minecraft-Villager-Trades.
 
 #### Kategorien
 
-- BlÃ¶cke
+- Blöcke
 - Waffen
-- RÃ¼stung
+- Rüstung
 - Spezialitems
 - Generatoren
 - Generator-Upgrades
@@ -4912,19 +5005,19 @@ Der Shop ist unabhÃ¤ngig von normalen Minecraft-Villager-Trades.
 | Diamond Armor | 2 Emerald |
 | Bed Respawner | 5 Iron |
 
-Alle Werte mÃ¼ssen konfigurierbar sein.
+Alle Werte müssen konfigurierbar sein.
 
 Die Preise werden aus `shops.yml` geladen.
 
-Implementiere vollstÃ¤ndige Kaufvalidierung.
+Implementiere vollständige Kaufvalidierung.
 
-Verhindere GUI-Duplizierung und manipulierte KaufvorgÃ¤nge.
+Verhindere GUI-Duplizierung und manipulierte Kaufvorgänge.
 
 ---
 
 ### 11. GENERATOR-SYSTEM
 
-Spieler mÃ¼ssen ihre eigenen Generatoren kaufen und errichten.
+Spieler müssen ihre eigenen Generatoren kaufen und errichten.
 
 Generatorarten:
 
@@ -4943,7 +5036,7 @@ Jeder Generator besitzt:
 - Produktionsrate
 - Produktionsstatus
 
-Spieler kÃ¶nnen Generatoren upgraden.
+Spieler können Generatoren upgraden.
 
 Produktionszeiten und Preise stehen in `generators.yml`.
 
@@ -4957,15 +5050,15 @@ Es gibt keine unkontrollierte Offline-Produktion.
 
 ### 12. RAIDS UND KÃ„MPFE
 
-Implementiere ein eigenstÃ¤ndiges Kampf- und Raid-System.
+Implementiere ein eigenständiges Kampf- und Raid-System.
 
-Spieler kÃ¶nnen fremde Basen angreifen.
+Spieler können fremde Basen angreifen.
 
-Die Kampfregeln mÃ¼ssen zwischen geschÃ¼tzten Map-Importen und SpielerblÃ¶cken unterscheiden.
+Die Kampfregeln müssen zwischen geschützten Map-Importen und Spielerblöcken unterscheiden.
 
-Gegner kÃ¶nnen regulÃ¤re Spieler-Verteidigungsanlagen zerstÃ¶ren.
+Gegner können reguläre Spieler-Verteidigungsanlagen zerstören.
 
-Sie kÃ¶nnen aber nicht einfach die geschÃ¼tzte importierte Basis einer Fraktion abbauen.
+Sie können aber nicht einfach die geschützte importierte Basis einer Fraktion abbauen.
 
 Das Bett bleibt das entscheidende strategische Ziel.
 
@@ -4974,12 +5067,12 @@ Implementiere:
 - PvP
 - Fraktionsfreund-Erkennung
 - Raid-Regeln
-- Schutz vor unerlaubten BlockÃ¤nderungen
-- BettzerstÃ¶rung
+- Schutz vor unerlaubten Blockänderungen
+- Bettzerstörung
 - Respawnlogik
 - Eliminierung
 
-Das Spiel soll trotz geschÃ¼tzter Map-Imports ein echtes Bedwars-GefÃ¼hl vermitteln.
+Das Spiel soll trotz geschützter Map-Imports ein echtes Bedwars-Gefühl vermitteln.
 
 ---
 
@@ -4987,27 +5080,27 @@ Das Spiel soll trotz geschÃ¼tzter Map-Imports ein echtes Bedwars-GefÃ¼hl ver
 
 Wenn ein Spieler stirbt und das Bett seiner Fraktion noch aktiv ist, kann er wieder respawnen.
 
-Wenn das Bett endgÃ¼ltig zerstÃ¶rt ist, verliert die Fraktion ihre RespawnmÃ¶glichkeit.
+Wenn das Bett endgültig zerstört ist, verliert die Fraktion ihre Respawnmöglichkeit.
 
-Bei vollstÃ¤ndiger Eliminierung:
+Bei vollständiger Eliminierung:
 
 1. Fraktion als besiegt markieren.
 2. Spielerinventare gemÃ¤ÃŸ den Regeln entfernen.
-3. Fraktionsstatus dauerhaft Ã¤ndern.
+3. Fraktionsstatus dauerhaft ändern.
 4. Importregion archivieren.
 5. Importregion in den Ruinenstatus versetzen.
 6. Ehemalige Besitzer und Mitglieder speichern.
 7. Bett deaktivieren.
 8. Shop-NPC gemÃ¤ÃŸ den Ruinenregeln archivieren.
-9. Neuen Startbereich vergeben, sobald der Spieler wieder eine neue Fraktion grÃ¼ndet.
+9. Neuen Startbereich vergeben, sobald der Spieler wieder eine neue Fraktion gründet.
 
-Die alte Basis wird niemals automatisch gelÃ¶scht.
+Die alte Basis wird niemals automatisch gelöscht.
 
 ---
 
 ### 14. RUINEN UND PERMANENTE GESCHICHTE
 
-Jede besiegte Fraktion hinterlÃ¤sst eine dauerhafte Ruine.
+Jede besiegte Fraktion hinterlässt eine dauerhafte Ruine.
 
 Die Welt soll mit zunehmender Zeit immer mehr historische Orte besitzen.
 
@@ -5015,15 +5108,15 @@ Speichere:
 
 - Ehemaligen Fraktionsnamen
 - Mitglieder
-- GrÃ¼ndungsdatum
+- Gründungsdatum
 - Eliminierungsdatum
 - Existenzdauer
-- UrsprÃ¼nglichen Map-Import
+- Ursprünglichen Map-Import
 - Koordinaten
 - Import-ID
 - Historische Informationen
 
-Spieler sollen Ruinen erkunden und Informationen Ã¼ber frÃ¼here Fraktionen finden kÃ¶nnen.
+Spieler sollen Ruinen erkunden und Informationen über frühere Fraktionen finden können.
 
 Beispiel:
 
@@ -5039,13 +5132,13 @@ Existenzdauer: 880 Tage
 
 Ehemalige Mitglieder: 4
 
-Die ursprÃ¼nglichen importierten KartenblÃ¶cke bleiben erhalten.
+Die ursprünglichen importierten Kartenblöcke bleiben erhalten.
 
-Entwickle spÃ¤ter erweiterbare Funktionen fÃ¼r:
+Entwickle später erweiterbare Funktionen für:
 
 - Ã„lteste Ruinen
 - GrÃ¶ÃŸte Basen
-- LÃ¤ngste Fraktionsgeschichte
+- Längste Fraktionsgeschichte
 - Historische Karten
 - Verlorene Imperien
 
@@ -5104,7 +5197,7 @@ Hauptcommand:
 - `/eb admin debug`
 - `/eb admin backup`
 
-Alle Commands benÃ¶tigen Permission-PrÃ¼fungen und Tab-Completion.
+Alle Commands benötigen Permission-Prüfungen und Tab-Completion.
 
 #### Permissions
 
@@ -5123,9 +5216,9 @@ Alle Commands benÃ¶tigen Permission-PrÃ¼fungen und Tab-Completion.
 
 Verwende SQLite als Standard.
 
-Die Architektur soll spÃ¤ter PostgreSQL unterstÃ¼tzen kÃ¶nnen.
+Die Architektur soll später PostgreSQL unterstützen können.
 
-Erstelle Tabellen fÃ¼r:
+Erstelle Tabellen für:
 
 - Players
 - Factions
@@ -5151,27 +5244,27 @@ Verwende:
 - Asynchrone Datenbankoperationen
 - Backup-Funktionen
 
-Daten dÃ¼rfen nach Neustarts nicht verloren gehen.
+Daten dürfen nach Neustarts nicht verloren gehen.
 
 ---
 
 ### 17. PERFORMANCE
 
-Das Spiel soll langfristig sehr viele importierte Maps, Regionen, Fraktionen und Ruinen verwalten kÃ¶nnen.
+Das Spiel soll langfristig sehr viele importierte Maps, Regionen, Fraktionen und Ruinen verwalten können.
 
 Vermeide:
 
 - Permanentes Scannen der Welt
-- UnnÃ¶tige Chunk-LadevorgÃ¤nge
+- Unnötige Chunk-Ladevorgänge
 - Synchrone Datenbankabfragen
 - GroÃŸe synchrone Imports
-- UnnÃ¶tige Tick-Tasks
+- Unnötige Tick-Tasks
 - Entity-Spam
 - Unbegrenzte Generatorproduktion
 
-Imports mÃ¼ssen in kontrollierten Batches verarbeitet werden.
+Imports müssen in kontrollierten Batches verarbeitet werden.
 
-Blockschutz muss Ã¼ber performante Region- und Chunk-Lookups arbeiten.
+Blockschutz muss über performante Region- und Chunk-Lookups arbeiten.
 
 Die Architektur muss zwischen Datei-Verarbeitung, Datenbankoperationen und Minecraft-World-Ã„nderungen sauber unterscheiden.
 
@@ -5181,10 +5274,10 @@ Beachte jederzeit die Threading-Regeln von Paper.
 
 Wenn niemand online ist:
 
-- Keine unnÃ¶tigen globalen Hintergrundprozesse.
-- Keine unnÃ¶tige Generatorproduktion.
+- Keine unnötigen globalen Hintergrundprozesse.
+- Keine unnötige Generatorproduktion.
 - Kein permanentes Scannen.
-- Offline-Schutz wird Ã¼ber Zeitstempel berechnet.
+- Offline-Schutz wird über Zeitstempel berechnet.
 - Alle Daten bleiben erhalten.
 
 ---
@@ -5211,15 +5304,15 @@ Erstelle mindestens:
 
 `ruins.yml`
 
-Alle relevanten Werte mÃ¼ssen konfigurierbar sein.
+Alle relevanten Werte müssen konfigurierbar sein.
 
-Bei ungÃ¼ltigen Werten muss das Plugin eine nachvollziehbare Fehlermeldung ausgeben.
+Bei ungültigen Werten muss das Plugin eine nachvollziehbare Fehlermeldung ausgeben.
 
 ---
 
 ### 19. TESTS UND QUALITÃ„TSSICHERUNG
 
-Erstelle automatisierte Tests fÃ¼r alle kritischen Bereiche.
+Erstelle automatisierte Tests für alle kritischen Bereiche.
 
 #### Map-Import
 
@@ -5227,27 +5320,27 @@ Erstelle automatisierte Tests fÃ¼r alle kritischen Bereiche.
 - Minecraft-Welt erfolgreich einlesen.
 - Dimensionen korrekt erkennen.
 - Blockanzahl korrekt berechnen.
-- UngÃ¼ltige Dateien ablehnen.
+- Ungültige Dateien ablehnen.
 - Ãœbersetzung durchfÃ¼hren.
-- Unbekannte BlÃ¶cke behandeln.
+- Unbekannte Blöcke behandeln.
 - Import abbrechen.
 - Import wiederherstellen.
 
-#### BlockÃ¼bersetzung
+#### Blockübersetzung
 
 - Alte Blocktypen konvertieren.
 - Blockstates erhalten.
 - Richtungen erhalten.
-- UngÃ¼ltige Eigenschaften behandeln.
-- ErsatzblÃ¶cke einsetzen.
+- Ungültige Eigenschaften behandeln.
+- Ersatzblöcke einsetzen.
 - Ãœbersetzungsbericht erstellen.
 
 #### Eigentumsschutz
 
-- EigentÃ¼merfraktion kann Basis bearbeiten.
+- Eigentümerfraktion kann Basis bearbeiten.
 - Fremde Fraktion kann Basis nicht bearbeiten.
-- Explosionen beschÃ¤digen keine geschÃ¼tzten Map-BlÃ¶cke.
-- SpielerblÃ¶cke unterliegen den normalen Raidregeln.
+- Explosionen beschädigen keine geschützten Map-Blöcke.
+- Spielerblöcke unterliegen den normalen Raidregeln.
 - Ruinen bleiben nach Eliminierung erhalten.
 
 #### Weltverwaltung
@@ -5255,7 +5348,7 @@ Erstelle automatisierte Tests fÃ¼r alle kritischen Bereiche.
 - Keine Vanilla-Generierung.
 - Nur importierte Map-Bereiche werden als Spielterrain angelegt.
 - Keine doppelten Regionen.
-- Keine Ã¼berlappenden Importe.
+- Keine überlappenden Importe.
 - Neue Fraktionen erhalten passende Startpositionen.
 
 #### Spielsysteme
@@ -5304,18 +5397,18 @@ Entwickle das Projekt in diesen Phasen.
 - Importpreview
 - Regionzuordnung
 
-**Ergebnis:** Minecraft-Maps kÃ¶nnen eingelesen, konvertiert und in die eigene Spielwelt Ã¼bertragen werden.
+**Ergebnis:** Minecraft-Maps können eingelesen, konvertiert und in die eigene Spielwelt übertragen werden.
 
 #### Phase 3 â€“ Eigentum und Schutz
 
 - Regionsschutz
-- FraktionszugehÃ¶rigkeit
+- Fraktionszugehörigkeit
 - Blockkategorien
 - Importrechte
-- SpielerblÃ¶cke
+- Spielerblöcke
 - Ruinenschutz
 
-**Ergebnis:** Importierte Basen bleiben geschÃ¼tzt, und SpielerblÃ¶cke folgen den Raid-Regeln.
+**Ergebnis:** Importierte Basen bleiben geschützt, und Spielerblöcke folgen den Raid-Regeln.
 
 #### Phase 4 â€“ Fraktionen und Start
 
@@ -5336,7 +5429,7 @@ Entwickle das Projekt in diesen Phasen.
 
 - PvP
 - Raids
-- BettzerstÃ¶rung
+- Bettzerstörung
 - Bed Respawner
 - Emerald Fuel
 - Offline-Schutz
@@ -5360,7 +5453,7 @@ Entwickle das Projekt in diesen Phasen.
 #### Phase 9 â€“ Optimierung
 
 - Performance
-- SicherheitsprÃ¼fungen
+- Sicherheitsprüfungen
 - Belastungstests
 - Datenbankoptimierung
 - Neustarttests
@@ -5370,15 +5463,15 @@ Entwickle das Projekt in diesen Phasen.
 
 ### 21. ERWARTETE LIEFERERGEBNISSE
 
-Am Ende mÃ¼ssen folgende Ergebnisse vorliegen:
+Am Ende müssen folgende Ergebnisse vorliegen:
 
-1. VollstÃ¤ndiger Java-Quellcode.
+1. Vollständiger Java-Quellcode.
 2. Maven- oder Gradle-Projekt.
 3. Kompilierbare Plugin-JAR.
-4. VollstÃ¤ndige Konfigurationsdateien.
+4. Vollständige Konfigurationsdateien.
 5. Map-Importer.
 6. BlockTranslationManager.
-7. VollstÃ¤ndiges Fraktionssystem.
+7. Vollständiges Fraktionssystem.
 8. Shop- und Generator-System.
 9. Bett- und Respawner-System.
 10. Blockschutz- und Eigentumssystem.
@@ -5388,7 +5481,7 @@ Am Ende mÃ¼ssen folgende Ergebnisse vorliegen:
 14. Installationsanleitung.
 15. Administrationshandbuch.
 16. Technische Dokumentation.
-17. TestfÃ¤lle und Testergebnisse.
+17. Testfälle und Testergebnisse.
 
 Keine leeren Methoden.
 
@@ -5402,40 +5495,40 @@ Eine Funktion gilt erst als fertig, wenn sie implementiert, kompiliert und sinnv
 
 ### 22. NICHT VERHANDELBAR â€“ DIE GRUNDREGELN
 
-1. Das Spiel ist ein eigenstÃ¤ndiges Spielsystem innerhalb von Minecraft.
+1. Das Spiel ist ein eigenständiges Spielsystem innerhalb von Minecraft.
 2. Die Welt besteht aus importierten Minecraft-Maps und Spielerbauten.
 3. Es gibt keine normale Vanilla-Weltgenerierung.
-4. Minecraft-Maps mÃ¼ssen eingelesen und ihre BlÃ¶cke Ã¼bersetzt beziehungsweise konvertiert werden.
-5. Importierte Spielerbasen gehÃ¶ren dauerhaft ihrer Fraktion.
+4. Minecraft-Maps müssen eingelesen und ihre Blöcke übersetzt beziehungsweise konvertiert werden.
+5. Importierte Spielerbasen gehören dauerhaft ihrer Fraktion.
 6. Fremde Fraktionen dÃ¼rfen geschÃ¼tzte importierte BasisblÃ¶cke standardmÃ¤ÃŸig nicht verÃ¤ndern.
-7. EigentÃ¼merfraktionen dÃ¼rfen ihre eigenen Importbereiche bearbeiten.
-8. Spielerplatzierte VerteidigungsblÃ¶cke sind weiterhin raidbar.
+7. Eigentümerfraktionen dürfen ihre eigenen Importbereiche bearbeiten.
+8. Spielerplatzierte Verteidigungsblöcke sind weiterhin raidbar.
 9. Ein Bett entscheidet Ã¼ber die ÃœberlebensfÃ¤higkeit einer Fraktion.
-10. Eine vollstÃ¤ndig besiegte Fraktion hinterlÃ¤sst dauerhaft eine Ruine.
-11. Die Welt wird niemals regulÃ¤r zurÃ¼ckgesetzt.
+10. Eine vollständig besiegte Fraktion hinterlässt dauerhaft eine Ruine.
+11. Die Welt wird niemals regulär zurückgesetzt.
 12. Das Spiel muss auch mit null Spielern problemlos bestehen bleiben.
 
 ---
 
 ### ABSCHLIESSENDER ENTWICKLUNGSAUFTRAG
 
-Beginne jetzt mit der tatsÃ¤chlichen Entwicklung von PersistentBedwars.
+Beginne jetzt mit der tatsächlichen Entwicklung von PersistentBedwars.
 
-Analysiere zunÃ¤chst das vorhandene Projekt oder erstelle eine vollstÃ¤ndige Projektstruktur.
+Analysiere zunächst das vorhandene Projekt oder erstelle eine vollständige Projektstruktur.
 
 Implementiere zuerst das Fundament der Spielwelt und insbesondere den Map-Importer.
 
-Der Map-Importer und der BlockTranslationManager haben hÃ¶chste PrioritÃ¤t.
+Der Map-Importer und der BlockTranslationManager haben höchste Priorität.
 
-Ohne ein zuverlÃ¤ssig funktionierendes Import- und Konvertierungssystem ist das gesamte Spielkonzept nicht umsetzbar.
+Ohne ein zuverlässig funktionierendes Import- und Konvertierungssystem ist das gesamte Spielkonzept nicht umsetzbar.
 
 Entwickle das System modular und dokumentiere alle wichtigen technischen Entscheidungen.
 
-Erfinde keine Vanilla-Weltgenerierung als Ersatz fÃ¼r fehlende Maps.
+Erfinde keine Vanilla-Weltgenerierung als Ersatz für fehlende Maps.
 
 Ersetze importierte Maps nicht durch normale Minecraft-Terrain-Generierung.
 
-VerÃ¤ndere nicht eigenstÃ¤ndig die grundlegende Eigentums- und Schutzlogik.
+Verändere nicht eigenständig die grundlegende Eigentums- und Schutzlogik.
 
 **Minecraft ist die Plattform. Die importierten Maps sind das Ausgangsmaterial. Persistent Bedwars ist das Spiel.**
 
@@ -5481,25 +5574,25 @@ Du bist ein erfahrener Minecraft-Plugin-Entwickler und Softwarearchitekt mit umf
 - WorldEdit / FAWE Integration
 - Multiplayer- und Faction-Systemen
 
-Deine Aufgabe ist es, ein vollstÃ¤ndiges, professionelles und produktionsreifes Minecraft-Plugin namens **PersistentBedwars** zu entwickeln.
+Deine Aufgabe ist es, ein vollständiges, professionelles und produktionsreifes Minecraft-Plugin namens **PersistentBedwars** zu entwickeln.
 
-Entwickle nicht nur ein Konzept oder einen Prototypen. Implementiere ein tatsÃ¤chlich funktionsfÃ¤higes Plugin mit sauberer Architektur, vollstÃ¤ndigem Quellcode, Konfigurationsdateien, Datenbank, Commands, Events und Tests.
+Entwickle nicht nur ein Konzept oder einen Prototypen. Implementiere ein tatsächlich funktionsfähiges Plugin mit sauberer Architektur, vollständigem Quellcode, Konfigurationsdateien, Datenbank, Commands, Events und Tests.
 
 Arbeite modular, wartbar und erweiterbar.
 
 Bevor du mit der Entwicklung beginnst:
 
-1. PrÃ¼fe das vorhandene Projekt und seine Struktur.
-2. PrÃ¼fe die verfÃ¼gbare Java-Version und die unterstÃ¼tzte Paper-Version.
-3. PrÃ¼fe vorhandene AbhÃ¤ngigkeiten.
+1. Prüfe das vorhandene Projekt und seine Struktur.
+2. Prüfe die verfügbare Java-Version und die unterstützte Paper-Version.
+3. Prüfe vorhandene Abhängigkeiten.
 4. Erstelle eine sinnvolle Architektur.
-5. Identifiziere technische Konflikte und lÃ¶se sie nachvollziehbar.
+5. Identifiziere technische Konflikte und löse sie nachvollziehbar.
 6. Implementiere das Plugin schrittweise.
-7. Stelle sicher, dass das Projekt vollstÃ¤ndig kompilierbar ist.
+7. Stelle sicher, dass das Projekt vollständig kompilierbar ist.
 
 Wenn noch kein Projekt existiert, erstelle ein neues Maven- oder Gradle-Projekt mit einer passenden Paper-API-Version.
 
-Verwende mÃ¶glichst keine NMS-AbhÃ¤ngigkeiten und keine unnÃ¶tigen externen Plugins.
+Verwende möglichst keine NMS-Abhängigkeiten und keine unnötigen externen Plugins.
 
 ---
 
@@ -5509,7 +5602,7 @@ Persistent Bedwars ist ein dauerhaftes Minecraft-Bedwars-Spiel ohne klassische B
 
 Das gesamte Spiel findet in einer einzigen permanenten Minecraft-Welt statt.
 
-Die Welt wird niemals regulÃ¤r zurÃ¼ckgesetzt.
+Die Welt wird niemals regulär zurückgesetzt.
 
 Es gibt:
 
@@ -5518,12 +5611,12 @@ Es gibt:
 - Keine festen Match-Zeitlimits.
 - Keine automatischen Kartenresets.
 - Keine vorgegebenen Basen.
-- Keine kÃ¼nstlich platzierten Inseln.
+- Keine künstlich platzierten Inseln.
 - Keine Match-Rotation.
 
 Stattdessen entsteht eine dauerhaft wachsende Welt.
 
-Jeder Spieler beziehungsweise jede Fraktion erhÃ¤lt einen eigenen Startpunkt in der Wildnis.
+Jeder Spieler beziehungsweise jede Fraktion erhält einen eigenen Startpunkt in der Wildnis.
 
 Dort stehen zunÃ¤chst ausschlieÃŸlich:
 
@@ -5532,9 +5625,9 @@ Dort stehen zunÃ¤chst ausschlieÃŸlich:
 
 Alles andere muss selbst aufgebaut werden.
 
-Spieler kÃ¶nnen Ressourcen produzieren, ihre Basis ausbauen, Verteidigungsanlagen errichten, andere Fraktionen angreifen, Beute erobern und ihre eigene Zivilisation entwickeln.
+Spieler können Ressourcen produzieren, ihre Basis ausbauen, Verteidigungsanlagen errichten, andere Fraktionen angreifen, Beute erobern und ihre eigene Zivilisation entwickeln.
 
-Wird eine Fraktion vollstÃ¤ndig besiegt, bleibt ihre ehemalige Basis dauerhaft bestehen.
+Wird eine Fraktion vollständig besiegt, bleibt ihre ehemalige Basis dauerhaft bestehen.
 
 Sie wird zu einer Ruine.
 
@@ -5548,16 +5641,16 @@ Diese Ruinen werden zu einem permanenten Bestandteil der Geschichte der Welt.
 
 #### 3.1 Plattform
 
-Entwickle das Plugin fÃ¼r:
+Entwickle das Plugin für:
 
 - Minecraft Java Edition
 - Paper API
-- Java-Version passend zur unterstÃ¼tzten Paper-Version
+- Java-Version passend zur unterstützten Paper-Version
 - Maven oder Gradle als Build-System
 
-Das Plugin soll mÃ¶glichst auch mit kompatiblen Paper-Forks wie Purpur funktionieren.
+Das Plugin soll möglichst auch mit kompatiblen Paper-Forks wie Purpur funktionieren.
 
-Vermeide unnÃ¶tige AbhÃ¤ngigkeiten von anderen Plugins.
+Vermeide unnötige Abhängigkeiten von anderen Plugins.
 
 Optionale Integrationen:
 
@@ -5565,7 +5658,7 @@ Optionale Integrationen:
 - FastAsyncWorldEdit
 - PlaceholderAPI
 
-Das Plugin muss auch ohne optionale Integrationen fÃ¼r seine grundlegenden Spielmechaniken funktionieren.
+Das Plugin muss auch ohne optionale Integrationen für seine grundlegenden Spielmechaniken funktionieren.
 
 #### 3.2 Plugin-Name
 
@@ -5585,7 +5678,7 @@ Passe die Package-Struktur bei Bedarf sinnvoll an, aber verwende eine konsistent
 
 #### 3.3 Architektur
 
-Teile das Plugin in unabhÃ¤ngige Module auf.
+Teile das Plugin in unabhängige Module auf.
 
 Vorgeschlagene Struktur:
 
@@ -5615,7 +5708,7 @@ Jedes Modul soll eine klar definierte Aufgabe besitzen.
 
 Vermeide eine einzige riesige Main-Klasse.
 
-Verwende Dependency Injection oder eine vergleichbare saubere Verwaltung der ModulabhÃ¤ngigkeiten.
+Verwende Dependency Injection oder eine vergleichbare saubere Verwaltung der Modulabhängigkeiten.
 
 ---
 
@@ -5625,25 +5718,25 @@ Verwende Dependency Injection oder eine vergleichbare saubere Verwaltung der Mod
 
 Erstelle eine normale Minecraft-Welt.
 
-Verwende die regulÃ¤re Minecraft-Weltgenerierung.
+Verwende die reguläre Minecraft-Weltgenerierung.
 
 Die Welt soll enthalten:
 
 - Plains
-- WÃ¤lder
+- Wälder
 - Berge
 - Ozeane
-- FlÃ¼sse
-- HÃ¶hlen
-- WÃ¼sten
-- DÃ¶rfer
+- Flüsse
+- Höhlen
+- Wüsten
+- Dörfer
 - Andere normale Minecraft-Biome und Strukturen
 
-Die Welt soll sich wie normales Minecraft anfÃ¼hlen und nicht wie eine kÃ¼nstliche Bedwars-Arena.
+Die Welt soll sich wie normales Minecraft anfühlen und nicht wie eine künstliche Bedwars-Arena.
 
-Es dÃ¼rfen keine automatischen Bedwars-Inseln entstehen.
+Es dürfen keine automatischen Bedwars-Inseln entstehen.
 
-Die Welt bleibt dauerhaft bestehen und darf nicht zurÃ¼ckgesetzt werden.
+Die Welt bleibt dauerhaft bestehen und darf nicht zurückgesetzt werden.
 
 #### 4.2 Weltgrenze
 
@@ -5655,20 +5748,20 @@ Standardwert:
 
 - WeltgrÃ¶ÃŸe: 30.000.000 BlÃ¶cke
 
-Die tatsÃ¤chliche Grenze muss in der Konfiguration einstellbar sein.
+Die tatsächliche Grenze muss in der Konfiguration einstellbar sein.
 
 #### 4.3 Neue Fraktionen
 
 Wenn ein neuer Spieler oder eine neue Fraktion das Spiel beginnt:
 
 1. Suche einen geeigneten, noch nicht vergebenen Bereich.
-2. BerÃ¼cksichtige einen konfigurierbaren Mindestabstand zu bestehenden Fraktionen.
+2. Berücksichtige einen konfigurierbaren Mindestabstand zu bestehenden Fraktionen.
 3. Nutze bevorzugt noch nicht erkundete beziehungsweise nicht von Spielern beanspruchte Regionen.
-4. Generiere die benÃ¶tigten Chunks mit normaler Minecraft-Weltgenerierung.
-5. Ermittle eine sichere Position fÃ¼r den Start.
+4. Generiere die benötigten Chunks mit normaler Minecraft-Weltgenerierung.
+5. Ermittle eine sichere Position für den Start.
 6. Erstelle dort das Bett.
 7. Erstelle dort den Shop-NPC.
-8. Speichere sÃ¤mtliche Koordinaten und EigentÃ¼merdaten dauerhaft.
+8. Speichere sämtliche Koordinaten und Eigentümerdaten dauerhaft.
 
 StandardmÃ¤ÃŸiger Mindestabstand zwischen neuen Fraktionsstarts: 2.000 bis 5.000 BlÃ¶cke.
 
@@ -5680,12 +5773,12 @@ Neue Fraktionen sollen nicht direkt neben bestehenden Basen erscheinen.
 
 Entwickle einen SpawnManager.
 
-Dieser Manager ist verantwortlich fÃ¼r:
+Dieser Manager ist verantwortlich für:
 
 - Vergabe neuer Startpositionen
 - Vermeidung doppelter Spawnpositionen
-- MindestabstÃ¤nde zwischen Fraktionen
-- Vermeidung von Spawnpositionen in Lava, Wasser oder gefÃ¤hrlichen HÃ¶hlen
+- Mindestabstände zwischen Fraktionen
+- Vermeidung von Spawnpositionen in Lava, Wasser oder gefährlichen Höhlen
 - Speicherung der Spawnposition
 - Wiederherstellung nach Serverneustarts
 
@@ -5706,15 +5799,15 @@ Es gibt keine automatisch errichtete Basis.
 
 Es gibt keine automatischen Generatoren.
 
-Es gibt keine WÃ¤nde.
+Es gibt keine Wände.
 
 Es gibt keine Verteidigungsanlagen.
 
-Es gibt keine vorgefertigten GebÃ¤ude.
+Es gibt keine vorgefertigten Gebäude.
 
 Der Spieler muss seine gesamte Basis selbst errichten.
 
-Beim Start erhÃ¤lt der Spieler:
+Beim Start erhält der Spieler:
 
 - Einen neuen Startpunkt
 - Ein Bett
@@ -5723,9 +5816,9 @@ Beim Start erhÃ¤lt der Spieler:
 - Keine Ressourcen
 - Keine automatisch platzierten Generatoren
 
-Der Startbereich darf sicher genug sein, damit der Spieler nicht unmittelbar in einer tÃ¶dlichen Situation erscheint.
+Der Startbereich darf sicher genug sein, damit der Spieler nicht unmittelbar in einer tödlichen Situation erscheint.
 
-Das Bett und der NPC mÃ¼ssen dauerhaft mit der jeweiligen Fraktion verbunden sein.
+Das Bett und der NPC müssen dauerhaft mit der jeweiligen Fraktion verbunden sein.
 
 ---
 
@@ -5765,11 +5858,11 @@ Implementiere:
 - Mitglieder entfernen
 - Fraktionsinformationen anzeigen
 - Besitzerwechsel
-- Fraktion auflÃ¶sen
+- Fraktion auflösen
 
-Der Spieler darf nicht gleichzeitig mehreren Fraktionen angehÃ¶ren.
+Der Spieler darf nicht gleichzeitig mehreren Fraktionen angehören.
 
-Die Fraktionsfunktionen sollen auch ohne zusÃ¤tzliche Faction-Plugins vollstÃ¤ndig funktionieren.
+Die Fraktionsfunktionen sollen auch ohne zusätzliche Faction-Plugins vollständig funktionieren.
 
 #### 6.2 Fraktionsbedingte Spielmechaniken
 
@@ -5778,25 +5871,25 @@ Alle Spieler einer Fraktion teilen sich:
 - Ein gemeinsames Bett
 - Einen Spawnpunkt
 - Eine Basis
-- Die FraktionszugehÃ¶rigkeit der platzierten BlÃ¶cke
+- Die Fraktionszugehörigkeit der platzierten Blöcke
 
 Die genaue Eliminierungsregel muss konfigurierbar sein.
 
-Standardverhalten fÃ¼r Teams:
+Standardverhalten für Teams:
 
-Wenn das Bett endgÃ¼ltig zerstÃ¶rt wird, kÃ¶nnen gefallene Mitglieder nicht mehr respawnen. Die Fraktion gilt erst dann als vollstÃ¤ndig besiegt, wenn alle Mitglieder ausgeschieden sind.
+Wenn das Bett endgültig zerstört wird, können gefallene Mitglieder nicht mehr respawnen. Die Fraktion gilt erst dann als vollständig besiegt, wenn alle Mitglieder ausgeschieden sind.
 
-Nach der vollstÃ¤ndigen Niederlage wird die Basis als Ruine archiviert.
+Nach der vollständigen Niederlage wird die Basis als Ruine archiviert.
 
 ---
 
 ### 7. BLOCKSCHUTZ â€“ DIE WICHTIGSTE SPIELREGEL
 
-Die Welt darf nicht zu einer zerstÃ¶rten Landschaft werden.
+Die Welt darf nicht zu einer zerstörten Landschaft werden.
 
 Es gibt deshalb drei grundlegende Blockkategorien.
 
-#### 7.1 Kategorie A: NatÃ¼rlich generierte BlÃ¶cke
+#### 7.1 Kategorie A: Natürlich generierte Blöcke
 
 Beispiele:
 
@@ -5806,19 +5899,19 @@ Beispiele:
 - Deepslate
 - Sand
 - Gravel
-- NatÃ¼rlich generierte Erze
-- NatÃ¼rlich generierte BÃ¤ume
-- NatÃ¼rlich generierte Strukturen
+- Natürlich generierte Erze
+- Natürlich generierte Bäume
+- Natürlich generierte Strukturen
 
-Diese BlÃ¶cke sind dauerhaft geschÃ¼tzt.
+Diese Blöcke sind dauerhaft geschützt.
 
-Spieler dÃ¼rfen sie nicht abbauen.
+Spieler dürfen sie nicht abbauen.
 
-Auch TNT, Explosionen, Feuer, Lava, Pistons und andere Spielmechaniken dÃ¼rfen diese BlÃ¶cke nicht zerstÃ¶ren oder verÃ¤ndern.
+Auch TNT, Explosionen, Feuer, Lava, Pistons und andere Spielmechaniken dürfen diese Blöcke nicht zerstören oder verändern.
 
-Die natÃ¼rliche Welt soll dauerhaft erhalten bleiben.
+Die natürliche Welt soll dauerhaft erhalten bleiben.
 
-#### 7.2 Kategorie B: Admin-BlÃ¶cke
+#### 7.2 Kategorie B: Admin-Blöcke
 
 BlÃ¶cke, die durch Administratoren oder offizielle Kartenimporte platziert wurden, sind standardmÃ¤ÃŸig geschÃ¼tzt.
 
@@ -5826,16 +5919,16 @@ Das betrifft beispielsweise:
 
 - Admin-Dungeons
 - Vorgefertigte Ruinen
-- Event-GebÃ¤ude
-- Lore-GebÃ¤ude
+- Event-Gebäude
+- Lore-Gebäude
 - Spezielle Adventure-Bereiche
 - Admin-importierte Karten
 
-Diese Bereiche dÃ¼rfen nur durch ausdrÃ¼cklich autorisierte Administratoraktionen verÃ¤ndert werden.
+Diese Bereiche dürfen nur durch ausdrücklich autorisierte Administratoraktionen verändert werden.
 
-#### 7.3 Kategorie C: SpielerblÃ¶cke
+#### 7.3 Kategorie C: Spielerblöcke
 
-Alle von Spielern platzierten BlÃ¶cke sind grundsÃ¤tzlich zerstÃ¶rbar und kÃ¶nnen geraidet werden.
+Alle von Spielern platzierten Blöcke sind grundsätzlich zerstörbar und können geraidet werden.
 
 Beispiele:
 
@@ -5848,20 +5941,20 @@ Beispiele:
 - Generatoren
 - Mauern
 - Verteidigungsanlagen
-- SpielergebÃ¤ude
+- Spielergebäude
 - Spielerbasen
 
-Das gilt auch fÃ¼r importierte SpielergebÃ¤ude.
+Das gilt auch für importierte Spielergebäude.
 
-Ein Spieler darf keine unzerstÃ¶rbare Basis kaufen oder importieren.
+Ein Spieler darf keine unzerstörbare Basis kaufen oder importieren.
 
 Die Import-Funktion darf keinen spielerischen Vorteil schaffen.
 
 #### 7.4 Technische Umsetzung
 
-Entwickle ein zuverlÃ¤ssiges System zur Erkennung der Blockherkunft.
+Entwickle ein zuverlässiges System zur Erkennung der Blockherkunft.
 
-Jeder Block muss eindeutig einer Kategorie zugeordnet werden kÃ¶nnen.
+Jeder Block muss eindeutig einer Kategorie zugeordnet werden können.
 
 Beachte insbesondere:
 
@@ -5870,29 +5963,29 @@ Beachte insbesondere:
 - EntityExplodeEvent
 - BlockExplodeEvent
 - Piston-Events
-- FlÃ¼ssigkeitsfluss
+- Flüssigkeitsfluss
 - Feuer und Feuerverbreitung
 - Dispenser
 - TNT
-- Enderman-BlockÃ¤nderungen
+- Enderman-Blockänderungen
 - Blockwachstum
-- BlockÃ¤nderungen durch andere Vanilla-Mechaniken
+- Blockänderungen durch andere Vanilla-Mechaniken
 
-NatÃ¼rlich generierte BlÃ¶cke dÃ¼rfen niemals versehentlich als SpielerblÃ¶cke eingestuft werden.
+Natürlich generierte Blöcke dürfen niemals versehentlich als Spielerblöcke eingestuft werden.
 
 Verwende eine performante und persistente Speicherung.
 
-FÃ¼r umfangreiche Imports darfst du blockbasierte Metadaten, Bereichsmetadaten und chunkbasierte Speicherung kombinieren.
+Für umfangreiche Imports darfst du blockbasierte Metadaten, Bereichsmetadaten und chunkbasierte Speicherung kombinieren.
 
-Vermeide eine unnÃ¶tige Datenbankabfrage fÃ¼r jeden einzelnen Block-Event.
+Vermeide eine unnötige Datenbankabfrage für jeden einzelnen Block-Event.
 
 #### 7.5 Wichtige Sonderregel
 
 Spieler sollen Ressourcen nicht durch das Abbauen der normalen Welt gewinnen.
 
-Die Wirtschaft basiert hauptsÃ¤chlich auf dem Shop und den selbst errichteten Generatoren.
+Die Wirtschaft basiert hauptsächlich auf dem Shop und den selbst errichteten Generatoren.
 
-Spieler dÃ¼rfen ihre selbst platzierten BlÃ¶cke weiterhin abbauen und wiederverwenden, sofern die Spielregeln und Eigentumsrechte das erlauben.
+Spieler dürfen ihre selbst platzierten Blöcke weiterhin abbauen und wiederverwenden, sofern die Spielregeln und Eigentumsrechte das erlauben.
 
 ---
 
@@ -5900,29 +5993,29 @@ Spieler dÃ¼rfen ihre selbst platzierten BlÃ¶cke weiterhin abbauen und wieder
 
 Jede Fraktion besitzt exakt einen eigenen Shop-NPC am Startpunkt.
 
-Der Shop ist dauerhaft verfÃ¼gbar.
+Der Shop ist dauerhaft verfügbar.
 
 Der NPC soll beispielsweise wie ein Villager dargestellt werden.
 
 Er darf:
 
-- Nicht getÃ¶tet werden
+- Nicht getötet werden
 - Nicht verschoben werden
-- Nicht durch Explosionen zerstÃ¶rt werden
+- Nicht durch Explosionen zerstört werden
 - Nicht durch normale Spieleraktionen verschwinden
 - Nicht versehentlich dupliziert werden
 
-Der NPC wird Ã¼ber seine persistente ID eindeutig einer Fraktion zugeordnet.
+Der NPC wird über seine persistente ID eindeutig einer Fraktion zugeordnet.
 
-Ein Rechtsklick auf den NPC Ã¶ffnet ein Inventar-GUI.
+Ein Rechtsklick auf den NPC öffnet ein Inventar-GUI.
 
 #### 8.1 Shop-Kategorien
 
 Implementiere mindestens:
 
-1. BlÃ¶cke
+1. Blöcke
 2. Waffen
-3. RÃ¼stung
+3. Rüstung
 4. Werkzeuge
 5. Spezialitems
 6. Verteidigung
@@ -5931,7 +6024,7 @@ Implementiere mindestens:
 
 #### 8.2 Beispielpreise
 
-Die Wirtschaft soll bewusst gÃ¼nstig sein.
+Die Wirtschaft soll bewusst günstig sein.
 
 Verwende folgende Ausgangspreise:
 
@@ -5944,11 +6037,11 @@ Verwende folgende Ausgangspreise:
 | Diamond Armor Set | 2 Emerald |
 | Bed Respawner | 5 Iron |
 
-Diese Werte sind Standardwerte und mÃ¼ssen Ã¼ber die Konfiguration Ã¤nderbar sein.
+Diese Werte sind Standardwerte und müssen über die Konfiguration änderbar sein.
 
-Erstelle eine vollstÃ¤ndige `shops.yml`.
+Erstelle eine vollständige `shops.yml`.
 
-Die Shop-Preise dÃ¼rfen nicht im Java-Code festgeschrieben sein.
+Die Shop-Preise dürfen nicht im Java-Code festgeschrieben sein.
 
 #### 8.3 Shop-GUI
 
@@ -5958,25 +6051,25 @@ Das Inventar-GUI soll:
 - Kategorien anzeigen
 - Item-Preise darstellen
 - Fehlendes Guthaben anzeigen
-- KÃ¤ufe bestÃ¤tigen oder direkt ausfÃ¼hren
-- UnzulÃ¤ssige Item-Manipulation verhindern
+- Käufe bestätigen oder direkt ausführen
+- Unzulässige Item-Manipulation verhindern
 
 Ein Spieler darf Items nicht durch Verschieben von GUI-Elementen duplizieren.
 
-PrÃ¼fe vor jedem Kauf serverseitig:
+Prüfe vor jedem Kauf serverseitig:
 
 - Spielerinventar
-- VerfÃ¼gbares Guthaben
+- Verfügbares Guthaben
 - Kaufpreis
 - Itemmenge
-- FraktionszugehÃ¶rigkeit
-- GÃ¼ltigkeit des Kaufvorgangs
+- Fraktionszugehörigkeit
+- Gültigkeit des Kaufvorgangs
 
 ---
 
 ### 9. GENERATOR-SYSTEM
 
-Generatoren mÃ¼ssen durch Spieler gekauft, platziert und verbessert werden.
+Generatoren müssen durch Spieler gekauft, platziert und verbessert werden.
 
 Es gibt keine automatisch vorhandenen Generatoren.
 
@@ -5995,14 +6088,14 @@ Jeder Generator produziert eine bestimmte Ressource.
 
 Ein Spieler kauft einen Generator im Shop.
 
-Er erhÃ¤lt einen speziellen Generator-Itemstack.
+Er erhält einen speziellen Generator-Itemstack.
 
-Durch Rechtsklick oder Platzieren an einer gÃ¼ltigen Position wird der Generator erstellt.
+Durch Rechtsklick oder Platzieren an einer gültigen Position wird der Generator erstellt.
 
-Jeder Generator erhÃ¤lt:
+Jeder Generator erhält:
 
 - Eine eindeutige ID
-- Einen EigentÃ¼mer
+- Einen Eigentümer
 - Eine Fraktions-ID
 - Einen Typ
 - Ein Level
@@ -6022,7 +6115,7 @@ Beispielwerte:
 | Diamond Generator | Diamond |
 | Emerald Generator | Emerald |
 
-Die Produktionsintervalle mÃ¼ssen konfigurierbar sein.
+Die Produktionsintervalle müssen konfigurierbar sein.
 
 Es darf keine unnÃ¶tig groÃŸe Menge an Item-Entities erzeugt werden.
 
@@ -6038,7 +6131,7 @@ Definiere konfigurierbare maximale Produktionsmengen.
 
 #### 9.4 Generator-Upgrades
 
-Generatoren kÃ¶nnen Ã¼ber den Shop verbessert werden.
+Generatoren können über den Shop verbessert werden.
 
 Beispielsweise:
 
@@ -6049,18 +6142,18 @@ Beispielsweise:
 
 Die Kosten und Produktionsintervalle werden in `generators.yml` definiert.
 
-Generator-Upgrades dÃ¼rfen keine direkte Kampfkraft verleihen.
+Generator-Upgrades dürfen keine direkte Kampfkraft verleihen.
 
 #### 9.5 Chunk- und Serververhalten
 
-Generatoren dÃ¼rfen nicht unkontrolliert Ressourcen produzieren, wenn sich niemand in ihrer NÃ¤he befindet.
+Generatoren dürfen nicht unkontrolliert Ressourcen produzieren, wenn sich niemand in ihrer Nähe befindet.
 
 Standard:
 
-- Produktion lÃ¤uft nur, wenn der Generator aktiv und sein Chunk geladen ist.
+- Produktion läuft nur, wenn der Generator aktiv und sein Chunk geladen ist.
 - Offline-Produktion ist standardmÃ¤ÃŸig deaktiviert.
-- Die Produktionslogik muss einen Serverneustart korrekt Ã¼berstehen.
-- Keine dauerhaften Tick-Tasks fÃ¼r Tausende inaktive Generatoren.
+- Die Produktionslogik muss einen Serverneustart korrekt überstehen.
+- Keine dauerhaften Tick-Tasks für Tausende inaktive Generatoren.
 
 ---
 
@@ -6068,29 +6161,29 @@ Standard:
 
 Das Bett ist das wichtigste Objekt einer Fraktion.
 
-Es entscheidet darÃ¼ber, ob ein Spieler nach seinem Tod zurÃ¼ckkehren kann.
+Es entscheidet darüber, ob ein Spieler nach seinem Tod zurückkehren kann.
 
 #### 10.1 Bettzustand
 
 Jedes Bett besitzt folgende Informationen:
 
 - Fraktions-ID
-- EigentÃ¼mer
+- Eigentümer
 - Koordinaten
 - Zustand
 - Schutzstatus
 - Offline-Treibstoff
-- VerknÃ¼pfter Bed Respawner
+- Verknüpfter Bed Respawner
 
-#### 10.2 BettzerstÃ¶rung
+#### 10.2 Bettzerstörung
 
-Das Bett darf normalerweise nur angegriffen werden, wenn der EigentÃ¼mer beziehungsweise mindestens ein Mitglied der betreffenden Fraktion online ist.
+Das Bett darf normalerweise nur angegriffen werden, wenn der Eigentümer beziehungsweise mindestens ein Mitglied der betreffenden Fraktion online ist.
 
 Es gibt jedoch eine Offline-Schutzmechanik.
 
 Wenn niemand aus der Fraktion online ist und ausreichend Emerald Fuel vorhanden ist, kann das Bett nicht angegriffen werden.
 
-Wenn das Emerald Fuel vollstÃ¤ndig verbraucht ist, wird das Bett auch offline angreifbar.
+Wenn das Emerald Fuel vollständig verbraucht ist, wird das Bett auch offline angreifbar.
 
 #### 10.3 Bed Respawner
 
@@ -6104,14 +6197,14 @@ Der Spieler platziert ihn direkt neben seinem Bett.
 
 Funktion:
 
-- Der Respawner erkennt, wenn das zugehÃ¶rige Bett zerstÃ¶rt wird.
-- Solange der Respawner existiert, kann das Bett nach einer konfigurierbaren VerzÃ¶gerung automatisch wiederhergestellt werden.
-- Der Respawner kann selbst angegriffen und zerstÃ¶rt werden.
-- Wird der Respawner zerstÃ¶rt, ist die automatische Wiederherstellung nicht mehr mÃ¶glich.
+- Der Respawner erkennt, wenn das zugehörige Bett zerstört wird.
+- Solange der Respawner existiert, kann das Bett nach einer konfigurierbaren Verzögerung automatisch wiederhergestellt werden.
+- Der Respawner kann selbst angegriffen und zerstört werden.
+- Wird der Respawner zerstört, ist die automatische Wiederherstellung nicht mehr möglich.
 
 StandardmÃ¤ÃŸige Wiederherstellungszeit: 10 Sekunden.
 
-Die Wiederherstellung muss verhindern, dass das Bett an einer falschen Position oder in einem ungÃ¼ltigen Blockzustand erscheint.
+Die Wiederherstellung muss verhindern, dass das Bett an einer falschen Position oder in einem ungültigen Blockzustand erscheint.
 
 #### 10.4 Emerald Fuel
 
@@ -6128,11 +6221,11 @@ Beispiele:
 - 30 Emeralds = 30 Tage
 - 365 Emeralds = 365 Tage
 
-Das System muss beliebig viele Emeralds aufnehmen kÃ¶nnen, soweit die konfigurierte KapazitÃ¤t dies erlaubt.
+Das System muss beliebig viele Emeralds aufnehmen können, soweit die konfigurierte Kapazität dies erlaubt.
 
 Die verbleibende Schutzzeit wird dauerhaft gespeichert.
 
-Beim Serverneustart darf der Timer nicht zurÃ¼ckgesetzt werden.
+Beim Serverneustart darf der Timer nicht zurückgesetzt werden.
 
 Verwende reale Zeitstempel statt ausschlieÃŸlich serverinterner Tick-ZÃ¤hler.
 
@@ -6141,12 +6234,12 @@ Verwende reale Zeitstempel statt ausschlieÃŸlich serverinterner Tick-ZÃ¤hler
 Implementiere folgende Standardregel:
 
 - Besitzer online: Bett ist angreifbar.
-- Besitzer offline und Fuel vorhanden: Bett ist geschÃ¼tzt.
+- Besitzer offline und Fuel vorhanden: Bett ist geschützt.
 - Besitzer offline und Fuel aufgebraucht: Bett ist angreifbar.
 
-Der Bed Respawner darf nur das Bett schÃ¼tzen, mit dem er registriert wurde.
+Der Bed Respawner darf nur das Bett schützen, mit dem er registriert wurde.
 
-Verhindere, dass ein Spieler mehrere Respawner fÃ¼r ein Bett platziert oder den Schutz durch Umplatzieren dupliziert.
+Verhindere, dass ein Spieler mehrere Respawner für ein Bett platziert oder den Schutz durch Umplatzieren dupliziert.
 
 ---
 
@@ -6164,45 +6257,45 @@ Wenn ein Spieler stirbt und das Fraktionsbett aktiv ist:
 - Inventar wird nach den konfigurierten Spielregeln behandelt.
 - Die Fraktion bleibt bestehen.
 
-#### 11.2 Bett endgÃ¼ltig zerstÃ¶rt
+#### 11.2 Bett endgültig zerstört
 
 Wenn das Bett nicht mehr wiederhergestellt werden kann:
 
-- Die Fraktion besitzt keine RespawnmÃ¶glichkeit mehr.
+- Die Fraktion besitzt keine Respawnmöglichkeit mehr.
 - Die Mitglieder haben nur noch ihre verbleibenden Leben.
-- Nach vollstÃ¤ndigem Ausscheiden gilt die Fraktion als besiegt.
+- Nach vollständigem Ausscheiden gilt die Fraktion als besiegt.
 
-Die konkrete Teamregel wird Ã¼ber die Konfiguration gesteuert.
+Die konkrete Teamregel wird über die Konfiguration gesteuert.
 
-#### 11.3 VollstÃ¤ndige Eliminierung
+#### 11.3 Vollständige Eliminierung
 
-Wenn eine Fraktion vollstÃ¤ndig eliminiert wurde:
+Wenn eine Fraktion vollständig eliminiert wurde:
 
 1. Die Fraktion wird dauerhaft als besiegt markiert.
 2. Die ehemalige Basis wird als Ruine registriert.
 3. Der Besitzer und die Mitglieder werden in der Ruinenhistorie gespeichert.
 4. Das alte Bett wird deaktiviert.
 5. Der alte Shop-NPC wird deaktiviert oder gemÃ¤ÃŸ Ruinenregeln archiviert.
-6. Die ausgeschiedenen Spieler verlieren ihre spielrelevanten GegenstÃ¤nde und Ressourcen.
-7. Die Spieler kÃ¶nnen eine neue Fraktion grÃ¼nden oder einer anderen beitreten.
+6. Die ausgeschiedenen Spieler verlieren ihre spielrelevanten Gegenstände und Ressourcen.
+7. Die Spieler können eine neue Fraktion gründen oder einer anderen beitreten.
 8. Der SpawnManager vergibt einen neuen Startbereich.
-9. Die neue Fraktion erhÃ¤lt ein neues Bett und einen neuen Shop-NPC.
+9. Die neue Fraktion erhält ein neues Bett und einen neuen Shop-NPC.
 
-Keine alte Basis darf automatisch gelÃ¶scht werden.
+Keine alte Basis darf automatisch gelöscht werden.
 
 #### 11.4 Inventarverlust
 
 Bei einer endgÃ¼ltigen Eliminierung werden standardmÃ¤ÃŸig entfernt:
 
 - Inventar
-- RÃ¼stung
+- Rüstung
 - Offhand
 - Erfahrungspunkte
 - Fraktionsbezogene Ressourcen
 
-Persistente kosmetische Daten und die persÃ¶nliche Spielhistorie bleiben erhalten.
+Persistente kosmetische Daten und die persönliche Spielhistorie bleiben erhalten.
 
-Die konkreten Regeln mÃ¼ssen konfigurierbar sein.
+Die konkreten Regeln müssen konfigurierbar sein.
 
 ---
 
@@ -6210,7 +6303,7 @@ Die konkreten Regeln mÃ¼ssen konfigurierbar sein.
 
 Dies ist eines der wichtigsten Alleinstellungsmerkmale des gesamten Plugins.
 
-Jede besiegte Fraktion hinterlÃ¤sst ihre Basis.
+Jede besiegte Fraktion hinterlässt ihre Basis.
 
 Die Basis bleibt dauerhaft in der Welt.
 
@@ -6218,7 +6311,7 @@ Die Welt soll nach Jahren voller ehemaliger Basen und untergegangener Zivilisati
 
 #### 12.1 Ruinenregistrierung
 
-Wenn eine Fraktion vollstÃ¤ndig eliminiert wird, speichere:
+Wenn eine Fraktion vollständig eliminiert wird, speichere:
 
 - Ruinen-ID
 - Ehemalige Fraktions-ID
@@ -6226,14 +6319,14 @@ Wenn eine Fraktion vollstÃ¤ndig eliminiert wird, speichere:
 - Ehemalige Mitglieder
 - Koordinaten
 - Zeitpunkt der Eliminierung
-- Zeitpunkt der GrÃ¼ndung
+- Zeitpunkt der Gründung
 - Existenzdauer
-- Anzahl der ursprÃ¼nglichen Mitglieder
+- Anzahl der ursprünglichen Mitglieder
 - Optional letzte bekannte Kampfstatistik
 
 #### 12.2 Ruineninformationen
 
-Spieler sollen beim Erkunden Informationen Ã¼ber Ruinen erhalten kÃ¶nnen.
+Spieler sollen beim Erkunden Informationen über Ruinen erhalten können.
 
 Beispiel:
 
@@ -6249,29 +6342,29 @@ Existenzdauer: 880 Tage
 
 Ehemalige Mitglieder: 4
 
-Die Informationen kÃ¶nnen Ã¼ber Schilder, GUIs, Hologramme oder ein Ruinen-Informationssystem dargestellt werden.
+Die Informationen können über Schilder, GUIs, Hologramme oder ein Ruinen-Informationssystem dargestellt werden.
 
 #### 12.3 Ruinen bleiben bestehen
 
 Standard:
 
-- GebÃ¤ude werden nicht gelÃ¶scht.
-- SpielerblÃ¶cke bleiben bestehen.
-- Ruinen kÃ¶nnen erkundet werden.
-- Ruinen kÃ¶nnen weiterhin geraidet werden, soweit die Blockregeln dies erlauben.
-- Eine optionale Museumsfunktion kann die Ruine nach der Niederlage dauerhaft schÃ¼tzen.
+- Gebäude werden nicht gelöscht.
+- Spielerblöcke bleiben bestehen.
+- Ruinen können erkundet werden.
+- Ruinen können weiterhin geraidet werden, soweit die Blockregeln dies erlauben.
+- Eine optionale Museumsfunktion kann die Ruine nach der Niederlage dauerhaft schützen.
 
-Eine Museumsfunktion darf keine wÃ¤hrend des aktiven Spiels gekaufte UnzerstÃ¶rbarkeit einer Basis ermÃ¶glichen.
+Eine Museumsfunktion darf keine während des aktiven Spiels gekaufte Unzerstörbarkeit einer Basis ermöglichen.
 
 #### 12.4 Weltgeschichte
 
 Entwickle eine Datenstruktur, mit der langfristig die Geschichte der Welt gespeichert werden kann.
 
-SpÃ¤ter sollen Funktionen mÃ¶glich sein wie:
+Später sollen Funktionen möglich sein wie:
 
 - Ã„lteste Ruinen anzeigen
 - GrÃ¶ÃŸte ehemalige Basen anzeigen
-- LÃ¤ngste existierende Fraktionen anzeigen
+- Längste existierende Fraktionen anzeigen
 - Untergegangene Fraktionen anzeigen
 - Weltgeschichte nach Jahren darstellen
 
@@ -6279,15 +6372,15 @@ SpÃ¤ter sollen Funktionen mÃ¶glich sein wie:
 
 ### 13. KARTEN- UND WELTIMPORT-SYSTEM
 
-Administratoren mÃ¼ssen eigene Minecraft-Welten, Schematics und GebÃ¤ude in die dauerhafte Welt importieren kÃ¶nnen.
+Administratoren müssen eigene Minecraft-Welten, Schematics und Gebäude in die dauerhafte Welt importieren können.
 
 Diese Funktion ist besonders wichtig.
 
 #### 13.1 Allgemeines
 
-UnterstÃ¼tze zunÃ¤chst den Import Ã¼ber eine sichere Integration mit WorldEdit beziehungsweise FAWE.
+Unterstütze zunächst den Import über eine sichere Integration mit WorldEdit beziehungsweise FAWE.
 
-Weitere Importformate kÃ¶nnen spÃ¤ter ergÃ¤nzt werden.
+Weitere Importformate können später ergänzt werden.
 
 Vorgesehene Inhalte:
 
@@ -6295,35 +6388,35 @@ Vorgesehene Inhalte:
 - Einzelne Bauwerke
 - Dungeons
 - Burgen
-- DÃ¶rfer
+- Dörfer
 - Ruinen
-- StÃ¤dte
+- Städte
 - Eventgebiete
 - Alte Spielerwelten
 
-Ein vollstÃ¤ndiger Weltimport muss, sofern technisch nÃ¶tig, zunÃ¤chst in einer isolierten Umgebung verarbeitet und in ein geeignetes Importformat konvertiert werden.
+Ein vollständiger Weltimport muss, sofern technisch nötig, zunächst in einer isolierten Umgebung verarbeitet und in ein geeignetes Importformat konvertiert werden.
 
-Lade niemals ungeprÃ¼fte fremde Weltdateien direkt in die produktive Hauptwelt.
+Lade niemals ungeprüfte fremde Weltdateien direkt in die produktive Hauptwelt.
 
 #### 13.2 Importposition
 
 Importierte Inhalte werden in noch ungenutzten Bereichen platziert.
 
-Sie sollen mÃ¶glichst weit von bestehenden Fraktionen entfernt sein.
+Sie sollen möglichst weit von bestehenden Fraktionen entfernt sein.
 
 Der ImportManager muss:
 
 1. Die GrÃ¶ÃŸe des Imports bestimmen.
 2. Eine freie Position finden.
 3. Kollisionen mit bestehenden Basen und Imports verhindern.
-4. Die FlÃ¤che reservieren.
-5. Den Import durchfÃ¼hren.
+4. Die Fläche reservieren.
+5. Den Import durchführen.
 6. Das Ergebnis validieren.
 7. Alle Informationen in der Datenbank speichern.
 
 Die Formulierung "hinter den bereits generierten Chunks" bedeutet dabei praktisch eine Platzierung in entfernten, bisher ungenutzten Regionen der normalen Welt.
 
-Die normale Minecraft-Weltgenerierung darf dadurch nicht beschÃ¤digt werden.
+Die normale Minecraft-Weltgenerierung darf dadurch nicht beschädigt werden.
 
 #### 13.3 Importkategorien
 
@@ -6331,7 +6424,7 @@ Implementiere verschiedene Importtypen.
 
 ##### A. Admin-Import
 
-FÃ¼r:
+Für:
 
 - Dungeons
 - Lore
@@ -6341,17 +6434,17 @@ FÃ¼r:
 
 StandardmÃ¤ÃŸig unzerstÃ¶rbar.
 
-Nur Administratoren dÃ¼rfen diese Bereiche verÃ¤ndern.
+Nur Administratoren dürfen diese Bereiche verändern.
 
 ##### B. Spieler-Import
 
-FÃ¼r:
+Für:
 
 - Alte Singleplayer-Welten
 - Alte Multiplayer-Basen
 - Gemeinsame Projekte
-- PersÃ¶nliche Erinnerungen
-- Ehemalige SpielergebÃ¤ude
+- Persönliche Erinnerungen
+- Ehemalige Spielergebäude
 
 Ein Spieler kann seine alte Welt importieren lassen.
 
@@ -6359,23 +6452,23 @@ Der Import wird einer Fraktion zugeordnet.
 
 Die importierten BlÃ¶cke sind standardmÃ¤ÃŸig normale SpielerblÃ¶cke und damit raidable.
 
-Dadurch entsteht kein unfairer Vorteil gegenÃ¼ber Spielern, die ihre Basen selbst aufbauen.
+Dadurch entsteht kein unfairer Vorteil gegenüber Spielern, die ihre Basen selbst aufbauen.
 
 #### 13.4 Importdatenbank
 
 Speichere:
 
 - Import-ID
-- EigentÃ¼mer
+- Eigentümer
 - Fraktions-ID
 - Importtyp
 - Ursprungsdatei
 - Dateiname
 - Koordinaten
 - Breite
-- HÃ¶he
-- LÃ¤nge
-- Anzahl der BlÃ¶cke
+- Höhe
+- Länge
+- Anzahl der Blöcke
 - Importdatum
 - Importstatus
 - Schutzmodus
@@ -6383,51 +6476,51 @@ Speichere:
 
 #### 13.5 Import-Sicherheit
 
-PrÃ¼fe vor jedem Import:
+Prüfe vor jedem Import:
 
 - Dateiformat
 - Dimensionen
 - Maximale Blockanzahl
-- UngÃ¼ltige BlockzustÃ¤nde
-- GefÃ¤hrliche BlockentitÃ¤ten
+- Ungültige Blockzustände
+- Gefährliche Blockentitäten
 - Command Blocks
 - Potenziell problematische NBT-Daten
 - ÃœbermÃ¤ÃŸige Entity-Mengen
-- Verbotene BlÃ¶cke
+- Verbotene Blöcke
 - Speicherbedarf
 
 FÃ¼hre groÃŸe Imports mÃ¶glichst asynchron beziehungsweise in kontrollierten Batches durch.
 
 Achte darauf, dass Minecraft-World-Ã„nderungen ausschlieÃŸlich auf dem dafÃ¼r zulÃ¤ssigen Serverthread stattfinden.
 
-Bei Fehlern muss ein Import nachvollziehbar abgebrochen und gegebenenfalls rÃ¼ckgÃ¤ngig gemacht werden kÃ¶nnen.
+Bei Fehlern muss ein Import nachvollziehbar abgebrochen und gegebenenfalls rückgängig gemacht werden können.
 
 #### 13.6 Importverwaltung
 
-Administratoren mÃ¼ssen Imports anzeigen, pausieren, abbrechen und verwalten kÃ¶nnen.
+Administratoren müssen Imports anzeigen, pausieren, abbrechen und verwalten können.
 
 Jeder Import braucht eine eindeutige ID.
 
-Ein Import darf nicht versehentlich doppelt ausgefÃ¼hrt werden.
+Ein Import darf nicht versehentlich doppelt ausgeführt werden.
 
 ---
 
 ### 14. WIRTSCHAFT UND ANTI-PAY-TO-WIN
 
-Die Wirtschaft soll bewusst gÃ¼nstig und zugÃ¤nglich sein.
+Die Wirtschaft soll bewusst günstig und zugänglich sein.
 
-Das Plugin darf keine unfaire KampfstÃ¤rke durch EchtgeldverkÃ¤ufe ermÃ¶glichen.
+Das Plugin darf keine unfaire Kampfstärke durch Echtgeldverkäufe ermöglichen.
 
 #### 14.1 Grundprinzip
 
-Spieler sollen durch AktivitÃ¤t, Planung, Bau und Wirtschaft Fortschritte erzielen.
+Spieler sollen durch Aktivität, Planung, Bau und Wirtschaft Fortschritte erzielen.
 
 Verbotene Standardvorteile:
 
-- ZusÃ¤tzliche Golems durch Echtgeld
+- Zusätzliche Golems durch Echtgeld
 - Unfaire Kampfboni
 - ÃœbermÃ¤chtige Waffen
-- UnzerstÃ¶rbare Verteidigungsanlagen
+- Unzerstörbare Verteidigungsanlagen
 - Fly im Kampf
 - Kostenloses Wiederbeleben
 - Unfaire Ressourcenproduktion
@@ -6435,22 +6528,22 @@ Verbotene Standardvorteile:
 
 #### 14.2 Shop- und Importprinzip
 
-Spielerimporte sind hauptsÃ¤chlich kosmetisch beziehungsweise emotional wertvoll.
+Spielerimporte sind hauptsächlich kosmetisch beziehungsweise emotional wertvoll.
 
-Sie dÃ¼rfen keine stÃ¤rkere Verteidigung als normale SpielerblÃ¶cke erzeugen.
+Sie dürfen keine stärkere Verteidigung als normale Spielerblöcke erzeugen.
 
 #### 14.3 Monetarisierungsintegration
 
 Implementiere keine eigene Zahlungsabwicklung.
 
-Das Plugin soll lediglich optionale Permission- und Event-Schnittstellen fÃ¼r externe Systeme bereitstellen.
+Das Plugin soll lediglich optionale Permission- und Event-Schnittstellen für externe Systeme bereitstellen.
 
-Beispielsweise fÃ¼r:
+Beispielsweise für:
 
 - Kosmetische Bett-Effekte
 - Eigene Fraktionsbanner
 - Ruineninformationen
-- ZusÃ¤tzliche Homes
+- Zusätzliche Homes
 - Importkontingente
 - Reservierte Slots
 - Kosmetische NPC-Darstellungen
@@ -6459,13 +6552,13 @@ Monetarisierungsfeatures mÃ¼ssen standardmÃ¤ÃŸig deaktiviert oder rein kos
 
 Keine Echtgeldfunktion darf ohne bewusste Administrator-Konfiguration aktiv sein.
 
-Behaupte nicht automatisch, dass ein Zahlungsmodell mit den Minecraft-Richtlinien oder geltendem Recht konform ist. Das muss separat geprÃ¼ft werden.
+Behaupte nicht automatisch, dass ein Zahlungsmodell mit den Minecraft-Richtlinien oder geltendem Recht konform ist. Das muss separat geprüft werden.
 
 ---
 
 ### 15. ADMINISTRATIONS- UND IMPORT-COMMANDS
 
-Erstelle ein vollstÃ¤ndiges Command-System.
+Erstelle ein vollständiges Command-System.
 
 Hauptcommand:
 
@@ -6494,7 +6587,7 @@ Alias:
 - `/eb ruins info <id>`
 - `/eb map`
 
-Optional kÃ¶nnen sinnvolle Alias-Commands ergÃ¤nzt werden.
+Optional können sinnvolle Alias-Commands ergänzt werden.
 
 #### 15.2 Admincommands
 
@@ -6522,9 +6615,9 @@ Optional kÃ¶nnen sinnvolle Alias-Commands ergÃ¤nzt werden.
 - `/eb admin debug`
 - `/eb admin backup`
 
-ErgÃ¤nze Tab-Completion.
+Ergänze Tab-Completion.
 
-Jeder Command benÃ¶tigt eine serverseitige BerechtigungsprÃ¼fung.
+Jeder Command benötigt eine serverseitige Berechtigungsprüfung.
 
 Fehlerhafte Eingaben dÃ¼rfen keine Ã„nderungen verursachen.
 
@@ -6540,7 +6633,7 @@ Beispiel:
 - `persistentbedwars.protection`
 - `persistentbedwars.debug`
 
-Standardspieler dÃ¼rfen niemals Adminfunktionen ausfÃ¼hren.
+Standardspieler dürfen niemals Adminfunktionen ausführen.
 
 ---
 
@@ -6594,14 +6687,14 @@ Allgemeine Einstellungen:
 - Maximale Blockanzahl
 - Standard-Schutzmodus
 - Importintervalle
-- ReservierungsabstÃ¤nde
+- Reservierungsabstände
 - Speicherlimits
 
-`permissions.yml` oder alternativ eine vollstÃ¤ndige Permission-Dokumentation.
+`permissions.yml` oder alternativ eine vollständige Permission-Dokumentation.
 
 Alle konfigurierbaren Werte sollen sauber validiert werden.
 
-Bei ungÃ¼ltigen Einstellungen muss das Plugin eine verstÃ¤ndliche Fehlermeldung ausgeben und sichere Standardwerte verwenden.
+Bei ungültigen Einstellungen muss das Plugin eine verständliche Fehlermeldung ausgeben und sichere Standardwerte verwenden.
 
 ---
 
@@ -6609,13 +6702,13 @@ Bei ungÃ¼ltigen Einstellungen muss das Plugin eine verstÃ¤ndliche Fehlermeld
 
 Die Welt ist dauerhaft.
 
-Deshalb mÃ¼ssen alle wichtigen Informationen Neustarts Ã¼berstehen.
+Deshalb müssen alle wichtigen Informationen Neustarts überstehen.
 
-Verwende zunÃ¤chst SQLite als Standarddatenbank.
+Verwende zunächst SQLite als Standarddatenbank.
 
-Bereite die Architektur so vor, dass spÃ¤ter PostgreSQL ergÃ¤nzt werden kann.
+Bereite die Architektur so vor, dass später PostgreSQL ergänzt werden kann.
 
-Mindestens folgende Tabellen beziehungsweise Datenstrukturen werden benÃ¶tigt:
+Mindestens folgende Tabellen beziehungsweise Datenstrukturen werden benötigt:
 
 ##### Players
 
@@ -6664,7 +6757,7 @@ Mindestens folgende Tabellen beziehungsweise Datenstrukturen werden benÃ¶tigt:
 - Position
 - Name
 - Erstellungszeitpunkt
-- ZerstÃ¶rungszeitpunkt
+- Zerstörungszeitpunkt
 - Statistik
 
 ##### Imports
@@ -6684,17 +6777,17 @@ Mindestens folgende Tabellen beziehungsweise Datenstrukturen werden benÃ¶tigt:
 - Welt
 - Position beziehungsweise Chunkreferenz
 - Blocktyp
-- EigentÃ¼mer
+- Eigentümer
 - Faction-ID
 - Zeitstempel
 
-Die konkrete Datenbankarchitektur darf optimiert werden, solange alle Informationen zuverlÃ¤ssig und nachvollziehbar persistent bleiben.
+Die konkrete Datenbankarchitektur darf optimiert werden, solange alle Informationen zuverlässig und nachvollziehbar persistent bleiben.
 
 #### 17.1 Datenbanksicherheit
 
 - Verwende Prepared Statements.
 - Vermeide SQL-Injection.
-- FÃ¼hre Datenbankzugriffe mÃ¶glichst asynchron aus.
+- Führe Datenbankzugriffe möglichst asynchron aus.
 - Blockiere nicht den Main Thread mit groÃŸen Datenbankoperationen.
 - Implementiere Datenbankmigrationen.
 - Erstelle sichere Backups.
@@ -6702,10 +6795,10 @@ Die konkrete Datenbankarchitektur darf optimiert werden, solange alle Informatio
 
 #### 17.2 Wiederherstellung
 
-Beim Serverstart mÃ¼ssen folgende Informationen zuverlÃ¤ssig geladen beziehungsweise rekonstruiert werden:
+Beim Serverstart müssen folgende Informationen zuverlässig geladen beziehungsweise rekonstruiert werden:
 
 - Fraktionen
-- SpielerzugehÃ¶rigkeiten
+- Spielerzugehörigkeiten
 - Betten
 - Bed Respawner
 - Shop-NPCs
@@ -6722,26 +6815,26 @@ Das Plugin darf nicht bei jedem Serverstart neue NPCs oder Generatoren erzeugen.
 
 Das langfristige Ziel ist eine Welt mit vielen Fraktionen, Imports, Generatoren und Ruinen.
 
-Das Plugin muss dafÃ¼r vorbereitet sein.
+Das Plugin muss dafür vorbereitet sein.
 
 Vermeide:
 
 - Permanentes Scannen aller Chunks
-- Permanentes Scannen aller BlÃ¶cke
-- UnnÃ¶tige globale Tick-Tasks
+- Permanentes Scannen aller Blöcke
+- Unnötige globale Tick-Tasks
 - GroÃŸe synchrone Datenbankoperationen
 - ÃœbermÃ¤ÃŸige Entity-Erzeugung
 - Unbegrenzte Itemproduktion
-- UnnÃ¶tige NPC-Neuerzeugungen
+- Unnötige NPC-Neuerzeugungen
 - Unkontrollierte Weltgenerierung
 
-Arbeite mÃ¶glichst ereignisbasiert.
+Arbeite möglichst ereignisbasiert.
 
 Verwende Caching mit definierten Invalidierungsregeln.
 
 Speichere Ã„nderungen zuverlÃ¤ssig und in sinnvollen Intervallen.
 
-Nutze asynchrone Verarbeitung fÃ¼r Aufgaben, die nicht auf dem Serverthread stattfinden mÃ¼ssen.
+Nutze asynchrone Verarbeitung für Aufgaben, die nicht auf dem Serverthread stattfinden müssen.
 
 Beachte, dass Welt- und Entity-Ã„nderungen die Threading-Regeln von Paper einhalten mÃ¼ssen.
 
@@ -6753,10 +6846,10 @@ Wenn niemand online ist:
 
 - Die Welt bleibt erhalten.
 - Die Datenbank bleibt konsistent.
-- Die Spielwelt benÃ¶tigt keine permanenten aktiven Hintergrundscans.
+- Die Spielwelt benötigt keine permanenten aktiven Hintergrundscans.
 - Generatoren produzieren standardmÃ¤ÃŸig nicht weiter.
 - Offline-Schutzzeiten werden anhand realer Zeitstempel berechnet.
-- Fraktionen und Ruinen bleiben unverÃ¤ndert gespeichert.
+- Fraktionen und Ruinen bleiben unverändert gespeichert.
 
 Wenn der erste Spieler wieder beitritt, soll das Spiel normal weiterlaufen.
 
@@ -6771,49 +6864,49 @@ Implementiere Schutz vor:
 - Shop-Duplizierung
 - Bed-Respawner-Duplizierung
 - NPC-Duplizierung
-- GefÃ¤lschten Generator-Items
-- GefÃ¤lschten Shop-Items
+- Gefälschten Generator-Items
+- Gefälschten Shop-Items
 - Manipulierten GUI-Inventaren
-- UngÃ¼ltigen Importdateien
+- Ungültigen Importdateien
 - Unberechtigtem Importzugriff
 - Unberechtigtem Blockschutzwechsel
 - Spawnposition-Manipulation
 - Falschen Fraktionszuweisungen
-- Datenbankmanipulation Ã¼ber Benutzereingaben
+- Datenbankmanipulation über Benutzereingaben
 
-Verwende PersistentDataContainer und eindeutige interne IDs fÃ¼r spezielle Items und Entities.
+Verwende PersistentDataContainer und eindeutige interne IDs für spezielle Items und Entities.
 
-Alle sicherheitskritischen PrÃ¼fungen mÃ¼ssen serverseitig erfolgen.
+Alle sicherheitskritischen Prüfungen müssen serverseitig erfolgen.
 
 ---
 
 ### 20. TESTS UND QUALITÃ„TSSICHERUNG
 
-Erstelle automatisierte Tests fÃ¼r alle kritischen Systeme.
+Erstelle automatisierte Tests für alle kritischen Systeme.
 
 Mindestens folgende Tests:
 
 ##### Welt und Spawn
 
-- Neue Fraktion erhÃ¤lt gÃ¼ltigen Spawn.
+- Neue Fraktion erhält gültigen Spawn.
 - Zwei Fraktionen erhalten nie denselben Spawn.
 - Mindestabstand wird eingehalten.
-- Spawnposition Ã¼bersteht Neustart.
+- Spawnposition übersteht Neustart.
 
 ##### Blockschutz
 
-- NatÃ¼rlich generierte BlÃ¶cke sind unzerstÃ¶rbar.
-- SpielerblÃ¶cke sind zerstÃ¶rbar.
-- Admin-Imports bleiben geschÃ¼tzt.
+- Natürlich generierte Blöcke sind unzerstörbar.
+- Spielerblöcke sind zerstörbar.
+- Admin-Imports bleiben geschützt.
 - Spielerimports sind raidable.
-- Explosionen verÃ¤ndern keine geschÃ¼tzten BlÃ¶cke.
+- Explosionen verändern keine geschützten Blöcke.
 - Blockherkunft bleibt nach Neustart erhalten.
 
 ##### Shop
 
 - Korrekter Kauf bei ausreichenden Ressourcen.
 - Kauf wird bei fehlenden Ressourcen abgelehnt.
-- Keine Duplizierung Ã¼ber das GUI.
+- Keine Duplizierung über das GUI.
 - Preise werden aus der Konfiguration geladen.
 
 ##### Generatoren
@@ -6828,26 +6921,26 @@ Mindestens folgende Tests:
 
 - Bett funktioniert als Respawnpunkt.
 - Respawner stellt das Bett wieder her.
-- Respawner kann zerstÃ¶rt werden.
+- Respawner kann zerstört werden.
 - Offline-Schutz funktioniert.
 - Fuel wird korrekt berechnet.
 - Zeitberechnung funktioniert nach Serverneustart.
 
 ##### Tod und Ruinen
 
-- Spieler mit intaktem Bett kÃ¶nnen respawnen.
+- Spieler mit intaktem Bett können respawnen.
 - Spieler ohne Bett werden eliminiert.
-- VollstÃ¤ndig besiegte Fraktionen werden archiviert.
+- Vollständig besiegte Fraktionen werden archiviert.
 - Ruinen bleiben bestehen.
 - Spieler erhalten einen neuen Startpunkt.
 
 ##### Imports
 
-- GÃ¼ltiger Import funktioniert.
-- UngÃ¼ltige Datei wird abgelehnt.
+- Gültiger Import funktioniert.
+- Ungültige Datei wird abgelehnt.
 - Kollisionen werden verhindert.
 - Importdaten werden dauerhaft gespeichert.
-- Fehlerhafte Imports kÃ¶nnen abgebrochen werden.
+- Fehlerhafte Imports können abgebrochen werden.
 
 ---
 
@@ -6864,7 +6957,7 @@ Entwickle das Plugin in nachvollziehbaren Phasen.
 - Logging
 - Command-System
 
-Ergebnis: Das Plugin lÃ¤sst sich starten und sauber laden.
+Ergebnis: Das Plugin lässt sich starten und sauber laden.
 
 #### Phase 2 â€“ Welt und Spawn
 
@@ -6874,18 +6967,18 @@ Ergebnis: Das Plugin lÃ¤sst sich starten und sauber laden.
 - Bettplatzierung
 - Shop-NPC
 
-Ergebnis: Ein neuer Spieler kann eine Fraktion grÃ¼nden und erhÃ¤lt seinen eigenen Startbereich.
+Ergebnis: Ein neuer Spieler kann eine Fraktion gründen und erhält seinen eigenen Startbereich.
 
 #### Phase 3 â€“ Blockschutz
 
 - Blockklassifizierung
-- SpielerblÃ¶cke
-- Admin-BlÃ¶cke
+- Spielerblöcke
+- Admin-Blöcke
 - Explosionen
 - Schutzregeln
 - Persistenz
 
-Ergebnis: Die natÃ¼rliche Welt bleibt intakt, Spielerbasen kÃ¶nnen geraidet werden.
+Ergebnis: Die natürliche Welt bleibt intakt, Spielerbasen können geraidet werden.
 
 #### Phase 4 â€“ Shop und Wirtschaft
 
@@ -6905,18 +6998,18 @@ Ergebnis: Der Spieler kann seine Basis wirtschaftlich entwickeln.
 - Persistenz
 - Limits
 
-Ergebnis: Spieler kÃ¶nnen ihre eigenen Ressourcenquellen errichten.
+Ergebnis: Spieler können ihre eigenen Ressourcenquellen errichten.
 
 #### Phase 6 â€“ Bett und Raids
 
-- BettzustÃ¤nde
+- Bettzustände
 - Bed Respawner
 - Emerald Fuel
 - Offline-Schutz
 - Respawn
 - PvP und Elimination
 
-Ergebnis: Das vollstÃ¤ndige Bedwars-Spielprinzip funktioniert.
+Ergebnis: Das vollständige Bedwars-Spielprinzip funktioniert.
 
 #### Phase 7 â€“ Ruinen
 
@@ -6936,7 +7029,7 @@ Ergebnis: Besiegte Fraktionen bleiben dauerhaft Teil der Welt.
 - Datenbank
 - Rollback
 
-Ergebnis: Administratoren kÃ¶nnen neue Inhalte in die bestehende Welt importieren.
+Ergebnis: Administratoren können neue Inhalte in die bestehende Welt importieren.
 
 #### Phase 9 â€“ Optimierung und Tests
 
@@ -6955,24 +7048,24 @@ Ergebnis: Produktionsreifes Plugin.
 
 Am Ende der Entwicklung erwarte ich:
 
-1. VollstÃ¤ndigen Java-Quellcode.
-2. Eine vollstÃ¤ndige Maven- oder Gradle-Projektstruktur.
+1. Vollständigen Java-Quellcode.
+2. Eine vollständige Maven- oder Gradle-Projektstruktur.
 3. Eine funktionierende Plugin-JAR.
 4. Alle Konfigurationsdateien.
 5. Datenbankstruktur und Migrationen.
-6. VollstÃ¤ndige Command- und Permission-Dokumentation.
+6. Vollständige Command- und Permission-Dokumentation.
 7. Installationsanleitung.
 8. Konfigurationsdokumentation.
 9. Admin-Handbuch.
 10. Beschreibung der Import-Funktion.
-11. TestfÃ¤lle und Testergebnisse.
-12. Dokumentation bekannter EinschrÃ¤nkungen.
+11. Testfälle und Testergebnisse.
+12. Dokumentation bekannter Einschränkungen.
 
-Die JAR muss auf einem passenden Paper-Server geladen werden kÃ¶nnen.
+Die JAR muss auf einem passenden Paper-Server geladen werden können.
 
 Keine leeren Methoden, keine Platzhalterimplementierungen und keine bloÃŸen Pseudocode-Beispiele.
 
-Wenn eine Funktion noch nicht vollstÃ¤ndig umgesetzt werden kann, kennzeichne sie ausdrÃ¼cklich als nicht implementiert. Gib sie nicht als fertig aus.
+Wenn eine Funktion noch nicht vollständig umgesetzt werden kann, kennzeichne sie ausdrücklich als nicht implementiert. Gib sie nicht als fertig aus.
 
 ---
 
@@ -6982,23 +7075,23 @@ Das Plugin muss folgende Prinzipien konsequent einhalten:
 
 **1. Permanent**
 
-Die Welt wird niemals regulÃ¤r zurÃ¼ckgesetzt.
+Die Welt wird niemals regulär zurückgesetzt.
 
 **2. Spieler erschaffen ihre eigene Welt**
 
 Es gibt keine vorgefertigten Bedwars-Basen. Jeder baut selbst.
 
-**3. Die natÃ¼rliche Welt bleibt erhalten**
+**3. Die natürliche Welt bleibt erhalten**
 
-Vanilla-Terrain kann nicht zerstÃ¶rt werden.
+Vanilla-Terrain kann nicht zerstört werden.
 
 **4. Spielerbasen sind angreifbar**
 
-SpielerblÃ¶cke sind grundsÃ¤tzlich raidable.
+Spielerblöcke sind grundsätzlich raidable.
 
 **5. Verlust hat Bedeutung**
 
-Wenn eine Fraktion endgÃ¼ltig besiegt wird, verliert sie ihre Basis als aktive Heimat.
+Wenn eine Fraktion endgültig besiegt wird, verliert sie ihre Basis als aktive Heimat.
 
 **6. Geschichte bleibt bestehen**
 
@@ -7006,33 +7099,33 @@ Alte Basen verschwinden nicht. Sie werden zu Ruinen.
 
 **7. Keine Pay-to-Win-Mechaniken**
 
-Geld darf keine unfaire Kampfkraft oder unzerstÃ¶rbaren Basen schaffen.
+Geld darf keine unfaire Kampfkraft oder unzerstörbaren Basen schaffen.
 
 **8. Langfristige Skalierbarkeit**
 
-Das System muss Ã¼ber Jahre funktionieren kÃ¶nnen.
+Das System muss über Jahre funktionieren können.
 
 **9. Auch mit null Spielern sinnvoll**
 
-Es gibt keinen Spielbetrieb, der von einer permanenten Spieleranzahl abhÃ¤ngt.
+Es gibt keinen Spielbetrieb, der von einer permanenten Spieleranzahl abhängt.
 
 **10. Erweiterbarkeit**
 
-Neue Spielmechaniken, Dungeons, Importformate und Weltfeatures sollen spÃ¤ter als eigenstÃ¤ndige Module ergÃ¤nzt werden kÃ¶nnen.
+Neue Spielmechaniken, Dungeons, Importformate und Weltfeatures sollen später als eigenständige Module ergänzt werden können.
 
 ---
 
 ### ABSCHLIESSENDER ENTWICKLUNGSAUFTRAG
 
-Beginne jetzt mit der tatsÃ¤chlichen Entwicklung von PersistentBedwars.
+Beginne jetzt mit der tatsächlichen Entwicklung von PersistentBedwars.
 
-PrÃ¼fe zunÃ¤chst das bestehende Projekt beziehungsweise erstelle die vollstÃ¤ndige Projektstruktur.
+Prüfe zunächst das bestehende Projekt beziehungsweise erstelle die vollständige Projektstruktur.
 
 Entwickle anschlieÃŸend die beschriebenen Systeme schrittweise.
 
-Priorisiere korrekte Spielmechaniken, zuverlÃ¤ssige Datenspeicherung, Performance und Sicherheit vor unnÃ¶tigen visuellen Effekten.
+Priorisiere korrekte Spielmechaniken, zuverlässige Datenspeicherung, Performance und Sicherheit vor unnötigen visuellen Effekten.
 
-Treffe sinnvolle technische Entscheidungen selbststÃ¤ndig, dokumentiere sie und halte die Architektur modular.
+Treffe sinnvolle technische Entscheidungen selbstständig, dokumentiere sie und halte die Architektur modular.
 
 Wichtig: Ein System gilt erst dann als fertig, wenn es implementiert, kompiliert und sinnvoll getestet wurde.
 
@@ -7058,9 +7151,9 @@ Entstanden am 01.02.2025 â€“ first commit `bfbadcb` mit 28 Dateien (siehe S
 
 ##### Was ist Streuland?
 
-Streuland ist ein Paper 1.16.5 Plugin, das ein zufÃ¤lliges Plot-System innerhalb von normalen Vanilla-Welten erzeugt. Plots werden zufÃ¤llig verteilt (nicht Grid-basiert), automatisch Ã¼ber Pfade verbunden und sind vollstÃ¤ndig fÃ¼r den Besitzer geschÃ¼tzt.
+Streuland ist ein Paper 1.16.5 Plugin, das ein zufälliges Plot-System innerhalb von normalen Vanilla-Welten erzeugt. Plots werden zufällig verteilt (nicht Grid-basiert), automatisch über Pfade verbunden und sind vollständig für den Besitzer geschützt.
 
-Das volle Java-Projekt mit Maven, gebaut fÃ¼r Paper `1.16.5`.
+Das volle Java-Projekt mit Maven, gebaut für Paper `1.16.5`.
 
 #### Features / Zweck
 
@@ -7133,7 +7226,7 @@ Wird beim ersten Start aus `src/main/resources/` nach `plugins/Streuland/` gener
 - `quests.yml`
 - `messages_en.yml` / `messages_de.yml`
 
-Siehe `docs/features/one-chunk-civilization.md` fÃ¼r Clan, War, Wegpass und Markt Konfig.
+Siehe `docs/features/one-chunk-civilization.md` für Clan, War, Wegpass und Markt Konfig.
 
 #### Build / Run
 
@@ -7143,9 +7236,9 @@ Siehe `docs/features/one-chunk-civilization.md` fÃ¼r Clan, War, Wegpass und Ma
 
 #### Fehlersuche
 
-- **Dependency Fehler**: Internetzugang zu Maven Repos in `pom.xml` prÃ¼fen
-- **Plugin lÃ¤dt nicht**: Paper Version prÃ¼fen, Logs nach fehlenden Soft-Dependencies checken (`Vault`, `WorldGuard`)
-- **Config kaputt**: UngÃ¼ltige Configs in `plugins/Streuland/` lÃ¶schen und neu generieren lassen
+- **Dependency Fehler**: Internetzugang zu Maven Repos in `pom.xml` prüfen
+- **Plugin lädt nicht**: Paper Version prüfen, Logs nach fehlenden Soft-Dependencies checken (`Vault`, `WorldGuard`)
+- **Config kaputt**: Ungültige Configs in `plugins/Streuland/` löschen und neu generieren lassen
 - **Economy geht nicht (Wegpass, Markt, War Rewards)**: Vault-kompatibles Economy Plugin installieren, ohne geht es nicht
 
 #### Doku
@@ -7163,7 +7256,7 @@ Siehe [CONTRIBUTING.md](CONTRIBUTING.md).
 #### Lizenz
 
 FÃ¼r neue Releases ab dem 24.10.2026 gilt die MIT-Lizenz â€“ siehe [LICENSE](LICENSE).
-FrÃ¼here Releases bleiben unter GNU GPLv3.
+Frühere Releases bleiben unter GNU GPLv3.
 
 
 ---
