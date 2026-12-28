@@ -82,7 +82,7 @@ landed work from prior sessions.
 
 ## Product direction (moved from README, 2026-12-28)
 
-DO NOT DELETE ANY FEATURES JUST MERGE THEM (or archive) 
+DO NOT DELETE ANY FEATURES JUST MERGE THEM (or archive)
 
 alles in klare microservices
 
