@@ -79,3 +79,20 @@ findings briefly, and stop. Fix what it finds before scanning again.
 If a request undoes a recent decision or redoes finished work, name
 the conflict in one sentence and confirm first. Never silently discard
 landed work from prior sessions.
+
+## Product direction (moved from README, 2026-12-28)
+
+DO NOT DELETE ANY FEATURES JUST MERGE THEM (or archive) 
+
+alles in klare microservices
+
+
+Eine gemeinsame Daten- und Identitätsschicht.
+
+
+Eine übersichtliche Haupt-App
+
+
+Die große README durch eine kurze Produktbeschreibung und separate Projekt-Dokumentation ersetzen.
+
+Bau zuerst „Twitter für d5“ mit Beiträgen, Folgen und Profilen. Wenn diese Nutzung funktioniert, ergänze Chats und Gruppen. Erst danach wird aus dem sozialen Netzwerk eine Super-App mit Mini-Apps. So entsteht Schritt für Schritt ein zusammenhängendes Produkt, statt viele unfertige Funktionen in eine Oberfläche zu packen.
