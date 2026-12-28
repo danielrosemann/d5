@@ -1,3 +1,22 @@
+# d5
+
+Daniel's super-app in one repository: years of experiments, tools and ideas merged into one connected app — one shell, one shared data and identity layer, and every project as a segment inside it, not a launcher that points elsewhere. d + 5 letters = daniel.
+
+**What you need:** Node.js 18+.
+
+**Run it (one command):**
+
+```bash
+git clone https://github.com/danielrosemann/d5.git && cd d5/app && npm install && npm run dev
+# open http://localhost:5173
+```
+
+**What actually runs today:** one app shell (`app/src/`) cataloguing every segment in a shared registry, with shared state between services. Segments that cannot run inside the app yet stay as standalone modules under `app/segments/`; `docs/INTEGRATION.md` lists the per-segment status and planned rewrites, `docs/SHELL.md` explains the shell, `docs/UNIFICATION.md` records how the merge was done. The social core (posts, follows, profiles) is the first slice; chats, groups and mini-apps follow once that usage works.
+
+**New here?** Run the app, click through the segments, then read `docs/SHELL.md`. Every merged project's own README is kept in full below — nothing was deleted, only merged or archived.
+
+---
+
 DO NOT DELETE ANY FEATURES JUST MERGE THEM (or archive) 
 
 alles in klare microservices
