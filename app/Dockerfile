@@ -17,12 +17,12 @@ WORKDIR /src
 # copying it first helps later steps reuse saved work well
 # it keeps the list step apart from the rest of the files
 # without it the later fetch step would have no list
-COPY package.json ./
+COPY package.json package-lock.json ./
 # [L05] this line fetches all the parts named in the manifest
 # it gets the build ready before true files are copied in
 # doing this early saves time when only code changes later
 # without it later build work would miss its helpers
-RUN npm install
+RUN npm ci
 # [L06] this line copies in the top level build input files
 # these two files shape how pages are put together
 # bringing them now keeps build inputs with the fetched parts
@@ -63,21 +63,22 @@ FROM python:3.11-slim
 # a fixed spot keeps the run layout simple to picture
 # without it later copies would land in odd places
 WORKDIR /srv
+RUN groupadd --system d5 && useradd --system --gid d5 d5
 # [L14] this line brings the built output from the first stage
 # it copies only the finished files and not the heavy tools
 # moving just output keeps the final image small and neat
 # without it there would be nothing to serve
-COPY --from=build /src/dist ./dist
+COPY --from=build --chown=d5:d5 /src/dist ./dist
 # [L15] this line copies in the small file that serves output
 # it answers requests and returns the built files
 # keeping the server file with output makes the run whole
 # without it the image could not answer any request
-COPY server.py ./
+COPY --chown=d5:d5 server.py ./
 # [L16] this line copies in the folder of stored content files
 # these files sit beside output so both can be served
 # keeping them in the image means no extra fetch at run time
 # without them stored file requests would miss
-COPY segments ./segments
+COPY --chown=d5:d5 segments ./segments
 # [L17] this blank line splits file copies from the run settings
 # it marks the end of copies and the start of launch facts
 # it helps a tired reader see the last group clearly
@@ -97,4 +98,5 @@ ENV PORT=3000
 # it runs the serve file so requests get answers
 # having one clear launch act makes start ups easy to trust
 # without it the image would start and do nothing
+USER d5:d5
 CMD ["python3", "server.py"]
