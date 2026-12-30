@@ -227,7 +227,9 @@ class D5Handler(BaseHTTPRequestHandler):
 # it joins the normal start file name onto the folder
 # that gives readers a useful landing file per folder
 # without it every folder ask would end as missing
-            resolved = resolved / "index.html"
+            resolved = (resolved / "index.html").resolve()
+            if resolved != anchored and anchored not in resolved.parents:
+                return self.send_missing()
 # [L47] this line checks that the final spot is a real file
 # it guards the reading step just below
 # if the spot is not a file there is nothing to send
