@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 // one helper checks file facts and one sends file bytes out
 // they are needed later to serve stored files safely
 // without them the helper below could not share files
-import { createReadStream, statSync } from "node:fs";
+import { createReadStream, realpathSync, statSync } from "node:fs";
 // [L03] this line brings in four small helpers for working with paths
 // they join parts find endings settle full spots and give the split mark
 // they keep folder math safe and the same on all machines
@@ -143,6 +143,7 @@ function repoServe() {
 // settling the full spot stops loose relative tricks
 // without it later checks would work on shaky input
         const file = resolve(segmentsDir, url.slice("/segments/".length));
+        let realFile = file;
 // [L30] this line blocks paths that leave the safe folder
 // it makes sure the built path stays inside the base folder
 // this stops folder climbing that could leak other files
@@ -157,7 +158,10 @@ function repoServe() {
 // folders and missing spots are passed to the next handler
 // this keeps the sender to real files only
 // without it folders could be sent and break replies
-          if (!statSync(file).isFile()) return next();
+          realFile = realpathSync(file);
+          const realBase = realpathSync(segmentsDir);
+          if (realFile !== realBase && !realFile.startsWith(realBase + sep)) return next();
+          if (!statSync(realFile).isFile()) return next();
 // [L33] this line catches faults from the disk check above
 // it runs when the file facts cannot be read
 // passing on here treats unread spots as not ours to serve
@@ -182,7 +186,7 @@ function repoServe() {
 // streaming sends big files in small chunks with low load
 // it ends the request with the true file content
 // without it the file would be checked but never sent
-        createReadStream(file).pipe(res);
+        createReadStream(realFile).pipe(res);
 // [L38] this line closes the per request check block
 // it ends the small function added to the server chain
 // closing here keeps the chain shape correct
