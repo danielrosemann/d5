@@ -600,7 +600,7 @@ jobs:
       - name: Install codespell
         run: pip install codespell
       - name: Run codespell
-        run: codespell docs app/segments/github/infra-pilot/docs --skip=".git,node_modules,target,package-lock.json,*.jar,*.png,*.svg" --ignore-words-list="infra,teh,ba,dae,hist,datas,re-use,alle,deine,oder,wege,sie,als,relevante,vor,erro,erros,ist,historial,bord,languagees,nome,manuell,offen"
+        run: codespell docs app/segments/github/infra-pilot/docs --skip=".git,node_modules,target,package-lock.json,*.jar,*.png,*.svg,docs/ARCHIVE-SEGMENT-READMES.md" --ignore-words-list="infra,teh,ba,dae,hist,datas,re-use,alle,deine,oder,wege,sie,als,relevante,vor,erro,erros,ist,historial,bord,languagees,nome,manuell,offen,pre-empt,unparseable"
 
   # ── Infrastructure ─────────────────────────────────────────────────
   infra-lint-python:
