@@ -174,5 +174,9 @@
       "Do not add lines below it.",
       "Do not add a comma after it."
     ]
+  },
+  "overrides": {
+    "seroval": "1.8.10",
+    "seroval-plugins": "1.8.1"
   }
 }

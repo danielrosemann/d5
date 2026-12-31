@@ -1,5 +1,5 @@
-import { createSignal, onCleanup, For, Show, createMemo, createEffect, lazy, Suspense } from "solid-js";
-import { Dynamic } from "@solidjs/web";
+import { createSignal, onCleanup, For, Show, createMemo, createEffect, lazy } from "solid-js";
+import { Dynamic, Loading } from "@solidjs/web";
 import { storeGet, storeSet } from "./store.js";
 const ViewCalc = lazy(() => import("./tools/CalcTools.jsx").then((m) => ({ default: m.ViewCalc })));
 const ViewBmi = lazy(() => import("./tools/CalcTools.jsx").then((m) => ({ default: m.ViewBmi })));
@@ -809,7 +809,7 @@ export default function App() {
         <main class="center">
           <CenterHead hash={hash} />
           <div id="view">
-            <Suspense fallback={<p class="meta">Loading…</p>}>
+            <Loading fallback={<p class="meta">Loading…</p>}>
               <WhatHappened />
               {(() => {
                 const r = route();
@@ -825,7 +825,7 @@ export default function App() {
                 if (r.kind === "following") return <Following />;
                 return <><h2>Not found</h2><p class="meta">{r.h}</p></>;
               })()}
-            </Suspense>
+            </Loading>
           </div>
         </main>
         <Rails />
