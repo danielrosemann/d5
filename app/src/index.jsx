@@ -7,7 +7,7 @@
 // it takes only the show function from the view library
 // it uses the web output part of that library
 // it must come before the show call at the bottom
-import { render } from "solid-js/web";
+import { render } from "@solidjs/web";
 // L03: this line brings in the main view part
 // it loads it from the nearby view file
 // it gives it a short name for use below
