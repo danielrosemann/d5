@@ -8,6 +8,7 @@
 // Those helpers let the page update without full reload
 // Think of it as borrowing tools from the view library
 import { createSignal, For, Show } from "solid-js";
+import { storeGet, storeSet } from "../store.js";
 // L003: This line brings in words and facts from nearby data
 // It takes tab names plus text in two tongues
 // It also takes the first tongue picked at start
@@ -18,45 +19,10 @@ import { TRIP, TRIP_DE, STR, TABS, LANG_KEY, initialLang } from "../trip-data.js
 // It lets the eye rest before the store name comes next
 // It holds no code and changes no run time acts
 
-// L005: This line fixes the store name for saved tick boxes
-// It uses one plain text label kept in a single place
-// All later save and load steps reuse this same label
-// Keeping it here avoids typing slips further down
-const CHECK_KEY = "d5-trip-checklist";
-// L006: This line starts a small loader for saved tick boxes
-// It will try to read past choices from the browser store
-// It needs no input and will give back a plain object
-// The name tells a reader it loads saved checks
+const CHECK_KEY = "trip-checklist";
 function loadCheck() {
-// L007: This line opens a safe attempt block for reading
-// It guards the next read steps from store faults
-// If the store fails the code can still carry on
-// Think of it as try first and fall back if needed
-  try {
-// L008: This line reads saved text from the browser store
-// It uses the single store label fixed near the top
-// The read value may be empty when nothing was saved
-// It holds the raw text for the next parse step
-    const raw = localStorage.getItem(CHECK_KEY);
-// L009: This line checks if any saved text was found
-// When text is there it turns text form into an object
-// That object holds past tick box choices by position
-// When empty it simply moves to the safe fallback
-    if (raw) return JSON.parse(raw);
-// L010: This line catches faults from the read or parse steps
-// It does nothing on fault and lets the flow carry on
-// A short note in code marks the quiet ignore aim
-// This keeps a bad save from breaking the whole view
-  } catch { /* ignore */ }
-// L011: This line gives back an empty set when no save exists
-// It runs when read found nothing or when read failed
-// Later code treats empty as none ticked yet
-// It keeps the shape steady for callers above
-  return {};
-// L012: This line ends the small loader started above
-// It closes the block that tried to read saved ticks
-// Past this point the loader can be called by others
-// It adds no new act on its own at run time
+  const v = storeGet(CHECK_KEY, {});
+  return v && typeof v === "object" ? v : {};
 }
 // L013: Blank line adds air after the loader block ends
 // It parts the helper from the main view below
@@ -142,7 +108,7 @@ export function ViewTrip(props) {
 // It writes to the browser store under a tongue label
 // A fault here is caught and quietly passed over
 // Saving lets the next visit start in the same tongue
-          try { localStorage.setItem(LANG_KEY, next); } catch { /* ignore */ }
+          storeSet(LANG_KEY, next);
 // L030: This line ends the click act and shows button words
 // It pulls the button label from the text lookup helper
 // The close marks pair with opens from two lines above
@@ -447,7 +413,7 @@ export function ViewTrip(props) {
 // It turns the marks into text form for the browser store
 // A fault here is caught and quietly passed over
 // Saving lets the next visit keep the same ticks
-                    try { localStorage.setItem(CHECK_KEY, JSON.stringify(next)); } catch { /* ignore */ }
+                    storeSet(CHECK_KEY, next);
 // L091: This line ends the box change act and self closes
 // It pairs with the box open from a few lines above
 // Past this point the box markup is fully shut

@@ -1,7 +1,8 @@
 /* Guestbook / Signin / Shortener / Go — ported from archive/app-static/apps.js. */
-import { createSignal, onCleanup, createEffect, createMemo, Show } from "solid-js";
+import { createSignal, onCleanup, onMount, createEffect, createMemo, Show } from "solid-js";
 import { storeGet, storeSet, esc } from "../store.js";
-import { getIdentity } from "../identity.js";
+import { getIdentity, setIdentity, sessionName, signInSession, signOutSession, apiSignIn, apiSignUp, apiSignOut } from "../identity.js";
+import { apiAvailable, checkApi, apiUser } from "../api.js";
 import { emit } from "../events.js";
 
 export function bbcode(s) {
@@ -873,11 +874,29 @@ export function ViewSignin() {
   const [user, setUser] = createSignal(getIdentity().name || "");
   const [pass, setPass] = createSignal("");
   const [out, setOut] = createSignal("");
+  const [server, setServer] = createSignal(apiAvailable());
   const users = () => storeGet("users", {});
+  onMount(() => {
+    checkApi().then((ok) => setServer(ok));
+  });
+  function serverError(fallback) {
+    const msg = String(storeGet("api-error", "") || "").trim();
+    if (!msg) return fallback;
+    const low = msg.toLowerCase();
+    if (low.includes("exist") || low.includes("taken") || low.includes("bereits")) return "Benutzer existiert bereits.";
+    if (low.includes("credential") || low.includes("password") || low.includes("auth")) return "Fehler: ungueltige Anmeldedaten.";
+    return "Fehler: " + msg;
+  }
   function refresh() {
-    let cur = null;
-    try { cur = sessionStorage.getItem("d5:session"); } catch { /* ignore */ }
-    setOut(cur ? "Eingeloggt als: " + cur + " (Logout: einfach anderen Benutzer anmelden oder Sitzung schlie-en)" : "Nicht eingeloggt.");
+    if (server()) {
+      apiUser().then((u) => {
+        if (!u) checkApi().then((ok) => { if (!ok) setServer(false); });
+        setOut(u ? "Eingeloggt als: " + u.name + " (Serverkonto, Logout: Sitzung beenden)" : "Nicht eingeloggt.");
+      });
+      return;
+    }
+    const cur = sessionName();
+    setOut(cur ? "Eingeloggt als: " + cur + " (Logout: Sitzung beenden)" : "Nicht eingeloggt.");
   }
   createEffect(refresh);
   function needReady() {
@@ -887,10 +906,23 @@ export function ViewSignin() {
   }
   return (
     <div class="tool-form">
-      <p class="meta">Lokale Demo: Konten liegen nur in diesem Browser, kein Server prueft sie. Die Sitzung ist ein frei setzbarer Wert im Browser und laesst sich faelschen. Keine echten Passwoerter verwenden.</p>
+      <p class="meta">{server()
+        ? "Serverkonten aktiv: Konten und Sitzungen werden vom d5-Server geprueft."
+        : "Lokale Demo: Konten liegen nur in diesem Browser, kein Server prueft sie. Die Sitzung ist an ein registriertes Konto gebunden, bleibt aber clientseitig und laesst sich mit Browser-Zugriff faelschen. Keine echten Passwoerter verwenden."}</p>
       <label>Benutzername <input value={user()} onInput={(e) => setUser(e.target.value)} placeholder="Benutzername" /></label>
       <label>Passwort <input type="password" value={pass()} onInput={(e) => setPass(e.target.value)} placeholder="Passwort" /></label>
       <button type="button" onClick={() => {
+        if (server()) {
+          const nm = user().trim();
+          if (!nm || !pass()) { setOut("Benutzername und Passwort eingeben."); return; }
+          setOut("Anmelden…");
+          apiSignIn(nm, pass()).then((u) => {
+            if (u) setOut("Login erfolgreich: " + u.name);
+            else setOut(serverError("Fehler: ungueltige Anmeldedaten."));
+            refresh();
+          }).catch(() => setOut("Fehler: Anmeldung fehlgeschlagen."));
+          return;
+        }
         if (!needReady()) return;
         const name = user();
         const entry = users()[name];
@@ -900,10 +932,10 @@ export function ViewSignin() {
           return;
         }
         loginHash(pass(), loginUnb64(entry.salt), entry.iter || LOGIN_ITERS).then((h) => {
-          if (h === entry.hash) {
-            try { sessionStorage.setItem("d5:session", name); } catch { /* ignore */ }
+          if (h === entry.hash && signInSession(name)) {
             const current = getIdentity();
-            setIdentity({ name: name, handle: "@" + String(name).toLowerCase().replace(/[^a-z0-9_]+/g, "").slice(0, 15) || current.handle });
+            const clean = String(name).toLowerCase().replace(/[^a-z0-9_]+/g, "").slice(0, 15);
+            setIdentity({ name: name, handle: clean ? "@" + clean : current.handle });
             emit("profile_updated", "signin", { name });
             setOut("Login erfolgreich: " + name);
           } else setOut("Fehler: ungueltige Anmeldedaten.");
@@ -911,6 +943,17 @@ export function ViewSignin() {
         }).catch(() => setOut("Fehler: ungueltige Anmeldedaten."));
       }}>Login</button>
       <button type="button" onClick={() => {
+        if (server()) {
+          const nm = user().trim();
+          if (!nm || !pass()) { setOut("Benutzername und Passwort eingeben."); return; }
+          setOut("Registrieren…");
+          apiSignUp(nm, pass(), "").then((u) => {
+            if (u) setOut("Registriert: " + u.name + ". Du bist eingeloggt.");
+            else setOut(serverError("Registrieren fehlgeschlagen."));
+            refresh();
+          }).catch(() => setOut("Registrieren fehlgeschlagen."));
+          return;
+        }
         if (!needReady()) return;
         if (!user() || !pass()) { setOut("Benutzername und Passwort eingeben."); return; }
         const u = users();
@@ -923,7 +966,11 @@ export function ViewSignin() {
         }).catch(() => setOut("Registrieren fehlgeschlagen."));
       }}>Registrieren</button>
       <button type="button" onClick={() => {
-        try { sessionStorage.removeItem("d5:session"); } catch { /* ignore */ }
+        if (server()) {
+          apiSignOut().finally(() => refresh());
+          return;
+        }
+        signOutSession();
         refresh();
       }}>Logout</button>
       <div>{out()}</div>

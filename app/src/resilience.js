@@ -1,3 +1,5 @@
+import "./store.js";
+
 export function ok(value) {
   return { ok: true, value };
 }
@@ -46,7 +48,7 @@ export function checkCatalogShape(entries) {
   return ok(entries);
 }
 
-const CACHE_KEY = "d5:catalog-cache-v1";
+const CACHE_KEY = "catalog-cache-v1";
 const CACHE_VERSION = 1;
 const MAX_CACHE_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 

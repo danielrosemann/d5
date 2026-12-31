@@ -1,7 +1,5 @@
-// L001: this line is a file remark in plain words.
-// it sits at the very top before all code.
-// it tells in plain form what source it came from.
-// it holds no run code and changes no shape.
+import { storeGet } from "./store.js";
+
 // Trip data ported verbatim from archive/app-static/trip.js (5 tabs, EN+DE, strings).
 // L002: this line starts a main export block in plain form.
 // it sits before a long run of plain blocks.
@@ -1322,7 +1320,7 @@ export const TABS = [
 // it sits after pane list and before routine.
 // it follows prior close and leads saved choice.
 // it holds short text with no clock and no sum.
-export const LANG_KEY = 'd5-trip-lang';
+export const LANG_KEY = 'trip-lang';
 // L266: this line starts one small routine in plain form.
 // it sits after saved choice and before fallback.
 // it follows prior label and opens scope.
@@ -1332,7 +1330,7 @@ export function initialLang() {
 // it sits inside a small routine for text form choice.
 // it follows routine start and leads give back.
 // it holds no timed run and makes plain flow.
-  try { if (localStorage.getItem(LANG_KEY) === 'de') return 'de'; } catch {}
+  if (storeGet(LANG_KEY, "en") === 'de') return 'de';
 // L268: this line gives back first form as plain choice.
 // it sits inside a small routine after prior line.
 // it follows prior line and ends routine flow.

@@ -1,6 +1,6 @@
 /* Native game ports from archive/app-static/games.js — Solid signals + onCleanup. */
 import { createSignal, createEffect, onCleanup, For, Show } from "solid-js";
-import { storeGet, storeSet, storeMigrateRawKey } from "../store.js";
+import { storeGet, storeSet } from "../store.js";
 import { CCNADATA } from "../ccna-data.js";
 import { rollDice, diceTotal } from "../logic.js";
 
@@ -784,7 +784,6 @@ export function ViewOrb() {
   let cv;
   const W = 900, H = 600, RADIUS = 160;
   const [status, setStatus] = createSignal("Click or tap to start — click again to flip direction. Dodge thorns, collect seeds.");
-  storeMigrateRawKey("d5:d5:orb-high", "orb-high");
   const [best, setBest] = createSignal(storeGet("orb-high", 0));
   let angle = 0, dir = 1, speed = 0.0016, score = 0, elapsed = 0;
   let spawnTimer = 0, spawnInterval = 1500, hardTimer = 0;

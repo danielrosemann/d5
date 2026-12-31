@@ -19,6 +19,8 @@ node_modules/
 dist/
 app/tools/__pycache__/
 
+app/data/
+
 # Secrets: never commit real env files (examples stay allowed)
 .env
 **/.env

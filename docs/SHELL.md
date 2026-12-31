@@ -65,7 +65,9 @@ npm run preview
 
 - Timers, intervals, `requestAnimationFrame` loops and keyboard listeners are
   cleaned up with `onCleanup`, so leaving a tool page never leaks a loop.
-- All persistence keys match the retired shell (`d5:*`, `d5_fav`, `d5_recent`,
-  `d5-trip-checklist`, …), so existing favorites, recents and posts survive
-  the unification.
+- All persistence goes through `app/src/store.js` under one `d5:` prefix, and
+  all session state goes through `app/src/identity.js`. Legacy keys from the
+  retired shell (`d5_fav`, `d5_recent`, `d5_feed`, `d5-events`, `d5-trip-*`,
+  `d5stream_*`) are migrated once on startup so existing data survives; see
+  `docs/superapp-slices.md`.
 - `#/go/<code>` shortlinks resolve the same way (visit counter + redirect).
