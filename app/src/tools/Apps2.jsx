@@ -292,15 +292,15 @@ export function ViewSplitwise() {
 // it checks if any person list is not empty
 // it shows a dash table when no person exists
 // it wraps the whole rest sum table block
-        <Show when={db().users.length} fallback={<table><tr><td>—</td><td>—</td></tr></table>}>
+        <Show when={db().users.length} fallback={<table><tbody><tr><td>—</td><td>—</td></tr></tbody></table>}>
 // L060: this line opens the rest sum table block
 // it groups head row and people rows in one grid
 // it is a plain grid with no text of its own
 // it closes after the people loop line
-          <table>
+          <table><tbody>
             <tr><th>Person</th><th>Saldo</th></tr>
             <For each={db().users}>{(u) => <tr><td>{u}</td><td>{balance(u).toFixed(2)}</td></tr>}</For>
-          </table>
+          </tbody></table>
 // L064: this line ends the rest sum show block
 // it closes the show or dummy logic above
 // it returns flow to the main show box
@@ -315,15 +315,15 @@ export function ViewSplitwise() {
 // it checks if any cost entry exists yet
 // it shows a dash table when no cost exists
 // it wraps the whole cost table block
-        <Show when={db().expenses.length} fallback={<table><tr><td>—</td><td>—</td><td>—</td><td>—</td></tr></table>}>
+        <Show when={db().expenses.length} fallback={<table><tbody><tr><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table>}>
 // L067: this line opens the cost table block
 // it groups head row and cost rows in one grid
 // it is a plain grid with no text of its own
 // it closes after the cost loop line
-          <table>
+          <table><tbody>
             <tr><th>Was</th><th>Betrag</th><th>Von</th><th>Geteilt mit</th></tr>
             <For each={db().expenses}>{(x) => <tr><td>{x.desc}</td><td>{x.amount.toFixed(2)}</td><td>{x.payer}</td><td>{x.members.join(", ")}</td></tr>}</For>
-          </table>
+          </tbody></table>
 // L071: this line ends the cost show block
 // it closes the show or dummy logic above
 // it returns flow to the main show box
@@ -338,15 +338,15 @@ export function ViewSplitwise() {
 // it checks if any pay entry exists yet
 // it shows a dash table when no pay exists
 // it wraps the whole pay table block
-        <Show when={db().payments.length} fallback={<table><tr><td>—</td><td>—</td></tr></table>}>
+        <Show when={db().payments.length} fallback={<table><tbody><tr><td>—</td><td>—</td></tr></tbody></table>}>
 // L074: this line opens the pay table block
 // it groups head row and pay rows in one grid
 // it is a plain grid with no text of its own
 // it closes after the pay loop line
-          <table>
+          <table><tbody>
             <tr><th>Von → An</th><th>Betrag</th></tr>
             <For each={db().payments}>{(p) => <tr><td>{p.from} → {p.to}</td><td>{p.amount.toFixed(2)}</td></tr>}</For>
-          </table>
+          </tbody></table>
 // L078: this line ends the pay show block
 // it closes the show or dummy logic above
 // it returns flow to the main show box
