@@ -1,5 +1,5 @@
 /* Guestbook / Signin / Shortener / Go — ported from archive/app-static/apps.js. */
-import { createSignal, onCleanup, onMount, createEffect, createMemo, Show } from "solid-js";
+import { createSignal, onCleanup, createEffect, createMemo, Show } from "solid-js";
 import { storeGet, storeSet, esc } from "../store.js";
 import { getIdentity, setIdentity, sessionName, signInSession, signOutSession, apiSignIn, apiSignUp, apiSignOut } from "../identity.js";
 import { apiAvailable, checkApi, apiUser } from "../api.js";
@@ -876,7 +876,7 @@ export function ViewSignin() {
   const [out, setOut] = createSignal("");
   const [server, setServer] = createSignal(apiAvailable());
   const users = () => storeGet("users", {});
-  onMount(() => {
+  createEffect(() => {
     checkApi().then((ok) => setServer(ok));
   });
   function serverError(fallback) {
