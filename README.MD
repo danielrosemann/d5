@@ -88,3 +88,8 @@ The complete original README of every merged project is preserved in the archive
 ## Licenses
 
 All project licenses collected in one file: [ALL-LICENSES.md](ALL-LICENSES.md). Each project also keeps its own license file in its folder.
+
+---
+
+Built by Daniel Rosemann near Frankfurt. Issues and PRs welcome.
+Voluntary support only, no SLAs. — Daniel
